@@ -299,6 +299,8 @@ fs.mkdirSync(output,{recursive:true});
   await page.mouse.up();
   await page.waitForFunction(()=>document.querySelector('#tinderActiveCard.tdLeavingSuper')&&
     document.querySelector('.tdSuperCelebration'),null,{timeout:5000});
+  const upwardFlight=await page.evaluate(()=>document.querySelector('#tinderActiveCard')?.getBoundingClientRect().bottom);
+  assert(upwardFlight<0,'Upward Super Like should fully clear the viewport: '+upwardFlight);
   await page.waitForFunction(()=>!document.querySelector('#tinderActiveCard.tdLeavingSuper'),null,{timeout:10000});
   await page.locator('nav.tabs [data-tab=explore]').click();
   assert(await page.locator('#uxDrawerLauncher').isVisible(),

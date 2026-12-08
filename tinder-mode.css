@@ -557,6 +557,11 @@ body[data-atlas-view="tinderMode"] .tdFloatingDecisions{
 }
 
 
+@media(max-width:690px){
+  #tinderMode .tdCardSlot > .tdNextCard{transform:translate3d(0,7px,0) scale(.985)}
+  #tinderMode .tdCardSlot > .tdNextCard.tdThirdCard{transform:translate3d(0,14px,0) scale(.97)}
+}
+
 /* Super Like celebration: a brief, full-viewport blue aurora and starburst.
    It is pointer-transparent and respects reduced-motion preferences. */
 .tdSuperCelebration{

@@ -820,9 +820,12 @@
       // Keep the next two programmes pre-rendered as a quiet three-card stack.
       // The previews are inert; only the front card accepts decisions.
       const seenIds=new Set(game.seen);
-      const upcoming=pool.filter(candidate=>candidate.id!==p.id&&!seenIds.has(candidate.id));
-      const following=upcoming[0]||null;
-      const third=upcoming[1]||null;
+      let following=null,third=null;
+      for(const candidate of pool){
+        if(candidate.id===p.id||seenIds.has(candidate.id))continue;
+        if(!following)following=candidate;
+        else{third=candidate;break;}
+      }
       if(third){
         const thirdCard=build(third,true,2);
         cardSlot.append(thirdCard);

@@ -80,7 +80,7 @@ test('Like, Like No and Super Like feedback stays anchored above scrollable card
 
 test('upward card gestures trigger the full-screen Super Like celebration',()=>{
   assert.match(swipe,/deltaY< -95/);
-  assert.match(swipe,/feedbackBadge\\(dy< -50\\?'love':'''\\)/);
+  assert.ok(swipe.includes("feedbackBadge(dy< -50?'love':'')"));
   assert.match(swipe,/tdDragSuper/);
   assert.match(swipe,/tdSuperCelebration/);
   assert.match(swipe,/const EXIT_MS=640/);

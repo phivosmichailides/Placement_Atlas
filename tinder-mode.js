@@ -172,7 +172,7 @@
       card.inert=true;
     }else{
       card.id='tinderActiveCard';card.tabIndex=0;
-      card.setAttribute('aria-label','Programme '+(window.AtlasPrototypeCleanTitle?.(p.title||p.employer||'Programme',p)||p.title||p.employer||'Programme')+'. Swipe right to like, left for Like No, and up for Super Like; buttons below for other actions.');
+      card.setAttribute('aria-label','Programme '+(window.AtlasPrototypeCleanTitle?.(p.title||p.employer||'Programme',p)||p.title||p.employer||'Programme')+'. Swipe right to like, left for Like No, and up from the card header for Super Like; buttons below for other actions.');
     }
     const top=document.createElement('div');top.className='tdCardTop';
     const tag=document.createElement('span');tag.className='tdCardCode';tag.textContent='PROGRAMME '+code(p);
@@ -454,8 +454,8 @@
       note(status==='love'?'Super liked. Excellent taste.':status==='yes'?'Liked. Keep the good ones coming.':'Like No. Next contestant.');
     };
     if(!card||reduced()){finish();return;}
-    // Keep the preloaded next programme concealed until this exit completes.
-    // render() then promotes it as the only visible card.
+    // Keep the preloaded stack visible while the front card exits.
+    // render() then advances the deck and prepares the next two previews.
     const clearShine=shine(status);
     const clearStars=exitTwinkles(card,status);
     card.classList.add('tdLeaving','tdLeaving'+(status==='no'?'No':status==='yes'?'Yes':'Super'));

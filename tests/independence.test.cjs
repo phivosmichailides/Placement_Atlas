@@ -129,31 +129,36 @@ test('theme-aware header and muted map remain purely visual changes', () => {
   assert.match(read('map-basemap.js'),/keepBuffer:mainMap\?6:3/);
 });
 
-test('Tinder Mode preloads the next card but conceals it until promotion', () => {
+test('Tinder Mode preloads a visible three-card stack and keeps it isolated', () => {
   const js=read('tinder-mode.js'),css=read('tinder-mode.css');
   const html=read('index.html'),sw=read('sw.js');
   assertAssetSynced(html,sw,'atlas-lazy-swipe.js');
-   assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\.js\?v=20261122close1/);
-  assert.match(html,/tinder-mode\.css\?v=20261122close1/);
-  assert.match(sw,/tinder-mode\.js\?v=[0-9a-z_-]+/);
-  assert.match(sw,/tinder-mode\.css\?v=20261122close1/);
-  assert.match(js,/const build=\(p,underlay=false\)/);
-  assert.match(js,/cardSlot\.append\(below\)/);
+  assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\\.js\\?v=20261208swipe1/);
+  assert.match(html,/tinder-mode\\.css\\?v=20261208swipe1/);
+  assert.match(sw,/tinder-mode\\.js\\?v=20261208swipe1/);
+  assert.match(sw,/tinder-mode\\.css\\?v=20261208swipe1/);
+  assert.match(js,/const build=\\(p,underlay=false,depth=1\\)/);
+  assert.match(js,/cardSlot\\.append\\(thirdCard\\)/);
+  assert.match(js,/const EXIT_MS=640/);
+  assert.match(js,/deltaY/);
+  assert.match(js,/commit\\(p,'love',0\\)/);
+  assert.match(js,/tdSuperCelebration/);
   assert.doesNotMatch(js,/tdShowingNext/);
-  assert.match(css,/#tinderMode \.tdCardSlot > \.tdNextCard,[\s\S]*?#tinderMode \.tdCardSlot > \.tdNextFinished\{\s*display:none!important/);
-  assert.match(css,/\.tdCardDeck\{position:relative;z-index:0/);
-  assert.match(css,/\.tdActions\{position:relative;z-index:1/);
-  assert.match(css,/\.tdActionLegend\{position:relative;z-index:1/);
-  assert.match(css,/tdSwipeCard\.tdLeaving\{opacity:1/);
+  assert.match(css,/#tinderMode \\.tdCardSlot > \\.tdNextCard\\{[\\s\\S]*?display:block!important/);
+  assert.match(css,/tdNextCard\\.tdThirdCard/);
+  assert.match(css,/tdSuperCelebration/);
+  assert.match(css,/\\.tdCardDeck\\{position:relative;z-index:0/);
+  assert.match(css,/\\.tdActions\\{position:relative;z-index:1/);
+  assert.match(css,/\\.tdActionLegend\\{position:relative;z-index:1/);
+  assert.match(css,/tdSwipeCard\\.tdLeaving\\{opacity:1/);
 });
-
 test('Tinder Mode-only directional shines, instruction hints and decision drawers remain scoped', () => {
   const html=read('index.html'),sw=read('sw.js'),js=read('tinder-mode.js'),css=read('tinder-mode.css');
   assertAssetSynced(html,sw,'atlas-lazy-swipe.js');
-   assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\.js\?v=20261122close1/);
-  assert.match(html,/tinder-mode\.css\?v=20261122close1/);
+   assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\.js\?v=20261208swipe1/);
+  assert.match(html,/tinder-mode\.css\?v=20261208swipe1/);
   assert.match(sw,/tinder-mode\.js\?v=[0-9a-z_-]+/);
-  assert.match(sw,/tinder-mode\.css\?v=20261122close1/);
+  assert.match(sw,/tinder-mode\.css\?v=20261208swipe1/);
   assert.match(js,/const shine=\(status\)=>/);
   assert.match(js,/tdDirectionalParticles/);
   assert.match(js,/tdSwipeHints/);

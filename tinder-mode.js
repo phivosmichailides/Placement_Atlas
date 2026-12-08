@@ -429,7 +429,7 @@
     badge.className='tdSwipeBadge'+(token?' tdSwipeBadge'+token+' tdSwipeBadgeShow':'');
     badge.textContent=token==='No'?'LIKE NO':token==='Yes'?'LIKE':token==='Super'?'SUPER LIKE':'';
   };
-  const commit=(p,status,vector)=>{
+  const commit=(p,status,vector,dragOffsetY=0)=>{
     if(animating)return;
     playDecisionSound(status);
     feedbackBadge(status);
@@ -461,7 +461,7 @@
     card.classList.add('tdLeaving','tdLeaving'+(status==='no'?'No':status==='yes'?'Yes':'Super'));
     const distance=Math.max(680,window.innerWidth*.7);
     const slide=vector*distance;
-    const lift=status==='love'?-(card.getBoundingClientRect().bottom+80):-30;
+    const lift=status==='love'?-(card.getBoundingClientRect().bottom-dragOffsetY+80):-30;
     const departure=()=>{
       // Keep the physical card opaque and crisp until it leaves the screen.
       // Its movement uncovers the next card rather than exposing a blank deck.
@@ -606,7 +606,7 @@
     const release=()=>{
       if(!tracking)return;
       tracking=false;
-      if(axis==='vertical'&&deltaY< -95){commit(p,'love',0);return;}
+      if(axis==='vertical'&&deltaY< -95){commit(p,'love',0,deltaY);return;}
       if(axis==='horizontal'&&deltaX>85){commit(p,'yes',1);return;}
       if(axis==='horizontal'&&deltaX< -85){commit(p,'no',-1);return;}
       feedbackBadge('');

@@ -260,8 +260,8 @@
     if(!soundEnabled)return;
     const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
     const presets={
-      // Like No is a warm, resolved little flourish — decisive, not mournful.
-      no:{notes:[523,659,784,880,988,1175],gap:.135,duration:.88,volume:.013,output:.78,echo:.17,echoMix:.22},
+      // Like No gets a longer, minor-key descent: melancholy and dramatic, never harsh.
+      no:{notes:[1046,831,784,698,622,523,466,392],gap:.17,duration:1.05,volume:.013,output:.78,echo:.23,echoMix:.29},
       // Like gets a brighter, more confident rising shimmer with a proper tail.
       yes:{notes:[659,784,988,1175,1397,1568,1760,2093],gap:.115,duration:1.02,volume:.0135,output:.82,echo:.16,echoMix:.24},
       // Super Like is a longer, luminous major-key cascade with a sustained harmonic bed.
@@ -304,6 +304,12 @@
           const pan=((index%5)-2)*.16;
           addBell(frequency,index*preset.gap,preset.duration,preset.volume,pan);
         });
+        // Like No has a quiet low minor chord under its descending bell phrase.
+        if(status==='no'){
+          addBell(196,.08,1.55,.0029,-.18);
+          addBell(233,.08,1.55,.0024,.18);
+          addBell(293.66,.12,1.35,.0020,0);
+        }
         // Super Like gets a sustained, gently rising chord beneath the bright bell cascade.
         if(status==='love'){
           addBell(523,.04,1.55,.0042,-.35);

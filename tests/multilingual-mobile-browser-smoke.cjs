@@ -182,7 +182,6 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
 
     // A touch-style upward gesture from the card header should commit Super Like,
     // send the whole card beyond the viewport, and trigger the blue celebration.
-    const beforeSuper=await page.locator('#tinderActiveCard .tdProgrammeName').innerText();
     const upGesture=await page.evaluate(()=>{
       const card=document.getElementById('tinderActiveCard');
       const handle=card.querySelector('.tdCardTop');

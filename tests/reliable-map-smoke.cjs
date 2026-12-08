@@ -294,14 +294,14 @@ fs.mkdirSync(output,{recursive:true});
     transform:document.querySelector('#tinderActiveCard')?.style.transform,
     badge:document.querySelector('#tinderSwipeBadge')?.textContent
   }));
-  assert(upDrag.active&&upDrag.transform?.includes('translate3d(0px,-')&&upDrag.badge==='SUPER LIKE',
+  assert(upDrag.active&&upDrag.transform?.replaceAll(' ','').includes('translate3d(0px,-')&&upDrag.badge==='SUPER LIKE',
     'Upward drag should show the blue Super Like state: '+JSON.stringify(upDrag));
   await page.mouse.up();
   await page.waitForFunction(()=>document.querySelector('#tinderActiveCard.tdLeavingSuper')&&
     document.querySelector('.tdSuperCelebration'),null,{timeout:5000});
   await page.waitForFunction(()=>(
     document.querySelector('#tinderActiveCard')?.style.transform||''
-  ).startsWith('translate3d(0px,-'),null,{timeout:3000});
+  ).replaceAll(' ','').startsWith('translate3d(0px,-'),null,{timeout:3000});
   const upwardFlight=await page.evaluate(()=>document.querySelector('#tinderActiveCard')?.getBoundingClientRect().bottom);
   assert(upwardFlight<0,'Upward Super Like should fully clear the viewport: '+upwardFlight);
   await page.waitForFunction(()=>!document.querySelector('#tinderActiveCard.tdLeavingSuper'),null,{timeout:10000});

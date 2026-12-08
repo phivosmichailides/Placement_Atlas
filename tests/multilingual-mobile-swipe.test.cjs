@@ -78,6 +78,14 @@ test('Like, Like No and Super Like feedback stays anchored above scrollable card
   }
 });
 
+test('upward card gestures trigger the full-screen Super Like celebration',()=>{
+  assert.match(swipe,/deltaY< -95/);
+  assert.match(swipe,/feedbackBadge\\(dy< -50\\?'love':'''\\)/);
+  assert.match(swipe,/tdDragSuper/);
+  assert.match(swipe,/tdSuperCelebration/);
+  assert.match(swipe,/const EXIT_MS=640/);
+});
+
 test('updated assets load in the website and offline application',()=>{
   for(const asset of [
     "atlas-i18n.js?v=20261124qa1",
@@ -88,7 +96,7 @@ test('updated assets load in the website and offline application',()=>{
     "swipe-mobile-viewport.css?v=20261121mobile2",
     "swipe-mobile-workspace.css?v=20261121mobile3",
     "swipe-mobile-navigation.js?v=20261121mobile3",
-    "atlas-lazy-swipe.js?v=20261122perf1"
+    "atlas-lazy-swipe.js?v=20261208swipe1"
 ]) {
     assert.ok(html.includes(asset),'homepage is missing '+asset);
     assert.ok(sw.includes(asset),'offline cache is missing '+asset);

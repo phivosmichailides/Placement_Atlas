@@ -196,13 +196,13 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
       card.dispatchEvent(new PointerEvent('pointerup',{...common,clientX:x,clientY:y-130}));
       return state;
     });
-    assert(upGesture.dragging&&upGesture.badge==='SUPER LIKE'&&upGesture.transform.includes('translate3d(0px,-'),
+    assert(upGesture.dragging&&upGesture.badge==='SUPER LIKE'&&upGesture.transform.replaceAll(' ','').includes('translate3d(0px,-'),
       'Upward touch gesture should preview Super Like: '+JSON.stringify(upGesture));
     await page.waitForFunction(()=>document.querySelector('#tinderActiveCard.tdLeavingSuper')&&
       document.querySelector('.tdSuperCelebration'),null,{timeout:5000});
     await page.waitForFunction(()=>(
       document.querySelector('#tinderActiveCard')?.style.transform||''
-    ).startsWith('translate3d(0px,-'),null,{timeout:3000});
+    ).replaceAll(' ','').startsWith('translate3d(0px,-'),null,{timeout:3000});
     const superState=await page.evaluate(()=>{
       const card=document.querySelector('#tinderActiveCard');
       const overlay=document.querySelector('.tdSuperCelebration');

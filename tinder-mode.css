@@ -247,11 +247,11 @@
   position:relative;z-index:3;filter:none!important;
 }
 #tinderMode .tdSwipeCard.tdLeaving{opacity:1!important;filter:none!important}
-#tinderMode .tdCardTop{touch-action:none}
+#tinderMode .tdCardTop{min-height:38px;touch-action:none;cursor:grab}
 
 
 /* Directional, immediate shine on the outgoing card without a blurred
-   full-card overlay. The next programme stays concealed until promoted. */
+   full-card overlay. The visible stack stays crisp beneath the departing card. */
 #tinderMode .tdSwipeCard.tdDragNo,
 #tinderMode .tdSwipeCard.tdLeavingNo{
   border-color:var(--td-red)!important;

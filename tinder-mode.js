@@ -161,10 +161,10 @@
     if(!bad.length)bad.push(...fit.bad.filter(Boolean).slice(0,2).map(s=>shorten(s,85)));
     return {good:good.slice(0,3),bad:bad.slice(0,3)};
   };
-  const build=(p,underlay=false)=>{
+  const build=(p,underlay=false,depth=1)=>{
     const fit=assessed(p),list=checks(p);
     const card=document.createElement('article');
-    card.className='tdSwipeCard'+(underlay?' tdNextCard':'');
+    card.className='tdSwipeCard'+(underlay?' tdNextCard':'')+(underlay&&depth===2?' tdThirdCard':'');
     if(underlay){
       // Fully rendered, non-interactive programme underneath the active card.
       // The preview has no duplicate IDs or swipe handlers.
@@ -172,7 +172,7 @@
       card.inert=true;
     }else{
       card.id='tinderActiveCard';card.tabIndex=0;
-      card.setAttribute('aria-label','Programme '+(window.AtlasPrototypeCleanTitle?.(p.title||p.employer||'Programme',p)||p.title||p.employer||'Programme')+'. Swipe right to like, left for Like No; buttons below for other actions.');
+      card.setAttribute('aria-label','Programme '+(window.AtlasPrototypeCleanTitle?.(p.title||p.employer||'Programme',p)||p.title||p.employer||'Programme')+'. Swipe right to like, left for Like No, and up for Super Like; buttons below for other actions.');
     }
     const top=document.createElement('div');top.className='tdCardTop';
     const tag=document.createElement('span');tag.className='tdCardCode';tag.textContent='PROGRAMME '+code(p);
@@ -260,9 +260,12 @@
     if(!soundEnabled)return;
     const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
     const presets={
-      no:{notes:[1568,1397,1175,1046,988,880,784],gap:.105,duration:.68,volume:.0115,output:.76},
-      yes:{notes:[784,988,1175,1397,1568,1760,1976],gap:.105,duration:.70,volume:.012,output:.78},
-      love:{notes:[880,1175,1397,1568,1760,2093,2349,2637],gap:.095,duration:.82,volume:.0125,output:.80}
+      // Like No is a warm, resolved little flourish — decisive, not mournful.
+      no:{notes:[523,659,784,880,988,1175],gap:.135,duration:.88,volume:.013,output:.78,echo:.17,echoMix:.22},
+      // Like gets a brighter, more confident rising shimmer with a proper tail.
+      yes:{notes:[659,784,988,1175,1397,1568,1760,2093],gap:.115,duration:1.02,volume:.0135,output:.82,echo:.16,echoMix:.24},
+      // Super Like is a longer, luminous major-key cascade with a sustained harmonic bed.
+      love:{notes:[523,659,784,1046,1318,1568,2093,2637,3136,3520],gap:.14,duration:1.28,volume:.015,output:.88,echo:.20,echoMix:.32}
     };
     const preset=presets[status]||presets.yes;
     const schedule=()=>{
@@ -272,8 +275,8 @@
         output.gain.setValueAtTime(preset.output,now);
         output.connect(audioContext.destination);
         const echo=audioContext.createDelay(.5),echoMix=audioContext.createGain();
-        echo.delayTime.setValueAtTime(.145,now);
-        echoMix.gain.setValueAtTime(.16,now);
+        echo.delayTime.setValueAtTime(preset.echo,now);
+        echoMix.gain.setValueAtTime(preset.echoMix,now);
         echo.connect(echoMix);echoMix.connect(output);
         const addBell=(frequency,offset,duration,volume,pan=0)=>{
           const start=now+offset;
@@ -301,11 +304,21 @@
           const pan=((index%5)-2)*.16;
           addBell(frequency,index*preset.gap,preset.duration,preset.volume,pan);
         });
-        // Super Like gets a soft, sustained harmonic glow beneath the brighter cascade.
+        // Super Like gets a sustained, gently rising chord beneath the bright bell cascade.
         if(status==='love'){
-          addBell(1046,.035,.92,.0032,-.28);
-          addBell(1318,.035,.92,.0030,0);
-          addBell(1568,.035,.92,.0028,.28);
+          addBell(523,.04,1.55,.0042,-.35);
+          addBell(659,.04,1.55,.0038,-.12);
+          addBell(784,.04,1.55,.0035,.12);
+          addBell(1046,.10,1.35,.0032,.35);
+          const pad=audioContext.createOscillator(),padGain=audioContext.createGain(),padFilter=audioContext.createBiquadFilter();
+          pad.type='sine';pad.frequency.setValueAtTime(261.63,now);
+          pad.frequency.exponentialRampToValueAtTime(523.25,now+1.55);
+          padFilter.type='lowpass';padFilter.frequency.setValueAtTime(1400,now);
+          padGain.gain.setValueAtTime(.0001,now);
+          padGain.gain.linearRampToValueAtTime(.011,now+.28);
+          padGain.gain.exponentialRampToValueAtTime(.0001,now+1.95);
+          pad.connect(padFilter);padFilter.connect(padGain);padGain.connect(output);
+          pad.start(now);pad.stop(now+1.98);
         }
       }catch{}
     };
@@ -331,7 +344,7 @@
     toggle.setAttribute('aria-pressed',String(soundEnabled));toggle.setAttribute('aria-label',soundEnabled?'Mute swipe sound effects':'Enable swipe sound effects');
     toggle.title=soundEnabled?'Sound effects are on':'Sound effects are off';
   };
-  const EXIT_MS=560;
+  const EXIT_MS=640;
   // Small directional sparkle bursts: no full-deck gradient or blurred frame.
   const shine=(status)=>{
     const deck=document.querySelector('#tinderMode .tdCardDeck');
@@ -357,6 +370,29 @@
       layer.append(spark);
     }
     deck.append(layer);
+    // Super Like briefly transforms the entire viewport into a blue, radiant
+    // burst — the card keeps its own stars, while this celebration fills the screen.
+    if(status==='love'&&!reduced()){
+      const celebration=document.createElement('div');
+      celebration.className='tdSuperCelebration';
+      celebration.setAttribute('aria-hidden','true');
+      const ring=document.createElement('span');ring.className='tdSuperRing';
+      const outer=document.createElement('span');outer.className='tdSuperRing tdSuperRingOuter';
+      const core=document.createElement('span');core.className='tdSuperCore';core.textContent='✦';
+      celebration.append(ring,outer,core);
+      const rays=[[-43,-24],[-25,-40],[0,-48],[25,-40],[44,-23],[50,4],[42,29],[22,45],[0,52],[-24,44],[-44,27],[-52,3],[-35,-4],[35,-5]];
+      rays.forEach(([x,y],i)=>{
+        const star=document.createElement('i');
+        star.className='tdSuperStar';
+        star.textContent=i%3?'✦':'✧';
+        star.style.setProperty('--td-super-x',x+'vw');
+        star.style.setProperty('--td-super-y',y+'vh');
+        star.style.animationDelay=(i*18)+'ms';
+        celebration.append(star);
+      });
+      document.body.append(celebration);
+      setTimeout(()=>celebration.remove(),1900);
+    }
     return ()=>{
       deck.classList.remove('tdShineYes','tdShineNo','tdShineSuper');
       layer.remove();
@@ -425,11 +461,11 @@
     card.classList.add('tdLeaving','tdLeaving'+(status==='no'?'No':status==='yes'?'Yes':'Super'));
     const distance=Math.max(680,window.innerWidth*.7);
     const slide=vector*distance;
-    const lift=status==='love'?-Math.max(460,window.innerHeight*.65):-30;
+    const lift=status==='love'?-(card.getBoundingClientRect().bottom+80):-30;
     const departure=()=>{
       // Keep the physical card opaque and crisp until it leaves the screen.
       // Its movement uncovers the next card rather than exposing a blank deck.
-      card.style.transition='transform '+EXIT_MS+'ms cubic-bezier(.25,.72,.22,1)';
+      card.style.transition='transform '+EXIT_MS+'ms cubic-bezier(.22,.76,.18,1)';
       card.style.transform='translate3d('+slide+'px,'+lift+'px,0) rotate('+(vector*14)+'deg)';
       const stamp=card.querySelector(status==='no'?'.tdStampNo':status==='yes'?'.tdStampYes':'.tdStampSuper');
       stamp?.classList.add('tdStampShow');
@@ -523,18 +559,40 @@
     syncMobileHistory();
   };
   function bindGesture(card,p){
-    let startX=0,startY=0,deltaX=0,tracking=false;
+    let startX=0,startY=0,deltaX=0,deltaY=0,axis='',tracking=false;
     card.addEventListener('pointerdown',e=>{
-      if(animating||e.button!==0||e.target.closest('button, a, input, select, textarea'))return;
-      startX=e.clientX;startY=e.clientY;deltaX=0;tracking=true;feedbackBadge('');
+      if(animating||e.button!==0||e.target.closest('button, a, input, select, textarea, [role="button"]'))return;
+      startX=e.clientX;startY=e.clientY;deltaX=0;deltaY=0;axis='';tracking=true;feedbackBadge('');
       try{card.setPointerCapture(e.pointerId)}catch{}
       card.style.transition='none';
     });
     card.addEventListener('pointermove',e=>{
       if(!tracking)return;
       const dx=e.clientX-startX,dy=e.clientY-startY;
-      if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>14){feedbackBadge('');return;}
-      deltaX=dx;
+      if(!axis&&Math.max(Math.abs(dx),Math.abs(dy))>14)
+        axis=Math.abs(dy)>Math.abs(dx)*1.12?'vertical':'horizontal';
+      if(axis==='vertical'){
+        if(dy>=0){
+          deltaY=0;feedbackBadge('');
+          card.classList.remove('tdDragSuper');
+          card.style.transform='';
+          card.querySelector('.tdStampSuper')?.classList.remove('tdStampShow');
+          return;
+        }
+        deltaY=dy;deltaX=0;
+        feedbackBadge(dy< -50?'love':'');
+        card.classList.remove('tdDragNo','tdDragYes');
+        card.classList.toggle('tdDragSuper',dy< -18);
+        card.style.setProperty('--td-drag-strength',String(Math.min(1,Math.abs(dy)/150)));
+        const scale=Math.max(.94,1-Math.abs(dy)/2200);
+        card.style.transform='translate3d(0px,'+dy+'px,0) scale('+scale+')';
+        card.querySelector('.tdStampNo')?.classList.remove('tdStampShow');
+        card.querySelector('.tdStampYes')?.classList.remove('tdStampShow');
+        card.querySelector('.tdStampSuper')?.classList.toggle('tdStampShow',dy< -50);
+        return;
+      }
+      if(axis!=='horizontal')return;
+      deltaX=dx;deltaY=0;
       feedbackBadge(dx< -50?'no':dx>50?'yes':'');
       card.classList.toggle('tdDragNo',dx< -18);
       card.classList.toggle('tdDragYes',dx>18);
@@ -543,14 +601,16 @@
       const no=card.querySelector('.tdStampNo'),yes=card.querySelector('.tdStampYes');
       no?.classList.toggle('tdStampShow',dx< -50);
       yes?.classList.toggle('tdStampShow',dx>50);
+      card.querySelector('.tdStampSuper')?.classList.remove('tdStampShow');
     });
     const release=()=>{
       if(!tracking)return;
       tracking=false;
-      if(deltaX>85){commit(p,'yes',1);return;}
-      if(deltaX< -85){commit(p,'no',-1);return;}
+      if(axis==='vertical'&&deltaY< -95){commit(p,'love',0);return;}
+      if(axis==='horizontal'&&deltaX>85){commit(p,'yes',1);return;}
+      if(axis==='horizontal'&&deltaX< -85){commit(p,'no',-1);return;}
       feedbackBadge('');
-      card.classList.remove('tdDragNo','tdDragYes');
+      card.classList.remove('tdDragNo','tdDragYes','tdDragSuper');
       card.style.removeProperty('--td-drag-strength');
       card.style.transition='transform .28s cubic-bezier(.22,1,.36,1)';
       card.style.transform='';
@@ -757,12 +817,18 @@
       done.innerHTML='<span aria-hidden="true">♡</span><h3>That’s everyone in this round.</h3><p>You’ve reviewed every available programme in this region. Switch regions to continue, or undo your last decision.</p>';
       cardSlot.append(done);
     }else{
-      // Preload the next programme in a concealed layer. Only the active card
-      // is visible; the next card becomes visible only after it is promoted.
+      // Keep the next two programmes pre-rendered as a quiet three-card stack.
+      // The previews are inert; only the front card accepts decisions.
       const seenIds=new Set(game.seen);
-      const following=pool.find(candidate=>candidate.id!==p.id&&!seenIds.has(candidate.id))||null;
+      const upcoming=pool.filter(candidate=>candidate.id!==p.id&&!seenIds.has(candidate.id));
+      const following=upcoming[0]||null;
+      const third=upcoming[1]||null;
+      if(third){
+        const thirdCard=build(third,true,2);
+        cardSlot.append(thirdCard);
+      }
       if(following){
-        const below=build(following,true);
+        const below=build(following,true,1);
         cardSlot.append(below);
         void resolvePlaces(following,following.id,below.querySelector('.tdLocationText'));
       }else{

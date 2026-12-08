@@ -204,11 +204,23 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
     await page.waitForFunction(()=>(
       document.querySelector('#tinderActiveCard')?.style.transform||''
     ).startsWith('translate3d(0px,-'),null,{timeout:3000});
-    const superBottom=await page.evaluate(()=>document.querySelector('#tinderActiveCard')?.getBoundingClientRect().bottom);
-    assert(superBottom<0,'Upward Super Like must fully clear the phone viewport: '+superBottom);
-    await page.waitForFunction(previous=>
-      document.querySelector('#tinderActiveCard .tdProgrammeName')?.textContent.trim()!==previous,
-      beforeSuper,{timeout:15000});
+    const superState=await page.evaluate(()=>{
+      const card=document.querySelector('#tinderActiveCard');
+      const overlay=document.querySelector('.tdSuperCelebration');
+      const r=overlay?.getBoundingClientRect();
+      return {bottom:card?.getBoundingClientRect().bottom,
+        overlay:r?{left:r.left,top:r.top,width:r.width,height:r.height}:null,
+        viewport:{width:innerWidth,height:innerHeight}};
+    });
+    assert(superState.bottom<0,'Upward Super Like must fully clear the phone viewport: '+superState.bottom);
+    assert(superState.overlay&&superState.overlay.left<=0&&superState.overlay.top<=0&&
+      superState.overlay.width>=superState.viewport.width-1&&
+      superState.overlay.height>=superState.viewport.height-1,
+      'Super Like celebration should cover the entire viewport: '+JSON.stringify(superState));
+    await page.waitForFunction(()=>{
+      const data=JSON.parse(localStorage.getItem('oriel-tinder-mode-v1')||'{}');
+      return data.history?.length===2&&data.history[1]?.action==='love';
+    },null,{timeout:15000});
 
     assert(!errors.some(msg=>/atlasLanguage|i18n|tinderSwipeBadge/i.test(msg)),
       'New language or swipe feature raised a browser error: '+errors.join('; '));

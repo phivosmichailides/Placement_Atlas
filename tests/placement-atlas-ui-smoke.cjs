@@ -592,15 +592,26 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await page.locator('header.top nav.tabs [data-tab=tinderMode]').click();
   await page.waitForFunction(()=>document.getElementById('tinderMode')?.classList.contains('active')&&
     !!document.querySelector('#tinderCardSlot .tdSwipeCard'),null,{timeout:30000});
+  // Reveal via Chromium's native scale signal, never via ordinary scrolling.
+  const revealZoomDock=async()=>{
+    const session=await context.newCDPSession(page);
+    const {width,height}=page.viewportSize();
+    await session.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1.25,mobile:false});
+    await page.evaluate(()=>window.dispatchEvent(new Event('resize')));
+    await page.waitForFunction(()=>document.getElementById('uxPageZoomDock')?.classList.contains('atlasZoomActive'),null,{timeout:3000});
+    await session.send('Emulation.clearDeviceMetricsOverride');
+    await page.evaluate(()=>window.dispatchEvent(new Event('resize')));
+    await session.detach();
+  };
   // Re-enable the recommended laptop zoom before running multi-zoom geometry.
-  await page.evaluate(()=>window.dispatchEvent(new Event('scroll')));
+  await revealZoomDock();
   await page.locator('#uxPageZoomReset').click();
   assert.equal(await page.locator('#uxPageZoomValue').textContent(),'70%');
   // Desktop Swipe Mode should stay centred and fully within the viewport at
   // the recommended, intermediate and full-sized in-app zoom settings.
   for(const target of [70,80,100]){
     while(Number((await page.locator('#uxPageZoomValue').textContent()).replace('%',''))<target){
-      await page.evaluate(()=>window.dispatchEvent(new Event('scroll')));
+      await revealZoomDock();
       await page.locator('#uxPageZoomIn').click();
     }
     await wait(120);
@@ -626,7 +637,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     await page.screenshot({path:output+'/swipe-desktop-'+target+'.png',fullPage:false});
   }
   // Restore the device default after testing explicit zoom choices.
-  await page.evaluate(()=>window.dispatchEvent(new Event('scroll')));
+  await revealZoomDock();
   await page.locator('#uxPageZoomReset').click();
   assert.equal(await page.locator('#uxPageZoomValue').textContent(),'70%');
   const refine=page.locator('#tinderFilterToggle');

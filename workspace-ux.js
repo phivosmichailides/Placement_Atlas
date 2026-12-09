@@ -201,7 +201,7 @@
    pagination.append(controls);
  };
  const results=$('results');
- let mapPending=0;
+ let mapPending=0,renderedCatalogue=null;
  const mapScopeButton=$('uxMapScopeToggle');
  const syncMapScopeButton=()=>{
    if(!mapScopeButton)return;
@@ -253,6 +253,7 @@
    results.innerHTML=shown.length?shown.map(p=>card(p)).join(''):'<div class="card empty uxEmptyState">No placements match those filters. Try broadening your criteria.</div>';
    pager(shown.length,total);
    enhanceCards(results);
+   renderedCatalogue=getData();
    clearTimeout(mapPending);
    const mapItems=mapScopeAll?options:shown;
    const mapLabel=mapScopeAll?'all filtered results':'current page';
@@ -504,9 +505,12 @@
  }
  function scheduleCommute(panel){
    if(!panel?.isConnected||typeof panel._uxRunCommute!=='function')return;
-   const rect=panel.getBoundingClientRect();
-   if(rect.width>0&&rect.height>0&&rect.top<window.innerHeight+180&&rect.bottom>-180){panel._uxRunCommute();return;}
-   if(!('IntersectionObserver'in window)){return;}
+   // IntersectionObserver batches layout reads; do not force synchronous layout for each newly inserted card.
+   if(!('IntersectionObserver'in window)){
+     const rect=panel.getBoundingClientRect();
+     if(rect.width>0&&rect.height>0&&rect.top<window.innerHeight+180&&rect.bottom>-180)panel._uxRunCommute();
+     return;
+   }
    if(!commuteObserver)commuteObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target._uxRunCommute?.()}),{rootMargin:'180px',threshold:.01});
    commuteObserver.observe(panel);
  }
@@ -738,9 +742,15 @@
    const fit=article.querySelector('.fit.fitExpanded');
    if(fit){
      fit.classList.add('uxFitWithLocation');
+     // Closed Explore cards need only their compact summary. Keep a movable placeholder
+     // for the detail tabs and hydrate it when the user actually expands the card.
+     const lazy=article.closest('#results')&&!article.classList.contains('uxExpanded')&&new URLSearchParams(location.search).get('atlasClassic')!=='1';
+     const placeholder=lazy?document.createElement('div'):null;
+     if(placeholder){placeholder.className='uxLocationPanel';placeholder.dataset.uxLocationDeferred='1';fit.append(placeholder);}
+     const mountLocation=()=>{
      try{
        const location=locationPanel(p);
-       fit.append(location);
+       if(placeholder)placeholder.replaceWith(location);else fit.append(location);
        enableMini(location.querySelector('.uxMiniMap'));
        enableCommute(location);
      }catch(error){
@@ -766,8 +776,11 @@
          }
          panel.append(links);
        }
-       fit.append(panel);
+       if(placeholder?.isConnected)placeholder.replaceWith(panel);else fit.append(panel);
      }
+     };
+     if(placeholder)article._uxMountLocation=()=>{delete article._uxMountLocation;mountLocation()};
+     else mountLocation();
    }
    const more=document.createElement('button');more.type='button';more.className='btn uxDetailButton';more.setAttribute('data-ux-expand','');
    more.setAttribute('aria-expanded','false');more.textContent='See full details, location & pay';
@@ -857,8 +870,9 @@
    card.closest('#shortlistList .rank-row')?.classList.toggle('uxExpanded',expanded);
    expand.textContent=expanded?'Collapse details':'See full details, location & pay';
    expand.setAttribute('aria-expanded',String(expanded));
+   if(expanded)card._uxMountLocation?.();
    const holder=card.querySelector('.uxMiniMap');
-   if(expanded&&holder)requestAnimationFrame(()=>{if(miniMaps.has(holder))miniMaps.get(holder).invalidateSize(false);else mapVisible(holder)});
+   if(expanded&&holder)requestAnimationFrame(()=>{if(holder.getClientRects().length){if(miniMaps.has(holder))miniMaps.get(holder).invalidateSize(false);else mapVisible(holder)}});
    if(expanded&&!card.querySelector('.desc')){const p=byId().get(card.dataset.id);if(p?.desc){const d=document.createElement('p');d.className='desc';d.textContent=p.desc;card.querySelector('.decision-quick')?.before(d)}}
    if(!expanded&&holder&&miniMaps.has(holder)){try{miniMaps.get(holder).invalidateSize(false)}catch{}}
  });
@@ -890,8 +904,8 @@
    // Updating For You also refreshes net income and start date metadata.
    new MutationObserver(()=>enhanceRecommendations()).observe($('reco'),{childList:true});
    syncHide();updateCounts();fillPay();
-   // Preserve location details and date row wrapper, which is loaded by app.js after init.
-   explore();
+   // The catalogue-ready draw already uses this render hook. Do not discard and rebuild its cards.
+   if(renderedCatalogue!==getData())explore();
    enhanceCards($('shortlistList'));
    enhanceCards($('mapSelection'));
    enhanceRecommendations();

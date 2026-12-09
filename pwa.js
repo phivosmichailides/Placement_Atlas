@@ -75,7 +75,7 @@
     const checkForUpdate=registration=>{
       if(navigator.onLine!==false)registration.update().catch(()=>{});
     };
-    window.addEventListener('load',()=>{
+    const registerWorker=()=>{
       navigator.serviceWorker.register('./sw.js?v=20261114vector1',{scope:'./',updateViaCache:'none'})
         .then(registration=>{
           checkForUpdate(registration);
@@ -92,6 +92,11 @@
           });
         })
         .catch(error=>console.warn('Placement Atlas offline support could not be registered:',error));
+    };
+    window.addEventListener('load',()=>{
+      // A first-time offline install should not compete with the initial catalogue or map.
+      if(hadController){registerWorker();return;}
+      setTimeout(()=>{if('requestIdleCallback'in window)window.requestIdleCallback(registerWorker,{timeout:4000});else registerWorker()},2500);
     },{once:true});
   }
 })();

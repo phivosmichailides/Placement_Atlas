@@ -209,3 +209,39 @@ test('History closes on outside clicks, taps, Escape and navigation without inte
   assert.equal(disclosure.open,false);
   assert.match(source,/bindHistoryDismissal\(controls\.querySelector\('\.atlasHistoryDisclosure'\)\)/);
 });
+
+test('closed Explore cards defer location construction and mount when expanded',()=>{
+  assert.match(workspace,/const lazy=article\.closest\('#results'\)&&!article\.classList\.contains\('uxExpanded'\)/);
+  assert.match(workspace,/if\(placeholder\)placeholder\.replaceWith\(location\)/);
+  assert.match(workspace,/if\(expanded\)card\._uxMountLocation\?\.\(\)/);
+  assert.match(workspace,/if\(renderedCatalogue!==getData\(\)\)explore\(\)/);
+  const start=workspace.indexOf(' function scheduleCommute(');
+  const end=workspace.indexOf(' function enableCommute(',start);
+  const calls=[];
+  const observer=new Function('window','IntersectionObserver','commuteObserver',workspace.slice(start,end)+'\nreturn scheduleCommute;')(
+    {IntersectionObserver:true},class{observe(panel){calls.push(panel)}},null);
+  const panel={isConnected:true,_uxRunCommute(){throw Error('Should wait for visibility')},getBoundingClientRect(){throw Error('Must not force layout')}};
+  observer(panel);
+  assert.deepEqual(calls,[panel]);
+});
+
+test('rotation memoization retains numeric results and invalidates replaced settings',()=>{
+  const source=read('app-base.js'),start=source.indexOf('const ROTATION_WEEKS='),end=source.indexOf('function has(',start);
+  const weeks=new Function(source.slice(start,end)+'\nreturn weeks;')();
+  const p={settings:[['Hospital',13],['Hospital practice',26],['General Practice',13]]};
+  assert.equal(weeks(p,'hospital'),39);
+  assert.equal(weeks(p,'general practice'),13);
+  assert.equal(weeks(p,'industry'),0);
+  p.settings=[['Hospital',52]];
+  assert.equal(weeks(p,'hospital'),52);
+});
+
+test('startup font, monitoring and bounded offline installation preserve asset versions',()=>{
+  const style=read('design-refresh.css'),pwa=read('pwa.js');
+  assert.match(html,/<script async\s+src="https:\/\/js-de\.sentry-cdn\.com\//);
+  assert.match(html,/PlusJakartaSans-VariableFont_wght\.woff2\?v=1" as="font" type="font\/woff2"/);
+  assert.match(style,/PlusJakartaSans-VariableFont_wght\.woff2\?v=1"\) format\("woff2"\)/);
+  assert.match(sw,/PlusJakartaSans-VariableFont_wght\.woff2\?v=1/);
+  assert.match(sw,/Array\.from\(\{length:4\},async/);
+  assert.match(pwa,/requestIdleCallback\(registerWorker,/);
+});

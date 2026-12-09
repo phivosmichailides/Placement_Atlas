@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='placement-atlas-shell-2026-12-09-v156-readable-programme-titles';
+const CACHE_NAME='placement-atlas-shell-2026-12-09-v157-startup-performance';
 const ROOT=new URL('./',self.registration.scope).href;
 const EXTRA_ASSETS=[
   'programme-title-format.js?v=20261209titles1',
@@ -19,10 +19,10 @@ const EXTRA_ASSETS=[
   'placement-makeover.css?v=20261111cards2','placement-fixes.css?v=20261122areas1','placement-fixes.js?v=20261111fix3','placement-mobile-navigation.js?v=20261113identity1',
   'placement-profile.js?v=20261113turnstile1','placement-titles.js?v=20261209titles1',
   'placement-atlas-globe.svg','favicon.svg','placement-atlas-compass-pin.webp?v=20261111logo2','manifest.webmanifest',
-  'pwa.js?v=20261114vector1',
-  'atlas-turnstile.js?v=20261113turnstile1','cloud-password-auth.js?v=20261113turnstile1','supabase-cloud.js?v=20261122lazyauth1','google-identity.js?v=20261113turnstile1','supabase-config.js?v=20261112gsi2','app.js?v=20261209titles1','app-base.js?v=20261209titles1','app-product.js?v=20261209titles1','generic-public.js?v=20261124qa1',
+  'pwa.js?v=20261209perf2',
+  'atlas-turnstile.js?v=20261113turnstile1','cloud-password-auth.js?v=20261113turnstile1','supabase-cloud.js?v=20261122lazyauth1','google-identity.js?v=20261113turnstile1','supabase-config.js?v=20261112gsi2','app.js?v=20261209perf2','app-base.js?v=20261209perf2','app-product.js?v=20261209perf2','generic-public.js?v=20261124qa1',
   'sector-map.js?v=20261209titles1','onboarding.js?v=20261123invite1','deadline-dates.js?v=20261122perf1',
-  'map-basemap.js?v=20261124qa1','workspace-ux.js?v=20261209titles1','rail-stations.js?v=20261109national1',
+  'map-basemap.js?v=20261124qa1','workspace-ux.js?v=20261209perf2','rail-stations.js?v=20261109national1',
   'location-blacklist.js?v=20261209titles1','specialist-settings.js','area-rules.js',
   'locations-bundled.js?v=20261106a','tube-stations.js?v=20261108tfl2',
   'desk-enhancements.js?v=20261209history1','tinder-mode.js?v=20261209titles1','atlas-lazy-swipe.js?v=20261209titles1','tinder-mode.css?v=20261209swipe2',
@@ -44,7 +44,7 @@ const EXTRA_ASSETS=[
   'locations.json','map-styles/editorial-light.json?v=20261109roads3',
   'map-styles/editorial-dark.json?v=20261109roads3',
   'vendor/leaflet.js','vendor/leaflet.css','icons/placement-atlas-192.png','icons/placement-atlas-512.png',
-  'fonts/PlusJakartaSans-VariableFont_wght.ttf'
+  'fonts/PlusJakartaSans-VariableFont_wght.woff2?v=1'
 ];
 const localURL=value=>new URL(value,ROOT).href;
 const MAP_ASSET_CACHE='placement-atlas-map-assets-v1';
@@ -62,7 +62,7 @@ const trimMapTileCache=async cache=>{
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE_NAME);
-    const urls=new Set([localURL('./'),localURL('index.html'),localURL('manifest.webmanifest'),localURL('icons/placement-atlas-192.png'),localURL('pwa.css?v=20261108atlas1'),localURL('pwa.js?v=20261114vector1'),...EXTRA_ASSETS.map(localURL)]);
+    const urls=new Set([localURL('./'),localURL('index.html'),localURL('manifest.webmanifest'),localURL('icons/placement-atlas-192.png'),localURL('pwa.css?v=20261108atlas1'),localURL('pwa.js?v=20261209perf2'),...EXTRA_ASSETS.map(localURL)]);
     // Do not activate a new worker unless the current app shell was
     // successfully fetched. This preserves the previous working offline app
     // if an update is attempted during a connection failure.
@@ -73,8 +73,19 @@ self.addEventListener('install',event=>{
     for(const match of html.matchAll(/(?:src|href)=["']([^"'#]+)["']/g)){
       try{const url=new URL(match[1],ROOT);if(url.origin===self.location.origin)urls.add(url.href)}catch{}
     }
-    await Promise.all([...urls].map(async url=>{
-      try{const response=await fetch(url,{cache:'reload'});if(response.ok&&response.type==='basic')await cache.put(url,response.clone())}catch{}
+    // Bound parallel install traffic so a cold visitor can use the live app while offline assets download.
+    const pending=[...urls].filter(url=>url!==localURL('index.html'));
+    let cursor=0;
+    await Promise.all(Array.from({length:4},async()=>{
+      while(cursor<pending.length){
+        const url=pending[cursor++];
+        try{
+          const existing=/[?&]v=/.test(new URL(url).search)?await caches.match(url):null;
+          if(existing){await cache.put(url,existing);continue;}
+          const response=await fetch(url,{cache:'reload'});
+          if(response.ok&&response.type==='basic')await cache.put(url,response.clone());
+        }catch{}
+      }
     }));
     // WebGL packages are optional. Cache them on first Editorial use rather
     // than downloading large CDN assets during the fast Streets install.
@@ -133,7 +144,7 @@ self.addEventListener('fetch',event=>{
     })());
     return;
   }
-  if(!/\.(?:js|css|json|geojson|txt|svg|png|webp|webmanifest|html|ttf)$/i.test(url.pathname))return;
+  if(!/\.(?:js|css|json|geojson|txt|svg|png|webp|webmanifest|html|ttf|woff2)$/i.test(url.pathname))return;
   event.respondWith((async()=>{
     const cached=await caches.match(request);
     // Versioned files (?v=...) change URL whenever their content changes, and

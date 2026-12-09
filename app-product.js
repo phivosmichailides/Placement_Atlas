@@ -2,7 +2,7 @@
 (()=>{
   const hadSaved=(()=>{try{return !!localStorage.getItem('phivos-desk-v2')}catch{return false}})();
   const base=document.createElement('script');
-  base.src='app-base.js?v=20261209titles1';
+  base.src='app-base.js?v=20261209perf2';
   base.onload=()=>{
     const decisions=[['','○','No Ranking'],['love','♡','Love'],['yes','✓','Strong yes'],['maybe','◐','Maybe'],['backup','◇','Only if needed'],['no','−','No'],['never','×','Absolutely not']];
     const decisionPicker=status=>{
@@ -491,7 +491,8 @@
 
     ['salary','hours'].forEach(id=>$(id).addEventListener('change',reco));
     injectProductIntro();injectContextStrip();
-    try{renderAll();setTimeout(()=>placementMap?.invalidateSize(),0);}catch{}
+    // An empty catalogue is still loading; app-base will publish its first real render.
+    if(placements.length)try{renderAll();setTimeout(()=>placementMap?.invalidateSize(),0);}catch{}
     // Fill the active scope automatically once data, map and grouped pins are ready.
     let autoLocateChecks=0;
     const autoLocateTimer=setInterval(()=>{

@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='placement-atlas-shell-2026-12-09-v152-quiet-explore';
+const CACHE_NAME='placement-atlas-shell-2026-12-09-v153-quiet-explore';
 const ROOT=new URL('./',self.registration.scope).href;
 const EXTRA_ASSETS=[
   'swipe-mode-workspace.css?v=20261121swipe-layout4',
@@ -8,7 +8,7 @@ const EXTRA_ASSETS=[
   'member-profile.js?v=20261120latin1','member-profile.css?v=20261113experience1','atlas-experience.css?v=20261113navigationfix1','responsive-fit.css?v=20261113responsive1','atlas-grid-performance.css?v=20261120d','footer-viewport.js?v=20261113responsive1','offer-journey.js?v=20261122unified1','cloud-auth.css?v=20261112members1','cloud-password-auth.css?v=20261113turnstile1',
   'explore-clarity.css?v=20261121clarity1',
   'atlas-shortlist-compact.css?v=20261122gridfocus1',
-  'atlas-cohesion.css?v=20261209quiet1','atlas-zoom-on-scroll.js?v=20261209quiet1','atlas-navigation.js?v=20261123compare1','atlas-navigation.css?v=20261111logo1','atlas-map-tones.css?v=20261111tone2',
+  'atlas-cohesion.css?v=20261209quiet2','atlas-zoom-on-scroll.js?v=20261209quiet1','atlas-navigation.js?v=20261123compare1','atlas-navigation.css?v=20261111logo1','atlas-map-tones.css?v=20261111tone2',
   'atlas-completion.css?v=20261112firstpaint1','shortlist-refinement.css?v=20261123locationcol1','shortlist-refinement.js?v=20261122gridfocus1','learning-library.js?v=20261122titlecase1','learning-industry-guide.css?v=20261121industry2','industry-foundation-training.html',
   'atlas-interactions.js?v=20261110reset1','atlas-interactions.css?v=20261110ux1','atlas-footer.css?v=20261113responsive1',
   'premium-discovery-preview.js?v=20261121clarity1','premium-discovery-preview.css?v=20261111makeover5',

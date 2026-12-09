@@ -239,7 +239,7 @@ html body #placementMap .leaflet-bottom.leaflet-right,
 html body #placementMap .maplibregl-ctrl-bottom-right{right:62px!important;max-width:calc(100% - 76px)!important}
 html body #placementMap .leaflet-control-attribution,
 html body #placementMap .maplibregl-ctrl-attrib{
- font-size:10px!important;line-height:1.2!important;
+ font-size:9px!important;line-height:1.2!important;
  max-width:100%!important;padding:2px 5px!important;
  margin-right:0!important;margin-bottom:3px!important;
  background:color-mix(in srgb,var(--panel) 92%,transparent)!important;

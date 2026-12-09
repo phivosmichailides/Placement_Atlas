@@ -2,7 +2,7 @@
    The first-paint tab stays clickable; the selected page opens after mount. */
 (()=>{
  'use strict';
- const src='tinder-mode.js?v=20261208swipe1';
+ const src='tinder-mode.js?v=20261209swipe2';
  const tab=()=>document.querySelector('nav.tabs [data-tab="tinderMode"]');
  let loading=false,loaded=false,pendingOpen=false,waitCount=0;
  const showWhenReady=()=>{

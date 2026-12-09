@@ -203,6 +203,12 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
     await page.waitForFunction(()=>(
       document.querySelector('#tinderActiveCard')?.style.transform||''
     ).replaceAll(' ','').startsWith('translate3d(0px,-'),null,{timeout:3000});
+    // The target inline transform is set at the start of a CSS transition.
+    // Wait for the actual moving card, not merely its target transform.
+    await page.waitForFunction(()=>{
+      const card=document.querySelector('#tinderActiveCard.tdLeavingSuper');
+      return !!card&&card.getBoundingClientRect().bottom<0;
+    },null,{timeout:3000,polling:'raf'});
     const superState=await page.evaluate(()=>{
       const card=document.querySelector('#tinderActiveCard');
       const overlay=document.querySelector('.tdSuperCelebration');

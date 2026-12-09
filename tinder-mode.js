@@ -467,7 +467,13 @@
     card.classList.add('tdLeaving','tdLeaving'+(status==='no'?'No':status==='yes'?'Yes':'Super'));
     const distance=Math.max(680,window.innerWidth*.7);
     const slide=vector*distance;
-    const lift=status==='love'?-(card.getBoundingClientRect().bottom-dragOffsetY+80):-30;
+    // Convert screen-space bounds to the card's CSS units, including the app zoom.
+    // Allow for the temporary drag scale and leave enough margin to clear before hand-off.
+    const bounds=card.getBoundingClientRect();
+    const dragScale=Math.max(.94,1-Math.abs(dragOffsetY)/2200);
+    const zoom=Math.max(.1,Number(card.currentCSSZoom)||(bounds.width/Math.max(1,card.offsetWidth)/dragScale)||1);
+    const naturalBottom=bounds.bottom/zoom-dragOffsetY+card.offsetHeight*(1-dragScale);
+    const lift=status==='love'?-(Math.max(0,naturalBottom)+250):-30;
     const departure=()=>{
       // Keep the physical card opaque and crisp until it leaves the screen.
       // Its movement uncovers the next card rather than exposing a blank deck.

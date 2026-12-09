@@ -1,15 +1,14 @@
-/* One discreet zoom controller across all Placement Atlas views.
-   Page zoom remains owned by session-ui.js; this only controls visibility. */
+/* Reveal the app zoom controls only when native browser zoom actually changes.
+   Ordinary scroll, navigation and window resizing must not reveal them. */
 (()=>{
  'use strict';
  const dock=document.getElementById('uxPageZoomDock');
  if(!dock)return;
  let hideTimer=0;
- let over=false;
  const controls=[...dock.querySelectorAll('button')];
  const hide=()=>{
    window.clearTimeout(hideTimer);
-   if(over||dock.matches(':focus-within'))return;
+   if(dock.querySelector(':focus-visible')){schedule();return;}
    dock.classList.remove('atlasZoomActive');
    controls.forEach(control=>control.tabIndex=-1);
  };
@@ -18,18 +17,31 @@
    hideTimer=window.setTimeout(hide,2700);
  };
  const show=()=>{
-   // Footer controls visibility separately; retain scroll intent while its observer catches up.
    dock.classList.add('atlasZoomActive');
    controls.forEach(control=>control.removeAttribute('tabindex'));
    schedule();
  };
- controls.forEach(control=>control.tabIndex=-1);
- window.addEventListener('scroll',show,{passive:true});
- dock.addEventListener('pointerenter',()=>{over=true;window.clearTimeout(hideTimer)});
- dock.addEventListener('pointerleave',()=>{over=false;schedule()});
- dock.addEventListener('focusin',()=>window.clearTimeout(hideTimer));
- dock.addEventListener('focusout',()=>requestAnimationFrame(schedule));
+ // Chrome desktop page zoom changes devicePixelRatio. Pinch zoom changes
+ // visualViewport.scale. Comparing both avoids showing the dock on normal resize.
+ const readScale=()=>[window.devicePixelRatio||1,window.visualViewport?.scale||1];
+ let last=readScale(),resolutionQuery;
+ const check=()=>{
+   const next=readScale();
+   if(Math.abs(next[0]-last[0])>.001||Math.abs(next[1]-last[1])>.001){
+     last=next;show();
+   }
+ };
+ const watchResolution=()=>{
+   resolutionQuery?.removeEventListener('change',onResolutionChange);
+   resolutionQuery=window.matchMedia?.(`(resolution: ${window.devicePixelRatio||1}dppx)`);
+   resolutionQuery?.addEventListener('change',onResolutionChange);
+ };
+ const onResolutionChange=()=>{check();watchResolution()};
+ watchResolution();
+ window.addEventListener('resize',check,{passive:true});
+ window.visualViewport?.addEventListener('resize',check,{passive:true});
  dock.addEventListener('click',show);
- document.addEventListener('desk:after-navigation',()=>{over=false;hide()});
+ dock.addEventListener('focusout',schedule);
+ document.addEventListener('desk:after-navigation',hide);
  hide();
 })();

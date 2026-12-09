@@ -212,9 +212,9 @@ test('Copper Sulfate quiz swatch matches blue Appearance palette in light and da
 test('contextual dashboard actions and compact filters are wired to the live app',()=>{
   const html=read('index.html'),ui=read('atlas-interactions.js'),css=read('atlas-interactions.css');
   const session=read('session-ui.js'),app=read('app.js'),sw=read('sw.js');
-  assert.match(html,/atlas-interactions\.js\?v=20261110reset1/);
+  assert.match(html,/atlas-interactions\.js\?v=20261209titles1/);
   assert.match(html,/atlas-interactions\.css\?v=20261110ux1/);
-  assert.match(sw,/atlas-interactions\.js\?v=20261110reset1/);
+  assert.match(sw,/atlas-interactions\.js\?v=20261209titles1/);
   assert.match(sw,/atlas-interactions\.css\?v=20261110ux1/);
   assert.match(app,/sector-map\.js\?v=[0-9a-z_-]+/);
   for(const action of ['shortlist','catalogue','places','hospital','gp','matches'])

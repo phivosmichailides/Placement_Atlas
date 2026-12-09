@@ -54,3 +54,14 @@ test('page zoom controls stay hidden until browser scale actually changes',()=>{
   window.visualViewport.scale=1.2;viewportEvents.resize();assert.equal(active,true);
   timer();assert.equal(active,false);
 });
+
+
+test('Swipe Mode shows the final flame SVG before the lazy module loads',()=>{
+  const button=html.match(/<button\b[^>]*data-tab="tinderMode"[^>]*>([\s\S]*?)<\/button>/)?.[1];
+  const firstPaint=button?.match(/<span class="tdNavFlame"[^>]*>(<svg[\s\S]*?<\/svg>)<\/span>/)?.[1];
+  const mounted=read('tinder-mode.js').match(/^\s*flame:'(<svg.*?<\/svg>)',/m)?.[1];
+  assert.ok(mounted,'Missing final flame SVG in Swipe Mode module');
+  assert.equal(firstPaint,mounted,'First-paint flame must match the mounted icon exactly');
+  assert.doesNotMatch(button,/♧/,'Do not render a temporary placeholder');
+  assert.match(button,/<span class="atlasTabLabel">Swipe Mode<\/span>/);
+});

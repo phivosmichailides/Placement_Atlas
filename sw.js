@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='placement-atlas-shell-2026-12-09-v151-quiet-explore';
+const CACHE_NAME='placement-atlas-shell-2026-12-09-v152-quiet-explore';
 const ROOT=new URL('./',self.registration.scope).href;
 const EXTRA_ASSETS=[
   'swipe-mode-workspace.css?v=20261121swipe-layout4',

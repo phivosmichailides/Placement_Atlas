@@ -77,7 +77,7 @@ test('Placement Atlas branding and install assets are complete', () => {
   assert(html.indexOf('type="image/png"')<html.indexOf('type="image/svg+xml"'));
   assert(read('sw.js').includes("'favicon.svg'"));
   assert.doesNotMatch(html,/fonts\.googleapis\.com|fonts\.gstatic\.com/);
-  assert.match(html,/preload[^>]+PlusJakartaSans-VariableFont_wght\.ttf/);
+  assert.match(html,/preload[^>]+PlusJakartaSans-VariableFont_wght\.woff2/);
   const typography=read('design-refresh.css');
   assert(typography.includes('@font-face{'));
   assert(typography.includes('font-weight:200 800'));
@@ -85,7 +85,10 @@ test('Placement Atlas branding and install assets are complete', () => {
   assert(typography.includes('font-family:"Plus Jakarta Sans"'));
   const fontBytes=fs.readFileSync(path.join(root,'fonts/PlusJakartaSans-VariableFont_wght.ttf'));
   assert.deepEqual([...fontBytes.subarray(0,4)],[0,1,0,0],'Plus Jakarta Sans font must be a valid TrueType file');
-  assert(read('sw.js').includes('fonts/PlusJakartaSans-VariableFont_wght.ttf'));
+  const compressedFont=fs.readFileSync(path.join(root,'fonts/PlusJakartaSans-VariableFont_wght.woff2'));
+  assert.equal(compressedFont.subarray(0,4).toString(),'wOF2');
+  assert.ok(compressedFont.length<fontBytes.length,'Web font must be smaller than the TrueType fallback');
+  assert(read('sw.js').includes('fonts/PlusJakartaSans-VariableFont_wght.woff2?v=1'));
   assert.match(html,/rel="manifest"[^>]+manifest\.webmanifest/);
   assert.match(html,/id="installAppBtn"/);
   assert.match(html,/pwa\.js\?v=/);

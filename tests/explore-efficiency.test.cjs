@@ -54,7 +54,7 @@ test('HTML and service worker agree on cache-busted discovery assets',()=>{
   const assets=[
     'premium-discovery-preview.js','explore-efficiency.css',
     'explore-efficiency.js','atlas-navigation.js','workspace-ux.js',
-    'offer-journey.js','app.js'
+    'offer-journey.js','app.js','desk-enhancements.js'
   ];
   const assetRef=(source,file)=>{
     const escaped=file.replace(/\./g,'\\.');
@@ -183,4 +183,29 @@ test('search removal dispatches input; London removal also clears the quick shor
   assert.equal(app.controls.region.value,'');
   assert.equal(app.quick.has('london'),false);
   assert.equal(app.labels().includes('London'),false);
+});
+
+
+test('History closes on outside clicks, taps, Escape and navigation without intercepting Undo/Redo',()=>{
+  const source=read('desk-enhancements.js');
+  const start=source.indexOf('  function bindHistoryDismissal(');
+  const end=source.indexOf('  function install(){',start);
+  assert.ok(start>=0&&end>start);
+  const listeners={},inside={},outside={},summary={focus(){this.focused=true}};
+  const disclosure={open:true,contains:node=>node===inside,querySelector:()=>summary};
+  const document={activeElement:inside,addEventListener:(name,fn,capture)=>{listeners[name]={fn,capture}}};
+  new Function('document','disclosure',source.slice(start,end)+'\nbindHistoryDismissal(disclosure);')(document,disclosure);
+  for(const name of ['pointerdown','click']){
+    assert.equal(listeners[name].capture,true);
+    disclosure.open=true;
+    listeners[name].fn({composedPath:()=>[inside,disclosure]});
+    assert.equal(disclosure.open,true,'Pressing Undo or Redo must not dismiss History');
+    listeners[name].fn({composedPath:()=>[outside]});
+    assert.equal(disclosure.open,false,'Clicking outside should close History');
+  }
+  disclosure.open=true;listeners.keydown.fn({key:'Escape'});
+  assert.equal(disclosure.open,false);assert.equal(summary.focused,true);
+  disclosure.open=true;listeners['desk:before-navigation'].fn();
+  assert.equal(disclosure.open,false);
+  assert.match(source,/bindHistoryDismissal\(controls\.querySelector\('\.atlasHistoryDisclosure'\)\)/);
 });

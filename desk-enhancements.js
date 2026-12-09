@@ -1,6 +1,22 @@
 'use strict';
 (()=>{
   let installed=false;
+  function bindHistoryDismissal(disclosure){
+    const close=()=>{disclosure.open=false;};
+    const dismissOutside=event=>{
+      if(disclosure.open&&!event.composedPath().includes(disclosure))close();
+    };
+    // Capture clicks even when another component handles the event itself.
+    document.addEventListener('pointerdown',dismissOutside,true);
+    document.addEventListener('click',dismissOutside,true);
+    document.addEventListener('keydown',event=>{
+      if(event.key!=='Escape'||!disclosure.open)return;
+      const focusInside=disclosure.contains(document.activeElement);
+      close();
+      if(focusInside)disclosure.querySelector('summary')?.focus();
+    });
+    document.addEventListener('desk:before-navigation',close);
+  }
   function install(){
     if(installed||!window.__genericPublicInstalled||!window.__sectorPinsInstalled||!window.__onboardingInstalled)return;
     installed=true;
@@ -8,6 +24,7 @@
     const saveBase=save;let history=[clone(state)],cursor=0,lastEdit='',lastTime=0,restoring=false,dataset=placements;
     const controls=document.createElement('div');controls.className='historyControls';
     controls.innerHTML='<details class="atlasHistoryDisclosure"><summary>History</summary><div class="atlasHistoryActions"><button class="btn" id="undoDesk" disabled>Undo</button><button class="btn" id="redoDesk" disabled>Redo</button><span class="smallnote" id="historyStatus" role="status" title="Undo and redo your changes in this session" aria-live="polite"></span></div></details>';
+    bindHistoryDismissal(controls.querySelector('.atlasHistoryDisclosure'));
     document.getElementById('explore')?.prepend(controls);
     document.dispatchEvent(new CustomEvent('desk:history-ready'));
     function updateHistory(){document.getElementById('undoDesk').disabled=cursor===0;document.getElementById('redoDesk').disabled=cursor===history.length-1;}

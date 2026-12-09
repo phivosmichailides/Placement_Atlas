@@ -225,7 +225,8 @@ html body #uxExploreToolbar #uxProfileApplied .uxProfileChip{
  overflow-wrap:anywhere;background:color-mix(in srgb,var(--panel) 85%,#6a9775)!important;
  color:var(--green,var(--ink))!important;border:1px solid color-mix(in srgb,var(--line) 65%,#6a9775)!important;
 }
-html body #uxExploreToolbar #uxProfileApplied .atlasRemovePreferences{
+html body #uxExploreToolbar #uxProfileApplied .atlasRemovePreferences:not([hidden]){
+ display:inline-flex!important;
  margin:0!important;padding:3px 5px!important;min-height:0!important;
  border:0!important;background:none!important;font-size:11px!important;text-decoration:underline;
 }

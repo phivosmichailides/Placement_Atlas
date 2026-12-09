@@ -215,7 +215,7 @@
     detailsButton.textContent='Show details';detailsButton.setAttribute('aria-expanded','false');
     const detailsPanel=document.createElement('div');detailsPanel.className='tdDetailsPanel';detailsPanel.hidden=true;
     const detailRows=[
-      ['Full programme name',p.title||displayTitle],['Employer',p.employer||'Not stated'],['Region',formatRegion(p.region)],
+      ['Full programme name',window.AtlasProgrammeTitles.full(p)],['Employer',p.employer||'Not stated'],['Region',formatRegion(p.region)],
       ['Training site postcodes',(p.postcodes||[]).filter(Boolean).join(' · ')||'Not supplied'],
       ['Training mix',(p.settings||[]).map(x=>String(x[0])+' · '+Number(x[1]||0)+' weeks').join(' / ')||'Not specified'],
       ['Gross annual salary',money(p.salary)],['Weekly hours',p.hours?String(p.hours)+' hours':'Not stated']
@@ -671,7 +671,7 @@
     const {liked,rejected}=savedLists();
     const inLiked=drawerMode==='liked',all=inLiked?liked:rejected;
     const search=$('tdDrawerSearch')?.value.toLowerCase().trim()||'';
-    const matches=all.filter(p=>[p.title,p.employer,p.id,p.region,...(p.postcodes||[])]
+    const matches=all.filter(p=>[window.AtlasProgrammeTitles.search(p),p.employer,p.id,p.region,...(p.postcodes||[])]
       .join(' ').toLowerCase().includes(search));
     header.textContent=inLiked?'Shortlisted programmes':'Like No';
     subtitle.textContent=all.length+' saved '+(inLiked?'to your shortlist':'as Like No')+

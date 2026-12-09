@@ -3,23 +3,7 @@
    All programme records, saved decisions and ranking values remain untouched. */
 (()=>{
   const $=id=>document.getElementById(id);
-  const formatTitle=value=>{
-    let text=String(value||'').replace(/[\u00a0\u2007\u202f]/g,' ').normalize('NFC').trim();
-    text=text
-      .replace(/\s*&\s*/g,' & ')
-      .replace(/\s*\+\s*/g,' + ')
-      .replace(/\s*\/\s*/g,' / ')
-      .replace(/\bHosp\.?(?=\s|$)/gi,'Hospital')
-      .replace(/\bPCN\s*\(/gi,'PCN (')
-      .replace(/([A-Za-z0-9])\(/g,'$1 (')
-      .replace(/\)(?=[A-Za-z0-9])/g,') ')
-      .replace(/\s+\)/g,')')
-      .replace(/\s+,/g,',')
-      .replace(/,\s*/g,', ')
-      .replace(/\s{2,}/g,' ')
-      .trim();
-    return text;
-  };
+  const formatTitle=window.AtlasProgrammeTitles.spacing;
   window.AtlasFormatShortlistTitle=formatTitle;
 
   const readableEmployer=value=>{
@@ -79,7 +63,7 @@
         if(heading.textContent!==formatted)heading.textContent=formatted;
       }
       const full=original?.textContent||display?.textContent||heading.textContent;
-      if(full)heading.title=formatTitle(full);
+      if(full)heading.title=programme?.title||formatTitle(full);
     }
     const employer=card.querySelector(':scope > .placementTop .employer');
     if(employer){

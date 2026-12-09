@@ -4,10 +4,10 @@
   const root=document.documentElement;
   if(!root.classList.contains('atlasPremiumPreview'))return;
 
-  const clean=value=>{
+  const clean=(value,programme)=>{
     try{
       if(typeof window.AtlasPrototypeCleanTitle==='function')
-        return window.AtlasPrototypeCleanTitle(value);
+        return window.AtlasPrototypeCleanTitle(value,programme);
     }catch{}
     return String(value||'').replace(/\s+/g,' ').trim();
   };
@@ -19,16 +19,16 @@
     return null;
   };
 
-  const decorateTitle=(heading,full)=>{
-    if(!heading||!full||heading.dataset.atlasWorkspaceTitle==='1')return;
-    const concise=clean(full);
+  const decorateTitle=(heading,full,programme)=>{
+    if(!heading||!full||heading.dataset.atlasWorkspaceTitle==='1'||heading.querySelector('.atlasTitleConcise,.atlasTitleExpand,.atlasWorkspaceTitleExpand'))return;
+    const concise=clean(full,programme);
     if(!concise||concise===full)return;
     heading.dataset.atlasWorkspaceTitle='1';
     heading.title=full;
     const short=document.createElement('span');
     short.className='atlasWorkspaceTitleConcise';short.textContent=concise;
     const original=document.createElement('span');
-    original.className='atlasWorkspaceTitleOriginal';original.textContent=full;
+    original.className='atlasWorkspaceTitleOriginal';original.textContent=window.AtlasProgrammeTitles.spacing(full);original.title=full;
     const toggle=document.createElement('button');
     toggle.type='button';toggle.className='atlasWorkspaceTitleExpand';
     toggle.textContent='Full name';toggle.setAttribute('aria-expanded','false');
@@ -51,7 +51,7 @@
       if(!card||card.dataset.atlasWorkspacePrepared==='1')continue;
       card.dataset.atlasWorkspacePrepared='1';
       const p=placementById(card.dataset.id);
-      if(p)decorateTitle(card.querySelector(':scope > .placementTop h3'),p.title||p.employer);
+      if(p)decorateTitle(card.querySelector(':scope > .placementTop h3'),p.title||p.employer,p);
 
       const badges=card.querySelector(':scope > .badges');
       if(badges&&badges.children.length>5){
@@ -90,7 +90,7 @@
     for(const card of grid.querySelectorAll(':scope > .reco')){
       const open=card.querySelector('[data-open]');
       const p=placementById(open?.dataset.open);
-      if(p)decorateTitle(card.querySelector('h3'),p.title||p.employer);
+      if(p)decorateTitle(card.querySelector('h3'),p.title||p.employer,p);
     }
   };
 

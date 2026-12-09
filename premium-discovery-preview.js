@@ -13,53 +13,8 @@
     if(typeof switchTab==='function')switchTab(tab);
     else document.querySelector('[data-tab="'+tab+'"]')?.click();
   };
-  const formatTitleSpacing=title=>String(title||'')
-    .replace(/[\u00a0\u2007\u202f]/g,' ')
-    .replace(/\s+/g,' ').trim()
-    .replace(/\s*&\s*/g,' & ')
-    .replace(/\s*\+\s*/g,' + ')
-    .replace(/([A-Za-z0-9])\(/g,'$1 (')
-    .replace(/\)(?=[A-Za-z0-9])/g,') ');
-  window.AtlasPrototypeFormatTitleSpacing=formatTitleSpacing;
-  const cleanTitle=(title,programme={})=>{
-    // Keep the unmodified source title separately for "Full name". This
-    // function is presentation-only and never modifies Oriel identifiers.
-    const raw=formatTitleSpacing(title);
-    let value=raw;
-    const parts=value.split('/').map(x=>x.trim()).filter(Boolean);
-    const postcode=/\b(?:GIR\s?0AA|[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2})\b/i;
-    if(parts.length>1){
-      const last=parts[parts.length-1];
-      if(postcode.test(last)){
-        parts.pop();
-        const place=parts[parts.length-1]||'';
-        // Remove an area-only source suffix, not a named training site.
-        if(parts.length>1&&place.length<60&&!/[+()]/.test(place)&&
-          !/\b(?:hospital|hosp|practice|pharmacy|medical|med|surgery|nhs|trust|pcn|clinic|health|gp)\b/i.test(place)){
-          parts.pop();
-        }
-      }else{
-        const region=String(programme.region||'').toLowerCase();
-        const area=String(programme.area||'').toLowerCase();
-        if(parts.length>1&&(last.toLowerCase()===region||last.toLowerCase()===area))parts.pop();
-      }
-      value=parts.join(' / ');
-    }
-    // Residual trailing postcode text on records that omit slash separators.
-    value=value.replace(/(?:\s*[,;|-]\s*|\s{2,})(?:[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2})(?:\s*[+,;]\s*[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2})*\s*$/i,'');
-    value=value
-      .replace(/\bHosp\b/gi,'Hospital')
-      .replace(/\bMed\b(?=\s|$|[+&])/gi,'Medical')
-      .replace(/\bPrac\b(?=\s|$|[+&])/gi,'Practice')
-      .replace(/\bGen\s*Prac\b/gi,'General Practice')
-      .replace(/\bPharm\b(?=\s|$|[+&])/gi,'Pharmacy')
-      .replace(/\s*\+\s*/g,' + ')
-      .replace(/\s*\/\s*/g,' / ')
-      .replace(/\s{2,}/g,' ')
-      .trim().replace(/[+/,\s-]+$/,'');
-    return value||raw||'Programme';
-  };
-  window.AtlasPrototypeCleanTitle=cleanTitle;
+  const formatTitleSpacing=window.AtlasProgrammeTitles.spacing;
+  const cleanTitle=window.AtlasProgrammeTitles.clean;
 
   const enhanceHero=()=>{
     const intro=document.querySelector('.productIntro');
@@ -209,7 +164,7 @@
         const shortText=document.createElement('span');
         shortText.className='atlasTitleConcise';shortText.textContent=concise;
         const original=document.createElement('span');
-        original.className='atlasTitleOriginal';original.textContent=full;
+        original.className='atlasTitleOriginal';original.textContent=fullDisplay;original.title=full;
         const fullToggle=document.createElement('button');
         fullToggle.type='button';fullToggle.className='atlasTitleExpand';
         fullToggle.textContent='Full name';
@@ -273,7 +228,7 @@
       if(details){
         details.classList.add('atlasDetailsButtonPremium');
         details.textContent=card.classList.contains('uxExpanded')?'Hide full analysis':'View full details';
-        details.setAttribute('aria-label','View full details for '+(p.title||p.employer||'programme'));
+        details.setAttribute('aria-label','View full details for '+window.AtlasProgrammeTitles.display(p));
       }
       const primary=card.querySelector('[data-action="prefer"]');
       if(primary)primary.classList.add('atlasPrimarySave');

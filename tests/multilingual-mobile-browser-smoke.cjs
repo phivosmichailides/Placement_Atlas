@@ -107,6 +107,8 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
     const metrics=await page.evaluate(()=>{
       const panel=document.getElementById('tinderMode');
       const card=document.querySelector('#tinderActiveCard');
+      const next=document.querySelector('#tinderCardSlot > .tdNextCard:not(.tdThirdCard)');
+      const third=document.querySelector('#tinderCardSlot > .tdThirdCard');
       const action=document.querySelector('#tinderMode .tdActions');
       const badge=document.querySelector('#tinderSwipeBadge');
       const box=el=>{
@@ -115,12 +117,17 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
       };
       const style=getComputedStyle(card);
       return {viewport:{width:innerWidth,height:innerHeight},panel:box(panel),
-        card:box(card),action:box(action),badge:box(badge),
+        card:box(card),next:box(next),third:box(third),action:box(action),badge:box(badge),
+        nextDisplay:getComputedStyle(next).display,thirdDisplay:getComputedStyle(third).display,
         scroll:style.overflowY,actionPosition:getComputedStyle(action).position,
         cardWidth:card.clientWidth,scrollWidth:document.documentElement.scrollWidth};
     });
     assert(metrics.scroll==='auto','Card content should scroll inside the card: '+JSON.stringify(metrics));
     assert(metrics.card.height <= 577,'Card exceeds reasonable phone height: '+JSON.stringify(metrics));
+    assert(metrics.nextDisplay!=='none'&&metrics.thirdDisplay!=='none',
+      'Both inert preview cards should be visible on mobile: '+JSON.stringify(metrics));
+    assert(metrics.next.width>0&&metrics.third.width>0&&metrics.third.top>metrics.next.top,
+      'Mobile deck should show a stepped three-card stack: '+JSON.stringify(metrics));
     assert(metrics.actionPosition==='sticky','Actions should stay visible while moving down the page');
     assert(metrics.action.left>=0&&metrics.action.right<=metrics.viewport.width+1,
       'Action buttons are too wide for phone: '+JSON.stringify(metrics));
@@ -173,9 +180,56 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
     assert(await page.locator('#tdMobileRedo').isDisabled(),
       'Redo button must disable when the redo stack is empty');
 
+    // A touch-style upward gesture from the card header should commit Super Like,
+    // send the whole card beyond the viewport, and trigger the blue celebration.
+    const upGesture=await page.evaluate(()=>{
+      const card=document.getElementById('tinderActiveCard');
+      const handle=card.querySelector('.tdCardTop');
+      const rect=handle.getBoundingClientRect();
+      const x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+      const common={bubbles:true,pointerId:32,pointerType:'touch',isPrimary:true,button:0};
+      handle.dispatchEvent(new PointerEvent('pointerdown',{...common,clientX:x,clientY:y}));
+      card.dispatchEvent(new PointerEvent('pointermove',{...common,clientX:x,clientY:y-130}));
+      const state={dragging:card.classList.contains('tdDragSuper'),
+        badge:document.getElementById('tinderSwipeBadge')?.textContent,
+        transform:card.style.transform};
+      card.dispatchEvent(new PointerEvent('pointerup',{...common,clientX:x,clientY:y-130}));
+      return state;
+    });
+    assert(upGesture.dragging&&upGesture.badge==='SUPER LIKE'&&upGesture.transform.replaceAll(' ','').includes('translate3d(0px,-'),
+      'Upward touch gesture should preview Super Like: '+JSON.stringify(upGesture));
+    await page.waitForFunction(()=>document.querySelector('#tinderActiveCard.tdLeavingSuper')&&
+      document.querySelector('.tdSuperCelebration'),null,{timeout:5000});
+    await page.waitForFunction(()=>(
+      document.querySelector('#tinderActiveCard')?.style.transform||''
+    ).replaceAll(' ','').startsWith('translate3d(0px,-'),null,{timeout:3000});
+    // The target inline transform is set at the start of a CSS transition.
+    // Wait for the actual moving card, not merely its target transform.
+    await page.waitForFunction(()=>{
+      const card=document.querySelector('#tinderActiveCard.tdLeavingSuper');
+      return !!card&&card.getBoundingClientRect().bottom<0;
+    },null,{timeout:3000,polling:'raf'});
+    const superState=await page.evaluate(()=>{
+      const card=document.querySelector('#tinderActiveCard');
+      const overlay=document.querySelector('.tdSuperCelebration');
+      const r=overlay?.getBoundingClientRect();
+      return {bottom:card?.getBoundingClientRect().bottom,
+        overlay:r?{left:r.left,top:r.top,width:r.width,height:r.height}:null,
+        viewport:{width:innerWidth,height:innerHeight}};
+    });
+    assert(superState.bottom<0,'Upward Super Like must fully clear the phone viewport: '+superState.bottom);
+    assert(superState.overlay&&superState.overlay.left<=0&&superState.overlay.top<=0&&
+      superState.overlay.width>=superState.viewport.width-1&&
+      superState.overlay.height>=superState.viewport.height-1,
+      'Super Like celebration should cover the entire viewport: '+JSON.stringify(superState));
+    await page.waitForFunction(()=>{
+      const data=JSON.parse(localStorage.getItem('oriel-tinder-mode-v1')||'{}');
+      return data.history?.length===2&&data.history[1]?.action==='love';
+    },null,{timeout:15000});
+
     assert(!errors.some(msg=>/atlasLanguage|i18n|tinderSwipeBadge/i.test(msg)),
       'New language or swipe feature raised a browser error: '+errors.join('; '));
-    console.log('PASS: 25-language picker, Greek/Arabic/English switching, contextual Greek selects, typography, mobile swipe layout and feedback');
+    console.log('PASS: 25-language picker, mobile three-card stack, upward Super Like, full exit and blue celebration');
   } finally {
     await browser.close();
   }

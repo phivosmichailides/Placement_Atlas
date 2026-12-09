@@ -105,28 +105,35 @@ fs.mkdirSync(output,{recursive:true});
 
   // Secondary tools remain available in the compact More menu.
   await page.locator('header.top nav.tabs > .atlasMoreNav > summary').click();
-  // Tinder preloads the next programme, but only one card is ever visible.
+  // Swipe Mode keeps the next two inert previews visible as a subtle 3D card stack.
   await page.locator('header.top nav.tabs .atlasMoreMenu [data-tab=tinderMode]').click();
   await page.waitForFunction(()=>document.getElementById('tinderActiveCard')&&
-    document.querySelector('#tinderCardSlot > .tdNextCard'),null,{timeout:20000});
+    document.querySelector('#tinderCardSlot > .tdNextCard:not(.tdThirdCard)')&&
+    document.querySelector('#tinderCardSlot > .tdThirdCard'),null,{timeout:20000});
   const initialDeck=await page.evaluate(()=>{
     const top=document.querySelector('#tinderActiveCard');
-    const below=document.querySelector('#tinderCardSlot > .tdNextCard');
+    const below=document.querySelector('#tinderCardSlot > .tdNextCard:not(.tdThirdCard)');
+    const third=document.querySelector('#tinderCardSlot > .tdThirdCard');
     const title=card=>card?.querySelector('.tdProgrammeName')?.textContent.trim();
-    const nextRect=below?.getBoundingClientRect();
-    return {top:title(top),next:title(below),hidden:below?.getAttribute('aria-hidden'),
+    const topRect=top?.getBoundingClientRect(),nextRect=below?.getBoundingClientRect(),thirdRect=third?.getBoundingClientRect();
+    return {top:title(top),next:title(below),third:title(third),hidden:below?.getAttribute('aria-hidden'),
       duplicateIds:document.querySelectorAll('#tinderActiveCard').length,
       nextDisplay:getComputedStyle(below).display,nextWidth:nextRect?.width,nextHeight:nextRect?.height,
+      thirdDisplay:getComputedStyle(third).display,thirdWidth:thirdRect?.width,
+      topTop:topRect?.top,nextTop:nextRect?.top,thirdTop:thirdRect?.top,
       underFilter:getComputedStyle(below).filter};
   });
-  assert(initialDeck.top&&initialDeck.next&&initialDeck.top!==initialDeck.next,
-    'Next programme was not pre-rendered: '+JSON.stringify(initialDeck));
+  assert(initialDeck.top&&initialDeck.next&&initialDeck.third&&initialDeck.top!==initialDeck.next&&initialDeck.next!==initialDeck.third,
+    'Three distinct programmes were not pre-rendered: '+JSON.stringify(initialDeck));
   assert.equal(initialDeck.hidden,'true','Preview should not be an interactive screen-reader duplicate');
   assert.equal(initialDeck.duplicateIds,1,'Duplicate active-card IDs');
   assert.equal(initialDeck.underFilter,'none','Preloaded next card should not be blurred');
-  assert.equal(initialDeck.nextDisplay,'none','Preloaded next card must remain completely concealed');
-  assert.equal(initialDeck.nextWidth,0,'Hidden next card must not paint beyond the active card');
-  assert.equal(initialDeck.nextHeight,0,'Hidden next card must not extend into the action area');
+  assert.notEqual(initialDeck.nextDisplay,'none','Next card should be visible behind the active card');
+  assert(initialDeck.nextWidth>0&&initialDeck.nextHeight>0,'Next card should have a visible painted area');
+  assert.notEqual(initialDeck.thirdDisplay,'none','Third card should be visible at the back of the stack');
+  assert(initialDeck.thirdWidth>0,'Third card should have a visible painted area');
+  assert(initialDeck.nextTop>initialDeck.topTop+2&&initialDeck.thirdTop>initialDeck.nextTop+2,
+    'Cards should step backwards in depth: '+JSON.stringify(initialDeck));
   const initialActionLayout=await page.evaluate(()=>{
     const rect=el=>{const r=el?.getBoundingClientRect();return r?{top:r.top,bottom:r.bottom,width:r.width,height:r.height}:null};
     return {
@@ -173,7 +180,7 @@ fs.mkdirSync(output,{recursive:true});
   await page.waitForFunction(()=>!!document.querySelector('#tinderActiveCard.tdLeaving'),null,{timeout:4000});
   const flight=await page.evaluate(()=>{
     const top=document.querySelector('#tinderActiveCard');
-    const below=document.querySelector('#tinderCardSlot > .tdNextCard');
+    const below=document.querySelector('#tinderCardSlot > .tdNextCard:not(.tdThirdCard)');
     const deck=document.querySelector('#tinderMode .tdCardDeck');
     const nextRect=below?.getBoundingClientRect();
     return {next:below?.querySelector('.tdProgrammeName')?.textContent.trim(),
@@ -183,9 +190,8 @@ fs.mkdirSync(output,{recursive:true});
         deck?.classList.contains('tdFeedbackNo')||deck?.classList.contains('tdFeedbackSuper')};
   });
   assert.equal(flight.next,initialDeck.next,'Preloaded next programme changed mid-flight');
-  assert.equal(flight.display,'none','Next programme became visible during the outgoing animation');
-  assert.equal(flight.width,0,'Hidden next programme painted over the action area');
-  assert.equal(flight.height,0,'Hidden next programme extended below the active card');
+  assert.notEqual(flight.display,'none','Next programme should remain visible during the outgoing animation');
+  assert(flight.width>0&&flight.height>0,'Visible next programme should retain its painted area during the outgoing animation');
   assert.equal(flight.filter,'none','Preloaded next programme should not be blurred');
   assert.equal(flight.topOpacity,'1','Departing card became transparent');
   assert.equal(flight.feedback,false,'Blurred feedback overlay still active');
@@ -235,7 +241,7 @@ fs.mkdirSync(output,{recursive:true});
   await page.mouse.down();
   await page.mouse.move(dragX-60,dragY+4,{steps:5});
   const dragging=await page.evaluate(()=>{
-    const next=document.querySelector('#tinderCardSlot > .tdNextCard');
+    const next=document.querySelector('#tinderCardSlot > .tdNextCard:not(.tdThirdCard)');
     return {next:next?.querySelector('.tdProgrammeName')?.textContent.trim(),
       display:getComputedStyle(next).display,
       transform:document.querySelector('#tinderActiveCard')?.style.transform,
@@ -243,7 +249,7 @@ fs.mkdirSync(output,{recursive:true});
   });
   assert(dragging.next&&dragging.transform?.includes('translate3d(-'),
     'Preloaded next programme missing during pointer drag: '+JSON.stringify(dragging));
-  assert.equal(dragging.display,'none','Next programme became visible during pointer drag');
+  assert.notEqual(dragging.display,'none','Next programme should be visible throughout pointer drag');
   assert.equal(dragging.filter,'none','Preloaded next programme should not be blurred');
   assert(await page.locator('#tinderActiveCard.tdDragNo').count()===1,
     'Red directional shine should activate during a left drag');
@@ -259,15 +265,45 @@ fs.mkdirSync(output,{recursive:true});
     /translate3d\(\s*0px\s*,\s*-\d+(?:\.\d+)?px\s*,/.test(document.querySelector('#tinderActiveCard')?.style.transform||''),
     null,{timeout:3000});
   const superFlight=await page.evaluate(()=>{
-    const next=document.querySelector('#tinderCardSlot>.tdNextCard');
-    return {transform:document.querySelector('#tinderActiveCard')?.style.transform,
-      blue:getComputedStyle(document.querySelector('#tinderActiveCard')).boxShadow,
-      nextDisplay:getComputedStyle(next).display};
+    const card=document.querySelector('#tinderActiveCard');
+    const next=document.querySelector('#tinderCardSlot>.tdNextCard:not(.tdThirdCard)');
+    const rect=card?.getBoundingClientRect();
+    const celebration=document.querySelector('.tdSuperCelebration');
+    return {transform:card?.style.transform,bottom:rect?.bottom,
+      blue:getComputedStyle(card).boxShadow,nextDisplay:getComputedStyle(next).display,
+      celebration:!!celebration,stars:celebration?.querySelectorAll('.tdSuperStar').length||0};
   });
   assert(/translate3d\(\s*0px\s*,\s*-\d+(?:\.\d+)?px\s*,/.test(superFlight.transform),'Super Like should send the card upward: '+superFlight.transform);
-  assert.equal(superFlight.nextDisplay,'none','Super Like exposed the preloaded next programme');
+  assert.notEqual(superFlight.nextDisplay,'none','Super Like should reveal the next card in the visible stack');
+  assert(superFlight.bottom<0,'Super Like card should fully clear the top of the screen: '+superFlight.bottom);
+  assert(superFlight.celebration&&superFlight.stars>=10,'Super Like should trigger its full-screen blue starburst');
   assert(await page.locator('#tinderActiveCard .tdExitTwinkles-Super i').count()>=6,
     'Blue card-attached exit stars should appear on Super Like');
+  await page.waitForFunction(()=>!document.querySelector('#tinderActiveCard.tdLeavingSuper'),null,{timeout:10000});
+  // The same Super Like must be available as a deliberate upward card swipe.
+  const upTarget=page.locator('#tinderActiveCard .tdProgrammeName');
+  await upTarget.hover();
+  const upBox=await upTarget.boundingBox();
+  assert(upBox,'Programme title not visible for upward Super Like drag');
+  const upX=upBox.x+upBox.width*.5,upY=upBox.y+upBox.height*.5;
+  await page.mouse.move(upX,upY);
+  await page.mouse.down();
+  await page.mouse.move(upX,upY-130,{steps:8});
+  const upDrag=await page.evaluate(()=>({
+    active:document.querySelector('#tinderActiveCard')?.classList.contains('tdDragSuper'),
+    transform:document.querySelector('#tinderActiveCard')?.style.transform,
+    badge:document.querySelector('#tinderSwipeBadge')?.textContent
+  }));
+  assert(upDrag.active&&upDrag.transform?.replaceAll(' ','').includes('translate3d(0px,-')&&upDrag.badge==='SUPER LIKE',
+    'Upward drag should show the blue Super Like state: '+JSON.stringify(upDrag));
+  await page.mouse.up();
+  await page.waitForFunction(()=>document.querySelector('#tinderActiveCard.tdLeavingSuper')&&
+    document.querySelector('.tdSuperCelebration'),null,{timeout:5000});
+  await page.waitForFunction(()=>(
+    document.querySelector('#tinderActiveCard')?.style.transform||''
+  ).replaceAll(' ','').startsWith('translate3d(0px,-'),null,{timeout:3000});
+  const upwardFlight=await page.evaluate(()=>document.querySelector('#tinderActiveCard')?.getBoundingClientRect().bottom);
+  assert(upwardFlight<0,'Upward Super Like should fully clear the viewport: '+upwardFlight);
   await page.waitForFunction(()=>!document.querySelector('#tinderActiveCard.tdLeavingSuper'),null,{timeout:10000});
   await page.locator('nav.tabs [data-tab=explore]').click();
   assert(await page.locator('#uxDrawerLauncher').isVisible(),

@@ -221,21 +221,37 @@
  #tinderMode .tdUndoTwinkles i{animation:none!important}
 }
 
-/* Preload the next programme for a fast hand-off, but keep it completely
-   concealed until it becomes the active card. Only one card is ever visible. */
+/* A visible three-card deck: the next programme peeks out behind the active
+   card, with a third layer adding depth. Preview cards remain inert and crisp. */
 #tinderMode .tdCardSlot{position:relative;isolation:isolate}
-#tinderMode .tdCardSlot > .tdNextCard,
-#tinderMode .tdCardSlot > .tdNextFinished{
-  display:none!important;
+#tinderMode .tdCardSlot > .tdNextFinished{display:none!important}
+#tinderMode .tdCardSlot > .tdNextCard{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:2;
+  pointer-events:none!important;
+  transform:translate3d(0,10px,0) scale(.982);
+  transform-origin:top center;
+  opacity:.98;
+  filter:none!important;
+  box-shadow:0 17px 42px rgba(0,0,0,.12);
+}
+#tinderMode .tdCardSlot > .tdNextCard.tdThirdCard{
+  z-index:1;
+  transform:translate3d(0,20px,0) scale(.964);
+  opacity:.9;
+  box-shadow:0 18px 42px rgba(0,0,0,.10);
 }
 #tinderMode .tdCardSlot > .tdSwipeCard:not(.tdNextCard){
-  position:relative;z-index:1;filter:none!important;
+  position:relative;z-index:3;filter:none!important;
 }
 #tinderMode .tdSwipeCard.tdLeaving{opacity:1!important;filter:none!important}
+#tinderMode .tdCardTop{min-height:38px;touch-action:none;cursor:grab}
 
 
 /* Directional, immediate shine on the outgoing card without a blurred
-   full-card overlay. The next programme stays concealed until promoted. */
+   full-card overlay. The visible stack stays crisp beneath the departing card. */
 #tinderMode .tdSwipeCard.tdDragNo,
 #tinderMode .tdSwipeCard.tdLeavingNo{
   border-color:var(--td-red)!important;
@@ -248,6 +264,7 @@
   box-shadow:0 14px 58px rgba(41,189,123,.34),
     0 0 0 4px rgba(56,195,136,.16),18px 0 44px rgba(36,197,125,.19)!important;
 }
+#tinderMode .tdSwipeCard.tdDragSuper,
 #tinderMode .tdSwipeCard.tdLeavingSuper{
   border-color:var(--td-blue)!important;
   box-shadow:0 14px 65px rgba(58,153,238,.38),
@@ -537,4 +554,81 @@ body[data-atlas-view="tinderMode"] .tdFloatingDecisions{
 }
 #tinderMode .tdFitUnpersonalised:focus-visible{
   outline:2px solid var(--ux-accent-ink);outline-offset:3px;
+}
+
+
+@media(max-width:690px){
+  #tinderMode .tdCardSlot > .tdNextCard{transform:translate3d(0,7px,0) scale(.985)}
+  #tinderMode .tdCardSlot > .tdNextCard.tdThirdCard{transform:translate3d(0,14px,0) scale(.97)}
+}
+
+/* Super Like celebration: a brief, full-viewport blue aurora and starburst.
+   It is pointer-transparent and respects reduced-motion preferences. */
+.tdSuperCelebration{
+  position:fixed;inset:0;z-index:1800;pointer-events:none;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(circle at 50% 48%,rgba(112,194,255,.30) 0,rgba(53,137,232,.18) 29%,rgba(20,70,151,.10) 52%,transparent 78%),
+    linear-gradient(135deg,rgba(48,137,238,.10),rgba(13,54,131,.14));
+  animation:tdSuperScreenFlash 1.72s cubic-bezier(.18,.72,.2,1) both;
+}
+.tdSuperCelebration::before{
+  content:"";position:absolute;inset:-25%;
+  background:conic-gradient(from 0deg,transparent 0 7%,rgba(116,197,255,.28) 11%,transparent 18%,transparent 28%,rgba(68,150,255,.24) 34%,transparent 42%,transparent 56%,rgba(164,220,255,.22) 63%,transparent 72%);
+  filter:blur(18px);
+  animation:tdSuperAurora 1.72s ease-out both;
+}
+.tdSuperCelebration::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.28),transparent 17%,transparent 62%);
+  animation:tdSuperPulse 1.3s ease-out both;
+}
+.tdSuperRing{
+  position:absolute;left:50%;top:50%;width:min(82vmin,760px);aspect-ratio:1;
+  border:1.5px solid rgba(190,229,255,.84);border-radius:50%;
+  box-shadow:0 0 22px rgba(117,197,255,.55),inset 0 0 24px rgba(117,197,255,.18);
+  animation:tdSuperRingBurst 1.55s cubic-bezier(.12,.72,.18,1) both;
+}
+.tdSuperRingOuter{
+  width:min(118vmin,1100px);border-color:rgba(166,217,255,.48);
+  box-shadow:0 0 42px rgba(80,164,255,.35);
+  animation-delay:85ms;
+}
+.tdSuperCore{
+  position:absolute;left:50%;top:50%;font-size:clamp(120px,28vw,360px);line-height:1;
+  color:#fff;text-shadow:0 0 24px #fff,0 0 62px #69bdff,0 0 125px #277fe8;
+  animation:tdSuperCoreBurst 1.42s cubic-bezier(.16,.72,.18,1) both;
+}
+.tdSuperStar{
+  position:absolute;left:50%;top:50%;font-style:normal;font-size:clamp(15px,2.2vw,28px);
+  color:#e8f7ff;text-shadow:0 0 10px #fff,0 0 26px #55b6ff,0 0 44px #2787ec;
+  animation:tdSuperStarBurst 1.48s ease-out both;
+}
+@keyframes tdSuperScreenFlash{
+  0%{opacity:0}10%{opacity:1}34%{opacity:.9}100%{opacity:0}
+}
+@keyframes tdSuperAurora{
+  0%{opacity:0;transform:rotate(-24deg) scale(.72)}
+  22%{opacity:.86}
+  100%{opacity:0;transform:rotate(35deg) scale(1.2)}
+}
+@keyframes tdSuperPulse{
+  0%{opacity:0}22%{opacity:1}100%{opacity:0}
+}
+@keyframes tdSuperRingBurst{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.08)}
+  18%{opacity:.9}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.42)}
+}
+@keyframes tdSuperCoreBurst{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(-35deg)}
+  28%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(8deg)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.72) rotate(28deg)}
+}
+@keyframes tdSuperStarBurst{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--td-super-x)),calc(-50% + var(--td-super-y))) scale(.22) rotate(210deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .tdSuperCelebration{display:none!important}
 }

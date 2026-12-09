@@ -267,7 +267,7 @@
     });
     const filtered=all.filter(x=>showOnly==='all'||x.assessment.kind===showOnly);
     const search=(byId('geoExcludedSearch')?.value||'').trim().toLowerCase();
-    const visible=filtered.filter(x=>!search||[x.p.title,x.p.employer,x.p.id,...x.p.postcodes].join(' ').toLowerCase().includes(search));
+    const visible=filtered.filter(x=>!search||[window.AtlasProgrammeTitles.search(x.p),x.p.employer,x.p.id,...x.p.postcodes].join(' ').toLowerCase().includes(search));
     byId('geoModalCount').textContent=visible.length+' programme'+(visible.length===1?'':'s');
     const sort=byId('geoSort');if(sort)sort.textContent=descending?'Newest areas first ↓':'Oldest areas first ↑';
     body.replaceChildren();
@@ -277,7 +277,7 @@
       const card=document.createElement('li');card.className='geoExcludedItem';
       const num=document.createElement('span');num.className='geoExcludedNum';num.textContent=String(i+1).padStart(2,'0');
       const detail=document.createElement('div');detail.className='geoExcludedDetails';
-      const title=document.createElement('strong');title.textContent=safeText(p.title||p.employer);
+      const title=document.createElement('strong');title.textContent=window.AtlasProgrammeTitles.display(p);
       const sub=document.createElement('small');sub.textContent=[p.employer,'Programme '+p.id,(p.postcodes||[]).join(' · ')].filter(Boolean).join(' · ');
       const reason=document.createElement('p');reason.className='geoReason';
       if(assessment.kind==='blocked'){

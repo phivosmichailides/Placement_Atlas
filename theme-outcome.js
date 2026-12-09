@@ -107,7 +107,7 @@
       container.append(el('p','Programme not found in your current dataset. Check the code or upload the latest programme CSV.','muted'));
       return;
     }
-    container.append(el('div',p.title||p.employer,'outcomeProgrammeTitle'));
+    container.append(el('div',window.AtlasProgrammeTitles.display(p),'outcomeProgrammeTitle'));
     const grid=el('div',null,'outcomeDetailGrid');
     [['Salary (advertised)',cash(p.salary)],['Est. take-home / month',window.OrielPay?.estimate(p.salary)?window.OrielPay.money(window.OrielPay.estimate(p.salary).monthly):'Not available'],['Hours/week',p.hours?p.hours+'h':'Not stated'],['Region',p.region||'Not stated'],['Programme code',p.id]].forEach(([label,value])=>{
       const cell=el('div');cell.append(el('span',label),el('b',value));grid.append(cell);
@@ -140,7 +140,7 @@
     rows.forEach(({p,flag})=>{
       const tr=el('tr');
       if(flag==='Your entered offer')tr.className='isOffer';
-      [flag,p.title||p.employer,cash(p.salary),window.OrielPay?.estimate(p.salary)?window.OrielPay.money(window.OrielPay.estimate(p.salary).monthly):'—',p.hours?p.hours+'h':'—',rotations(p)].forEach(x=>tr.append(el('td',x)));
+      [flag,window.AtlasProgrammeTitles.display(p),cash(p.salary),window.OrielPay?.estimate(p.salary)?window.OrielPay.money(window.OrielPay.estimate(p.salary).monthly):'—',p.hours?p.hours+'h':'—',rotations(p)].forEach(x=>tr.append(el('td',x)));
       body.append(tr);
     });
     table.append(body);wrap.append(table);container.append(wrap);
@@ -201,7 +201,7 @@
     if(codeOptionsReady||!getPlacements().length)return;
     const list=$('outcomeProgrammeOptions');if(!list)return;
     const fragment=document.createDocumentFragment();
-    getPlacements().forEach(p=>{const option=document.createElement('option');option.value=String(p.id).split('/').pop().trim();option.label=p.title||p.employer||'';fragment.append(option)});
+    getPlacements().forEach(p=>{const option=document.createElement('option');option.value=String(p.id).split('/').pop().trim();option.label=window.AtlasProgrammeTitles.display(p);fragment.append(option)});
     list.replaceChildren(fragment);codeOptionsReady=true;
   };
   const codeInput=$('outcomeProgrammeId');

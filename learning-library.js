@@ -360,7 +360,7 @@
     if(query.length<2){results.hidden=true;return}
     const terms=query.split(/\s+/).filter(Boolean);
     const matches=allPlacements().filter(p=>{
-      const haystack=[p.title,p.employer,p.region,p.id,...(p.postcodes||[])].join(' ').toLowerCase();
+      const haystack=[window.AtlasProgrammeTitles.search(p),p.employer,p.region,p.id,...(p.postcodes||[])].join(' ').toLowerCase();
       return terms.every(term=>haystack.includes(term));
     }).slice(0,8);
     results.hidden=false;

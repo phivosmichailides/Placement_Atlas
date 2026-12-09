@@ -22,11 +22,11 @@
    const title=card.querySelector('.placementTop h3')||card.querySelector('h3');
    if(!title||title.dataset.paReadableTitle==='1')return;
    // Existing Explore cards have their own equivalent "Full name" button.
-   if(title.querySelector('.atlasTitleConcise')){title.dataset.paReadableTitle='1';return;}
+   if(title.querySelector('.atlasTitleConcise,.atlasWorkspaceTitleConcise')){title.dataset.paReadableTitle='1';return;}
    const full=String(programme.title||programme.employer||title.textContent||'').trim();
    const fullDisplay=formatSpacing(full);
    const display=concise(fullDisplay,programme);
-   title.dataset.paReadableTitle='1';
+   title.dataset.paReadableTitle='1';title.dataset.atlasFullTitle=full;title.title=full;
    if(!display)return;
    if(display===fullDisplay){
      if(title.textContent!==fullDisplay)title.textContent=fullDisplay;
@@ -35,16 +35,16 @@
    title.dataset.atlasFullTitle=full;
    title.title=full;title.replaceChildren();
    const short=document.createElement('span');short.className='atlasTitleConcise';short.textContent=display;
-   const raw=document.createElement('span');raw.className='atlasTitleOriginal';raw.textContent=full;
+   const raw=document.createElement('span');raw.className='atlasTitleOriginal';raw.textContent=fullDisplay;raw.title=full;
    const toggle=document.createElement('button');toggle.type='button';toggle.className='atlasTitleExpand';
    toggle.textContent='Full name';toggle.setAttribute('aria-expanded','false');
-   toggle.setAttribute('aria-label','Show original Oriel programme name');
+   toggle.setAttribute('aria-label','Show full programme title');
    toggle.addEventListener('click',event=>{
      event.stopPropagation();event.preventDefault();
      const isOpen=title.classList.toggle('uxTitleExpanded');
      toggle.textContent=isOpen?'Less':'Full name';
      toggle.setAttribute('aria-expanded',String(isOpen));
-     toggle.setAttribute('aria-label',isOpen?'Show shortened programme title':'Show original Oriel programme name');
+     toggle.setAttribute('aria-label',isOpen?'Show shortened programme title':'Show full programme title');
    });
    title.append(short,raw,toggle);
    // The real "Full name" button is now the keyboard control, so the heading itself must not claim a button role.

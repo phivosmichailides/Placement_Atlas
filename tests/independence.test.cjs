@@ -133,9 +133,9 @@ test('Tinder Mode preloads a visible three-card stack and keeps it isolated', ()
   const js=read('tinder-mode.js'),css=read('tinder-mode.css');
   const html=read('index.html'),sw=read('sw.js');
   assertAssetSynced(html,sw,'atlas-lazy-swipe.js');
-  assert.ok(read('atlas-lazy-swipe.js').includes('tinder-mode.js?v=20261209swipe2'));
+  assert.ok(read('atlas-lazy-swipe.js').includes('tinder-mode.js?v=20261209titles1'));
   assert.ok(html.includes('tinder-mode.css?v=20261209swipe2'));
-  assert.ok(sw.includes('tinder-mode.js?v=20261209swipe2'));
+  assert.ok(sw.includes('tinder-mode.js?v=20261209titles1'));
   assert.ok(sw.includes('tinder-mode.css?v=20261209swipe2'));
   assert.ok(js.includes('const build=(p,underlay=false,depth=1)=>'));
   assert.ok(js.includes('cardSlot.append(thirdCard)'));
@@ -155,7 +155,7 @@ test('Tinder Mode preloads a visible three-card stack and keeps it isolated', ()
 test('Tinder Mode-only directional shines, instruction hints and decision drawers remain scoped', () => {
   const html=read('index.html'),sw=read('sw.js'),js=read('tinder-mode.js'),css=read('tinder-mode.css');
   assertAssetSynced(html,sw,'atlas-lazy-swipe.js');
-   assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\.js\?v=20261209swipe2/);
+   assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\.js\?v=20261209titles1/);
   assert.match(html,/tinder-mode\.css\?v=20261209swipe2/);
   assert.match(sw,/tinder-mode\.js\?v=[0-9a-z_-]+/);
   assert.match(sw,/tinder-mode\.css\?v=20261209swipe2/);
@@ -212,9 +212,9 @@ test('Copper Sulfate quiz swatch matches blue Appearance palette in light and da
 test('contextual dashboard actions and compact filters are wired to the live app',()=>{
   const html=read('index.html'),ui=read('atlas-interactions.js'),css=read('atlas-interactions.css');
   const session=read('session-ui.js'),app=read('app.js'),sw=read('sw.js');
-  assert.match(html,/atlas-interactions\.js\?v=20261110reset1/);
+  assert.match(html,/atlas-interactions\.js\?v=20261209titles1/);
   assert.match(html,/atlas-interactions\.css\?v=20261110ux1/);
-  assert.match(sw,/atlas-interactions\.js\?v=20261110reset1/);
+  assert.match(sw,/atlas-interactions\.js\?v=20261209titles1/);
   assert.match(sw,/atlas-interactions\.css\?v=20261110ux1/);
   assert.match(app,/sector-map\.js\?v=[0-9a-z_-]+/);
   for(const action of ['shortlist','catalogue','places','hospital','gp','matches'])

@@ -80,7 +80,7 @@
    const results=document.querySelector('[data-sim-results="'+zone+'"]');if(!input||!results)return;
    const query=input.value.toLowerCase().trim();results.replaceChildren();if(!query)return;
    const terms=query.split(/\s+/).filter(Boolean),found=all.filter(p=>{
-     const text=(codes(p)+' '+p.title+' '+p.employer+' '+p.region+' '+(p.postcodes||[]).join(' ')).toLowerCase();
+     const text=(codes(p)+' '+window.AtlasProgrammeTitles.search(p)+' '+p.employer+' '+p.region+' '+(p.postcodes||[]).join(' ')).toLowerCase();
      return terms.every(s=>text.includes(s));
    }).slice(0,12);
    if(!found.length){results.append(el('div','simEmpty','No matching programmes.'));return}

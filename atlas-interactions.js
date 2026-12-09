@@ -131,7 +131,7 @@
       window.OrielReleaseProgrammeCards?.(cards);
       cards.replaceChildren();offset=0;
       const q=search.value.trim().toLowerCase();
-      filtered=q?catalogue.filter(p=>([p.title,p.employer,p.id,p.region,...(p.postcodes||[])].join(' ')).toLowerCase().includes(q)):catalogue;
+      filtered=q?catalogue.filter(p=>([window.AtlasProgrammeTitles.search(p),p.employer,p.id,p.region,...(p.postcodes||[])].join(' ')).toLowerCase().includes(q)):catalogue;
       renderNext();
     };
     search.addEventListener('input',refilter);

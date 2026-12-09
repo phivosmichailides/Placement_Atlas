@@ -278,14 +278,14 @@
    if(!drawerItems)return;
    const query=(drawerSearch?.value||'').toLowerCase().trim();
    const all=getRanks();const indexes=new Map(all.map((p,i)=>[p.id,i+1]));
-   const list=all.filter(p=>(p.title+' '+p.employer+' '+p.id).toLowerCase().includes(query));
+   const list=all.filter(p=>(window.AtlasProgrammeTitles.search(p)+' '+p.employer+' '+p.id).toLowerCase().includes(query));
    drawerItems.replaceChildren();
    if(!list.length){const emp=document.createElement('div');emp.className='uxDrawerEmpty';emp.textContent='No shortlisted programmes match.';drawerItems.append(emp);return}
    const frag=document.createDocumentFragment();
    list.forEach(p=>{
      const box=document.createElement('div');box.className='uxDrawerItem';box.dataset.programmeId=String(p.id);
      const idx=indexes.get(p.id)||'?';
-     box.innerHTML='<small>#'+idx+' · '+escape(p.region||'')+'</small><b>'+escape(p.title||p.employer)+'</b><p>'+escape(p.employer||'')+' · '+escape(money(p.salary))+'</p>';
+     box.innerHTML='<small>#'+idx+' · '+escape(p.region||'')+'</small><b>'+escape(window.AtlasProgrammeTitles.display(p))+'</b><p>'+escape(p.employer||'')+' · '+escape(money(p.salary))+'</p>';
      const btn=document.createElement('button');btn.type='button';btn.className='btn';btn.textContent='View programme';
      btn.addEventListener('click',()=>{
        closeDrawer();
@@ -702,11 +702,11 @@
    const p=byId().get(article.dataset.id);if(!p)return;
    article.dataset.uxEnhanced='1';
    article.tabIndex=0;
-   article.setAttribute('aria-label','Select programme '+(p.title||p.employer||p.id));
+   article.setAttribute('aria-label','Select programme '+window.AtlasProgrammeTitles.display(p));
    article.classList.toggle('uxProgramSelected',article.dataset.id===selectedProgrammeId);
    const title=article.querySelector('.placementTop h3');
    if(title){
-     const fullTitle=p.title||p.employer||'Programme';
+     const fullTitle=window.AtlasProgrammeTitles.full(p);
      title.title=fullTitle+' — click or tap to expand the full title';
      // A heading may only act as a button when no real button sits inside it.
      const headingIsControl=()=>!title.querySelector('.atlasTitleExpand');

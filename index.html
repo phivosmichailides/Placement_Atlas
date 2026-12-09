@@ -371,7 +371,7 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
 <link rel="stylesheet" href="/explore-clarity.css?v=20261121clarity1">
 <link rel="stylesheet" href="/atlas-app-surface.css?v=20261122consistency1">
 <link rel="stylesheet" href="/atlas-shortlist-compact.css?v=20261122gridfocus1">
-<link rel="stylesheet" href="/atlas-cohesion.css?v=20261122unified1">
+<link rel="stylesheet" href="/atlas-cohesion.css?v=20261209quiet1">
 </head>
 <body>
 <div class="shell">
@@ -392,16 +392,15 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
 </div>
 <!-- The intro panel is served in the page so it paints with the first frame. app-product.js adopts it (and still builds it
      if it is missing); its markup must match the template there. -->
-<section class="productIntro card" data-atlas-static-intro="1"><div class="productIntroCopy"><div class="eyebrow">FOUNDATION PHARMACIST TRAINING · ENGLAND & WALES</div><h2>Find a placement that actually fits you.</h2><p>Compare 4,064 foundation training programmes by location, salary, training experience and what matters most to you.</p><div class="introActions"><button class="btn primary" id="tuneCriteria">Explore programmes</button><button class="btn" id="showForYou">Find my matches</button></div><div class="atlasHeroTrust"><span>✓ Free to explore</span><span>✓ No account needed to start</span><span>✓ Independent project</span></div><details class="atlasHowItWorks"><summary>How Placement Atlas helps</summary><div class="productPrinciples"><div><span>01</span><b>Reduce overload</b><small>Surface the useful information first instead of treating every field equally.</small></div><div><span>02</span><b>Explain the score</b><small>Show the reasons and trade-offs behind a recommendation, not just a number.</small></div><div><span>03</span><b>Work for every included region</b><small>Choose the region and priorities that work for you.</small></div></div></details></div></section>
+<section class="productIntro card" data-atlas-static-intro="1"><div class="productIntroCopy"><div class="eyebrow">FOUNDATION PHARMACIST TRAINING · ENGLAND & WALES</div><h2>Find a placement that actually fits you.</h2><p>Compare 4,064 foundation training programmes by location, salary, training experience and what matters most to you.</p><div class="introActions"><button class="btn primary" id="tuneCriteria">Explore programmes</button><button class="btn" id="showForYou">Find my matches</button></div><div class="atlasHeroTrust"><span>✓ Free to explore</span><span>✓ No account needed to start</span><span>✓ Independent project</span><a class="atlasSupportLink" href="https://www.buymeacoffee.com/placementatlas" target="_blank" rel="noopener noreferrer">☕ Support Placement Atlas</a></div><details class="atlasHowItWorks"><summary>How Placement Atlas helps</summary><div class="productPrinciples"><div><span>01</span><b>Reduce overload</b><small>Surface the useful information first instead of treating every field equally.</small></div><div><span>02</span><b>Explain the score</b><small>Show the reasons and trade-offs behind a recommendation, not just a number.</small></div><div><span>03</span><b>Work for every included region</b><small>Choose the region and priorities that work for you.</small></div></div></details></div></section>
 <div id="pwaOfflineNotice" class="pwaOfflineNotice" hidden role="status">You're offline. Your saved shortlist and cached programme data remain available; live map tiles and transport lookups need a connection.</div>
 <section class="panel active" id="explore">
   <div class="stats" id="stats"></div>
   <div class="layout">
     <aside class="filters card" id="uxFilterSidebar">
       <div class="secthead"><div><div class="eyebrow">REFINE</div><h2>Your filters</h2></div><div class="uxFilterHeadActions"><button class="textbtn" id="resetBtn">Reset</button><button class="uxIconControl" id="uxCollapseFilters" type="button" title="Hide filters" aria-label="Collapse filter sidebar" aria-expanded="true" aria-controls="uxFilterSidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17"><path d="m14 6-6 6 6 6"/><path d="M20 4v16"/></svg></button></div></div>
-      <label class="field"><span>Search</span><input id="search" type="search" placeholder="Employer, acronym (UCLH/GSTT), postcode, programme ID…"></label>
+      <label class="field"><span>Search</span><input id="search" type="search" autocomplete="off" placeholder="Employer, acronym (UCLH/GSTT), postcode, programme ID…"></label>
       <div class="quick" id="quick"><button class="chip" data-q="london"> London</button><button class="chip" data-q="hospital"> Hospital-led</button><button class="chip" data-q="gp"> GP-heavy</button><button class="chip" data-q="hospitalgp">Hosp+GP</button><button class="chip" data-q="split"> Any split</button><button class="chip" data-q="industry"> Industry</button><button class="chip" data-q="lowcommunity"> Low community</button><button class="chip" data-q="desk"> Desk-ish</button><button class="chip" data-q="cv"> CV boost</button><button class="chip" data-q="hours"> ≤40h</button><button class="chip" data-q="pay"> £30k+</button></div>
-      <div class="uxProfileApplied" id="uxProfileApplied" hidden><div class="eyebrow">FROM YOUR PERSONALISATION</div><div class="uxProfileAppliedChips" id="uxProfileAppliedChips"></div><p>These are your saved quiz answers. Your priorities influence fit scores; region, setting and stated limits are reflected in the filters.</p></div>
       <div class="grid2"><label class="field"><span>Sector</span><select id="sector"><option value="">Any</option></select></label><label class="field"><span>Region</span><select id="region"><option value="">Any</option></select></label></div>
       <div class="uxHomePostcodeFilter">
         <label class="field"><span>Home postcode or area · commute starting point</span><input id="uxHomePostcode" type="text" placeholder="e.g. E16 1RB or Canning Town" autocomplete="postal-code" maxlength="60"></label>
@@ -443,6 +442,7 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
     <button type="button" class="btn uxLayoutBtn" data-ux-layout="grid" aria-pressed="false" title="Compact grid view">▦ <span>Grid</span></button>
   </div>
    <button class="btn uxCompactBtn" type="button" data-ux-open-drawer>My shortlist <span data-ux-shortlist-count></span></button>
+   <div class="uxProfileApplied" id="uxProfileApplied" hidden aria-label="From your personalisation"><div class="eyebrow">YOUR PREFERENCES</div><div class="uxProfileAppliedChips" id="uxProfileAppliedChips"></div><p class="atlasPreferenceExplanation">These are your saved quiz answers. Your priorities influence fit scores; region, setting and stated limits are reflected in the filters.</p></div>
 </div><div class="results" id="results"><div class="card loading"><div class="spinner"></div>Loading placement data…</div></div><div id="uxExplorePager" class="uxExplorePager" aria-label="Programme result pages"></div></div>
   </div>
 </section>
@@ -532,6 +532,7 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
   <path d="M32 7c-8.8 7-13.7 15.4-13.7 25S23.2 50 32 57M32 7c8.8 7 13.7 15.4 13.7 25S40.8 50 32 57" stroke-width="3.7" stroke-linecap="round"/></svg><strong>Placement Atlas</strong></div>
       <p>Explore clearly. Compare what matters.<br>Choose your foundation training with confidence.</p>
       <span class="atlasFooterIdentityNote">Independent · Built for pharmacy applicants</span>
+      <div class="atlasSupportFooter"><a class="atlasSupportButton" href="https://www.buymeacoffee.com/placementatlas" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Support Placement Atlas <span aria-hidden="true">↗</span></a><small>Help keep this independent tool free.</small></div>
     </div>
     <nav class="atlasFooterGroup" aria-label="Explore Placement Atlas">
       <h2>Explore</h2>
@@ -588,15 +589,15 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
 <script src="tube-stations.js?v=20261108tfl2"></script>
 <script src="rail-stations.js?v=20261109national1"></script>
 <script src="location-blacklist.js?v=20261124qa1"></script>
-<script src="app.js?v=20261122perf1"></script>
+<script src="app.js?v=20261209quiet1"></script>
 <script src="preferences-ui.js?v=20261124qa1"></script>
 <script src="theme-outcome.js?v=20261124qa1"></script>
 <script src="workspace-ux.js?v=20261122perf1"></script>
 <script src="simulator.js?v=20261122unified1"></script>
 <script src="atlas-lazy-swipe.js?v=20261122perf1"></script>
 <script src="motion-effects.js?v=20261121nav-pill-fix1"></script>
-<script src="session-ui.js?v=20261124qa1"></script>
-<script src="atlas-zoom-on-scroll.js?v=20261122unified1"></script>
+<script src="session-ui.js?v=20261209quiet1"></script>
+<script src="atlas-zoom-on-scroll.js?v=20261209quiet1"></script>
 <script src="footer-viewport.js?v=20261113responsive1"></script>
 <script src="interface-polish.js?v=20261107responsive2"></script>
 <script src="atlas-interactions.js?v=20261110reset1"></script>

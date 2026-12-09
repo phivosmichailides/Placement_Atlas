@@ -69,8 +69,8 @@ test('reset is complete and persisted, including specialist exclusions',()=>{
 });
 
 test('new-account script versions and PWA assets match to avoid stale logic',()=>{
-  const versions={'supabase-cloud.js':'20261122lazyauth1','app.js':'20261122perf1',
-    'app-base.js':'20261123onerender1','app-product.js':'20261122perf1',
+  const versions={'supabase-cloud.js':'20261122lazyauth1','app.js':'20261209quiet1',
+    'app-base.js':'20261209quiet1','app-product.js':'20261209quiet1',
     'generic-public.js':'20261124qa1','onboarding.js':'20261123invite1'};
   for(const [file,bundle] of Object.entries(versions)){
     if(file==='supabase-cloud.js'||file==='app.js')
@@ -104,4 +104,28 @@ test('region selection has only one enhanced full-refresh handler',()=>{
   assert.match(core,/if\(id==='region'&&window\.__atlasRegionEnhanced\)return/);
   assert.match(product,/window\.__atlasRegionEnhanced=true/);
   assert.match(product,/regionEl\.addEventListener\('change'/);
+});
+
+test('new documents start with a clean search while preserving saved account data',()=>{
+  const vm=require('node:vm'), core=source('app-base.js'), session=source('session-ui.js');
+  const previous=neutralDesk();
+  previous.filters={...previous.filters,search:'King’s College',region:'London',salary:'36000',quick:['london']};
+  previous.prefs.onboarding={region:'London'};
+  previous.marks.TEST={status:'yes',note:'keep'};
+  previous.compare=['TEST'];
+  let saved;
+  const prefix=core.slice(0,core.indexOf('function parseCSV('));
+  const result=vm.runInNewContext(prefix+'\nstate.filters.search="active query";save();({state, loaded:loadState()})',{
+    localStorage:{getItem:()=>JSON.stringify(previous),setItem:(_,value)=>{saved=JSON.parse(value)}},
+    document:{dispatchEvent(){}},window:{},CustomEvent:class{}
+  });
+  assert.equal(result.loaded.filters.search,'');
+  assert.equal(result.loaded.filters.region,'London');
+  assert.equal(result.state.filters.search,'active query');
+  assert.equal(saved.filters.search,'');
+  assert.equal(saved.filters.salary,'36000');
+  assert.deepEqual(saved.prefs.onboarding,{region:'London'});
+  assert.equal(saved.marks.TEST.note,'keep');
+  assert.deepEqual(saved.compare,['TEST']);
+  assert.match(session,/if\(id==='search'\)continue;/);
 });

@@ -303,6 +303,8 @@
    restoreDone=true;restoreInProgress=true;
    const f=saved.filters||{};
    for(const id of ids){
+     // A new document always starts with an empty catalogue search. Other saved filters remain.
+     if(id==='search')continue;
      const input=$(id);if(input&&f.fields&&typeof f.fields[id]==='string'){
        const option=[...input.options||[]].some(x=>x.value===f.fields[id]);
        if(input.tagName==='SELECT'&&!option)continue;
@@ -324,7 +326,7 @@
      document.querySelectorAll('.chip[data-q]').forEach(x=>x.classList.toggle('on',quick.has(x.dataset.q)));
    }
    try{explore()}catch{}
-   try{window.uxSetExplorePage?.(saved.explorePage||1)}catch{}
+   try{window.uxSetExplorePage?.(f.fields?.search ? 1 : saved.explorePage||1)}catch{}
    try{if(typeof reco==='function')reco()}catch{}
    const available=new Set([...document.querySelectorAll('.panel')].map(x=>x.id));
    const tab=available.has(saved.tab)?saved.tab:'explore';

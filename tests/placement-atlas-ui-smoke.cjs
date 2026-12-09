@@ -54,12 +54,27 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   assert.equal(await page.locator('#uxPageZoomValue').textContent(),'70%',
     'A fresh 1440px laptop must start with the recommended 70% interface zoom');
   assert.equal(await page.locator('#uxPageZoomDock').evaluate(el=>getComputedStyle(el).visibility),'hidden',
-    'Page zoom must be unobtrusive until the user scrolls');
+    'Page zoom must be unobtrusive on launch');
   await page.evaluate(()=>window.dispatchEvent(new Event('scroll')));
+  await wait(150);
+  assert.equal(await page.locator('#uxPageZoomDock').evaluate(el=>getComputedStyle(el).visibility),'hidden',
+    'Ordinary scroll must not expose the page zoom dock');
+  // Chrome native zoom changes DPR, unlike a plain viewport resize.
+  const cdp=await context.newCDPSession(page);
+  await cdp.send('Emulation.setDeviceMetricsOverride',{width:1440,height:960,deviceScaleFactor:1.25,mobile:false});
+  await page.evaluate(()=>window.dispatchEvent(new Event('resize')));
   await page.waitForFunction(()=>document.getElementById('uxPageZoomDock')?.classList.contains('atlasZoomActive'),null,{timeout:3000});
   for(let level=70;level<100;level+=5)await page.locator('#uxPageZoomIn').click();
   assert.equal(await page.locator('#uxPageZoomValue').textContent(),'100%',
     'Manual zoom must remain adjustable and persist within the test session');
+  await cdp.send('Emulation.clearDeviceMetricsOverride');
+  await page.evaluate(()=>{document.activeElement?.blur();window.dispatchEvent(new Event('resize'))});
+  await page.waitForFunction(()=>!document.getElementById('uxPageZoomDock')?.classList.contains('atlasZoomActive'),null,{timeout:6000});
+  await cdp.detach();
+  assert.equal(await page.locator('#uxProfileApplied').evaluate(el=>el.parentElement?.id),'uxExploreToolbar',
+    'Saved preferences belong with programme results, not inside the filter sidebar');
+  assert.equal(await page.locator('.atlasSupportButton').getAttribute('href'),'https://www.buymeacoffee.com/placementatlas');
+
 
   // First visit uses light Forest, visible filters and a lightweight 36-card results page.
   assert.equal(await page.locator('html').getAttribute('data-palette'),'forest','New visitors should start with the Forest green palette');
@@ -455,8 +470,8 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   }
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   await page.waitForFunction(()=>!document.body.classList.contains('atlasFooterInView'),null,{timeout:5000});
-  assert.equal(await page.locator('#uxPageZoomDock').evaluate(el=>getComputedStyle(el).visibility),'visible',
-    'Floating zoom controls must return when the footer leaves view');
+  assert.equal(await page.locator('#uxPageZoomDock').evaluate(el=>getComputedStyle(el).visibility),'hidden',
+    'Leaving the footer must not expose floating zoom controls without a zoom change');
   await page.setViewportSize({width:1440,height:960});
   await page.evaluate(()=>switchTab('explore'));
 

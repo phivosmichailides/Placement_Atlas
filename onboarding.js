@@ -62,7 +62,7 @@
   @media(max-width:600px){.onboardCard{padding:21px 17px;border-radius:22px}.onboardCard h2{font-size:27px}.onboardChoices,.onboardFields{grid-template-columns:1fr}.onboardChoice.wide{grid-column:auto}.onboardActions{flex-wrap:wrap}.onboardActions .spacer{display:none}.onboardActions .btn{flex:1}.onboardActions .textbtn{flex-basis:100%;order:3}}
   /* Compact, no-scroll quiz layout. Single-choice steps advance immediately;
      only the multi-select and practical-details steps expose Continue. */
-  .onboardCard{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:hidden;padding:clamp(16px,2.4vh,24px);display:flex;flex-direction:column}
+  .onboardCard{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;padding:clamp(16px,2.4vh,24px);display:flex;flex-direction:column}
   .onboardCard h3{font-size:clamp(18px,2.15vh,23px);line-height:1.2;margin:5px 42px 7px 0}
   .onboardLead{font-size:13px;line-height:1.45;margin:0 0 10px}
   .onboardProgress{margin:4px 0 12px}
@@ -101,9 +101,9 @@
       try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||'null')||null}catch{return null}
     };
 
-    const paletteValues=['forest','copper','mauve','amber','cocoa','mono'];
+    const paletteValues=['forest'];
     const getAppearance=()=>({
-      palette:localStorage.getItem('oriel-desk-palette-v1')||document.documentElement.getAttribute('data-palette')||'forest',
+      palette:'forest',
       theme:document.documentElement.getAttribute('data-theme')||'light'
     });
     const defaultAnswers=()=>({region:'',environment:'',priorities:[],salary:'',hours:'',community:'',visaPriority:state?.prefs?.visaPriority||'none',homePostcode:window.OrielCommuteProfile?.read?.()||'',...getAppearance()});
@@ -137,9 +137,7 @@
       answers.theme=['light','dark'].includes(answers.theme)?answers.theme:startingAppearance.theme;
       const applyAppearance=()=>{
         const root=document.documentElement;
-        root.setAttribute('data-palette',answers.palette);
-        try{localStorage.setItem('oriel-desk-palette-v1',answers.palette)}catch{}
-        document.querySelectorAll('[data-ux-palette]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.uxPalette===answers.palette)));
+        root.setAttribute('data-palette','forest');
         const current=root.getAttribute('data-theme')||'light';
         if(current!==answers.theme)document.getElementById('themeToggle')?.click();
         document.dispatchEvent(new CustomEvent('desk:palette'));
@@ -191,21 +189,14 @@
           const opts=[['happy','','Happy with community','I’m comfortable with a community-heavy programme.'],['some','','Some is fine','I’m happy to have it as part of a mixed programme.'],['less','','Prefer less community','I’d rather hospital/GP/other settings take the lead.'],['avoid','','Avoid community-heavy','Strongly push community-heavy programmes down my recommendations.']];
           body=`<div class="onboardStepLabel">5 of 6 · Training mix</div><h3> How do you feel about community pharmacy exposure?</h3><p class="onboardLead">This changes how strongly community-heavy programmes are penalised in your personal fit score.</p><div class="onboardChoices">${opts.map(x=>choice(x[0],x[1],x[2],x[3],answers.community===x[0])).join('')}</div>`;
         }else{
-          const colours=[['forest','Forest','#274333'],['copper','Copper','#3f6589'],['mauve','Mauve','#805e78'],
-            ['amber','Amber','#c49348'],['cocoa','Cocoa','#695443'],['mono','Monochrome','#55575a']];
-          body=`<div class="onboardStepLabel">6 of 6 · Make it yours</div>
-            <h3>Choose your Placement Atlas look</h3>
-            <p class="onboardLead">Choose your colour palette and light or dark appearance. The whole website, including this quiz, previews your choices instantly.</p>
-            <div class="onboardLookLabel">Your colour theme</div>
-            <div class="onboardPaletteChoices" role="group" aria-label="Choose colour palette">
-             ${colours.map(([id,label,colour])=>`<button type="button" class="onboardPaletteChoice" data-ob-palette="${id}" aria-pressed="${answers.palette===id}">
-               <span class="onboardPaletteSwatch" style="--ob-swatch:${colour}"></span><b>${label}</b>${answers.palette===id?'<span aria-hidden="true">✓</span>':''}
-             </button>`).join('')}</div>
+          body=`<div class="onboardStepLabel">6 of 6 · Appearance</div>
+            <h3>Choose light or dark mode</h3>
+            <p class="onboardLead">Pick the appearance you prefer. You can change it anytime.</p>
             <div class="onboardLookLabel">Appearance</div>
             <div class="onboardModeChoices" role="group" aria-label="Choose light or dark mode">
              <button type="button" data-ob-mode="light" aria-pressed="${answers.theme==='light'}"> Light</button>
              <button type="button" data-ob-mode="dark" aria-pressed="${answers.theme==='dark'}">Dark</button>
-            </div><p class="onboardFine">You can change both later in Preferences.</p>`;
+            </div><p class="onboardFine"></p>`;
         }
 
         const final=step===5;
@@ -227,9 +218,6 @@
         }
         if(step===4){card.querySelectorAll('.onboardChoice').forEach(b=>b.onclick=()=>{answers.community=b.dataset.value;step=5;render()});}
         if(step===5){
-          card.querySelectorAll('[data-ob-palette]').forEach(button=>button.addEventListener('click',()=>{
-            answers.palette=button.dataset.obPalette;applyAppearance();render();
-          }));
           card.querySelectorAll('[data-ob-mode]').forEach(button=>button.addEventListener('click',()=>{
             answers.theme=button.dataset.obMode;applyAppearance();render();
           }));

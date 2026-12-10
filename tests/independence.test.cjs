@@ -193,7 +193,7 @@ test('personal fit requires onboarding and quiz can set appearance without chang
   assert.match(app,/data-atlas-start-quiz/);
   assert.match(app,/unpersonalised/);
   assert.match(app,/state\.prefs\.onboarding/);
-  assert.match(quiz,/data-ob-palette/);
+  assert.doesNotMatch(quiz,/data-ob-palette/);
   assert.match(quiz,/data-ob-mode/);
   assert.match(quiz,/window\.OrielCloud\?\.signIn/);
   assert.match(quiz,/Maybe later/);
@@ -203,12 +203,25 @@ test('personal fit requires onboarding and quiz can set appearance without chang
   assert.match(sw,/onboarding\.js\?v=[0-9a-z_-]+/);
 });
 
-test('Copper Sulfate quiz swatch matches blue Appearance palette in light and dark', () => {
+test('premium palette is fixed in Settings, onboarding and cloud hydration; light/dark remains', () => {
   const quiz=read('onboarding.js'),html=read('index.html'),app=read('app.js');
-  assert.match(quiz,/\['copper','Copper','#3f6589'\]/);
-  assert.doesNotMatch(quiz,/\['copper','Copper','#b26d55'\]/);
-  assert.match(html,/data-ux-palette="copper"[\s\S]*?--swatch:#3f6589/);
-  assert.match(app,/onboarding\.js\?v=[0-9a-z_-]+/);
+  const workspace=read('workspace-ux.js'),cloud=read('supabase-cloud.js');
+  assert.doesNotMatch(html,/data-ux-palette=/);
+  assert.doesNotMatch(quiz,/data-ob-palette/);
+  assert.match(quiz,/data-ob-mode="light"/);
+  assert.match(quiz,/data-ob-mode="dark"/);
+  assert.match(html,/data-ux-brightness="light"/);
+  assert.match(html,/data-ux-brightness="dark"/);
+  for(const source of [html,workspace,quiz,cloud])assert.match(source,/setAttribute\('data-palette','forest'\)/);
+  assertAssetSynced(html,read('sw.js'),'atlas-premium.css');
+  for(const name of ['app.js','supabase-cloud.js','workspace-ux.js','theme-outcome.js','placement-profile.js'])assertAssetSynced(html,read('sw.js'),name);
+  assert.match(app,/onboarding\.js\?v=20261210premium1/);
+  assert.match(read('sw.js'),/onboarding\.js\?v=20261210premium1/);
+  const css=read('atlas-premium.css');
+  assert.match(css,/--bg:#f5f5f2; --panel:#fff/);
+  assert.match(css,/--bg:#17191b; --panel:#222427/);
+  assert.match(css,/env\(safe-area-inset-bottom/);
+  assert.match(css,/overflow-y:auto/);
 });
 
 
@@ -291,8 +304,8 @@ test('professional footer stays navigation-friendly and keeps existing data tool
 test('finishing pass keeps learning, device theme and map colour placement wired',()=>{
   const html=read('index.html'),sw=read('sw.js'),map=read('sector-map.js'),css=read('atlas-completion.css');
   for(const name of ['learning-library.js','atlas-completion.css','premium-quiet-interface.css','premium-workspace.js'])assertAssetSynced(html,sw,name);
-  assert.match(html,/localStorage\.getItem\('oriel-desk-palette-v1'\)\|\|'forest'/);
-  assert.match(html,/var theme=saved==='dark'\?'dark':'light'/);
+  assert.match(html,/setAttribute\('data-palette','forest'\)/);
+  assert.match(html,/prefers-color-scheme: dark/);
   assert.match(map,/prefsGrid\.insertBefore\(settings,resetCard\|\|null\)/);
   assert.match(map,/paMapColourReset/);
   assert.match(css,/#prefs \.atlasMapColourSettings \.paMapColourReset/);

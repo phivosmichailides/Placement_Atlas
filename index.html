@@ -7,7 +7,7 @@
 ></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f6f2">
+<meta name="theme-color" content="#f5f5f2">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/placement-atlas-192.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" sizes="192x192" href="/icons/placement-atlas-192.png">
@@ -78,7 +78,7 @@
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Placement Atlas">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="map-focus.css?v=20261122mapstable1">
 <link rel="stylesheet" href="pwa.css?v=20261108atlas1">
 <title>Placement Atlas | Independent Oriel Pharmacy Placement Tool</title>
@@ -86,14 +86,15 @@
 (function(){
   var saved=null;
   try{saved=localStorage.getItem('oriel-desk-theme-v1')}catch(e){}
-  var theme=saved==='dark'?'dark':'light';
+  var theme=saved==='dark'||(saved!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
   document.documentElement.setAttribute('data-theme',theme);
-  var palette='forest', layout='list';
-  try{palette=localStorage.getItem('oriel-desk-palette-v1')||'forest';layout=localStorage.getItem('oriel-desk-layout-v1')||'list'}catch(e){}
-  if(!/^(forest|copper|mauve|amber|cocoa|mono)$/.test(palette))palette='forest';
-  document.documentElement.setAttribute('data-palette',palette);
+  // Keep the established forest identifier for legacy component selectors.
+  // Appearance is now one fixed premium palette; old cloud/local choices are ignored.
+  var layout='list';
+  try{layout=localStorage.getItem('oriel-desk-layout-v1')||'list'}catch(e){}
+  document.documentElement.setAttribute('data-palette','forest');
   document.documentElement.setAttribute('data-layout',layout==='grid'?'grid':'list');
-  document.querySelector('meta[name="theme-color"]').setAttribute('content',theme==='dark'?'#1b171b':'#f7f6f2');
+  document.querySelector('meta[name="theme-color"]').setAttribute('content',theme==='dark'?'#17191b':'#f5f5f2');
 })();
 </script>
 <script>
@@ -372,6 +373,7 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
 <link rel="stylesheet" href="/atlas-app-surface.css?v=20261122consistency1">
 <link rel="stylesheet" href="/atlas-shortlist-compact.css?v=20261122gridfocus1">
 <link rel="stylesheet" href="/atlas-cohesion.css?v=20261209quiet2">
+<link rel="stylesheet" href="/atlas-premium.css?v=20261210premium3">
 </head>
 <body>
 <div class="shell">
@@ -489,18 +491,9 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
 </section>
 <section class="panel" id="compare"><div class="sectionHero card"><div><div class="eyebrow">SIDE BY SIDE</div><h2>Compare programmes</h2><p>Add up to five from Explore.</p></div><button class="btn" id="clearCompare">Clear comparison</button></div><div class="compareWrap" id="compareArea"></div></section>
 <section class="panel" id="prefs"><div class="settings"><div class="settingsCard card"><div class="eyebrow">YOUR PROFILE</div><h2>Your priorities</h2><p class="muted">Your setup sets the starting point. Fine-tune how each factor affects programme matches below.</p><div id="weights"></div><div class="atlasVisaPreference"><label class="field" for="visaPriorityPreference"><span>Skilled Worker visa sponsorship</span><select id="visaPriorityPreference"><option value="none">Not needed / no preference</option><option value="prefer">Prefer programmes offering sponsorship</option><option value="require">Require advertised sponsorship</option></select></label><p class="smallnote">Programme sponsorship status comes from the dated Oriel export. An advertised offer does not guarantee individual visa eligibility. <a href="https://www.london.wtepharmacy.nhs.uk/national-recruitment/preferencing/" target="_blank" rel="noopener noreferrer">Official Oriel guidance</a>.</p></div></div><div class="settingsCard card"><div class="eyebrow">LOCATIONS</div><h2>Area preferences</h2><label class="field"><span>Areas you like</span><textarea id="likes"></textarea></label><label class="field"><span>Areas you’d rather avoid</span><textarea id="avoids"></textarea></label><button class="btn primary" id="savePrefs">Save preferences</button></div><div class="settingsCard card uxAppearanceSettings">
-  <div class="eyebrow">WHOLE-SITE APPEARANCE · NOT MAP PINS</div>
-  <h2>Interface colours</h2>
-  <p class="muted">Choose a colour theme for the whole interface. Map pin colours can be adjusted separately.</p>
+  <h2>Appearance</h2>
   <div class="uxThemeRow"><span>Brightness</span><div class="uxLayoutControls" role="group" aria-label="Appearance brightness"><button class="btn" type="button" data-ux-brightness="light" aria-pressed="false"> Light</button><button class="btn" type="button" data-ux-brightness="dark" aria-pressed="false">Dark</button></div></div>
-  <div class="uxPaletteOptions" id="uxPaletteOptions" role="group" aria-label="Colour theme">
-    <button type="button" class="uxPaletteOption" data-ux-palette="forest" aria-pressed="true"><span class="uxPaletteSwatches"><i style="--swatch:#536d58"></i><i style="--swatch:#dccdba"></i><i style="--swatch:#2a332c"></i></span><b>Forest</b><small>sage · cream · charcoal</small></button>
-    <button type="button" class="uxPaletteOption" data-ux-palette="copper" aria-pressed="false"><span class="uxPaletteSwatches"><i style="--swatch:#3f6589"></i><i style="--swatch:#b3d7de"></i><i style="--swatch:#1e2d40"></i></span><b>Blue</b><small>steel · sky · midnight</small></button>
-    <button type="button" class="uxPaletteOption" data-ux-palette="mauve" aria-pressed="false"><span class="uxPaletteSwatches"><i style="--swatch:#875f85"></i><i style="--swatch:#d5bccc"></i><i style="--swatch:#312436"></i></span><b>Violet</b><small>plum · dusty rose</small></button>
-    <button type="button" class="uxPaletteOption" data-ux-palette="amber" aria-pressed="false"><span class="uxPaletteSwatches"><i style="--swatch:#b67c45"></i><i style="--swatch:#edd7bc"></i><i style="--swatch:#3f3228"></i></span><b>Amber</b><small>clay · ochre · sand</small></button>
-    <button type="button" class="uxPaletteOption" data-ux-palette="cocoa" aria-pressed="false"><span class="uxPaletteSwatches"><i style="--swatch:#77584c"></i><i style="--swatch:#c9ac94"></i><i style="--swatch:#34271f"></i></span><b>Brown</b><small>espresso · cream</small></button>
-    <button type="button" class="uxPaletteOption" data-ux-palette="mono" aria-pressed="false"><span class="uxPaletteSwatches"><i style="--swatch:#282a2c"></i><i style="--swatch:#93999d"></i><i style="--swatch:#f1f2f1"></i></span><b>Monochrome</b><small>black · white · graphite</small></button>
-  </div>
+
 </div><div class="settingsCard card"><div class="eyebrow">RESET</div><h2> Start fresh</h2><p class="muted">Clears your ratings, notes and uploaded CSV on this browser only.</p><button class="btn danger" id="clearData">Clear local data</button></div></div></section>
 </div>
 <div class="uxPageZoomDock" id="uxPageZoomDock" role="group" aria-label="Page zoom">
@@ -585,15 +578,15 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
 <script src="atlas-turnstile.js?v=20261113turnstile1"></script>
 <script src="google-identity.js?v=20261113turnstile1"></script>
 <script src="cloud-password-auth.js?v=20261113turnstile1"></script>
-<script src="supabase-cloud.js?v=20261122lazyauth1"></script>
+<script src="supabase-cloud.js?v=20261210premium1"></script>
 <script src="locations-bundled.js?v=20261106a"></script>
 <script src="tube-stations.js?v=20261108tfl2"></script>
 <script src="rail-stations.js?v=20261109national1"></script>
 <script src="location-blacklist.js?v=20261209titles1"></script>
-<script src="app.js?v=20261209perf2"></script>
+<script src="app.js?v=20261210premium1"></script>
 <script src="preferences-ui.js?v=20261124qa1"></script>
-<script src="theme-outcome.js?v=20261209titles1"></script>
-<script src="workspace-ux.js?v=20261209perf2"></script>
+<script src="theme-outcome.js?v=20261210premium1"></script>
+<script src="workspace-ux.js?v=20261210premium1"></script>
 <script src="simulator.js?v=20261209titles1"></script>
 <script src="atlas-lazy-swipe.js?v=20261209titles1"></script>
 <script src="motion-effects.js?v=20261121nav-pill-fix1"></script>
@@ -607,7 +600,7 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
 <script src="premium-workspace.js?v=20261209titles1"></script>
 <script src="pwa.js?v=20261209perf2"></script>
 <script src="placement-mobile-navigation.js?v=20261113identity1"></script>
-<script src="placement-profile.js?v=20261113turnstile1"></script>
+<script src="placement-profile.js?v=20261210premium1"></script>
 <script src="placement-titles.js?v=20261209titles1"></script>
 <script src="placement-fixes.js?v=20261111fix3"></script>
 <script src="learning-library.js?v=20261209titles1"></script>

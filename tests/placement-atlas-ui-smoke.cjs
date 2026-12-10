@@ -76,8 +76,8 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   assert.equal(await page.locator('.atlasSupportButton').getAttribute('href'),'https://www.buymeacoffee.com/placementatlas');
 
 
-  // First visit uses light Forest, visible filters and a lightweight 36-card results page.
-  assert.equal(await page.locator('html').getAttribute('data-palette'),'forest','New visitors should start with the Forest green palette');
+  // First visit uses the light premium identity, visible filters and a lightweight 36-card results page.
+  assert.equal(await page.locator('html').getAttribute('data-palette'),'forest','New visitors should start with the fixed premium identity');
   assert.equal(await page.locator('html').getAttribute('data-theme'),'light','New visitors should start in light mode');
   assert.equal(await page.locator('#explore.uxFiltersCollapsed').count(),0,'Filters must start visible on desktop');
   const pageSize=page.locator('#uxExplorePager select');
@@ -260,14 +260,15 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
       root.dataset.theme=theme;root.dataset.palette=palette;
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       const style=getComputedStyle(nav);
-      results.push({theme,palette,background:style.backgroundColor,image:style.backgroundImage,
+      results.push({theme,palette,canvas:getComputedStyle(root).getPropertyValue('--bg').trim(),background:style.backgroundColor,image:style.backgroundImage,
         border:style.borderTopWidth,shadow:style.boxShadow});
     }
     if(oldTheme===undefined)delete root.dataset.theme;else root.dataset.theme=oldTheme;
     if(oldPalette===undefined)delete root.dataset.palette;else root.dataset.palette=oldPalette;
     return results;
   });
-  assert.equal(navThemeAudit.length,12,'All six palettes and both brightness modes should be checked');
+  assert.equal(navThemeAudit.length,12,'Legacy palette attributes must not change the new design');
+  assert(navThemeAudit.every(item=>item.canvas===(item.theme==='dark'?'#17191b':'#f5f5f2')),'Premium canvas must be fixed in both modes');
   assert(navThemeAudit.every(item=>item.background==='rgba(0, 0, 0, 0)'&&item.image==='none'&&item.border==='0px'&&item.shadow==='none'),
     'The navigation rail must remain transparent in every palette and brightness: '+JSON.stringify(navThemeAudit));
 
@@ -618,6 +619,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     const geometry=await page.evaluate(()=>{
       const rect=selector=>{const element=document.querySelector(selector),r=element?.getBoundingClientRect();return r?{left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width}:null;};
       return {vw:innerWidth,vh:innerHeight,scrollWidth:document.documentElement.scrollWidth,
+        overflow:[...document.querySelectorAll('body *')].map(el=>({el,r:el.getBoundingClientRect()})).filter(({r})=>r.width>0&&r.right>innerWidth+2).sort((a,b)=>b.r.right-a.r.right).slice(0,8).map(({el,r})=>({id:el.id,cls:String(el.className).slice(0,90),right:Math.round(r.right)})),
         header:rect('.shell > header.top.atlasStickyHeader'),
         board:rect('#tinderMode .tdBoard'),
         card:rect('#tinderCardSlot .tdSwipeCard:not(.tdNextCard)'),
@@ -706,13 +708,11 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await page.waitForFunction(()=>document.querySelector('.onboardOverlay .onboardStepLabel')?.textContent?.includes('6 of 6'),null,{timeout:5000});
   await assertQuizFits('Appearance step');
   assert.equal((await page.locator('#obFinish').innerText()).trim(),'Done');
-  assert.equal(await page.locator('[data-ob-palette="forest"]').getAttribute('aria-pressed'),'true','Forest should be the first-visit palette');
-  await page.locator('[data-ob-palette="copper"]').click();
-  await page.waitForFunction(()=>document.documentElement.dataset.palette==='copper',null,{timeout:3000});
-  await page.locator('[data-ob-palette="forest"]').click();
-  await page.waitForFunction(()=>document.documentElement.dataset.palette==='forest',null,{timeout:3000});
+  assert.equal(await page.locator('[data-ob-palette]').count(),0,'The palette picker should be removed');
+  assert.equal(await page.locator('html').getAttribute('data-palette'),'forest','Fixed identity should not change during onboarding');
   await page.locator('[data-ob-mode="dark"]').click();
   await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark',null,{timeout:3000});
+  assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--bg').trim()),'#17191b');
   await page.locator('[data-ob-mode="light"]').click();
   await page.waitForFunction(()=>document.documentElement.dataset.theme==='light',null,{timeout:3000});
   await page.locator('.onboardClose').click();

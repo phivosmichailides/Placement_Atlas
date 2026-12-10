@@ -96,10 +96,13 @@
       // These attributes were initially set in the HTML head, before cloud hydration.
       // Restore them to the signed-in user's selected appearance.
       const theme=read('oriel-desk-theme-v1');
-      const palette=read('oriel-desk-palette-v1');
       const layout=read('oriel-desk-layout-v1');
-      if(theme==='light'||theme==='dark')document.documentElement.setAttribute('data-theme',theme);
-      if(/^(forest|copper|mauve|amber|cocoa|mono)$/.test(palette||''))document.documentElement.setAttribute('data-palette',palette);
+      if(theme==='light'||theme==='dark'){
+        document.documentElement.setAttribute('data-theme',theme);
+        const meta=document.querySelector('meta[name="theme-color"]');
+        if(meta)meta.content=theme==='dark'?'#17191b':'#f5f5f2';
+      }
+      document.documentElement.setAttribute('data-palette','forest');
       if(layout==='list'||layout==='grid')document.documentElement.setAttribute('data-layout',layout);
     }finally{suppress=false}
   };

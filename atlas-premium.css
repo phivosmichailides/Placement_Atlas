@@ -183,3 +183,32 @@ html.atlasPremiumPreview[data-theme="dark"][data-palette] body #results .placeme
 html.atlasPremiumPreview[data-theme="dark"][data-palette] body #results .placement.atlasSampleCard .atlasCardFooter .atlasSampleExpandButton:hover {
   background:var(--ux-accent-border)!important;
 }
+
+/* The saved profile shares a full-width row with the shortlist shortcut.
+   The chips use every available column, instead of being squeezed between
+   the heading and reset action. Without a profile, the shortcut stays inline. */
+html body #uxExploreToolbar .atlasToolbarPreferences {
+  display:flex;flex:0 0 auto;flex-wrap:wrap;align-items:center;gap:6px 10px;
+  min-width:0;max-width:100%;
+}
+html body #uxExploreToolbar .atlasToolbarPreferences:has(#uxProfileApplied:not([hidden])) {
+  flex:1 0 100%;width:100%;
+}
+html body #uxExploreToolbar .atlasToolbarPreferences #uxProfileApplied:not([hidden]) {
+  display:contents!important;
+}
+html body #uxExploreToolbar .atlasToolbarPreferences #uxProfileApplied .eyebrow {
+  white-space:normal!important;overflow-wrap:anywhere;min-width:0;
+}
+html body #uxExploreToolbar .atlasToolbarPreferences #uxProfileAppliedChips {
+  flex:0 0 100%!important;order:2;gap:4px 6px!important;
+  margin:0!important;max-width:100%;align-items:flex-start;
+}
+html body #uxExploreToolbar .atlasToolbarPreferences #uxProfileApplied .uxProfileChip {
+  white-space:normal!important;overflow-wrap:anywhere!important;min-width:0;
+  box-sizing:border-box;
+}
+html body #uxExploreToolbar .atlasToolbarPreferences #uxProfileApplied .atlasRemovePreferences:not([hidden]) {
+  display:inline-flex!important;margin-inline-start:auto!important;white-space:normal!important;
+  max-width:100%;text-align:start;
+}

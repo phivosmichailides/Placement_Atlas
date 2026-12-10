@@ -20,10 +20,10 @@ html.atlasPremiumPreview[data-theme="dark"][data-palette] {
   color-scheme:dark;
   --bg:#17191b; --panel:#222427; --soft:#2b2e31; --line:#383c40;
   --ink:#f0f2ef; --mut:#aeb5b8; --dark:#111315;
-  --ux-accent:#78b5a2; --ux-accent-ink:#a9d2c3;
-  --ux-accent-soft:#293a33; --ux-accent-border:#3c594c;
-  --ui-action-bg:#78b5a2; --ui-action-hover:#a9d2c3; --ui-action-fg:#17191b;
-  --green:#a9d2c3; --blue:#a6c7e7; --ux-cream:#ecece9;
+  --ux-accent:#a7b5c3; --ux-accent-ink:#d0d9e1;
+  --ux-accent-soft:#2c3137; --ux-accent-border:#4a535d;
+  --ui-action-bg:#c4cfd5; --ui-action-hover:#d7e0e5; --ui-action-fg:#17191b;
+  --green:#9ac7b0; --blue:#a6c7e7; --ux-cream:#ecece9;
   --fit-ivory:#292c2f; --fit-ivory-border:#383c40;
   --fit-sand:#302e2b; --fit-sand-border:#4c453c;
   --fit-ink:#f0f2ef; --fit-heading:#c4c9ca;
@@ -138,4 +138,48 @@ html body #uxDrawer:not(.uxOpen) {
     width:50%;max-width:none;font-size:12px;min-height:42px;
   }
   html body #tinderMode .tdSwipeHintRight {justify-content:flex-end;text-align:right}
+}
+
+/* A card can be narrow even on a wide desktop (grid, sidebar, or zoom).
+   Size the quick-read columns from the card's available width, not the viewport.
+   Do not let a nested two-column signal grid squeeze the actual words. */
+html.atlasPremiumPreview[data-layout="grid"] #results .placement.atlasDiscoveryCard.atlasSampleCard .atlasCardQuickRead {
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr))!important;
+  align-items:start!important;gap:12px!important;min-width:0!important;max-width:100%;
+}
+html.atlasPremiumPreview[data-layout="grid"] #results .placement.atlasDiscoveryCard.atlasSampleCard .atlasCardQuickSignals {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  align-content:start!important;gap:8px!important;min-width:0!important;
+}
+html.atlasPremiumPreview[data-layout="grid"] #results .placement.atlasDiscoveryCard.atlasSampleCard .atlasCardQuickFact {
+  display:grid!important;grid-template-columns:8px minmax(0,1fr)!important;
+  gap:3px 6px!important;align-items:start!important;min-width:0!important;
+  max-width:100%;width:auto!important;
+}
+html.atlasPremiumPreview[data-layout="grid"] #results .placement.atlasDiscoveryCard.atlasSampleCard .atlasCardQuickFact .atlasCardSignalDot {
+  grid-column:1!important;grid-row:1!important;margin-top:.42em!important;
+}
+html.atlasPremiumPreview[data-layout="grid"] #results .placement.atlasDiscoveryCard.atlasSampleCard .atlasCardQuickFact > :is(b,span),
+html.atlasPremiumPreview[data-layout="grid"] #results .placement.atlasDiscoveryCard.atlasSampleCard .atlasCardCompactFit > :is(span,strong,small,button) {
+  display:block!important;min-width:0!important;max-width:100%!important;
+  white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important;
+}
+html.atlasPremiumPreview[data-layout="grid"] #results .placement.atlasDiscoveryCard.atlasSampleCard .atlasCardQuickFact > b {grid-column:2!important;grid-row:1!important}
+html.atlasPremiumPreview[data-layout="grid"] #results .placement.atlasDiscoveryCard.atlasSampleCard .atlasCardQuickFact > span {grid-column:2!important;grid-row:2!important}
+html.atlasPremiumPreview[data-layout="grid"] #results .placement.atlasDiscoveryCard.atlasSampleCard .atlasCardCompactFit {
+  min-width:0!important;max-width:100%!important;white-space:normal!important;
+  border-left:0!important;padding-left:0!important;overflow-wrap:anywhere!important;
+}
+/* Both shortlist states inhabit the same stable two-line action slot. Keep
+   the full action in its accessible label, with short visible wording. */
+html.atlasPremiumPreview[data-layout="grid"] #results .placement.atlasDiscoveryCard.atlasSampleCard .decision-quick.atlasCardFooter > :is([data-action="prefer"],[data-action="compare"],[data-action="exclude"]) {
+  min-block-size:max(44px,calc(2.5em + 16px))!important;
+  height:auto!important;padding-inline:5px!important;overflow-wrap:anywhere!important;
+  white-space:normal!important;word-break:normal!important;
+}
+html.atlasPremiumPreview[data-theme="dark"][data-palette] body #results .placement.atlasSampleCard .atlasCardFooter .atlasSampleExpandButton {
+  background:var(--ux-accent-soft)!important;color:var(--ux-accent-ink)!important;border-color:var(--ux-accent-border)!important;
+}
+html.atlasPremiumPreview[data-theme="dark"][data-palette] body #results .placement.atlasSampleCard .atlasCardFooter .atlasSampleExpandButton:hover {
+  background:var(--ux-accent-border)!important;
 }

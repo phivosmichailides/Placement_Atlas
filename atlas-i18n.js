@@ -1003,6 +1003,14 @@
   for (const [language, translations] of Object.entries(parityPacks)) {
     if (DICTIONARIES[language]) Object.assign(DICTIONARIES[language], translations);
   }
+  // Guidance is the new navigation label, not a change of route or content.
+  const GUIDANCE_LABELS={el:'Οδηγίες',fr:'Conseils',es:'Orientación',it:'Orientamento',nl:'Begeleiding',de:'Ratgeber',
+    'zh-CN':'指南','zh-TW':'指南','yue-HK':'指南',ja:'ガイド',ko:'가이드',hi:'मार्गदर्शन',ar:'الإرشادات',ur:'رہنمائی',
+    pa:'ਮਾਰਗਦਰਸ਼ਨ',bn:'নির্দেশিকা',gu:'માર્ગદર્શન',ta:'வழிகாட்டுதல்',pl:'Poradnik',ro:'Îndrumare',pt:'Orientação',
+    fa:'راهنما',tr:'Rehber',ps:'لارښوونې',ckb:'ڕێنمایی',so:'Hagitaan',uk:'Поради'};
+  for(const [language,label] of Object.entries(GUIDANCE_LABELS)){
+    if(DICTIONARIES[language])DICTIONARIES[language].Guidance=label;
+  }
   // Official identifiers must remain consistent in every language.
   const OFFICIAL_TERMS = new Set(['Placement Atlas','Oriel','NHS','MPharm','Swipe Mode','GP','Hospital','General Practice','Skilled Worker visa','England','Wales','London','Wessex','East Midlands','East of England','Kent, Surrey and Sussex','North East','North West','South West','Thames Valley','West Midlands','Yorkshire and the Humber']);
   const getSavedLanguage = () => {

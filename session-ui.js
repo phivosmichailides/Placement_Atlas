@@ -269,7 +269,7 @@
  });
  // ---- Page title per tab and language: "<tab name> · Placement Atlas", using the tab's visible (translated) label.
  const HOME_TITLE=document.title||'Placement Atlas | Independent Oriel Pharmacy Placement Tool';
- const TAB_FALLBACK={foryou:'For You',shortlist:'Shortlist',compare:'Compare',simulator:'Oriel Simulation',tinderMode:'Swipe Mode',learn:'Learning Hub',prefs:'Preferences',outcome:'Offer & outcome'};
+ const TAB_FALLBACK={foryou:'For You',shortlist:'Shortlist',compare:'Compare',simulator:'Oriel Simulation',tinderMode:'Swipe Mode',learn:'Guidance',prefs:'Preferences',outcome:'Offer & outcome'};
  const updateTitle=()=>{
    const tab=document.querySelector('.tab.active')?.dataset.tab||'explore';
    const english=(document.documentElement.lang||'en').startsWith('en');

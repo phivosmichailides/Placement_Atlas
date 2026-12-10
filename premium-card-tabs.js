@@ -284,7 +284,7 @@
     }
     expand.classList.add('atlasSampleExpandButton');
     quick.append(expand);
-    expand.textContent='View all details ↓';
+    expand.textContent='View all details';
     expand.setAttribute('aria-controls',sections.id);
     // Preserve product's delegated event handler and its single source of truth.
     // The button only toggles uxExpanded; tab content is revealed by CSS.
@@ -324,7 +324,7 @@
     if(!exp)return;
     requestAnimationFrame(()=>{
       const opened=exp.closest('.placement')?.classList.contains('uxExpanded');
-      exp.textContent=opened?'Collapse details ↑':'View all details ↓';
+      exp.textContent=opened?'Hide details':'View all details';
     });
   });
 })();

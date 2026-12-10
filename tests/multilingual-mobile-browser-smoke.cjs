@@ -64,7 +64,12 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
       'Longer translated labels must not cause clipping or horizontal scrolling: '+JSON.stringify(greekUI));
     assert.equal(new URL(page.url()).searchParams.get('lang'),'el',
       'Language switching must create a shareable locale URL');
-    await page.waitForFunction(()=>document.querySelector('#results .placement [data-action="prefer"]')?.textContent?.includes('Προσθήκη')||document.querySelector('#results .placement [data-action="prefer"]')?.textContent?.includes('Αφαίρεση'),null,{timeout:20000});
+    // Compact visible button copy is localized, while the accessible name
+    // retains the complete add/remove action.
+    await page.waitForFunction(()=>{
+      const button=document.querySelector('#results .placement [data-action="prefer"]');
+      return /Λίστα επιλογών|Αφαίρεση/.test(button?.textContent||'')&&/Προσθήκη|Αφαίρεση/.test(button?.getAttribute('aria-label')||'');
+    },null,{timeout:20000});
     await page.evaluate(()=>window.openOrielPersonalisation?.());
     await page.locator('.onboardCard').waitFor({state:'visible',timeout:15000});
     await page.waitForFunction(()=>document.querySelector('.onboardCard h2')?.textContent?.includes('Τι έχει σημασία'),null,{timeout:12000});

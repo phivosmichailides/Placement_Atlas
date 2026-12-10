@@ -15,7 +15,10 @@
   function applyVariant(){
     document.querySelectorAll('[data-action="prefer"]').forEach(button=>{
       const selected=button.classList.contains('selected');
-      button.textContent=selected?'Remove from shortlist':'Add to shortlist';
+      const fullLabel=selected?'Remove from shortlist':'Add to shortlist';
+      const compact=!!button.closest('#results .placement');
+      button.textContent=compact?(selected?'Remove':'Shortlist'):fullLabel;
+      if(compact){button.setAttribute('aria-label',fullLabel);button.title=fullLabel;}
       button.classList.toggle('primary',!selected);
       button.setAttribute('aria-pressed',String(selected));
     });

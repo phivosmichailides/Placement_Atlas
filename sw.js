@@ -1,8 +1,8 @@
 'use strict';
-const CACHE_NAME='placement-atlas-shell-2026-12-10-v159-premium';
+const CACHE_NAME='placement-atlas-shell-2026-12-10-v160-premium';
 const ROOT=new URL('./',self.registration.scope).href;
 const EXTRA_ASSETS=[
-  'atlas-premium.css?v=20261210premium2','atlas-static-pages.css?v=20261210premium1','atlas-static-pages.js?v=20261210premium1',
+  'atlas-premium.css?v=20261210premium3','atlas-static-pages.css?v=20261210premium1','atlas-static-pages.js?v=20261210premium1',
   'programme-title-format.js?v=20261209titles1',
   'swipe-mode-workspace.css?v=20261121swipe-layout4',
   'motion-effects.css?v=20261121nav-pill-fix1',

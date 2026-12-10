@@ -123,3 +123,19 @@ html body #uxDrawer:not(.uxOpen) {
     to {clip-path:inset(0);opacity:1}
   }
 }
+
+/* The first-use swipe hints sit 180px outside the 920px board. On a
+   laptop (especially at manual page zoom) use the existing inline hint
+   presentation instead of letting them create sideways document scroll.
+   Both instructions, arrows and their pulse stay intact. */
+@media (min-width:1081px) and (max-width:1720px) {
+  html body #tinderMode .tdSwipeHints:not([hidden]) {
+    position:relative;inset:auto;display:flex;justify-content:space-between;
+    align-items:flex-start;gap:10px;margin:0 0 15px;width:100%;
+  }
+  html body #tinderMode .tdSwipeHint {
+    position:relative;top:auto;left:auto;right:auto;
+    width:50%;max-width:none;font-size:12px;min-height:42px;
+  }
+  html body #tinderMode .tdSwipeHintRight {justify-content:flex-end;text-align:right}
+}

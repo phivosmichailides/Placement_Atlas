@@ -10,7 +10,7 @@ let browser=null;
  const errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'privacy.html',{waitUntil:'domcontentloaded'});
- await page.evaluate(()=>localStorage.setItem('oriel-desk-theme-v1','dark'));
+ await page.evaluate(()=>{localStorage.setItem('oriel-desk-theme-v1','dark');localStorage.setItem('oriel-desk-palette-v1','copper')});
  const paths=['privacy.html','terms.html','about.html','guide.html','programme-snapshot.html','industry-foundation-training.html'];
  let expectedWidth=null;
  for(const path of paths){
@@ -21,6 +21,7 @@ let browser=null;
    const header=document.querySelector('.paDocHeader');
    return {
     theme:document.documentElement.dataset.theme,
+    palette:document.documentElement.dataset.palette,
     bg:getComputedStyle(document.body).backgroundColor,
     width:header.getBoundingClientRect().width,
     nav:!!header.querySelector('nav[aria-label="Site navigation"]'),
@@ -29,7 +30,8 @@ let browser=null;
    };
   });
   assert.equal(state.theme,'dark',path+' should use the saved dark appearance');
-  assert.equal(state.bg,'rgb(15, 16, 17)',path+' should have the dark page background');
+  assert.equal(state.palette,'forest',path+' should ignore retired palette choices');
+  assert.equal(state.bg,'rgb(23, 25, 27)',path+' should have the dark page background');
   assert(state.nav&&state.toggle&&state.content,path+' should keep navigation and article content');
   if(expectedWidth===null)expectedWidth=state.width;
   assert(Math.abs(state.width-expectedWidth)<3,path+' header should match other reading pages: '+JSON.stringify(state));

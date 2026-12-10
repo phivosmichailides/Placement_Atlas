@@ -119,3 +119,18 @@ test('phone Swipe Mode has a non-floating actions row, real redo and auto-hiding
   assert.match(swipe,/game\.future=\[\]/);
   assert.match(swipe,/mountMobileHistory\(\)/);
 });
+
+
+test('every supported language has compact code and both title-toggle states',()=>{
+  const vm=require('node:vm');
+  const choices=[...i18n.matchAll(/^\s*\['([^']+)',\s*'([^']+)'\],?$/gm)].filter(match=>match.index<i18n.indexOf('const DICTIONARIES')).map(match=>match[1]);
+  const codes=vm.runInNewContext('('+i18n.match(/const LANGUAGE_CODES=(\{[^;]+\});/s)[1]+')');
+  const labels=vm.runInNewContext('('+i18n.match(/const TITLE_TOGGLE_LABELS=\s*(\{[\s\S]*?\n  \});/)[1]+')');
+  for(const code of choices){
+    assert.ok(codes[code]&&Array.from(codes[code]).length<=3,'Missing compact abbreviation: '+code);
+    if(code!=='en')assert.ok(labels[code]?.length===4&&labels[code].every(label=>label&&label!=='Less'&&label!=='Full name'),'Missing localized title-toggle wording: '+code);
+  }
+  assert.equal(codes.el,'ελ');assert.equal(codes.ko,'한');assert.equal(codes.ja,'日');assert.equal(codes['zh-CN'],'中');
+  assert.match(i18n,/atlasLanguageCurrentCode/);
+  assert.doesNotMatch(i18n,/class="atlasLanguageCurrentFlag"/);
+});

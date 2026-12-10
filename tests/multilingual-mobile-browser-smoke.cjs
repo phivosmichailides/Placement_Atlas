@@ -26,9 +26,16 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
     await page.locator('#atlasLanguageTrigger').waitFor({state:'visible',timeout:20000});
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.match(await page.locator('#atlasLanguageTrigger').getAttribute('aria-label'),/English/);
+    const langTrigger=page.locator('#atlasLanguageTrigger');
+    const codeLabel=langTrigger.locator('.atlasLanguageCurrentCode');
+    assert.equal(await codeLabel.innerText(),'EN');
+    assert.equal(await langTrigger.locator('.atlasLanguageCurrentFlag,.atlasLanguageCurrentName').count(),0);
+    assert.equal(await langTrigger.locator('svg:visible').count(),2,'Globe and chevron remain visible on phones');
+    const englishSize=await langTrigger.boundingBox();
     await page.locator('#atlasLanguageTrigger').click();
     const menu = page.locator('#atlasLanguageMenu');
     assert(await menu.isVisible(),'Language options must open');
+    assert.equal(await menu.locator('.atlasLanguageOptionFlag').count(),0,'Native language names do not require flags');
     assert.equal(await menu.locator('[role=menuitemradio]').count(),28);
     const menuOrder=await menu.locator('[role=menuitemradio]').evaluateAll(items=>items.map(el=>el.dataset.language));
     assert.deepEqual(menuOrder.slice(0,13),['en','el','fr','es','it','nl','de','zh-CN','yue-HK','ja','ko','hi','ar']);
@@ -42,6 +49,10 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
     assert.match((await el.innerText()).trim(),/Ελληνικά/);
     await el.click();
     await page.waitForFunction(()=>document.documentElement.lang==='el');
+    assert.equal(await codeLabel.innerText(),'ελ');
+    const greekSize=await langTrigger.boundingBox();
+    assert(Math.abs(greekSize.width-englishSize.width)<1&&Math.abs(greekSize.height-englishSize.height)<1,'Language abbreviations must not resize the selector');
+    assert.equal((await page.locator('nav.tabs .tab[data-tab="learn"]').innerText()).trim(),'Οδηγίες');
     await page.waitForFunction(()=>document.querySelector('nav.tabs .tab[data-tab="explore"]')?.textContent?.includes('Εξερεύνηση'));
     assert.match(await page.locator('nav.tabs .tab[data-tab="shortlist"]').innerText(),/Λίστα επιλογών/,
       'The Greek navigation must use the same terminology as the shortlist page');
@@ -70,6 +81,17 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
       const button=document.querySelector('#results .placement [data-action="prefer"]');
       return /Λίστα επιλογών|Αφαίρεση/.test(button?.textContent||'')&&/Προσθήκη|Αφαίρεση/.test(button?.getAttribute('aria-label')||'');
     },null,{timeout:20000});
+    const titleButton=page.locator('#results .placement .atlasTitleExpand').first();
+    await titleButton.waitFor({state:'attached',timeout:15000});
+    await page.waitForFunction(()=>document.querySelector('#results .placement .atlasTitleExpand')?.textContent==='Πλήρης ονομασία',null,{timeout:10000});
+    const originalTitle=await titleButton.evaluate(el=>el.parentElement.querySelector('.atlasTitleOriginal').textContent);
+    await titleButton.evaluate(el=>el.click());
+    await page.waitForFunction(()=>document.querySelector('#results .placement .atlasTitleExpand')?.textContent==='Λιγότερα',null,{timeout:10000});
+    await page.waitForFunction(()=>document.querySelector('#results .placement .atlasTitleExpand')?.getAttribute('aria-label')?.includes('σύντομης'),null,{timeout:10000});
+    assert.equal(await titleButton.getAttribute('aria-expanded'),'true');
+    assert.equal(await titleButton.evaluate(el=>el.parentElement.querySelector('.atlasTitleOriginal').textContent),originalTitle);
+    await titleButton.evaluate(el=>el.click());
+    await page.waitForFunction(()=>document.querySelector('#results .placement .atlasTitleExpand')?.textContent==='Πλήρης ονομασία',null,{timeout:10000});
     await page.evaluate(()=>window.openOrielPersonalisation?.());
     await page.locator('.onboardCard').waitFor({state:'visible',timeout:15000});
     await page.waitForFunction(()=>document.querySelector('.onboardCard h2')?.textContent?.includes('Τι έχει σημασία'),null,{timeout:12000});
@@ -89,7 +111,7 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.equal(new URL(page.url()).searchParams.has('lang'),false,'English should use the canonical URL');
     // Each new language must change real interface labels, not just the flag.
-    for(const [code,explore] of [['yue-HK','探索'],['ja','探す'],['ko','탐색']]){
+    for(const [code,explore,abbreviation] of [['yue-HK','探索','粵'],['ja','探す','日'],['ko','탐색','한']]){
       await page.locator('#atlasLanguageTrigger').click();
       await page.locator('#atlasLanguageMenu button[data-language="'+code+'"]').click();
       await page.waitForFunction(([language,label])=>
@@ -97,6 +119,7 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
         document.querySelector('nav.tabs .tab[data-tab="explore"]')?.textContent?.includes(label),
         [code,explore],{timeout:15000});
       assert.equal(new URL(page.url()).searchParams.get('lang'),code);
+      assert.equal(await codeLabel.innerText(),abbreviation);
       assert.match(await page.locator('nav.tabs .tab[data-tab="tinderMode"]').innerText(),/Swipe Mode/,
         'Official mode name remains unchanged in '+code);
     }

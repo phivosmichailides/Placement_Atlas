@@ -1003,6 +1003,49 @@
   for (const [language, translations] of Object.entries(parityPacks)) {
     if (DICTIONARIES[language]) Object.assign(DICTIONARIES[language], translations);
   }
+  // Guidance is the new navigation label, not a change of route or content.
+  const GUIDANCE_LABELS={el:'Οδηγίες',fr:'Conseils',es:'Orientación',it:'Orientamento',nl:'Begeleiding',de:'Ratgeber',
+    'zh-CN':'指南','zh-TW':'指南','yue-HK':'指南',ja:'ガイド',ko:'가이드',hi:'मार्गदर्शन',ar:'الإرشادات',ur:'رہنمائی',
+    pa:'ਮਾਰਗਦਰਸ਼ਨ',bn:'নির্দেশিকা',gu:'માર્ગદર્શન',ta:'வழிகாட்டுதல்',pl:'Poradnik',ro:'Îndrumare',pt:'Orientação',
+    fa:'راهنما',tr:'Rehber',ps:'لارښوونې',ckb:'ڕێنمایی',so:'Hagitaan',uk:'Поради'};
+  for(const [language,label] of Object.entries(GUIDANCE_LABELS)){
+    if(DICTIONARIES[language])DICTIONARIES[language].Guidance=label;
+  }
+  // Both title-toggle states must be available in every supported locale.
+  // The raw programme name is deliberately never translated.
+  const TITLE_TOGGLE_LABELS={
+    el:['Πλήρης ονομασία','Λιγότερα','Εμφάνιση πλήρους ονομασίας προγράμματος','Εμφάνιση σύντομης ονομασίας προγράμματος'],
+    fr:['Nom complet','Réduire','Afficher le nom complet du programme','Afficher le nom abrégé du programme'],
+    es:['Nombre completo','Menos','Mostrar el nombre completo del programa','Mostrar el nombre abreviado del programa'],
+    it:['Nome completo','Riduci','Mostra il nome completo del programma','Mostra il nome abbreviato del programma'],
+    nl:['Volledige naam','Minder','Toon volledige programmanaam','Toon verkorte programmanaam'],
+    de:['Vollständiger Name','Weniger','Vollständigen Programmnamen anzeigen','Verkürzten Programmnamen anzeigen'],
+    'zh-CN':['完整名称','收起','显示完整项目名称','显示简短项目名称'],
+    'zh-TW':['完整名稱','收合','顯示完整計畫名稱','顯示簡短計畫名稱'],
+    'yue-HK':['完整名稱','收起','顯示完整計劃名稱','顯示簡短計劃名稱'],
+    ja:['正式名称','閉じる','プログラムの正式名称を表示','プログラムの短縮名を表示'],
+    ko:['전체 이름','접기','프로그램 전체 이름 표시','프로그램 약칭 표시'],
+    hi:['पूरा नाम','कम दिखाएँ','कार्यक्रम का पूरा नाम दिखाएँ','कार्यक्रम का छोटा नाम दिखाएँ'],
+    ar:['الاسم الكامل','أقل','عرض الاسم الكامل للبرنامج','عرض الاسم المختصر للبرنامج'],
+    ur:['پورا نام','کم دکھائیں','پروگرام کا پورا نام دکھائیں','پروگرام کا مختصر نام دکھائیں'],
+    pa:['ਪੂਰਾ ਨਾਮ','ਘੱਟ','ਪ੍ਰੋਗਰਾਮ ਦਾ ਪੂਰਾ ਨਾਮ ਦਿਖਾਓ','ਪ੍ਰੋਗਰਾਮ ਦਾ ਛੋਟਾ ਨਾਮ ਦਿਖਾਓ'],
+    bn:['পুরো নাম','সংক্ষিপ্ত','প্রোগ্রামের পুরো নাম দেখান','প্রোগ্রামের সংক্ষিপ্ত নাম দেখান'],
+    gu:['પૂરું નામ','ઓછું','કાર્યક્રમનું પૂરું નામ બતાવો','કાર્યક્રમનું ટૂંકું નામ બતાવો'],
+    ta:['முழுப் பெயர்','சுருக்கு','திட்டத்தின் முழுப் பெயரைக் காட்டு','திட்டத்தின் சுருக்கப் பெயரைக் காட்டு'],
+    pl:['Pełna nazwa','Zwiń','Pokaż pełną nazwę programu','Pokaż skróconą nazwę programu'],
+    ro:['Nume complet','Restrânge','Arată numele complet al programului','Arată numele scurt al programului'],
+    pt:['Nome completo','Menos','Mostrar o nome completo do programa','Mostrar o nome abreviado do programa'],
+    fa:['نام کامل','کمتر','نمایش نام کامل برنامه','نمایش نام کوتاه برنامه'],
+    tr:['Tam ad','Daralt','Programın tam adını göster','Programın kısa adını göster'],
+    ps:['بشپړ نوم','لږ','د پروګرام بشپړ نوم وښایئ','د پروګرام لنډ نوم وښایئ'],
+    ckb:['ناوی تەواو','کەمتر','ناوی تەواوی بەرنامە پیشان بدە','ناوی کورتی بەرنامە پیشان بدە'],
+    so:['Magaca buuxa','Soo koob','Muuji magaca buuxa ee barnaamijka','Muuji magaca gaaban ee barnaamijka'],
+    uk:['Повна назва','Згорнути','Показати повну назву програми','Показати скорочену назву програми']
+  };
+  for(const [language,[full,less,showFull,showShort]] of Object.entries(TITLE_TOGGLE_LABELS)){
+    if(DICTIONARIES[language])Object.assign(DICTIONARIES[language],{'Full name':full,'Less':less,'Show full programme title':showFull,'Show original Oriel programme name':showFull,'Show shortened programme title':showShort});
+  }
+  const LANGUAGE_CODES={en:'EN',el:'ελ',fr:'FR',es:'ES',it:'IT',nl:'NL',de:'DE','zh-CN':'中','zh-TW':'繁','yue-HK':'粵',ja:'日',ko:'한',hi:'हि',ar:'ع',ur:'ارد',pa:'ਪੰ',bn:'বা',gu:'ગુ',ta:'த',pl:'PL',ro:'RO',pt:'PT',fa:'فا',tr:'TR',ps:'پښ',ckb:'کو',so:'SO',uk:'УК'};
   // Official identifiers must remain consistent in every language.
   const OFFICIAL_TERMS = new Set(['Placement Atlas','Oriel','NHS','MPharm','Swipe Mode','GP','Hospital','General Practice','Skilled Worker visa','England','Wales','London','Wessex','East Midlands','East of England','Kent, Surrey and Sussex','North East','North West','South West','Thames Valley','West Midlands','Yorkshire and the Humber']);
   const getSavedLanguage = () => {
@@ -1112,6 +1155,7 @@
     const matched = element?.closest?.(PROTECTED_SELECTOR);
     // The original programme title is protected, but the small "Full name"
     // UI control nested inside its heading is not programme data.
+    if(element?.closest?.('button.atlasTitleExpand,button.atlasWorkspaceTitleExpand')) return false;
     if (matched?.matches?.('.placementTop h3') && element?.closest?.('button')) return false;
     return Boolean(matched);
   };
@@ -1249,7 +1293,7 @@
         return;
       }
       if (isProtected(node)) {
-        if (node.matches?.('.placementTop h3')) {
+        if (node.matches?.('.placementTop h3,.recoCard h3')) {
           // Only visit nested controls, never the raw employer or programme title.
           node.querySelectorAll('button').forEach(button => walk(button));
         }
@@ -1295,8 +1339,7 @@
     picker.setAttribute('data-atlas-no-translate', '');
     picker.innerHTML = '<button type="button" class="atlasLanguageTrigger" id="atlasLanguageTrigger" aria-haspopup="menu" aria-controls="atlasLanguageMenu" aria-expanded="false">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3-4.5 6-4.5 9s1.5 6 4.5 9M12 3c3 3 4.5 6 4.5 9s-1.5 6-4.5 9"/></svg>' +
-      '<span class="atlasLanguageCurrentFlag" aria-hidden="true">🇬🇧</span>' +
-      '<span class="atlasLanguageCurrentName">English</span>' +
+      '<span class="atlasLanguageCurrentCode" aria-hidden="true">EN</span>' +
       '<svg class="atlasLanguageChevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>';
     const trigger = picker.querySelector('#atlasLanguageTrigger');
     const popup = document.createElement('div');
@@ -1319,7 +1362,7 @@
       return {flag:label.slice(0,index),name:label.slice(index+1)};
     };
     for (const [code,label] of LANGUAGES) {
-      const {flag,name}=parseLabel(label);
+      const {name}=parseLabel(label);
       const option = document.createElement('button');
       option.type='button';
       option.className='atlasLanguageOption';
@@ -1327,10 +1370,6 @@
       option.setAttribute('role','menuitemradio');
       option.setAttribute('aria-checked','false');
       option.tabIndex=-1;
-      const flagSpan=document.createElement('span');
-      flagSpan.className='atlasLanguageOptionFlag';
-      flagSpan.setAttribute('aria-hidden','true');
-      flagSpan.textContent=flag;
       const nameSpan=document.createElement('span');
       nameSpan.className='atlasLanguageOptionName';
       nameSpan.textContent=name;
@@ -1340,7 +1379,7 @@
       tick.className='atlasLanguageOptionCheck';
       tick.setAttribute('aria-hidden','true');
       tick.textContent='✓';
-      option.append(flagSpan,nameSpan,tick);
+      option.append(nameSpan,tick);
       list.append(option);
       buttons.set(code,option);
     }
@@ -1353,9 +1392,10 @@
     let opened=false;
     const updateSelected=()=>{
       const [code,label]=LANGUAGES.find(([entry])=>entry===activeLanguage)||LANGUAGES[0];
-      const {flag,name}=parseLabel(label);
-      trigger.querySelector('.atlasLanguageCurrentFlag').textContent=flag;
-      trigger.querySelector('.atlasLanguageCurrentName').textContent=name;
+      const {name}=parseLabel(label);
+      const codeLabel=trigger.querySelector('.atlasLanguageCurrentCode');
+      codeLabel.textContent=LANGUAGE_CODES[code]||code.toUpperCase();
+      codeLabel.lang=code;codeLabel.dir='auto';
       trigger.setAttribute('aria-label','Website language: '+name+'. Change language');
       for(const [entry,button] of buttons) {
         const selected=entry===code;
@@ -1464,6 +1504,9 @@
       for(const record of records){
         if(record.type==='characterData')pending.push(record.target);
         else for(const node of record.addedNodes)pending.push(node);
+        // The title-toggle's accessible name changes with the button text.
+        const changed=record.target.nodeType===Node.TEXT_NODE?record.target.parentElement:record.target;
+        if(changed?.matches?.('button.atlasTitleExpand,button.atlasWorkspaceTitleExpand'))pending.push(changed);
       }
       if(pending.length&&!scheduled){
         scheduled=true;

@@ -71,8 +71,30 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await page.evaluate(()=>{document.activeElement?.blur();window.dispatchEvent(new Event('resize'))});
   await page.waitForFunction(()=>!document.getElementById('uxPageZoomDock')?.classList.contains('atlasZoomActive'),null,{timeout:6000});
   await cdp.detach();
-  assert.equal(await page.locator('#uxProfileApplied').evaluate(el=>el.parentElement?.id),'uxExploreToolbar',
+  assert.equal(await page.locator('#uxProfileApplied').evaluate(el=>el.closest('#uxExploreToolbar')?.id),'uxExploreToolbar',
     'Saved preferences belong with programme results, not inside the filter sidebar');
+  assert.equal((await page.locator('nav.tabs .tab[data-tab="learn"]').innerText()).trim(),'Guidance');
+  const headerSurfaces=await page.locator('.sectionHero.card').evaluateAll(nodes=>nodes.map(node=>{
+    const css=getComputedStyle(node);return {section:node.closest('.panel')?.id,radii:[css.borderTopLeftRadius,css.borderTopRightRadius,css.borderBottomLeftRadius,css.borderBottomRightRadius].map(parseFloat),padding:[css.paddingLeft,css.paddingRight].map(parseFloat),border:parseFloat(css.borderLeftWidth)};
+  }));
+  assert(headerSurfaces.some(x=>x.section==='foryou'),'For You section heading is missing');
+  for(const metric of headerSurfaces)assert(metric.radii.every(x=>x>=12)&&metric.padding.every(x=>x>=12)&&metric.border>=1,'Section heading must have rounded corners and inset text: '+JSON.stringify(metric));
+  // The complete saved-profile row should be below both labels, and use the
+  // toolbar width rather than a narrow column between them.
+  const profileLayout=await page.evaluate(()=>{
+    const profile=document.getElementById('uxProfileApplied'),chips=document.getElementById('uxProfileAppliedChips');
+    const group=profile.parentElement,shortlist=group.querySelector('[data-ux-open-drawer]');
+    const previous=[...chips.childNodes],hidden=profile.hidden;
+    try{
+      profile.hidden=false;
+      chips.replaceChildren(...['Region · London','Setting · Industry / research','Priority · Pay','Priority · Work-life balance','Priority · Independence','Minimum salary · £36,000','Hours · ≤40h','Skilled Worker visa · Preferred'].map(label=>{const chip=document.createElement('span');chip.className='uxProfileChip';chip.textContent='✓ '+label;return chip;}));
+      const groupRect=group.getBoundingClientRect(),chipRect=chips.getBoundingClientRect(),shortlistRect=shortlist.getBoundingClientRect(),heading=profile.querySelector('.eyebrow').getBoundingClientRect();
+      const firstLine=[...chips.children].filter(el=>Math.abs(el.getBoundingClientRect().top-chips.firstElementChild.getBoundingClientRect().top)<2).length;
+      return {groupWidth:groupRect.width,chipWidth:chipRect.width,chipTop:chipRect.top,shortlistBottom:shortlistRect.bottom,headingBottom:heading.bottom,firstLine};
+    }finally{chips.replaceChildren(...previous);profile.hidden=hidden}
+  });
+  assert(profileLayout.chipWidth>=profileLayout.groupWidth-2&&profileLayout.chipTop>=Math.max(profileLayout.shortlistBottom,profileLayout.headingBottom)-1,'Preferences must span the full row below the headings: '+JSON.stringify(profileLayout));
+  assert(profileLayout.firstLine>=3,'Desktop should fit at least three preference chips on the first line: '+JSON.stringify(profileLayout));
   assert.equal(await page.locator('.atlasSupportButton').getAttribute('href'),'https://www.buymeacoffee.com/placementatlas');
 
 

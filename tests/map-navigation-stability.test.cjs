@@ -46,7 +46,7 @@ test('all versioned entrypoints load new map assets and the PWA retains them',()
     assert.ok(html.includes(name+'?v=20261122mapstable1'),'Outdated HTML asset: '+name);
   }
   assert.ok(html.includes('app.js?v=20261210premium1'),'Outdated HTML asset: app.js');
-  assert.ok(html.includes('session-ui.js?v=20261209quiet1'),'Outdated HTML asset: session-ui.js');
+  assert.ok(html.includes('session-ui.js?v=20261210guidance1'),'Outdated HTML asset: session-ui.js');
   assert.ok(boot.includes('sector-map.js?v=20261209titles1'));
   assert.ok(boot.includes('app-product.js?v=20261209perf2'));
   assert.ok(product.includes('app-base.js?v=20261209perf2'));
@@ -54,5 +54,5 @@ test('all versioned entrypoints load new map assets and the PWA retains them',()
   for(const [name,version] of [['app-product.js','20261209perf2'],['app.js','20261210premium1']])
     assert.ok(sw.includes(name+'?v='+version),'Outdated offline asset: '+name);
   assert.ok(sw.includes('app-base.js?v=20261209perf2'),'Outdated offline asset: app-base.js');
-  assert.ok(sw.includes('session-ui.js?v=20261209quiet1'),'Outdated offline asset: session-ui.js');
+  assert.ok(sw.includes('session-ui.js?v=20261210guidance1'),'Outdated offline asset: session-ui.js');
 });

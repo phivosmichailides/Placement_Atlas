@@ -88,7 +88,7 @@ test('upward card gestures trigger the full-screen Super Like celebration',()=>{
 
 test('updated assets load in the website and offline application',()=>{
   for(const asset of [
-    "atlas-i18n.js?v=20261124qa1",
+    "atlas-i18n.js?v=20261210polish1",
     "atlas-i18n-east-asia.js?v=20261121eastasia1",
     "atlas-i18n-parity.js?v=20261124qa1",
     "atlas-i18n-quiz.js?v=20261121quiz1",

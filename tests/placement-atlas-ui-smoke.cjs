@@ -116,6 +116,46 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
     assert(metric.detailsBottom<=metric.cardBottom+2,'Full-details control is clipped by its programme card: '+JSON.stringify(metric));
     assert(metric.detailsHeight/metric.zoom>=42,'Full-details control should retain a comfortable logical tap target: '+JSON.stringify(metric));
   }
+  // Reproduce the reported overlap with actual rendered card styles even if
+  // the first dataset rows do not have multiple postcodes or a saved fit.
+  const quickReadGeometry=await page.evaluate(()=>{
+    const source=document.querySelector('#results > .placement.atlasSampleCard');
+    const fixture=source.cloneNode(true);
+    const quick=fixture.querySelector('.atlasCardQuickRead');
+    quick.innerHTML='<div class="atlasCardQuickSignals"><span class="atlasCardQuickFact atlasCardQuickFact-caution"><i class="atlasCardSignalDot"></i><b>Travel</b><span>2 listed postcodes</span></span><span class="atlasCardQuickFact atlasCardQuickFact-good"><i class="atlasCardSignalDot"></i><b>Skilled Worker visa</b><span>Offered</span></span></div><div class="atlasCardCompactFit"><span class="atlasCardCompactFitLabel">Personal fit</span><strong class="atlasCardCompactFitValue">87 / 100</strong><small>Strong fit</small></div>';
+    fixture.style.setProperty('position','absolute','important');
+    fixture.style.setProperty('visibility','hidden','important');
+    document.querySelector('#results').append(fixture);
+    const button=fixture.querySelector('[data-action="prefer"]');
+    const exclude=fixture.querySelector('[data-action="exclude"]');
+    const footer=fixture.querySelector('.atlasCardFooter');
+    const sizes=[];
+    const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+    try{
+      for(const width of [220,280,340,420,520]){
+        fixture.style.setProperty('width',width+'px','important');
+        const texts=[...quick.querySelectorAll('.atlasCardQuickFact > b,.atlasCardQuickFact > span,.atlasCardCompactFit > *')];
+        const boxes=texts.flatMap(el=>{const range=document.createRange();range.selectNodeContents(el);return [...range.getClientRects()].map(rect=>({rect,text:el.textContent,el}));});
+        const collisions=boxes.flatMap((a,i)=>boxes.slice(i+1).filter(b=>a.el!==b.el&&overlap(a.rect,b.rect)).map(b=>[a.text,b.text]));
+        const overflow=boxes.filter(({rect,el})=>{const parent=el.closest('.atlasCardQuickFact,.atlasCardCompactFit').getBoundingClientRect();return rect.left<parent.left-1||rect.right>parent.right+1;}).map(x=>x.text);
+        exclude.textContent='Exclude';button.textContent='Shortlist';button.classList.remove('selected');
+        const before=footer.getBoundingClientRect().height;
+        button.textContent='Remove';button.classList.add('selected');
+        const after=footer.getBoundingClientRect().height;
+        sizes.push({width,collisions,overflow,before,after});
+      }
+    }finally{fixture.remove()}
+    return sizes;
+  });
+  for(const metric of quickReadGeometry){
+    assert.equal(metric.collisions.length,0,'Overlapping quick-read text: '+JSON.stringify(metric));
+    assert.equal(metric.overflow.length,0,'Quick-read text leaves its own column: '+JSON.stringify(metric));
+    assert(Math.abs(metric.before-metric.after)<=1,'Shortlist state changes footer height: '+JSON.stringify(metric));
+  }
+  const compactAction=page.locator('#results > .placement.atlasSampleCard [data-action="prefer"]').first();
+  await page.waitForFunction(()=>['Shortlist','Remove'].includes(document.querySelector('#results > .placement.atlasSampleCard [data-action="prefer"]')?.textContent),null,{timeout:10000});
+  assert.match(await compactAction.getAttribute('aria-label'),/^(Add to|Remove from) shortlist$/);
+  assert.equal((await page.locator('#results > .placement.atlasSampleCard .atlasSampleExpandButton').first().textContent()).trim(),'View all details');
   const specialistIntro=await page.locator('#uxFilterSidebar .uxSpecialistIntro').textContent();
   assert.equal(specialistIntro.trim(),'Hide programmes linked to specialist settings you want to avoid.');
   assert.equal(await page.locator('#uxFilterSidebar .uxSpecialistMethod').evaluate(el=>el.open),false,

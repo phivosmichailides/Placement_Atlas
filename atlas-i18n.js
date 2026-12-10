@@ -1140,7 +1140,8 @@
     if(OFFICIAL_TERMS.has(key))return;
     if (!key) return;
     const dict = dictionary();
-    let value = dict[key] || dict[key.replace(/\s+/g, ' ')] || dynamicLocale(key);
+    const arrowlessKey = {'View all details':'View all details ↓','Hide details':'Hide details ↑'}[key];
+    let value = dict[key] || (arrowlessKey && dict[arrowlessKey]?.replace(/\s*[↓↑]\s*$/, '')) || dict[key.replace(/\s+/g, ' ')] || dynamicLocale(key);
     // The English "Any" must agree with the field in Greek; translating
     // all four selects to the same masculine form is grammatically wrong.
     if (activeLanguage === 'el' && key === 'Any' && parent.tagName === 'OPTION') {

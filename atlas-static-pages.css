@@ -10,8 +10,8 @@
 html[data-theme="dark"] {
  color-scheme:dark;
  --bg:#17191b;--panel:#222427;--ink:#f0f2ef;--muted:#aeb5b8;--line:#383c40;
- --soft:#2b2e31;--accent:#78b5a2;--green:#a9d2c3;--green-dark:#a9d2c3;
- --green-soft:#293a33;--burgundy:#a9d2c3;--ivory:var(--bg);
+ --soft:#2b2e31;--accent:#a7b5c3;--green:#9ac7b0;--green-dark:#9ac7b0;
+ --green-soft:#2c3137;--burgundy:#d0d9e1;--ivory:var(--bg);
  --sand:#302e2b;--shadow:0 10px 28px rgba(0,0,0,.2);
 }
 html body {

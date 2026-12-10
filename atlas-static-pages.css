@@ -2,28 +2,18 @@
 @font-face{font-family:"Plus Jakarta Sans";src:url("/fonts/PlusJakartaSans-VariableFont_wght.ttf?v=1") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
 :root {
  color-scheme:light;
- --bg:#f7f7f6;--panel:#fff;--ink:#282b2b;--muted:#626a67;--line:#d9dedb;
- --soft:#eff1ee;--accent:#526954;--green:#355a45;--green-dark:#254b36;
- --green-soft:#e7ebe5;--burgundy:#526954;--ivory:var(--bg);
- --sand:#eee9df;--shadow:0 7px 25px #1216150a;
+ --bg:#f5f5f2;--panel:#fff;--ink:#202622;--muted:#5d6863;--line:#e1e4e1;
+ --soft:#f0f1f0;--accent:#347566;--green:#286557;--green-dark:#286557;
+ --green-soft:#eaf3ef;--burgundy:#286557;--ivory:var(--bg);
+ --sand:#f5f3ef;--shadow:0 8px 24px rgba(22,28,25,.055);
 }
 html[data-theme="dark"] {
  color-scheme:dark;
- --bg:#0f1011;--panel:#242527;--ink:#f5f5f5;--muted:#bac1c0;--line:#494b4e;
- --soft:#343639;--accent:#e0e1e3;--green:#e0e1e3;--green-dark:#f5f5f5;
- --green-soft:#414349;--burgundy:#e0e1e3;--ivory:var(--bg);
- --sand:#333638;--shadow:0 12px 28px #0003;
+ --bg:#17191b;--panel:#222427;--ink:#f0f2ef;--muted:#aeb5b8;--line:#383c40;
+ --soft:#2b2e31;--accent:#78b5a2;--green:#a9d2c3;--green-dark:#a9d2c3;
+ --green-soft:#293a33;--burgundy:#a9d2c3;--ivory:var(--bg);
+ --sand:#302e2b;--shadow:0 10px 28px rgba(0,0,0,.2);
 }
-html[data-palette="forest"]{--accent:#526954}
-html[data-theme="dark"][data-palette="forest"]{--accent:#b8cdb6;--green:#b8cdb6;--burgundy:#b8cdb6}
-html[data-palette="copper"]{--accent:#4d7393;--green:#4d7393;--burgundy:#4d7393}
-html[data-theme="dark"][data-palette="copper"]{--accent:#9dbfda;--green:#9dbfda;--burgundy:#9dbfda}
-html[data-palette="mauve"]{--accent:#866484;--green:#866484;--burgundy:#866484}
-html[data-theme="dark"][data-palette="mauve"]{--accent:#d4b1cf;--green:#d4b1cf;--burgundy:#d4b1cf}
-html[data-palette="amber"]{--accent:#a3703f;--green:#a3703f;--burgundy:#a3703f}
-html[data-theme="dark"][data-palette="amber"]{--accent:#e4c199;--green:#e4c199;--burgundy:#e4c199}
-html[data-palette="cocoa"]{--accent:#805e51;--green:#805e51;--burgundy:#805e51}
-html[data-theme="dark"][data-palette="cocoa"]{--accent:#d7bca9;--green:#d7bca9;--burgundy:#d7bca9}
 html body {
  background:var(--bg);color:var(--ink);
  font-family:"Plus Jakarta Sans","Avenir Next",Inter,system-ui,sans-serif;

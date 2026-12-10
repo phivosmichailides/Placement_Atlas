@@ -1,8 +1,8 @@
 'use strict';
-const CACHE_NAME='placement-atlas-shell-2026-12-10-v160-premium';
+const CACHE_NAME='placement-atlas-shell-2026-12-10-v161-card-polish';
 const ROOT=new URL('./',self.registration.scope).href;
 const EXTRA_ASSETS=[
-  'atlas-premium.css?v=20261210premium3','atlas-static-pages.css?v=20261210premium1','atlas-static-pages.js?v=20261210premium1',
+  'atlas-premium.css?v=20261210polish1','atlas-static-pages.css?v=20261210polish1','atlas-static-pages.js?v=20261210premium1',
   'programme-title-format.js?v=20261209titles1',
   'swipe-mode-workspace.css?v=20261121swipe-layout4',
   'motion-effects.css?v=20261121nav-pill-fix1',
@@ -14,7 +14,7 @@ const EXTRA_ASSETS=[
   'atlas-completion.css?v=20261112firstpaint1','shortlist-refinement.css?v=20261123locationcol1','shortlist-refinement.js?v=20261209titles1','learning-library.js?v=20261209titles1','learning-industry-guide.css?v=20261121industry2','industry-foundation-training.html',
   'atlas-interactions.js?v=20261209titles1','atlas-interactions.css?v=20261110ux1','atlas-footer.css?v=20261113responsive1',
   'premium-discovery-preview.js?v=20261209titles1','premium-discovery-preview.css?v=20261111makeover5',
-  'premium-card-tabs.js?v=20261119swv1','premium-card-tabs.css?v=20261111makeover5',
+  'premium-card-tabs.js?v=20261210polish1','premium-card-tabs.css?v=20261111makeover5',
   'premium-editorial-palettes.css?v=20261111makeover5','premium-workspace.css?v=20261120for-you-cta1','premium-quiet-interface.css?v=20261111quiet5','premium-workspace.js?v=20261209titles1',
   'placement-refinements.css?v=20261111mobile3','placement-profile.css?v=20261113security2',
   'placement-makeover.css?v=20261111cards2','placement-fixes.css?v=20261122areas1','placement-fixes.js?v=20261111fix3','placement-mobile-navigation.js?v=20261113identity1',
@@ -29,10 +29,10 @@ const EXTRA_ASSETS=[
   'desk-enhancements.js?v=20261209history1','tinder-mode.js?v=20261209titles1','atlas-lazy-swipe.js?v=20261209titles1','tinder-mode.css?v=20261209swipe2',
   'swipe-mobile-viewport.css?v=20261121mobile2',
   'swipe-mobile-workspace.css?v=20261121mobile3','swipe-mobile-navigation.js?v=20261121mobile3',
-  'atlas-i18n-parity.js?v=20261124qa1','atlas-i18n-quiz.js?v=20261121quiz1','atlas-i18n-east-asia.js?v=20261121eastasia1','atlas-i18n.js?v=20261124qa1','atlas-i18n.css?v=20261121el7',
+  'atlas-i18n-parity.js?v=20261124qa1','atlas-i18n-quiz.js?v=20261121quiz1','atlas-i18n-east-asia.js?v=20261121eastasia1','atlas-i18n.js?v=20261210polish1','atlas-i18n.css?v=20261121el7',
   'commute-guide.js?v=20261106a','commute-profile.js?v=20261106pcfix',
   'programme-preview.js?v=20261111preview2','location-guides.js?v=20261109national1',
-  'pay-estimate.js?v=20261105c','research-core.js?v=1','research.js?v=20261015-no-ratings',
+  'pay-estimate.js?v=20261105c','research-core.js?v=1','research.js?v=20261210polish1',
   'preferences-ui.js?v=20261124qa1','preferences-ui.css?v=20261111slider1','theme-outcome.js?v=20261210premium1',
   'simulator.js?v=20261209titles1','motion-effects.js?v=20261121nav-pill-fix1',
   'explore-efficiency.js?v=20261120hero1','explore-efficiency.css?v=20261120ranking-menu1',

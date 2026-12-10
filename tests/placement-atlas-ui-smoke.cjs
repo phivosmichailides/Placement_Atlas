@@ -852,6 +852,31 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await page.waitForFunction(()=>!document.querySelector('.atlasMemberDialog'),null,{timeout:6000});
   assert.equal(await page.locator('.atlasStickyHeader .paHeaderLabel').innerText(),'Hi, Φοίβος','Header should greet the saved first name');
   assert.equal(await page.locator('.atlasStickyHeader .paHeaderSessionAction').innerText(),'Log out','Signed-in header needs Log out');
+  // Signed-in identity must accommodate translated greetings and long names
+  // without encroaching on the theme/language controls, even on a phone.
+  for(const width of [1440,430,390,320]){
+    await page.setViewportSize({width,height:844});
+    await wait(180);
+    const identity=await page.evaluate(()=>{
+      const label=document.querySelector('.paHeaderIdentity .paHeaderLabel');
+      const group=label.closest('.paHeaderIdentity');
+      const previous=label.textContent;
+      const greeting='Γεια σου, Alexandros-Christoforos';
+      try{
+        label.textContent=greeting;
+        const box=label.getBoundingClientRect(),parent=group.getBoundingClientRect(),header=group.closest('header').getBoundingClientRect(),brand=group.closest('header').querySelector('.brand').getBoundingClientRect();
+        const range=document.createRange();range.selectNodeContents(label);
+        const lines=[...range.getClientRects()];
+        const controls=[...group.parentElement.querySelectorAll('#themeToggle,#atlasLanguageTrigger')].map(el=>el.getBoundingClientRect());
+        return {width:innerWidth,labelWidth:box.width,groupWidth:parent.width,lines:lines.length,overflow:lines.some(r=>r.left<box.left-1||r.right>box.right+1||r.bottom>box.bottom+1),left:parent.left,right:parent.right,headerLeft:header.left,headerRight:header.right,brandRight:brand.right,controlOverlap:controls.some(r=>Math.min(parent.right,r.right)-Math.max(parent.left,r.left)>1&&Math.min(parent.bottom,r.bottom)-Math.max(parent.top,r.top)>1),ellipsis:getComputedStyle(label).textOverflow};
+      }finally{label.textContent=previous}
+    });
+    assert(identity.labelWidth>0&&!identity.overflow&&identity.ellipsis!=='ellipsis','Signed-in greeting must not be clipped: '+JSON.stringify(identity));
+    assert(!identity.controlOverlap&&identity.left>=identity.headerLeft-1&&identity.right<=identity.headerRight+1,'Identity must fit beside header controls: '+JSON.stringify(identity));
+    assert(identity.brandRight<=identity.left+1,'Profile identity overlaps brand: '+JSON.stringify(identity));
+  }
+  await page.setViewportSize({width:390,height:844});
+  await wait(180);
   await page.evaluate(()=>{window.__atlasTestLoggedOut=false;window.PlacementAtlasAccount.signOut=()=>{window.__atlasTestLoggedOut=true}});
   await page.locator('.atlasStickyHeader .paHeaderSessionAction').click();
   assert.equal(await page.evaluate(()=>window.__atlasTestLoggedOut),true,'Log out shortcut must invoke protected account sign-out');

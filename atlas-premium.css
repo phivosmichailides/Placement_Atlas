@@ -108,3 +108,18 @@ html body :is(button,a[href],summary,input,select,textarea):focus-visible {
   html body .shell {padding-top:max(8px,env(safe-area-inset-top,0px))}
   html body #installAppBtn {display:none!important}
 }
+
+/* A fixed, translated-but-hidden shortlist drawer extends scrollable
+   overflow when CSS zoom changes. Keep it in its final position while
+   closed and reveal it without extending the document's width. */
+html body #uxDrawer:not(.uxOpen) {
+  display:none!important;
+  transform:none!important;
+}
+@media(prefers-reduced-motion:no-preference) {
+  html body #uxDrawer.uxOpen {animation:atlasDrawerReveal .21s ease-out}
+  @keyframes atlasDrawerReveal {
+    from {clip-path:inset(0 0 0 100%);opacity:.65}
+    to {clip-path:inset(0);opacity:1}
+  }
+}

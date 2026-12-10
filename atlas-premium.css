@@ -1,0 +1,110 @@
+/* One premium visual identity. Existing controls, scoring, map pins and
+   programme data are deliberately unchanged. Neutral surfaces first,
+   teal for action/selection, independent semantic colours for fit states. */
+html[data-theme="light"][data-palette],
+html.atlasPremiumPreview[data-theme="light"][data-palette] {
+  color-scheme:light;
+  --bg:#f5f5f2; --panel:#fff; --soft:#f0f1f0; --line:#e1e4e1;
+  --ink:#202622; --mut:#5d6863; --dark:#22282a;
+  --ux-accent:#347566; --ux-accent-ink:#286557;
+  --ux-accent-soft:#eaf3ef; --ux-accent-border:#cfe1d9;
+  --ui-action-bg:#347566; --ui-action-hover:#286557; --ui-action-fg:#fff;
+  --green:#286557; --blue:#315f87; --ux-cream:#f5f5f2;
+  --fit-ivory:#f7f8f7; --fit-ivory-border:#e1e4e1;
+  --fit-sand:#f5f3ef; --fit-sand-border:#e7dfd3;
+  --fit-ink:#202622; --fit-heading:#5d6863;
+  --shadow:0 8px 24px rgba(22,28,25,.055);
+}
+html[data-theme="dark"][data-palette],
+html.atlasPremiumPreview[data-theme="dark"][data-palette] {
+  color-scheme:dark;
+  --bg:#17191b; --panel:#222427; --soft:#2b2e31; --line:#383c40;
+  --ink:#f0f2ef; --mut:#aeb5b8; --dark:#111315;
+  --ux-accent:#78b5a2; --ux-accent-ink:#a9d2c3;
+  --ux-accent-soft:#293a33; --ux-accent-border:#3c594c;
+  --ui-action-bg:#78b5a2; --ui-action-hover:#a9d2c3; --ui-action-fg:#17191b;
+  --green:#a9d2c3; --blue:#a6c7e7; --ux-cream:#ecece9;
+  --fit-ivory:#292c2f; --fit-ivory-border:#383c40;
+  --fit-sand:#302e2b; --fit-sand-border:#4c453c;
+  --fit-ink:#f0f2ef; --fit-heading:#c4c9ca;
+  --shadow:0 10px 28px rgba(0,0,0,.2);
+}
+html body {background:var(--bg);color:var(--ink)}
+html.atlasPremiumPreview[data-theme][data-palette] body .salary-value {
+  color:var(--ink)!important;
+}
+/* Quiet non-semantic surfaces. Leave success, warning, rejection, swipe
+   effects and map-specific styling alone. */
+html.atlasPremiumPreview[data-theme][data-palette] body .productIntro.card,
+html.atlasPremiumPreview[data-theme][data-palette] body .sectionHero.card,
+html.atlasPremiumPreview[data-theme][data-palette] body .atlasExploreSubnav,
+html.atlasPremiumPreview[data-theme][data-palette] body #atlasShortlistWelcome {
+  background:var(--panel)!important;
+  border-color:var(--line)!important;
+}
+html.atlasPremiumPreview[data-theme][data-palette] body .atlasStickyHeader {
+  background:var(--panel)!important;
+  border-color:var(--line);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html.atlasPremiumPreview[data-theme][data-palette] body .atlasStickyHeader>nav.tabs>.tab.active,
+html.atlasPremiumPreview[data-theme][data-palette] body .atlasStickyHeader>nav.tabs>.tab.atlasParentActive {
+  background:var(--soft)!important;color:var(--ink)!important;
+  box-shadow:inset 0 -2px 0 var(--ux-accent)!important;
+}
+html.atlasPremiumPreview[data-theme][data-palette] body #results .placement.atlasSampleCard .atlasSummaryChipPrimary,
+html.atlasPremiumPreview[data-theme][data-palette] body #results .placement.atlasSampleCard .atlasSummaryChip:not(.atlasSummaryChipCaution) {
+  background:var(--soft)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+html.atlasPremiumPreview[data-theme][data-palette] body .btn.primary,
+html.atlasPremiumPreview[data-theme][data-palette] body #results .placement.atlasSampleCard .atlasCardFooter .atlasSampleExpandButton {
+  background:var(--ui-action-bg)!important;color:var(--ui-action-fg)!important;border-color:var(--ui-action-bg)!important;
+}
+html.atlasPremiumPreview[data-theme][data-palette] body .btn.primary:hover,
+html.atlasPremiumPreview[data-theme][data-palette] body #results .placement.atlasSampleCard .atlasCardFooter .atlasSampleExpandButton:hover {
+  background:var(--ui-action-hover)!important;
+}
+html.atlasPremiumPreview[data-theme][data-palette] body .field input,
+html.atlasPremiumPreview[data-theme][data-palette] body .field select,
+html.atlasPremiumPreview[data-theme][data-palette] body .field textarea,
+html.atlasPremiumPreview[data-theme][data-palette] body .controls input,
+html.atlasPremiumPreview[data-theme][data-palette] body .controls select {
+  background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+html body :is(button,a[href],summary,input,select,textarea):focus-visible {
+  outline:2px solid var(--ux-accent);outline-offset:2px;
+}
+/* Phone layout: existing navigation remains discoverable, touch targets are
+   not scaled down, and short/landscape displays can scroll modal content. */
+@media(max-width:760px) {
+  html body .shell {
+    padding-left:max(12px,env(safe-area-inset-left,0px))!important;
+    padding-right:max(12px,env(safe-area-inset-right,0px))!important;
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  html body:not([data-atlas-view="tinderMode"]) .shell>.top.atlasStickyHeader {
+    top:env(safe-area-inset-top,0px);
+    border-radius:14px;padding:8px!important;row-gap:6px!important;
+  }
+  html body:not([data-atlas-view="tinderMode"]) .atlasStickyHeader>nav.tabs {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:4px!important;padding:2px!important;
+  }
+  html body:not([data-atlas-view="tinderMode"]) .atlasStickyHeader>nav.tabs>.tab {
+    min-height:44px!important;min-width:0!important;padding:6px 3px!important;
+    line-height:1.25!important;overflow-wrap:anywhere;
+  }
+  html body .atlasHeaderUtilities #themeToggle {min-height:44px;min-width:44px}
+  html body .onboardOverlay {
+    padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+  }
+  html body .onboardCard {max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+  html body .onboardCard>* {flex-shrink:0}
+  html body .onboardCard :is(input,select),html body .panel .field :is(input,select,textarea) {font-size:16px!important}
+  html body #compare .compareWrap {overscroll-behavior-inline:contain}
+}
+@media(display-mode:standalone) {
+  html {background:var(--bg)}
+  html body .shell {padding-top:max(8px,env(safe-area-inset-top,0px))}
+  html body #installAppBtn {display:none!important}
+}

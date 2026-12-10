@@ -2,14 +2,14 @@
 (()=>{
  'use strict';
  const doc=document.documentElement;
- const themeKey='oriel-desk-theme-v1',paletteKey='oriel-desk-palette-v1';
- // First visits use light mode, regardless of system appearance.
+ const themeKey='oriel-desk-theme-v1';
  const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
- const theme=()=>['light','dark'].includes(read(themeKey))?read(themeKey):'light';
+ const device=window.matchMedia?.('(prefers-color-scheme: dark)');
+ const theme=()=>['light','dark'].includes(read(themeKey))?read(themeKey):(device?.matches?'dark':'light');
  const apply=next=>{
   doc.dataset.theme=next;
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.content=next==='dark'?'#0f1011':'#f7f7f6';
+  if(meta)meta.content=next==='dark'?'#17191b':'#f5f5f2';
   const button=document.getElementById('paDocTheme');
   if(button){
    button.textContent=next==='dark'?'☀':'☾';
@@ -17,8 +17,7 @@
    button.setAttribute('aria-pressed',String(next==='dark'));
   }
  };
- const palettes=['forest','copper','mauve','amber','cocoa','mono'];
- doc.dataset.palette=palettes.includes(read(paletteKey))?read(paletteKey):'forest';
+ doc.dataset.palette='forest';
  apply(theme());
  const render=()=>{
   const old=document.querySelector('body > header, body > .wrap > header');
@@ -47,8 +46,9 @@
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});else render();
  
+ device?.addEventListener?.('change',()=>{if(!read(themeKey))apply(theme())});
  window.addEventListener('storage',e=>{
   if(e.key===themeKey)apply(theme());
-  if(e.key===paletteKey)doc.dataset.palette=palettes.includes(read(paletteKey))?read(paletteKey):'forest';
+
  });
 })();

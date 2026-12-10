@@ -83,7 +83,7 @@
    try{if(mode==='auto')localStorage.removeItem('oriel-desk-theme-v1');else localStorage.setItem('oriel-desk-theme-v1',mode)}catch{}
    const theme=effectiveTheme(mode);
    document.documentElement.setAttribute('data-theme',theme);
-   const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#141719':'#f5f5f2';
+   const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='dark'?'#17191b':'#f5f5f2';
    const button=$('themeToggle');
    if(button){button.setAttribute('aria-label','Switch to '+(theme==='dark'?'light':'dark')+' mode');button.setAttribute('aria-pressed',String(theme==='dark'))}
    syncMode();

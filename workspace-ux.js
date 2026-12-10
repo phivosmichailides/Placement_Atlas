@@ -4,8 +4,7 @@
 (()=>{
  const $=id=>document.getElementById(id);
  const root=document.documentElement;
- const KEYS={palette:'oriel-desk-palette-v1',layout:'oriel-desk-layout-v1'};
- const palettes=new Set(['forest','copper','mauve','amber','cocoa','mono']);
+ const KEYS={layout:'oriel-desk-layout-v1'};
  const read=(k,fallback)=>{try{return localStorage.getItem(k)||fallback}catch{return fallback}};
  const write=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
  const getData=()=>{try{return typeof placements!=='undefined'&&Array.isArray(placements)?placements:[]}catch{return []}};
@@ -20,27 +19,19 @@
  const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const money=n=>window.OrielPay?.money(n)||'£'+Math.round(Number(n)||0).toLocaleString('en-GB');
  let layout=read(KEYS.layout,'list')==='grid'?'grid':'list';
- let palette=palettes.has(read(KEYS.palette,'forest'))?read(KEYS.palette,'forest'):'forest';
  const setLayout=(next,rerender=true)=>{
    layout=next==='grid'?'grid':'list';root.setAttribute('data-layout',layout);write(KEYS.layout,layout);
    document.querySelectorAll('[data-ux-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.uxLayout===layout)));
    if(rerender&&typeof explore==='function')explore();
  };
- const setPalette=next=>{
-   if(!palettes.has(next))return;
-   palette=next;root.setAttribute('data-palette',next);write(KEYS.palette,next);
-   document.querySelectorAll('[data-ux-palette]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.uxPalette===next)));
- };
  const updateBrightness=()=>{
    const theme=root.getAttribute('data-theme')||'light';
    document.querySelectorAll('[data-ux-brightness]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.uxBrightness===theme)));
  };
- setPalette(palette);setLayout(layout,false);updateBrightness();
+ root.setAttribute('data-palette','forest');setLayout(layout,false);updateBrightness();
  document.addEventListener('click',e=>{
    const layoutBtn=e.target.closest('[data-ux-layout]');
    if(layoutBtn){setLayout(layoutBtn.dataset.uxLayout);return}
-   const paletteBtn=e.target.closest('[data-ux-palette]');
-   if(paletteBtn){setPalette(paletteBtn.dataset.uxPalette);return}
    const brightnessBtn=e.target.closest('[data-ux-brightness]');
    if(brightnessBtn){
       if(root.getAttribute('data-theme')!==brightnessBtn.dataset.uxBrightness)$('themeToggle')?.click();
@@ -48,6 +39,7 @@
    }
  });
  $('themeToggle')?.addEventListener('click',()=>requestAnimationFrame(updateBrightness));
+ new MutationObserver(updateBrightness).observe(root,{attributes:true,attributeFilter:['data-theme']});
 
  const filter=$('hideShortlisted'),hideBtn=$('uxHideShortlistedBtn');
  const syncHide=()=>{

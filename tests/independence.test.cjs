@@ -66,7 +66,7 @@ test('programme mini-map credits are unobtrusive but remain accessible and versi
   const html=read('index.html'),sw=read('sw.js'),workspace=read('workspace-ux.js'),css=read('atlas-cohesion.css');
   assertAssetSynced(html,sw,'workspace-ux.js');
   assertAssetSynced(html,sw,'atlas-cohesion.css');
-  assert.match(sw,/placement-atlas-shell-2026-12-11-v165-shortlist-map-credits/);
+  assert.match(sw,/placement-atlas-shell-2026-12-11-v166-press-review/);
   assert.ok(workspace.includes('function attachMiniMapCredits(map,holder)'));
   assert.ok(workspace.includes('attributionControl?.getContainer?.()'));
   assert.ok(workspace.includes('mapFrame.append(map);panel.append(mapFrame)'));

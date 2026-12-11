@@ -107,3 +107,30 @@ test('public Guide and About contain actual answers and links to static data',()
   assert.match(index,/<noscript>/);
   assert.match(index,/href="\/programme-snapshot\.html"/);
 });
+
+test('press review page is reachable from Explore and About but deliberately not indexable',()=>{
+  const press=read('press.html');
+  assert.equal(canonical(press),'https://placementatlas.co.uk/press.html');
+  assert.match(press,/<meta name="robots" content="noindex, follow">/);
+  assert.doesNotMatch(sitemap,/press\.html/);
+  assert.doesNotMatch(llms,/press\.html/);
+  assert.match(index,/<a class="atlasPressStrip" href="\/press\.html"/);
+  assert.match(index,/<a href="\/press\.html">Press &amp; milestones<\/a>/);
+  assert.match(about,/href="\/press\.html"/);
+  assert.match(press,/href="#main">Skip to main content/);
+  assert.match(press,/id="difference"/);
+  assert.match(press,/id="engineering"/);
+  assert.match(press,/id="leadership"/);
+  assert.match(press,/existing open-source starting point/);
+  assert.match(press,/media coverage does not imply endorsement/i);
+  const ld=jsonLd(press)[0];
+  assert.equal(ld['@type'],'WebPage');
+  assert.equal(ld.citation.author.name,'Declan Ryder');
+  assert.equal(ld.citation.publisher.name,'Chemist+Druggist');
+  assert.equal(ld.citation.datePublished,'2026-12-08');
+  assert.match(ld.citation.url,/^https:\/\/www\.chemistanddruggist\.co\.uk\//);
+  assert.equal(ld.author,undefined,'Do not suggest the reporter authored the official project page');
+  assert.ok(fs.existsSync(path.join(__dirname,'..','assets/press/personal-fit-detail.webp')));
+  const ids=new Set([...press.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+  for(const [,anchor] of press.matchAll(/href="#([^"]+)"/g))assert.ok(ids.has(anchor),'Missing anchor #'+anchor);
+});

@@ -62,6 +62,21 @@ test('maps use independent third-party map libraries and retain data credits', (
   assert.match(basemap, /oriel-basemap-style-v3/);
 });
 
+test('programme mini-map credits are unobtrusive but remain accessible and versioned',()=>{
+  const html=read('index.html'),sw=read('sw.js'),workspace=read('workspace-ux.js'),css=read('atlas-cohesion.css');
+  assertAssetSynced(html,sw,'workspace-ux.js');
+  assertAssetSynced(html,sw,'atlas-cohesion.css');
+  assert.match(sw,/placement-atlas-shell-2026-12-11-v164-mini-map-credits/);
+  assert.ok(workspace.includes('function attachMiniMapCredits(map,holder)'));
+  assert.ok(workspace.includes('attributionControl?.getContainer?.()'));
+  assert.ok(workspace.includes('mapFrame.append(map);panel.append(mapFrame)'));
+  assert.ok(workspace.includes('aria-expanded'));
+  assert.ok(css.includes('.uxMiniMapCreditsToggle'));
+  assert.ok(css.includes('.uxMiniMapCreditsCompact'));
+  assert.ok(css.includes('.uxMiniMapCreditsPanel[hidden]{display:none!important}'));
+  assert.ok(css.includes('.uxMiniMapCreditsAttribution a'));
+});
+
 test('public files document historical provenance, not a fictional authorship claim', () => {
   const notice=read('THIRD_PARTY_NOTICES.md');
   assert.match(notice, /originally started from a GitHub fork/);
@@ -388,6 +403,8 @@ test('discovery redesign uses progressive disclosure and concise, evidence-led s
   const cards=read('premium-card-tabs.js');
   const cardCss=read('premium-card-tabs.css');
   assertAssetSynced(html,sw,'premium-discovery-preview.js');
+  assertAssetSynced(html,sw,'premium-card-tabs.js');
+  assert.match(cards,/key==='locations'&&previousKey!=='locations'/,'Opening Locations must initialise its lazy mini-map after the tab becomes visible');
   assert.match(hero,/className='atlasHowItWorks'/,'Introductory explanations should remain accessible behind disclosure');
   assert.match(hero,/enhanceNavigation/,'Secondary navigation should be grouped');
   assert.match(hero,/activeAdvanced/,'Active advanced filters should reopen automatically');

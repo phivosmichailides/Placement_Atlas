@@ -185,6 +185,7 @@
       pages.append(pane);
     }
     const activateTab=(key,focus=false)=>{
+      const previousKey=[...tabs.children].find(tab=>tab.classList.contains('atlasCardTabActive'))?.dataset.atlasCardTab;
       for(const tab of tabs.children){
         const active=tab.dataset.atlasCardTab===key;
         tab.classList.toggle('atlasCardTabActive',active);
@@ -193,10 +194,15 @@
         if(active&&focus)tab.focus({preventScroll:true});
       }
       for(const pane of pages.children)pane.hidden=pane.dataset.atlasCardPage!==key;
-      if(key==='locations'){
-        // Existing lazy mini-map and commute observer are tied to visibility.
+      if(key==='locations'&&previousKey!=='locations'){
+        // The original location panel may have been mounted while this tab
+        // was hidden. Once visible, explicitly initialise its lazy map if it
+        // is still only a skeleton; do not rebuild an already-rendered map.
         requestAnimationFrame(()=>{
           window.dispatchEvent(new Event('resize'));
+          const location=panels.locations.querySelector('.uxLocationPanel');
+          const map=location?.querySelector('.uxMiniMap');
+          if(map&&!map.classList.contains('leaflet-container'))location?._uxRefreshSite?.();
         });
       }
     };

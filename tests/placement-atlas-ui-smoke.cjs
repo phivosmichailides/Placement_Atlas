@@ -21,6 +21,9 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
    localStorage.setItem('oriel-desk-page-size-v1','all');
   });
   await page.goto(base,{waitUntil:'domcontentloaded',timeout:60000});
+  await page.waitForFunction(()=>!!document.querySelector('script[src*="workspace-ux.js?v=20261211miniAttrib1"]')&&
+   !!document.querySelector('script[src*="premium-card-tabs.js?v=20261211miniAttrib1"]')&&
+   !!document.querySelector('link[href*="atlas-cohesion.css?v=20261211miniAttrib1"]'),null,{timeout:20000});
   const rejectButton=page.locator('#atlasCookieNotice .atlasCookieReject');
   if(await rejectButton.count())await rejectButton.click();
   // The primary navigation must be visibly present immediately, without waiting
@@ -453,6 +456,117 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
    assert(await page.locator('#placementMap').evaluate(el=>el.getBoundingClientRect().width>200&&el.getBoundingClientRect().height>200),
     'Map became blank after zooming');
   }
+
+  // Mini-map credits must not sit over split-site geography. The same live
+  // Leaflet attribution remains one tap away, including all provider links.
+  const miniCardIndex=await page.evaluate(()=>{
+   const locations=typeof geo!=='undefined'&&geo&&Object.keys(geo).length>100?geo:(window.ORIEL_BUNDLED_LOCATIONS||{});
+   const normal=pc=>{try{if(typeof pcKey==='function')return pcKey(pc)}catch{}return String(pc||'').replace(/\s/g,'').toUpperCase()};
+   const cards=[...document.querySelectorAll('#results .placement')];
+   return cards.findIndex(card=>{
+    const p=placements.find(item=>String(item.id)===String(card.dataset.id));
+    const sites=[...new Set((p?.postcodes||[]).filter(Boolean).map(normal))];
+    if(sites.length<2)return false;
+    const coord=locations[sites[0]];
+    return Array.isArray(coord)&&coord.length>=2&&Number.isFinite(+coord[0])&&Number.isFinite(+coord[1]);
+   });
+  });
+  assert(miniCardIndex>=0,'The current result page needs a split-site programme with a mapped first postcode for the mini-map regression');
+  const miniCard=page.locator('#results .placement').nth(miniCardIndex);
+  await miniCard.scrollIntoViewIfNeeded();
+  await miniCard.locator('[data-ux-expand]').click();
+  const locationTab=miniCard.locator('.atlasCardTab').filter({hasText:'Locations & commute'});
+  assert.equal(await locationTab.count(),1,'Expanded programme card is missing its Locations & commute tab');
+  await locationTab.click();
+  const miniMap=miniCard.locator('.uxMiniMap').first();
+  await miniMap.waitFor({state:'visible',timeout:12000});
+  await miniMap.scrollIntoViewIfNeeded();
+  try{
+   await page.waitForFunction(()=>{
+    const map=document.querySelector('#results .placement.uxExpanded .uxMiniMap');
+    const frame=map?.parentElement;
+    return !!map?.classList.contains('leaflet-container')&&
+     !!frame?.querySelector('.uxMiniMapCreditsToggle')&&
+     !!frame?.querySelector('.uxMiniMapCreditsPanel .leaflet-control-attribution');
+   },null,{timeout:30000});
+  }catch(error){
+   const diagnostic=await miniMap.evaluate(el=>{
+    const frame=el.parentElement;
+    return {className:el.className,text:el.textContent,dataset:{...el.dataset},parentClass:frame?.className,
+     hasAttribution:!!frame?.querySelector('.leaflet-control-attribution'),
+     hasDisclosure:!!frame?.querySelector('.uxMiniMapCredits'),
+     hasToggle:!!frame?.querySelector('.uxMiniMapCreditsToggle'),
+     html:frame?.innerHTML.slice(0,1400)};
+   });
+   console.error('Mini-map attribution diagnostic: '+JSON.stringify(diagnostic));
+   throw error;
+  }
+  const miniToggle=miniCard.locator('.uxMiniMapCreditsToggle');
+  const miniCreditsPanel=miniCard.locator('.uxMiniMapCreditsPanel');
+  assert(await miniToggle.isVisible(),'Mini-map data-credit button is missing');
+  assert.equal(await miniToggle.getAttribute('aria-expanded'),'false','Mini-map credits should start collapsed');
+  assert.equal(await miniMap.locator('.leaflet-control-attribution').count(),0,
+    'Copyright text is still rendered over the actual mini-map');
+  await miniMap.screenshot({path:output+'/programme-mini-map-clear.png'});
+  await miniToggle.click();
+  assert.equal(await miniToggle.getAttribute('aria-expanded'),'true','Mini-map credits did not open');
+  assert(await miniCreditsPanel.isVisible(),'Mini-map attribution disclosure did not open');
+  const miniAttribution=await miniCreditsPanel.locator('.leaflet-control-attribution').innerText();
+  assert.match(miniAttribution,/OpenStreetMap contributors/,'Mini-map OSM attribution is missing from the disclosure');
+  assert.equal(await miniCreditsPanel.locator('a[href*="openstreetmap.org/copyright"]').count(),1,
+    'Mini-map OSM copyright link is missing');
+  const miniProvider=await miniMap.getAttribute('data-basemap');
+  const compactAttribution=miniCard.locator('.uxMiniMapCreditsCompact');
+  assert(await compactAttribution.isVisible(),'A concise, visible source credit should remain on every mini-map');
+  const compactText=await compactAttribution.innerText();
+  assert(compactText.includes('OpenStreetMap'),'Visible mini-map credit must identify OpenStreetMap');
+  if(miniProvider!=='osm-fallback')assert(compactText.includes('MapTiler'),'Visible mini-map credit must identify MapTiler');
+  const compactGeometry=await compactAttribution.boundingBox();
+  const miniFrameGeometry=await miniMap.evaluate(el=>{const r=el.parentElement.getBoundingClientRect();return {left:r.left,right:r.right,bottom:r.bottom};});
+  assert(compactGeometry&&compactGeometry.width<miniFrameGeometry.right-miniFrameGeometry.left-30&&compactGeometry.height<=24,
+    'Visible attribution should remain a single compact line, not obscure the mini-map: '+JSON.stringify({compactGeometry,miniFrameGeometry}));
+  if(miniProvider!=='osm-fallback'){
+    assert.match(miniAttribution,/MapTiler/,'Mini-map MapTiler attribution is missing from the disclosure');
+    assert.equal(await miniCreditsPanel.locator('a[href*="maptiler.com/copyright"]').count(),1,
+      'Mini-map MapTiler copyright link is missing');
+  }
+  const creditGeometry=await miniCreditsPanel.evaluate(panel=>{
+   const r=panel.getBoundingClientRect(),frame=panel.closest('.uxMiniMapFrame').getBoundingClientRect();
+   return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,frameLeft:frame.left,frameRight:frame.right,frameTop:frame.top,frameBottom:frame.bottom};
+  });
+  assert(creditGeometry.left>=creditGeometry.frameLeft-1&&creditGeometry.right<=creditGeometry.frameRight+1&&
+   creditGeometry.top>=creditGeometry.frameTop-1&&creditGeometry.bottom<=creditGeometry.frameBottom+1,
+   'Expanded map credits should remain contained within the mini-map frame: '+JSON.stringify(creditGeometry));
+  await miniToggle.click();
+  assert.equal(await miniToggle.getAttribute('aria-expanded'),'false','Mini-map credits did not close');
+  assert.equal(await miniCreditsPanel.isHidden(),true,'Collapsed mini-map credits still cover the map');
+  const splitArrows=miniCard.locator('.uxSiteArrow');
+  assert(await splitArrows.count()>=2,'The mini-map regression fixture should include a split-site programme');
+  await splitArrows.last().click();
+  await page.waitForFunction(()=>{
+   const card=document.querySelector('#results .placement.uxExpanded');
+   const panel=card?.querySelector('.uxLocationPanel');
+   const map=panel?.querySelector('.uxMiniMap');
+   const frame=map?.parentElement;
+   const mapped=!!map?.classList.contains('leaflet-container');
+   const noPin=(map?.textContent||'').includes('No mapped pin');
+   return panel?.dataset.uxSiteIndex==='1'&&(mapped?
+    !!frame?.querySelector('.uxMiniMapCreditsToggle')&&
+    !!frame?.querySelector('.uxMiniMapCreditsPanel .leaflet-control-attribution'):noPin);
+  },null,{timeout:30000});
+  const secondSiteHasMap=await miniMap.evaluate(el=>el.classList.contains('leaflet-container'));
+  if(secondSiteHasMap){
+   assert.equal(await miniCard.locator('.uxMiniMapCredits').count(),1,
+    'Changing the split-site map duplicated the compact credits control');
+   assert.equal(await miniMap.locator('.leaflet-control-attribution').count(),0,
+    'Changing split-site location restored the full attribution over the map');
+  }else{
+   assert((await miniMap.innerText()).includes('No mapped pin'),
+    'An unmapped split site should explain why its preview is unavailable');
+   assert.equal(await miniCard.locator('.uxMiniMapCredits').count(),0,
+    'Stale credits remained after switching to a site without a mapped pin');
+  }
+  await miniCard.locator('[data-ux-expand]').click();
 
   // Regression: Learning Hub content must never bleed into Shortlist, Profile,
   // Oriel Simulation or Explore. Only the active section may be rendered.

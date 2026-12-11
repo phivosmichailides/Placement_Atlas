@@ -413,12 +413,84 @@
    return 'Training location '+(index+1)+' · '+site.pc;
  };
  const miniMaps=new Map();
- let miniObserver=null,cardObserver=null,commuteObserver=null;
+ let miniObserver=null,cardObserver=null,commuteObserver=null,miniAttributionSequence=0;
+ function attachMiniMapCredits(map,holder){
+   const frame=holder?.parentElement;
+   const attribution=map?.attributionControl?.getContainer?.()||holder?.querySelector?.('.leaflet-control-attribution');
+   if(!frame||!attribution||frame.querySelector('.uxMiniMapCredits'))return null;
+   map.attributionControl?.setPrefix(false);
+   const disclosure=document.createElement('div');
+   disclosure.className='uxMiniMapCredits';
+   const compact=document.createElement('div');
+   compact.className='uxMiniMapCreditsCompact';
+   compact.setAttribute('role','group');
+   compact.setAttribute('aria-label','Visible map data attribution');
+   const renderCompact=()=>{
+     const osmOnly=holder.dataset.basemap==='osm-fallback';
+     compact.replaceChildren();
+     if(!osmOnly){
+       const maptiler=document.createElement('a');
+       maptiler.href='https://www.maptiler.com/copyright/';
+       maptiler.target='_blank';maptiler.rel='noopener noreferrer';
+       maptiler.textContent='© MapTiler';
+       compact.append(maptiler,' · ');
+     }
+     const osm=document.createElement('a');
+     osm.href='https://www.openstreetmap.org/copyright';
+     osm.target='_blank';osm.rel='noopener noreferrer';
+     osm.textContent='© OpenStreetMap';
+     compact.append(osm);
+   };
+   renderCompact();
+   const providerObserver=typeof MutationObserver==='function'?new MutationObserver(renderCompact):null;
+   providerObserver?.observe(holder,{attributes:true,attributeFilter:['data-basemap']});
+   map.on('unload',()=>providerObserver?.disconnect());
+   const toggle=document.createElement('button');
+   toggle.type='button';
+   toggle.className='uxMiniMapCreditsToggle';
+   toggle.textContent='ⓘ';
+   toggle.setAttribute('aria-label','Show full map data credits');
+   toggle.setAttribute('aria-expanded','false');
+   toggle.title='Show full map data credits';
+   const panel=document.createElement('div');
+   panel.className='uxMiniMapCreditsPanel';
+   panel.id='uxMiniMapCredits-'+(++miniAttributionSequence);
+   panel.hidden=true;
+   panel.setAttribute('role','group');
+   panel.setAttribute('aria-label','Full map data credits');
+   toggle.setAttribute('aria-controls',panel.id);
+   // Keep Leaflet's live attribution control (including provider changes and
+   // fallback credits), but move its full rendered text into the disclosure.
+   // A compact, linked source line remains visible on the map itself.
+   attribution.classList.add('uxMiniMapCreditsAttribution');
+   panel.append(attribution);
+   disclosure.append(compact,toggle,panel);
+   frame.append(disclosure);
+   const setOpen=open=>{
+     panel.hidden=!open;
+     toggle.setAttribute('aria-expanded',String(open));
+     toggle.setAttribute('aria-label',open?'Hide map data credits':'Show map data credits');
+     toggle.title=open?'Hide map data credits':'Show map data credits';
+   };
+   toggle.addEventListener('click',event=>{
+     event.preventDefault();event.stopPropagation();
+     setOpen(panel.hidden);
+   });
+   disclosure.addEventListener('keydown',event=>{
+     if(event.key==='Escape'&&!panel.hidden){
+       event.preventDefault();setOpen(false);toggle.focus();
+     }
+   });
+   return disclosure;
+ }
  function cleanupMiniMaps(){
    for(const [holder,map] of miniMaps){if(!holder.closest('#results'))continue;try{map.remove()}catch{}miniMaps.delete(holder);miniObserver?.unobserve(holder)}
  }
  function mapVisible(holder){
    if(!holder?.isConnected||miniMaps.has(holder))return;
+   // A split-site arrow or map-renderer retry can rebuild the same holder.
+   // Remove the previous disclosure with its old Leaflet control before remounting.
+   holder.parentElement?.querySelector('.uxMiniMapCredits')?.remove();
    if(layout==='grid'&&holder.closest('.placement')&&!holder.closest('.uxExpanded'))return;
    const id=holder.closest('.placement')?.dataset.id||holder.closest('.reco')?.querySelector('[data-open]')?.getAttribute('data-open');
    const p=byId().get(id);if(!p)return;
@@ -439,6 +511,9 @@
        :L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
          maxZoom:19,attribution:'© OpenStreetMap contributors'
        }).addTo(map);
+     if(!window.OrielBasemap?.addTo)holder.dataset.basemap='osm-fallback';
+     map.attributionControl?.setPrefix(false);
+     attachMiniMapCredits(map,holder);
      const sitePoint=[selected.lat,selected.lng];
      const nearbyStations=p.region==='London'?nearbyTubeStations(selected.lat,selected.lng,1.8):nearbyRailStations(selected.lat,selected.lng,3);
      nearbyStations.forEach(station=>{
@@ -522,7 +597,9 @@
    const commuteSummary=document.createElement('div');commuteSummary.className='uxCommuteSummary';commuteAdvice.append(commuteSummary);
    const commuteDetails=document.createElement('div');commuteDetails.className='uxCommuteDetails';commuteAdvice.append(commuteDetails);
    const commuteMeta=document.createElement('small');commuteMeta.className='uxCommuteMeta';commuteAdvice.append(commuteMeta);
-   const map=document.createElement('div');map.className='uxMiniMap';map.innerHTML='<div class="uxMiniMapSkeleton">Map loading…</div>';panel.append(map);
+   const mapFrame=document.createElement('div');mapFrame.className='uxMiniMapFrame';
+   const map=document.createElement('div');map.className='uxMiniMap';map.innerHTML='<div class="uxMiniMapSkeleton">Map loading…</div>';
+   mapFrame.append(map);panel.append(mapFrame);
    const caption=document.createElement('div');caption.className='uxLocationCaption';panel.append(caption);
    const personalisedHint=document.createElement('div');personalisedHint.className='uxCommutePersonalisation';panel.append(personalisedHint);
    const more=document.createElement('details');more.className='uxLocationMore';

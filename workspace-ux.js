@@ -413,7 +413,51 @@
    return 'Training location '+(index+1)+' · '+site.pc;
  };
  const miniMaps=new Map();
- let miniObserver=null,cardObserver=null,commuteObserver=null;
+ let miniObserver=null,cardObserver=null,commuteObserver=null,miniAttributionSequence=0;
+ function attachMiniMapCredits(map,holder){
+   const frame=holder?.parentElement;
+   const attribution=map?.attributionControl?.getContainer?.();
+   if(!frame||!attribution||frame.querySelector('.uxMiniMapCredits'))return null;
+   map.attributionControl?.setPrefix(false);
+   const disclosure=document.createElement('div');
+   disclosure.className='uxMiniMapCredits';
+   const toggle=document.createElement('button');
+   toggle.type='button';
+   toggle.className='uxMiniMapCreditsToggle';
+   toggle.textContent='ⓘ';
+   toggle.setAttribute('aria-label','Show map data credits');
+   toggle.setAttribute('aria-expanded','false');
+   toggle.title='Show map data credits';
+   const panel=document.createElement('div');
+   panel.className='uxMiniMapCreditsPanel';
+   panel.id='uxMiniMapCredits-'+(++miniAttributionSequence);
+   panel.hidden=true;
+   panel.setAttribute('role','group');
+   panel.setAttribute('aria-label','Map data credits');
+   toggle.setAttribute('aria-controls',panel.id);
+   // Keep Leaflet's live attribution control (including provider changes and
+   // fallback credits), but move its rendered element into a one-tap disclosure.
+   attribution.classList.add('uxMiniMapCreditsAttribution');
+   panel.append(attribution);
+   disclosure.append(toggle,panel);
+   frame.append(disclosure);
+   const setOpen=open=>{
+     panel.hidden=!open;
+     toggle.setAttribute('aria-expanded',String(open));
+     toggle.setAttribute('aria-label',open?'Hide map data credits':'Show map data credits');
+     toggle.title=open?'Hide map data credits':'Show map data credits';
+   };
+   toggle.addEventListener('click',event=>{
+     event.preventDefault();event.stopPropagation();
+     setOpen(panel.hidden);
+   });
+   disclosure.addEventListener('keydown',event=>{
+     if(event.key==='Escape'&&!panel.hidden){
+       event.preventDefault();setOpen(false);toggle.focus();
+     }
+   });
+   return disclosure;
+ }
  function cleanupMiniMaps(){
    for(const [holder,map] of miniMaps){if(!holder.closest('#results'))continue;try{map.remove()}catch{}miniMaps.delete(holder);miniObserver?.unobserve(holder)}
  }
@@ -439,6 +483,8 @@
        :L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
          maxZoom:19,attribution:'© OpenStreetMap contributors'
        }).addTo(map);
+     map.attributionControl?.setPrefix(false);
+     attachMiniMapCredits(map,holder);
      const sitePoint=[selected.lat,selected.lng];
      const nearbyStations=p.region==='London'?nearbyTubeStations(selected.lat,selected.lng,1.8):nearbyRailStations(selected.lat,selected.lng,3);
      nearbyStations.forEach(station=>{
@@ -522,7 +568,9 @@
    const commuteSummary=document.createElement('div');commuteSummary.className='uxCommuteSummary';commuteAdvice.append(commuteSummary);
    const commuteDetails=document.createElement('div');commuteDetails.className='uxCommuteDetails';commuteAdvice.append(commuteDetails);
    const commuteMeta=document.createElement('small');commuteMeta.className='uxCommuteMeta';commuteAdvice.append(commuteMeta);
-   const map=document.createElement('div');map.className='uxMiniMap';map.innerHTML='<div class="uxMiniMapSkeleton">Map loading…</div>';panel.append(map);
+   const mapFrame=document.createElement('div');mapFrame.className='uxMiniMapFrame';
+   const map=document.createElement('div');map.className='uxMiniMap';map.innerHTML='<div class="uxMiniMapSkeleton">Map loading…</div>';
+   mapFrame.append(map);panel.append(mapFrame);
    const caption=document.createElement('div');caption.className='uxLocationCaption';panel.append(caption);
    const personalisedHint=document.createElement('div');personalisedHint.className='uxCommutePersonalisation';panel.append(personalisedHint);
    const more=document.createElement('details');more.className='uxLocationMore';

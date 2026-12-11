@@ -488,7 +488,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   assert.equal(await miniCreditsPanel.locator('a[href*="openstreetmap.org/copyright"]').count(),1,
     'Mini-map OSM copyright link is missing');
   const miniProvider=await miniMap.getAttribute('data-basemap');
-  if(String(miniProvider||'').startsWith('vector-')||miniProvider==='raster-fallback'){
+  if(miniProvider!=='osm-fallback'){
     assert.match(miniAttribution,/MapTiler/,'Mini-map MapTiler attribution is missing from the disclosure');
     assert.equal(await miniCreditsPanel.locator('a[href*="maptiler.com/copyright"]').count(),1,
       'Mini-map MapTiler copyright link is missing');

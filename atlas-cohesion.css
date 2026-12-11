@@ -287,7 +287,7 @@ html body .uxMiniMapCreditsCompact{
  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
  padding:0 6px;border:1px solid color-mix(in srgb,var(--line) 88%,var(--ink));
  border-radius:7px;background:color-mix(in srgb,var(--panel) 94%,transparent);
- color:var(--ink);font-size:8px;font-weight:650;line-height:22px;
+ color:var(--ink);font-size:9px;font-weight:650;line-height:22px;
  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
  pointer-events:auto;
 }

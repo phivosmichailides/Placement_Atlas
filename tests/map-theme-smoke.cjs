@@ -496,10 +496,20 @@ const sleep = t=>new Promise(resolve=>setTimeout(resolve,t));
       'Mini map does not contain a rendered custom-style snapshot: '+JSON.stringify(miniImage));
     else assert(miniImage.src.startsWith('https://')&&miniImage.complete&&miniImage.width>100&&miniImage.height>60,
       'Mini map has no visible fallback tile image: '+JSON.stringify(miniImage));
-    const miniAttribution=await card.locator('.uxMiniMap .leaflet-control-attribution').innerText();
+    assert.equal(await card.locator('.uxMiniMap .leaflet-control-attribution').count(),0,
+      'Mini-map copyright text should not cover the map image');
+    const miniCreditToggle=card.locator('.uxMiniMapCreditsToggle');
+    const miniCreditPanel=card.locator('.uxMiniMapCreditsPanel');
+    assert(await miniCreditToggle.isVisible(),'Mini-map data-credit button is missing');
+    assert.equal(await miniCreditToggle.getAttribute('aria-expanded'),'false','Mini-map credits should start collapsed');
+    await miniCreditToggle.click();
+    assert(await miniCreditPanel.isVisible(),'Mini-map attribution disclosure did not open');
+    const miniAttribution=await miniCreditPanel.locator('.leaflet-control-attribution').innerText();
     if(miniUsesVector||miniBasemap==='raster-fallback')assert.match(miniAttribution,/MapTiler/,'Mini-map MapTiler attribution is missing');
     assert.match(miniAttribution,/OpenStreetMap contributors/,'Mini-map required OSM attribution is missing');
-    assert.doesNotMatch(miniAttribution,/\bLeaflet\b/,'Unnecessary Leaflet prefix remains visible on the mini-map');
+    assert.doesNotMatch(miniAttribution,/\\bLeaflet\\b/,'Unnecessary Leaflet prefix remains visible in the mini-map credits');
+    await miniCreditToggle.click();
+    assert.equal(await miniCreditPanel.isHidden(),true,'Mini-map attribution disclosure did not close');
     if(miniUsesVector)assert.equal(miniImage.filter,'none','Mini-map snapshot is being tinted away from the custom map palette');
     if(miniUsesVector||miniBasemap==='raster-fallback')assert.equal(mapHttpErrors.filter(x=>x.status===403).length,0,
       'MapTiler returned a 403 Invalid key response: '+JSON.stringify(mapHttpErrors.filter(x=>x.status===403)));

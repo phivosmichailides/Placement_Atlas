@@ -438,7 +438,7 @@
      const osm=document.createElement('a');
      osm.href='https://www.openstreetmap.org/copyright';
      osm.target='_blank';osm.rel='noopener noreferrer';
-     osm.textContent='© OpenStreetMap';
+     osm.textContent=holder.closest('#shortlistList')?'© OpenStreetMap contributors':'© OpenStreetMap';
      compact.append(osm);
    };
    renderCompact();
@@ -461,7 +461,7 @@
    toggle.setAttribute('aria-controls',panel.id);
    // Keep Leaflet's live attribution control (including provider changes and
    // fallback credits), but move its full rendered text into the disclosure.
-   // A compact, linked source line remains visible on the map itself.
+   // A compact, linked source line remains visible in the map frame.
    attribution.classList.add('uxMiniMapCreditsAttribution');
    panel.append(attribution);
    disclosure.append(compact,toggle,panel);
@@ -491,7 +491,7 @@
    // A split-site arrow or map-renderer retry can rebuild the same holder.
    // Remove the previous disclosure with its old Leaflet control before remounting.
    holder.parentElement?.querySelector('.uxMiniMapCredits')?.remove();
-   if(layout==='grid'&&holder.closest('.placement')&&!holder.closest('.uxExpanded'))return;
+   if(layout==='grid'&&holder.closest('#results .placement')&&!holder.closest('.uxExpanded'))return;
    const id=holder.closest('.placement')?.dataset.id||holder.closest('.reco')?.querySelector('[data-open]')?.getAttribute('data-open');
    const p=byId().get(id);if(!p)return;
    const sites=getSites(p),index=Number(holder.closest('.uxLocationPanel')?.dataset.uxSiteIndex||0);

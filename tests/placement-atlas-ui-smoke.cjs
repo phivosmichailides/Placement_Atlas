@@ -568,7 +568,51 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   }
   await miniCard.locator('[data-ux-expand]').click();
 
-  // Regression: Learning Hub content must never bleed into Shortlist, Profile,
+  // Shortlist cards use their own location presentation; verify the actual saved card.
+  const savedMiniId=await miniCard.getAttribute('data-id');
+  const saveMiniAction=miniCard.locator('[data-action="prefer"]');
+  const alreadySaved=await saveMiniAction.evaluate(el=>el.classList.contains('selected'));
+  if(!alreadySaved)await saveMiniAction.click();
+  await page.evaluate(()=>switchTab('shortlist'));
+  const savedMiniCard=page.locator('#shortlistList .placement').and(page.locator('[data-id="'+savedMiniId+'"]'));
+  await savedMiniCard.waitFor({state:'visible',timeout:12000});
+  const savedMap=savedMiniCard.locator('.uxMiniMap');
+  if(!(await savedMap.isVisible())){
+    await savedMiniCard.locator('[data-ux-expand]').click();
+  }
+  await savedMap.scrollIntoViewIfNeeded();
+  await savedMiniCard.locator('.uxMiniMapCreditsToggle').waitFor({state:'visible',timeout:30000});
+  const previousTheme=await page.locator('html').getAttribute('data-theme');
+  await page.evaluate(()=>{document.documentElement.dataset.theme='dark'});
+  const savedCredit=savedMiniCard.locator('.uxMiniMapCredits');
+  const checkShortlistCredit=async()=>{
+    assert.equal(await savedMap.locator('.leaflet-control-attribution').count(),0,'Shortlist map has raw credits on its map canvas');
+    assert.equal(await savedCredit.count(),1,'Shortlist map needs precisely one credit footer');
+    assert.match(await savedCredit.locator('.uxMiniMapCreditsCompact').innerText(),/OpenStreetMap contributors/);
+    const bounds=await savedCredit.evaluate(el=>{
+      const credit=el.getBoundingClientRect(),map=el.parentElement.querySelector('.uxMiniMap').getBoundingClientRect();
+      return {creditTop:credit.top,mapBottom:map.bottom};
+    });
+    assert(bounds.creditTop>=bounds.mapBottom-1,'Shortlist map credits must sit below the map, not over it: '+JSON.stringify(bounds));
+  };
+  await checkShortlistCredit();
+  await savedCredit.locator('button').click();
+  assert(await savedCredit.locator('.uxMiniMapCreditsPanel').isVisible(),'Shortlist full credits must be available');
+  await checkShortlistCredit();
+  await savedCredit.locator('button').click();
+  await savedMap.screenshot({path:output+'/shortlist-mini-map-dark.png'});
+  await savedMiniCard.locator('.uxSiteArrow').last().click();
+  await page.waitForFunction(id=>{
+    const card=[...document.querySelectorAll('#shortlistList .placement')].find(el=>el.dataset.id===id);
+    const panel=card?.querySelector('.uxLocationPanel'),map=panel?.querySelector('.uxMiniMap');
+    return panel?.dataset.uxSiteIndex==='1'&&((map?.textContent||'').includes('No mapped pin')||!!map?.parentElement?.querySelector('.uxMiniMapCreditsToggle'));
+  },savedMiniId,{timeout:30000});
+  if(await savedMap.evaluate(el=>el.classList.contains('leaflet-container')))await checkShortlistCredit();
+  await page.evaluate(theme=>{document.documentElement.dataset.theme=theme||'light'},previousTheme);
+  if(!alreadySaved)await savedMiniCard.locator('[data-action="prefer"]').click();
+  await page.evaluate(()=>switchTab('explore'));
+
+
   // Oriel Simulation or Explore. Only the active section may be rendered.
   const expectExclusivePage=async tab=>{
     await page.evaluate(id=>switchTab(id),tab);

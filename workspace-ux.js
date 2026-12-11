@@ -416,7 +416,7 @@
  let miniObserver=null,cardObserver=null,commuteObserver=null,miniAttributionSequence=0;
  function attachMiniMapCredits(map,holder){
    const frame=holder?.parentElement;
-   const attribution=map?.attributionControl?.getContainer?.();
+   const attribution=map?.attributionControl?.getContainer?.()||holder?.querySelector?.('.leaflet-control-attribution');
    if(!frame||!attribution||frame.querySelector('.uxMiniMapCredits'))return null;
    map.attributionControl?.setPrefix(false);
    const disclosure=document.createElement('div');

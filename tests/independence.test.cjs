@@ -72,6 +72,7 @@ test('programme mini-map credits are unobtrusive but remain accessible and versi
   assert.ok(workspace.includes('mapFrame.append(map);panel.append(mapFrame)'));
   assert.ok(workspace.includes('aria-expanded'));
   assert.ok(css.includes('.uxMiniMapCreditsToggle'));
+  assert.ok(css.includes('.uxMiniMapCreditsCompact'));
   assert.ok(css.includes('.uxMiniMapCreditsPanel[hidden]{display:none!important}'));
   assert.ok(css.includes('.uxMiniMapCreditsAttribution a'));
 });

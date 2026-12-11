@@ -503,6 +503,20 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await miniToggle.click();
   assert.equal(await miniToggle.getAttribute('aria-expanded'),'false','Mini-map credits did not close');
   assert.equal(await miniCreditsPanel.isHidden(),true,'Collapsed mini-map credits still cover the map');
+  const splitArrows=miniCard.locator('.uxSiteArrow');
+  assert(await splitArrows.count()>=2,'The mini-map regression fixture should include a split-site programme');
+  await splitArrows.last().click();
+  await page.waitForFunction(()=>{
+   const card=document.querySelector('#results .placement.uxExpanded');
+   const panel=card?.querySelector('.uxLocationPanel');
+   const map=panel?.querySelector('.uxMiniMap');
+   return panel?.dataset.uxSiteIndex==='1'&&!!map?.querySelector('.leaflet-control-attribution')&&
+    !!map.parentElement?.querySelector('.uxMiniMapCreditsToggle');
+  },null,{timeout:30000});
+  assert.equal(await miniCard.locator('.uxMiniMapCredits').count(),1,
+    'Changing the split-site map duplicated the compact credits control');
+  assert.equal(await miniCard.locator('.uxMiniMap .leaflet-control-attribution').count(),0,
+    'Changing split-site location restored the full attribution over the map');
   await miniCard.locator('[data-ux-expand]').click();
 
   // Regression: Learning Hub content must never bleed into Shortlist, Profile,

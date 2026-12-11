@@ -2,6 +2,7 @@
 /* Validate the separate reading pages inherit the same appearance and header. */
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
 let browser=null;
 (async()=>{
  browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-zygote']});
@@ -53,19 +54,30 @@ let browser=null;
     pillFits:rects.every(r=>r.left>=bounds.left+5&&r.right<=bounds.right-5&&r.top>=bounds.top&&r.bottom<=bounds.bottom),
     pillCentred:rects.every(r=>Math.abs((r.left+r.right-bounds.left-bounds.right)/2)<3),
     headlineLines:lineTops.length,
-    columnColor:getComputedStyle(document.querySelector('.press-comparison-head span:last-child')).backgroundColor};
+    columnColor:getComputedStyle(document.querySelector('.press-comparison-head span:last-child')).backgroundColor,
+    fitColors:['.press-fit-score','.press-fit-positive','.press-fit-tradeoffs'].map(x=>getComputedStyle(document.querySelector(x)).backgroundColor)};
   });
   assert(review.pillFits&&review.pillCentred,'Press badge is clipped or off centre: '+JSON.stringify(review));
   assert(review.scrollWidth<=width+2,'Press page has horizontal overflow: '+JSON.stringify(review));
   assert.equal(review.headlineLines,2,'Press headline must remain two lines at '+width);
   assert.equal(review.columnColor,'rgb(59, 114, 95)','Dark comparison header should retain a green accent');
+  assert.equal(new Set(review.fitColors).size,3,'Fit score, reasons and trade-offs must remain visually distinct');
+
  }
  await page.locator('.press-lead-portrait').scrollIntoViewIfNeeded();
  await page.locator('.press-lead-portrait').evaluate(img=>img.decode());
  assert(await page.locator('.press-lead-portrait').evaluate(img=>img.naturalWidth===980),'Project lead portrait failed to load');
+ fs.mkdirSync('/tmp/oriel-map-theme-smoke',{recursive:true});
  await page.setViewportSize({width:1365,height:900});
+ await page.screenshot({path:'/tmp/oriel-map-theme-smoke/press-dark-desktop.png',fullPage:true});
  await page.locator('#paDocTheme').click();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'light','Theme toggle should switch to light');
+ const lightFit=await page.locator('.press-fit-score').evaluate(el=>getComputedStyle(el).backgroundColor);
+ assert.equal(lightFit,'rgb(220, 236, 225)','Light strong-fit example should be sage green');
+ await page.screenshot({path:'/tmp/oriel-map-theme-smoke/press-light-desktop.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:'/tmp/oriel-map-theme-smoke/press-light-mobile.png',fullPage:true});
+
  await page.goto(base+'privacy.html',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('html').getAttribute('data-theme'),'light','Reading pages should remember the chosen theme');
  assert(!errors.length,'Reading pages must not throw: '+errors.join(' | '));

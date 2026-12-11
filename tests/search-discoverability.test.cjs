@@ -66,7 +66,7 @@ test('canonical indexable pages and sitemap are consistent',()=>{
     'https://placementatlas.co.uk/terms.html']){
     assert.ok(sitemap.includes('<loc>'+url+'</loc>'),'Missing canonical sitemap URL: '+url);
   }
-  assert.match(sitemap,/<loc>https:\/\/placementatlas\.co\.uk\/<\/loc>\s*<lastmod>2026-11-21<\/lastmod>/);
+  assert.match(sitemap,/<loc>https:\/\/placementatlas\.co\.uk\/<\/loc>\s*<lastmod>2026-12-11<\/lastmod>/);
   assert.match(robots,/User-agent: \*/);
   assert.match(robots,/Allow: \//);
   assert.match(robots,/Sitemap: https:\/\/placementatlas\.co\.uk\/sitemap\.xml/);
@@ -106,4 +106,32 @@ test('public Guide and About contain actual answers and links to static data',()
   assert.match(about,/href="\/programme-snapshot\.html"/);
   assert.match(index,/<noscript>/);
   assert.match(index,/href="\/programme-snapshot\.html"/);
+});
+
+test('approved press page is reachable, indexable, and linked from discovery files',()=>{
+  const press=read('press.html');
+  assert.equal(canonical(press),'https://placementatlas.co.uk/press.html');
+  assert.match(press,/<meta name="robots" content="index, follow, max-image-preview:large">/);
+  assert.match(sitemap,/<loc>https:\/\/placementatlas\.co\.uk\/press\.html<\/loc>/);
+  assert.match(llms,/https:\/\/placementatlas\.co\.uk\/press\.html/);
+  assert.match(read("scripts/indexnow_notify.py"),/"press\.html": "\/press\.html"/);
+  assert.match(index,/<a class="atlasPressStrip" href="\/press\.html"/);
+  assert.match(index,/<a href="\/press\.html">Press &amp; milestones<\/a>/);
+  assert.match(about,/href="\/press\.html"/);
+  assert.match(press,/href="#main">Skip to main content/);
+  assert.match(press,/id="difference"/);
+  assert.match(press,/id="engineering"/);
+  assert.match(press,/id="leadership"/);
+  assert.match(press,/existing open-source starting point/);
+  assert.match(press,/media coverage does not imply endorsement/i);
+  const ld=jsonLd(press)[0];
+  assert.equal(ld['@type'],'WebPage');
+  assert.equal(ld.citation.author.name,'Declan Ryder');
+  assert.equal(ld.citation.publisher.name,'Chemist+Druggist');
+  assert.equal(ld.citation.datePublished,'2026-12-08');
+  assert.match(ld.citation.url,/^https:\/\/www\.chemistanddruggist\.co\.uk\//);
+  assert.equal(ld.author,undefined,'Do not suggest the reporter authored the official project page');
+  assert.ok(fs.existsSync(path.join(__dirname,'..','assets/press/personal-fit-detail.webp')));
+  const ids=new Set([...press.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+  for(const [,anchor] of press.matchAll(/href="#([^"]+)"/g))assert.ok(ids.has(anchor),'Missing anchor #'+anchor);
 });

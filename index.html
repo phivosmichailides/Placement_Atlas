@@ -363,6 +363,9 @@ html[data-theme="dark"] .top #themeToggle .themeIconMoon {
 @media(max-width:650px){.atlasStaticExplainer{padding:18px 16px;margin-top:18px}}
 /* The product explainer belongs to the Explore home view only, not under working screens like Oriel Simulation. */
 body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{display:none}
+.atlasPressStrip{display:flex;align-items:center;gap:12px;margin:8px 0 16px;padding:10px 14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;text-decoration:none;min-height:54px;line-height:1.25}
+.atlasPressStrip:hover{border-color:var(--ux-accent,var(--ink))}.atlasPressStrip:focus-visible{outline:2px solid var(--ux-accent,var(--ink));outline-offset:3px}.atlasPressStripMark{font-size:12px;font-weight:850;letter-spacing:-.04em;padding:7px 9px;border-radius:7px;background:var(--soft,var(--panel));border:1px solid var(--line);white-space:nowrap}.atlasPressStrip strong{font-size:13px;display:block}.atlasPressStrip small{display:block;font-size:11px;color:var(--mut);margin-top:3px}.atlasPressStripArrow{margin-left:auto;font-size:17px}.atlasPressStrip:hover strong{text-decoration:underline;text-underline-offset:3px}
+body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasPressStrip{display:none}
 </style>
 <link rel="stylesheet" href="/linkedin-consent.css?v=20261122compact1">
 <link rel="stylesheet" href="atlas-i18n.css?v=20261121el7">
@@ -395,6 +398,7 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
 <!-- The intro panel is served in the page so it paints with the first frame. app-product.js adopts it (and still builds it
      if it is missing); its markup must match the template there. -->
 <section class="productIntro card" data-atlas-static-intro="1"><div class="productIntroCopy"><div class="eyebrow">FOUNDATION PHARMACIST TRAINING · ENGLAND & WALES</div><h2>Find a placement that actually fits you.</h2><p>Compare 4,064 foundation training programmes by location, salary, training experience and what matters most to you.</p><div class="introActions"><button class="btn primary" id="tuneCriteria">Explore programmes</button><button class="btn" id="showForYou">Find my matches</button></div><div class="atlasHeroTrust"><span>✓ Free to explore</span><span>✓ No account needed to start</span><span>✓ Independent project</span><a class="atlasSupportLink" href="https://www.buymeacoffee.com/placementatlas" target="_blank" rel="noopener noreferrer">☕ Support Placement Atlas</a></div><details class="atlasHowItWorks"><summary>How Placement Atlas helps</summary><div class="productPrinciples"><div><span>01</span><b>Reduce overload</b><small>Surface the useful information first instead of treating every field equally.</small></div><div><span>02</span><b>Explain the score</b><small>Show the reasons and trade-offs behind a recommendation, not just a number.</small></div><div><span>03</span><b>Work for every included region</b><small>Choose the region and priorities that work for you.</small></div></div></details></div></section>
+<a class="atlasPressStrip" href="/press.html" aria-label="Featured in Chemist+Druggist. Read Placement Atlas press and milestones"><span class="atlasPressStripMark" aria-hidden="true">C+D</span><span><strong>Featured in Chemist+Druggist</strong><small>Independent coverage · Product story &amp; milestones</small></span><span class="atlasPressStripArrow" aria-hidden="true">↗</span></a>
 <div id="pwaOfflineNotice" class="pwaOfflineNotice" hidden role="status">You're offline. Your saved shortlist and cached programme data remain available; live map tiles and transport lookups need a connection.</div>
 <section class="panel active" id="explore">
   <div class="stats" id="stats"></div>
@@ -516,7 +520,7 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
   <h2 id="atlasStaticExplainerTitle">What is Placement Atlas?</h2>
   <p>Placement Atlas is a free, independent Oriel foundation pharmacist training programme comparison tool for UK MPharm students and applicants. Browse a dated catalogue of 4,064 programmes across England and Wales, compare pay, working hours, training settings, listed locations and Skilled Worker visa sponsorship information, then organise your own shortlist.</p>
   <p>The catalogue is based on an October 2026 Oriel CSV export supplied to the project on 7 November 2026. It is not a live vacancy or offer feed. Placement Atlas is not affiliated with Oriel or NHS England and cannot submit or change official preferences.</p>
-  <p class="atlasStaticExplainerLinks"><a href="/about.html">About the project and its creator</a><a href="/guide.html">How to compare foundation training programmes</a><a href="/programme-snapshot.html">Read the 2026 regional catalogue and visa sponsorship snapshot</a></p>
+  <p class="atlasStaticExplainerLinks"><a href="/about.html">About the project and its creator</a><a href="/press.html">Press &amp; milestones</a><a href="/guide.html">How to compare foundation training programmes</a><a href="/programme-snapshot.html">Read the 2026 regional catalogue and visa sponsorship snapshot</a></p>
 <noscript><p style="padding:12px 14px;margin-top:12px;border:1px solid var(--line);border-radius:10px">JavaScript is needed to use the interactive programme explorer and map. You can still <a href="/programme-snapshot.html">read the 2026 programme snapshot</a>, <a href="/guide.html">comparison guide</a> and <a href="/about.html">About page</a> without JavaScript.</p></noscript>
 </section>
 <footer class="app-footer atlasFooter" aria-label="Placement Atlas site information">
@@ -546,6 +550,7 @@ body[data-atlas-view]:not([data-atlas-view="explore"]) .atlasStaticExplainer{dis
     <nav class="atlasFooterGroup" aria-label="Project information and support">
       <h2>About &amp; support</h2>
       <a href="about.html">About Placement Atlas</a>
+      <a href="/press.html">Press &amp; milestones</a>
       <a href="guide.html">How to compare programmes</a>
       <a href="/programme-snapshot.html">2026 programme data</a>
       <a href="https://github.com/phivosmichailides/Placement_Atlas" target="_blank" rel="noopener noreferrer">Project on GitHub</a>

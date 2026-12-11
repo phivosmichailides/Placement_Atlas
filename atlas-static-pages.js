@@ -26,7 +26,7 @@
   if(old.parentElement!==document.body)document.body.insertBefore(old,document.body.firstElementChild);
   const current=location.pathname.replace(/\/$/,'/')||'/';
   const links=[
-   ['/','Explore'],['/about.html','About'],['/guide.html','How it works'],
+   ['/','Explore'],['/about.html','About'],['/guide.html','How it works'],['/press.html','Press &amp; milestones'],
    ['/programme-snapshot.html','2026 data'],['/privacy.html','Privacy'],['/terms.html','Terms']
   ];
   const nav=links.map(([href,label])=>'<a href="'+href+'"'+(current===href?' aria-current="page"':'')+'>'+label+'</a>').join('');

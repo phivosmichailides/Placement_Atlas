@@ -403,6 +403,8 @@ test('discovery redesign uses progressive disclosure and concise, evidence-led s
   const cards=read('premium-card-tabs.js');
   const cardCss=read('premium-card-tabs.css');
   assertAssetSynced(html,sw,'premium-discovery-preview.js');
+  assertAssetSynced(html,sw,'premium-card-tabs.js');
+  assert.match(cards,/key==='locations'&&previousKey!=='locations'/,'Opening Locations must initialise its lazy mini-map after the tab becomes visible');
   assert.match(hero,/className='atlasHowItWorks'/,'Introductory explanations should remain accessible behind disclosure');
   assert.match(hero,/enhanceNavigation/,'Secondary navigation should be grouped');
   assert.match(hero,/activeAdvanced/,'Active advanced filters should reopen automatically');

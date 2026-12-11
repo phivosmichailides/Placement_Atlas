@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='placement-atlas-shell-2026-12-10-v163-profile-header';
+const CACHE_NAME='placement-atlas-shell-2026-12-11-v164-mini-map-credits';
 const ROOT=new URL('./',self.registration.scope).href;
 const EXTRA_ASSETS=[
   'atlas-premium.css?v=20261210profile1','atlas-static-pages.css?v=20261210polish1','atlas-static-pages.js?v=20261210premium1',
@@ -10,7 +10,7 @@ const EXTRA_ASSETS=[
   'member-profile.js?v=20261120latin1','member-profile.css?v=20261113experience1','atlas-experience.css?v=20261113navigationfix1','responsive-fit.css?v=20261113responsive1','atlas-grid-performance.css?v=20261120d','footer-viewport.js?v=20261113responsive1','offer-journey.js?v=20261122unified1','cloud-auth.css?v=20261112members1','cloud-password-auth.css?v=20261113turnstile1',
   'explore-clarity.css?v=20261121clarity1',
   'atlas-shortlist-compact.css?v=20261122gridfocus1',
-  'atlas-cohesion.css?v=20261209quiet2','atlas-zoom-on-scroll.js?v=20261209quiet1','atlas-navigation.js?v=20261123compare1','atlas-navigation.css?v=20261111logo1','atlas-map-tones.css?v=20261111tone2',
+  'atlas-cohesion.css?v=20261211miniAttrib1','atlas-zoom-on-scroll.js?v=20261209quiet1','atlas-navigation.js?v=20261123compare1','atlas-navigation.css?v=20261111logo1','atlas-map-tones.css?v=20261111tone2',
   'atlas-completion.css?v=20261112firstpaint1','shortlist-refinement.css?v=20261123locationcol1','shortlist-refinement.js?v=20261209titles1','learning-library.js?v=20261210guidance1','learning-industry-guide.css?v=20261121industry2','industry-foundation-training.html',
   'atlas-interactions.js?v=20261209titles1','atlas-interactions.css?v=20261110ux1','atlas-footer.css?v=20261113responsive1',
   'premium-discovery-preview.js?v=20261209titles1','premium-discovery-preview.css?v=20261111makeover5',
@@ -23,7 +23,7 @@ const EXTRA_ASSETS=[
   'pwa.js?v=20261209perf2',
   'atlas-turnstile.js?v=20261113turnstile1','cloud-password-auth.js?v=20261113turnstile1','supabase-cloud.js?v=20261210premium1','google-identity.js?v=20261113turnstile1','supabase-config.js?v=20261112gsi2','app.js?v=20261210premium1','app-base.js?v=20261209perf2','app-product.js?v=20261209perf2','generic-public.js?v=20261124qa1',
   'sector-map.js?v=20261209titles1','onboarding.js?v=20261210premium1','deadline-dates.js?v=20261122perf1',
-  'map-basemap.js?v=20261124qa1','workspace-ux.js?v=20261210premium1','rail-stations.js?v=20261109national1',
+  'map-basemap.js?v=20261124qa1','workspace-ux.js?v=20261211miniAttrib1','rail-stations.js?v=20261109national1',
   'location-blacklist.js?v=20261209titles1','specialist-settings.js','area-rules.js',
   'locations-bundled.js?v=20261106a','tube-stations.js?v=20261108tfl2',
   'desk-enhancements.js?v=20261209history1','tinder-mode.js?v=20261209titles1','atlas-lazy-swipe.js?v=20261209titles1','tinder-mode.css?v=20261209swipe2',

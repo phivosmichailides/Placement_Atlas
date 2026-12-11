@@ -479,6 +479,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await locationTab.click();
   const miniMap=miniCard.locator('.uxMiniMap').first();
   await miniMap.waitFor({state:'visible',timeout:12000});
+  await miniMap.scrollIntoViewIfNeeded();
   try{
    await page.waitForFunction(()=>{
     const map=document.querySelector('#results .placement.uxExpanded .uxMiniMap');

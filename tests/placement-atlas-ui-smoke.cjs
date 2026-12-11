@@ -460,7 +460,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   // Leaflet attribution remains one tap away, including all provider links.
   const miniCardIndex=await page.evaluate(()=>{
    const locations=typeof geo!=='undefined'&&geo&&Object.keys(geo).length>100?geo:(window.ORIEL_BUNDLED_LOCATIONS||{});
-   const normal=pc=>{try{if(typeof pcKey==='function')return pcKey(pc)}catch{}return String(pc||'').replace(/\\s/g,'').toUpperCase()};
+   const normal=pc=>{try{if(typeof pcKey==='function')return pcKey(pc)}catch{}return String(pc||'').replace(/\s/g,'').toUpperCase()};
    const cards=[...document.querySelectorAll('#results .placement')];
    return cards.findIndex(card=>{
     const p=placements.find(item=>String(item.id)===String(card.dataset.id));

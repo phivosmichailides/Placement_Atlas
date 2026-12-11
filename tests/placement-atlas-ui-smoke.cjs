@@ -488,6 +488,15 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   assert.equal(await miniCreditsPanel.locator('a[href*="openstreetmap.org/copyright"]').count(),1,
     'Mini-map OSM copyright link is missing');
   const miniProvider=await miniMap.getAttribute('data-basemap');
+  const compactAttribution=miniCard.locator('.uxMiniMapCreditsCompact');
+  assert(await compactAttribution.isVisible(),'A concise, visible source credit should remain on every mini-map');
+  const compactText=await compactAttribution.innerText();
+  assert(compactText.includes('OpenStreetMap'),'Visible mini-map credit must identify OpenStreetMap');
+  if(miniProvider!=='osm-fallback')assert(compactText.includes('MapTiler'),'Visible mini-map credit must identify MapTiler');
+  const compactGeometry=await compactAttribution.boundingBox();
+  const miniFrameGeometry=await miniMap.evaluate(el=>{const r=el.parentElement.getBoundingClientRect();return {left:r.left,right:r.right,bottom:r.bottom};});
+  assert(compactGeometry&&compactGeometry.width<miniFrameGeometry.right-miniFrameGeometry.left-30&&compactGeometry.height<=24,
+    'Visible attribution should remain a single compact line, not obscure the mini-map: '+JSON.stringify({compactGeometry,miniFrameGeometry}));
   if(miniProvider!=='osm-fallback'){
     assert.match(miniAttribution,/MapTiler/,'Mini-map MapTiler attribution is missing from the disclosure');
     assert.equal(await miniCreditsPanel.locator('a[href*="maptiler.com/copyright"]').count(),1,

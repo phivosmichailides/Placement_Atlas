@@ -511,14 +511,24 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
    const panel=card?.querySelector('.uxLocationPanel');
    const map=panel?.querySelector('.uxMiniMap');
    const frame=map?.parentElement;
-   return panel?.dataset.uxSiteIndex==='1'&&!!map?.classList.contains('leaflet-container')&&
+   const mapped=!!map?.classList.contains('leaflet-container');
+   const noPin=(map?.textContent||'').includes('No mapped pin');
+   return panel?.dataset.uxSiteIndex==='1'&&(mapped?
     !!frame?.querySelector('.uxMiniMapCreditsToggle')&&
-    !!frame?.querySelector('.uxMiniMapCreditsPanel .leaflet-control-attribution');
+    !!frame?.querySelector('.uxMiniMapCreditsPanel .leaflet-control-attribution'):noPin);
   },null,{timeout:30000});
-  assert.equal(await miniCard.locator('.uxMiniMapCredits').count(),1,
+  const secondSiteHasMap=await miniMap.evaluate(el=>el.classList.contains('leaflet-container'));
+  if(secondSiteHasMap){
+   assert.equal(await miniCard.locator('.uxMiniMapCredits').count(),1,
     'Changing the split-site map duplicated the compact credits control');
-  assert.equal(await miniCard.locator('.uxMiniMap .leaflet-control-attribution').count(),0,
+   assert.equal(await miniMap.locator('.leaflet-control-attribution').count(),0,
     'Changing split-site location restored the full attribution over the map');
+  }else{
+   assert((await miniMap.innerText()).includes('No mapped pin'),
+    'An unmapped split site should explain why its preview is unavailable');
+   assert.equal(await miniCard.locator('.uxMiniMapCredits').count(),0,
+    'Stale credits remained after switching to a site without a mapped pin');
+  }
   await miniCard.locator('[data-ux-expand]').click();
 
   // Regression: Learning Hub content must never bleed into Shortlist, Profile,

@@ -510,8 +510,10 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
    const card=document.querySelector('#results .placement.uxExpanded');
    const panel=card?.querySelector('.uxLocationPanel');
    const map=panel?.querySelector('.uxMiniMap');
-   return panel?.dataset.uxSiteIndex==='1'&&!!map?.querySelector('.leaflet-control-attribution')&&
-    !!map.parentElement?.querySelector('.uxMiniMapCreditsToggle');
+   const frame=map?.parentElement;
+   return panel?.dataset.uxSiteIndex==='1'&&!!map?.classList.contains('leaflet-container')&&
+    !!frame?.querySelector('.uxMiniMapCreditsToggle')&&
+    !!frame?.querySelector('.uxMiniMapCreditsPanel .leaflet-control-attribution');
   },null,{timeout:30000});
   assert.equal(await miniCard.locator('.uxMiniMapCredits').count(),1,
     'Changing the split-site map duplicated the compact credits control');

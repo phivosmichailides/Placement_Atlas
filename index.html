@@ -110,7 +110,7 @@
     [511,512].forEach(function(x){
       var link=document.createElement('link');
       link.rel='preload';link.as='image';link.setAttribute('fetchpriority','high');
-      link.href='https://api.maptiler.com/maps/'+style+'/256/10/'+x+'/340.png?key=JDEneNwTjuuyOGnlUckz';
+      link.href=`https://api.maptiler.com/maps/${style}/256/10/${x}/340.png?key=JDEneNwTjuuyOGnlUckz`;
       document.head.appendChild(link);
     });
   }catch(e){}

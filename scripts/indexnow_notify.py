@@ -20,6 +20,7 @@ INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 PAGES = {
     "index.html": "/",
     "about.html": "/about.html",
+    "press.html": "/press.html",
     "guide.html": "/guide.html",
     "programme-snapshot.html": "/programme-snapshot.html",
     "privacy.html": "/privacy.html",

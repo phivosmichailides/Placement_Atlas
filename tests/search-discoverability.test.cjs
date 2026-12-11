@@ -66,7 +66,7 @@ test('canonical indexable pages and sitemap are consistent',()=>{
     'https://placementatlas.co.uk/terms.html']){
     assert.ok(sitemap.includes('<loc>'+url+'</loc>'),'Missing canonical sitemap URL: '+url);
   }
-  assert.match(sitemap,/<loc>https:\/\/placementatlas\.co\.uk\/<\/loc>\s*<lastmod>2026-11-21<\/lastmod>/);
+  assert.match(sitemap,/<loc>https:\/\/placementatlas\.co\.uk\/<\/loc>\s*<lastmod>2026-12-11<\/lastmod>/);
   assert.match(robots,/User-agent: \*/);
   assert.match(robots,/Allow: \//);
   assert.match(robots,/Sitemap: https:\/\/placementatlas\.co\.uk\/sitemap\.xml/);
@@ -108,12 +108,13 @@ test('public Guide and About contain actual answers and links to static data',()
   assert.match(index,/href="\/programme-snapshot\.html"/);
 });
 
-test('press review page is reachable from Explore and About but deliberately not indexable',()=>{
+test('approved press page is reachable, indexable, and linked from discovery files',()=>{
   const press=read('press.html');
   assert.equal(canonical(press),'https://placementatlas.co.uk/press.html');
-  assert.match(press,/<meta name="robots" content="noindex, follow">/);
-  assert.doesNotMatch(sitemap,/press\.html/);
-  assert.doesNotMatch(llms,/press\.html/);
+  assert.match(press,/<meta name="robots" content="index, follow, max-image-preview:large">/);
+  assert.match(sitemap,/<loc>https:\/\/placementatlas\.co\.uk\/press\.html<\/loc>/);
+  assert.match(llms,/https:\/\/placementatlas\.co\.uk\/press\.html/);
+  assert.match(read("scripts/indexnow_notify.py"),/"press\.html": "\/press\.html"/);
   assert.match(index,/<a class="atlasPressStrip" href="\/press\.html"/);
   assert.match(index,/<a href="\/press\.html">Press &amp; milestones<\/a>/);
   assert.match(about,/href="\/press\.html"/);

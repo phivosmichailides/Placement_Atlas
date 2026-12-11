@@ -421,25 +421,50 @@
    map.attributionControl?.setPrefix(false);
    const disclosure=document.createElement('div');
    disclosure.className='uxMiniMapCredits';
+   const compact=document.createElement('div');
+   compact.className='uxMiniMapCreditsCompact';
+   compact.setAttribute('role','group');
+   compact.setAttribute('aria-label','Visible map data attribution');
+   const renderCompact=()=>{
+     const osmOnly=holder.dataset.basemap==='osm-fallback';
+     compact.replaceChildren();
+     if(!osmOnly){
+       const maptiler=document.createElement('a');
+       maptiler.href='https://www.maptiler.com/copyright/';
+       maptiler.target='_blank';maptiler.rel='noopener noreferrer';
+       maptiler.textContent='© MapTiler';
+       compact.append(maptiler,' · ');
+     }
+     const osm=document.createElement('a');
+     osm.href='https://www.openstreetmap.org/copyright';
+     osm.target='_blank';osm.rel='noopener noreferrer';
+     osm.textContent='© OpenStreetMap';
+     compact.append(osm);
+   };
+   renderCompact();
+   const providerObserver=typeof MutationObserver==='function'?new MutationObserver(renderCompact):null;
+   providerObserver?.observe(holder,{attributes:true,attributeFilter:['data-basemap']});
+   map.on('unload',()=>providerObserver?.disconnect());
    const toggle=document.createElement('button');
    toggle.type='button';
    toggle.className='uxMiniMapCreditsToggle';
    toggle.textContent='ⓘ';
-   toggle.setAttribute('aria-label','Show map data credits');
+   toggle.setAttribute('aria-label','Show full map data credits');
    toggle.setAttribute('aria-expanded','false');
-   toggle.title='Show map data credits';
+   toggle.title='Show full map data credits';
    const panel=document.createElement('div');
    panel.className='uxMiniMapCreditsPanel';
    panel.id='uxMiniMapCredits-'+(++miniAttributionSequence);
    panel.hidden=true;
    panel.setAttribute('role','group');
-   panel.setAttribute('aria-label','Map data credits');
+   panel.setAttribute('aria-label','Full map data credits');
    toggle.setAttribute('aria-controls',panel.id);
    // Keep Leaflet's live attribution control (including provider changes and
-   // fallback credits), but move its rendered element into a one-tap disclosure.
+   // fallback credits), but move its full rendered text into the disclosure.
+   // A compact, linked source line remains visible on the map itself.
    attribution.classList.add('uxMiniMapCreditsAttribution');
    panel.append(attribution);
-   disclosure.append(toggle,panel);
+   disclosure.append(compact,toggle,panel);
    frame.append(disclosure);
    const setOpen=open=>{
      panel.hidden=!open;
@@ -486,6 +511,7 @@
        :L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
          maxZoom:19,attribution:'© OpenStreetMap contributors'
        }).addTo(map);
+     if(!window.OrielBasemap?.addTo)holder.dataset.basemap='osm-fallback';
      map.attributionControl?.setPrefix(false);
      attachMiniMapCredits(map,holder);
      const sitePoint=[selected.lat,selected.lng];

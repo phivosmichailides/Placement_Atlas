@@ -278,10 +278,11 @@ html body .uxMiniMapFrame{
 }
 html body .uxMiniMapFrame>.uxMiniMap{width:100%}
 html body .uxMiniMapCredits{
- position:absolute;right:7px;bottom:7px;z-index:1200;
+ position:absolute;inset:0;z-index:1200;
  pointer-events:none;
 }
 html body .uxMiniMapCreditsToggle{
+ position:absolute;right:7px;bottom:7px;
  pointer-events:auto;appearance:none;
  display:grid;place-items:center;
  width:24px;height:24px;min-width:24px;min-height:24px;
@@ -301,9 +302,9 @@ html body .uxMiniMapCreditsToggle:focus-visible{
  outline:2px solid var(--ux-accent);outline-offset:2px;
 }
 html body .uxMiniMapCreditsPanel{
- pointer-events:auto;position:absolute;right:0;bottom:30px;
- width:min(300px,calc(100vw - 36px));max-width:calc(100% - 8px);
- max-height:calc(100% - 36px);overflow:auto;overscroll-behavior:contain;
+ pointer-events:auto;position:absolute;right:7px;bottom:36px;
+ width:min(300px,calc(100vw - 36px));max-width:calc(100% - 14px);
+ max-height:calc(100% - 44px);overflow:auto;overscroll-behavior:contain;
  box-sizing:border-box;padding:7px 9px;
  border:1px solid var(--line);border-radius:9px;
  background:color-mix(in srgb,var(--panel) 97%,transparent);

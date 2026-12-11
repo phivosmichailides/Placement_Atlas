@@ -463,6 +463,9 @@
  }
  function mapVisible(holder){
    if(!holder?.isConnected||miniMaps.has(holder))return;
+   // A split-site arrow or map-renderer retry can rebuild the same holder.
+   // Remove the previous disclosure with its old Leaflet control before remounting.
+   holder.parentElement?.querySelector('.uxMiniMapCredits')?.remove();
    if(layout==='grid'&&holder.closest('.placement')&&!holder.closest('.uxExpanded'))return;
    const id=holder.closest('.placement')?.dataset.id||holder.closest('.reco')?.querySelector('[data-open]')?.getAttribute('data-open');
    const p=byId().get(id);if(!p)return;

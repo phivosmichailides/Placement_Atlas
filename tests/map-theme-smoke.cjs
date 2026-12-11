@@ -507,7 +507,7 @@ const sleep = t=>new Promise(resolve=>setTimeout(resolve,t));
     const miniAttribution=await miniCreditPanel.locator('.leaflet-control-attribution').innerText();
     if(miniUsesVector||miniBasemap==='raster-fallback')assert.match(miniAttribution,/MapTiler/,'Mini-map MapTiler attribution is missing');
     assert.match(miniAttribution,/OpenStreetMap contributors/,'Mini-map required OSM attribution is missing');
-    assert.doesNotMatch(miniAttribution,/\\bLeaflet\\b/,'Unnecessary Leaflet prefix remains visible in the mini-map credits');
+    assert(!/\bLeaflet\b/.test(miniAttribution),'Unnecessary Leaflet prefix remains visible in the mini-map credits');
     await miniCreditToggle.click();
     assert.equal(await miniCreditPanel.isHidden(),true,'Mini-map attribution disclosure did not close');
     if(miniUsesVector)assert.equal(miniImage.filter,'none','Mini-map snapshot is being tinted away from the custom map palette');

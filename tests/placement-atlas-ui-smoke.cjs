@@ -458,7 +458,20 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
   // Mini-map credits must not sit over split-site geography. The same live
   // Leaflet attribution remains one tap away, including all provider links.
-  const miniCard=page.locator('#results .placement').first();
+  const miniCardIndex=await page.evaluate(()=>{
+   const locations=typeof geo!=='undefined'&&geo&&Object.keys(geo).length>100?geo:(window.ORIEL_BUNDLED_LOCATIONS||{});
+   const normal=pc=>{try{if(typeof pcKey==='function')return pcKey(pc)}catch{}return String(pc||'').replace(/\\s/g,'').toUpperCase()};
+   const cards=[...document.querySelectorAll('#results .placement')];
+   return cards.findIndex(card=>{
+    const p=placements.find(item=>String(item.id)===String(card.dataset.id));
+    const sites=[...new Set((p?.postcodes||[]).filter(Boolean).map(normal))];
+    if(sites.length<2)return false;
+    const coord=locations[sites[0]];
+    return Array.isArray(coord)&&coord.length>=2&&Number.isFinite(+coord[0])&&Number.isFinite(+coord[1]);
+   });
+  });
+  assert(miniCardIndex>=0,'The current result page needs a split-site programme with a mapped first postcode for the mini-map regression');
+  const miniCard=page.locator('#results .placement').nth(miniCardIndex);
   await miniCard.scrollIntoViewIfNeeded();
   await miniCard.locator('[data-ux-expand]').click();
   const locationTab=miniCard.locator('.atlasCardTab').filter({hasText:'Locations & commute'});
@@ -466,13 +479,26 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await locationTab.click();
   const miniMap=miniCard.locator('.uxMiniMap').first();
   await miniMap.waitFor({state:'visible',timeout:12000});
-  await page.waitForFunction(()=>{
-   const map=document.querySelector('#results .placement.uxExpanded .uxMiniMap');
-   const frame=map?.parentElement;
-   return !!map?.querySelector('.leaflet-container')&&
-    !!frame?.querySelector('.uxMiniMapCreditsToggle')&&
-    !!frame?.querySelector('.uxMiniMapCreditsPanel .leaflet-control-attribution');
-  },null,{timeout:30000});
+  try{
+   await page.waitForFunction(()=>{
+    const map=document.querySelector('#results .placement.uxExpanded .uxMiniMap');
+    const frame=map?.parentElement;
+    return !!map?.classList.contains('leaflet-container')&&
+     !!frame?.querySelector('.uxMiniMapCreditsToggle')&&
+     !!frame?.querySelector('.uxMiniMapCreditsPanel .leaflet-control-attribution');
+   },null,{timeout:30000});
+  }catch(error){
+   const diagnostic=await miniMap.evaluate(el=>{
+    const frame=el.parentElement;
+    return {className:el.className,text:el.textContent,dataset:{...el.dataset},parentClass:frame?.className,
+     hasAttribution:!!frame?.querySelector('.leaflet-control-attribution'),
+     hasDisclosure:!!frame?.querySelector('.uxMiniMapCredits'),
+     hasToggle:!!frame?.querySelector('.uxMiniMapCreditsToggle'),
+     html:frame?.innerHTML.slice(0,1400)};
+   });
+   console.error('Mini-map attribution diagnostic: '+JSON.stringify(diagnostic));
+   throw error;
+  }
   const miniToggle=miniCard.locator('.uxMiniMapCreditsToggle');
   const miniCreditsPanel=miniCard.locator('.uxMiniMapCreditsPanel');
   assert(await miniToggle.isVisible(),'Mini-map data-credit button is missing');

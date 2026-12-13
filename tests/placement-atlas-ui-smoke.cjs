@@ -23,7 +23,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   await page.goto(base,{waitUntil:'domcontentloaded',timeout:60000});
   await page.waitForFunction(()=>!!document.querySelector('script[src*="workspace-ux.js?v=20261211shortlistMap1"]')&&
    !!document.querySelector('script[src*="premium-card-tabs.js?v=20261211miniAttrib1"]')&&
-   !!document.querySelector('link[href*="atlas-cohesion.css?v=20261211shortlistMap1"]'),null,{timeout:20000});
+   /atlas-cohesion\.css\?v=20261211shortlistMap1/.test(document.documentElement.innerHTML)&&!!document.querySelector('link[data-atlas-bundle="finish"]'),null,{timeout:20000});
   const rejectButton=page.locator('#atlasCookieNotice .atlasCookieReject');
   if(await rejectButton.count())await rejectButton.click();
   // The primary navigation must be visibly present immediately, without waiting

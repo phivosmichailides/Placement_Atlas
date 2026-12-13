@@ -357,11 +357,14 @@ function validBackup(j){if(!j||j.v!==2||!j.state||typeof j.state.marks!=='object
 function bindUpgrade(){
 $('exportRanked').onclick=exportRanked;$('fitMap').onclick=()=>{if(!mapLayer||!placementMap)return;if(typeof window.OrielFitMapToScope==='function'&&window.OrielFitMapToScope())return;const pts=mapLayer.getLayers().map(l=>l.getLatLng());if(pts.length)placementMap.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:14,animate:true});else toast('No mapped results match these filters.')};$('fitMap').insertAdjacentHTML('beforebegin','<button class="btn" id="locateBtn" title="Resolve postcodes for programmes matching your active filters">Locate matching sites</button>');$('locateBtn').onclick=locateMissing;$('restoreBtn').onclick=()=>$('restoreInput').click();$('restoreInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text()),next=validBackup(j);if(!confirm('Merge saved decisions from this backup? Matching programme decisions and preferences will use the backup values.'))return;state={...next,marks:{...state.marks,...next.marks}};if(j.uploaded){localStorage.setItem(DATAKEY,JSON.stringify(j.uploaded));placements=rowsToPlacements(j.uploaded.csv);populate()}state.orielSnapshot=ORIEL_SNAPSHOT.version;const profile=state.prefs.onboarding;localStorage.removeItem('phivos-onboarding-profile-v1');localStorage.removeItem('phivos-onboarding-v1');if(profile){localStorage.setItem('phivos-onboarding-profile-v1',JSON.stringify(profile));localStorage.setItem('phivos-onboarding-v1','1')}applySavedFilters();persistFilters();renderAll();document.dispatchEvent(new CustomEvent('desk:palette'));toast('Backup restored.')}catch(err){alert(err.message)}finally{e.target.value=''}};document.body.addEventListener('change',e=>{if(['hideAvoid','visa'].includes(e.target.id))reco()});}
 
+function yieldToBrowser(){return window.scheduler&&typeof window.scheduler.yield==='function'?window.scheduler.yield():new Promise(resolve=>setTimeout(resolve,0))}
+async function warmFitScores(){try{for(let i=0;i<placements.length;i+=250){for(const p of placements.slice(i,i+250))analyse(p);await yieldToBrowser()}}catch(err){console.warn('Fit scores will be computed during render.',err)}}
 (async()=>{
   try{createBaseMap()}catch(err){console.warn('Base map will be created after the catalogue loads.',err);placementMap=null;}
   try{
     bind();bindUpgrade();
     await loadData();
+    await yieldToBrowser();
     populate();
   }catch(err){
     $('results').innerHTML=`<div class="errorBox"><b>Couldn’t load the built-in placement list.</b><br>${esc(err.message)}<br><br>You can still upload your latest Oriel CSV.</div>`;
@@ -374,6 +377,9 @@ $('exportRanked').onclick=exportRanked;$('fitMap').onclick=()=>{if(!mapLayer||!p
   try{
     // Let enhancements that only wait for the catalogue (generic-public.js) apply their settings now, so the cards are
     // drawn once with those settings instead of being drawn here and then redrawn moments later.
+    // Score the catalogue in small slices, handing control back to the browser between them, so first load is a
+    // few short tasks instead of one long freeze. analyse() caches each result, so the render below reuses them.
+    await warmFitScores();
     window.__atlasFirstRenderPending=true;
     try{document.dispatchEvent(new CustomEvent('desk:catalogue-loaded'))}finally{window.__atlasFirstRenderPending=false}
     renderAll();

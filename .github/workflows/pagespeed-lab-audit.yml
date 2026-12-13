@@ -7,7 +7,7 @@ on:
 jobs:
   lighthouse:
     name: Compare main against performance branch
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5

@@ -103,21 +103,26 @@ test('updated assets load in the website and offline application',()=>{
   }
 });
 
-test('phone Swipe Mode keeps one action row with Undo and a header that never covers the page',()=>{
+test('phone Swipe Mode puts Undo, Redo and counts under the game and keeps the header off the page',()=>{
   const gameCss=read('swipe-mobile-workspace.css');
   const headerJs=read('swipe-mobile-navigation.js');
-  // No second row of Undo/Redo/count buttons above the card: Undo sits with the swipe actions.
-  for(const removed of ['tdMobileControlRow','tdMobileUndo','tdMobileRedo','mountMobileHistory','const redo=']){
-    assert.ok(!gameCss.includes(removed)&&!swipe.includes(removed),'phone Swipe Mode should not have '+removed);
+  for(const selector of ['tdMobileControlRow','tdMobileHistory','tdMobileUndo','tdMobileRedo','tdFloatingDecisions']){
+    assert.ok(gameCss.includes(selector)||swipe.includes(selector),'missing mobile control '+selector);
   }
-  assert.doesNotMatch(gameCss,/#tinderUndo\{display:none/);
-  assert.match(gameCss,/\.tdFloatingDecisions\{display:none!important\}/);
+  // The row is mounted after the action legend (under the buttons), never before the board.
+  assert.match(swipe,/legend\.after\(controls\)/);
+  assert.doesNotMatch(swipe,/board\?\.before\(controls\)/);
+  assert.match(gameCss,/#tinderUndo\{display:none!important\}/);
+  assert.match(gameCss,/\.tdExisting\{margin-top:/);
   assert.match(gameCss,/#atlasOfferCongrats/);
+  assert.match(gameCss,/position:static!important/);
+  assert.match(swipe,/const redo=\(\)=>/);
+  assert.match(swipe,/game\.future\.push/);
+  assert.match(swipe,/mountMobileHistory\(\)/);
   // The header stays in the page flow (no position:fixed) and only slides away once scrolled past.
   assert.doesNotMatch(gameCss,/position:fixed/);
   assert.match(gameCss,/tdMobileHeaderHidden/);
   assert.doesNotMatch(headerJs,/setTimeout\(hide/);
-  assert.doesNotMatch(headerJs,/tdSwipeHeaderReveal/);
   assert.match(headerJs,/pastHeader/);
   assert.match(headerJs,/desk:after-navigation/);
   assert.match(headerJs,/touchmove/);

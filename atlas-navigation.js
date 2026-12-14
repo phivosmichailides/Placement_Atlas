@@ -151,6 +151,9 @@
     const panel=document.querySelector('.panel.active');
     const history=document.querySelector('.historyControls');
     if(!panel||!history)return;
+    // Undo/Redo is not useful on Preferences, so it is not shown there.
+    if(panel.id==='prefs')history.style.setProperty('display','none','important');
+    else history.style.removeProperty('display');
     const sidebar=panel.id==='explore'?panel.querySelector('#uxFilterSidebar'):null;
     if(sidebar){
       // Keep Undo/Redo inside Explore's filters, rather than above the map.

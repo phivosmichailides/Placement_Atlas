@@ -24,6 +24,14 @@
    }
    button.setAttribute('aria-label','Change colour theme');
  };
+ const alignGuestProfile=()=>{
+   const group=document.querySelector('.atlasHeaderUtilities .paHeaderIdentity');
+   const profile=group?.querySelector('.paHeaderProfile'),session=group?.querySelector('.paHeaderSessionAction');
+   if(!profile||!session)return;
+   if(group.classList.contains('paGuestIdentity'))profile.style.transform='translateY('+(session.offsetHeight/2)+'px)';
+   else profile.style.removeProperty('transform');
+ };
+ window.addEventListener('resize',alignGuestProfile,{passive:true});
  const headerAccount=()=>{
    const account=window.PlacementAtlasAccount||{};
    const user=account.getUser?.();
@@ -61,8 +69,15 @@
    profile.querySelector('.paHeaderLabel').textContent=greeting;
    profile.title=user?'Open profile · '+firstName:'Open profile';
    profile.setAttribute('aria-label',user?'Open '+firstName+' profile':'Open profile');
+   // Guests see only Profile; signed-in members keep Log out under their name. The guest link keeps its space
+   // (invisible) so the header keeps its height, and Profile moves down by half of it to sit centred in the bar.
    session.textContent=user?'Log out':'Sign in';
    session.setAttribute('aria-label',user?'Log out of Placement Atlas':'Sign in to Placement Atlas');
+   session.style.visibility=user?'':'hidden';
+   session.tabIndex=user?0:-1;
+   if(user)session.removeAttribute('aria-hidden');else session.setAttribute('aria-hidden','true');
+   group.classList.toggle('paGuestIdentity',!user);
+   alignGuestProfile();
    const face=profile.querySelector('.paHeaderPhoto');
    face.replaceChildren();
    if(user&&avatar.url){

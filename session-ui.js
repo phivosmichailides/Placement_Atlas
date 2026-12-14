@@ -246,6 +246,16 @@
  const routeTab=()=>{const m=location.hash.match(/^#\/([a-z-]+)\/?$/);return m?TABS_BY_ROUTE[m[1]]||null:null};
  const linkedTab=routeTab();
  let routeReplace=true,routeFromHistory=false;
+ // Swipe Mode is mounted on demand (atlas-lazy-swipe.js), so its panel does not exist yet when the saved view and
+ // the address are restored at startup. Ask the loader to open it rather than treating the tab as missing.
+ const swipeLoader=()=>window.AtlasLazySwipe;
+ const swipePending=()=>!!swipeLoader()?.isPending?.();
+ const openWhenMounted=tab=>tab==='tinderMode'&&!document.getElementById(tab)&&!!swipeLoader()?.request?.();
+ // A tab chosen while the page is still loading wins over the saved view and the address.
+ let startupSwitching=false,navigatedDuringStartup=false;
+ const startupSwitch=tab=>{startupSwitching=true;try{switchTab(tab)}catch{}finally{startupSwitching=false}};
+ document.addEventListener('desk:before-navigation',()=>{if(!initialRouteDone&&!startupSwitching)navigatedDuringStartup=true;});
+ const choseDuringStartup=()=>navigatedDuringStartup||swipePending();
  const writeRoute=tab=>{
    if(!(tab in ROUTES))return;
    const hash=ROUTES[tab]?'#/'+ROUTES[tab]:'';
@@ -262,7 +272,8 @@
  });
  window.addEventListener('popstate',()=>{
    const tab=routeTab()||(location.hash.startsWith('#/')||!location.hash?'explore':null);
-   if(!tab||typeof switchTab!=='function'||!document.getElementById(tab))return;
+   if(!tab||typeof switchTab!=='function')return;
+   if(!document.getElementById(tab)){openWhenMounted(tab);return;}
    if(document.querySelector('.tab.active')?.dataset.tab===tab)return;
    routeFromHistory=true;
    try{switchTab(tab)}catch{routeFromHistory=false}
@@ -289,10 +300,14 @@
    if(initialRouteDone)return;initialRouteDone=true;
    requestAnimationFrame(updateTitle);
    // A shared link wins over the remembered tab; the startup switch replaces history rather than adding to it.
-   const want=linkedTab;
+   const want=choseDuringStartup()?null:linkedTab;
    if(want&&typeof switchTab==='function'&&document.getElementById(want)&&document.querySelector('.tab.active')?.dataset.tab!==want){
-     try{switchTab(want)}catch{}
-   }else writeRoute(document.querySelector('.tab.active')?.dataset.tab||'explore');
+     startupSwitch(want);
+   }else if(want&&openWhenMounted(want)){
+     // Keep #/swipe in the address while Swipe Mode loads; opening it writes the same address.
+   }else if(!(swipePending()&&routeTab()==='tinderMode')){
+     writeRoute(document.querySelector('.tab.active')?.dataset.tab||'explore');
+   }
    setTimeout(()=>{routeReplace=false},0);
  };
  const saved=getSaved();
@@ -329,11 +344,20 @@
    try{window.uxSetExplorePage?.(f.fields?.search ? 1 : saved.explorePage||1)}catch{}
    try{if(typeof reco==='function')reco()}catch{}
    const available=new Set([...document.querySelectorAll('.panel')].map(x=>x.id));
-   const tab=available.has(saved.tab)?saved.tab:'explore';
-   try{switchTab(tab)}catch{}
-   const y=Math.max(0,Math.min(Number(saved.positions?.[tab])||0,100000));
+   // Keep a tab the visitor chose while the page was loading; otherwise put back the saved tab. Swipe Mode opens
+   // once its module has mounted, and only a tab that no longer exists falls back to Explore.
+   let y=null;
+   if(!choseDuringStartup()){
+     if(available.has(saved.tab)){
+       startupSwitch(saved.tab);
+       y=Math.max(0,Math.min(Number(saved.positions?.[saved.tab])||0,100000));
+     }else if(!openWhenMounted(saved.tab)){
+       startupSwitch('explore');
+       y=Math.max(0,Math.min(Number(saved.positions?.explore)||0,100000));
+     }
+   }
    setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
-     window.scrollTo({top:y,behavior:'instant'});
+     if(y!==null)window.scrollTo({top:y,behavior:'instant'});
      restoreInProgress=false;snapshot(false);updateFloating();syncFloating();
    })),160);
    finishInitialRoute();

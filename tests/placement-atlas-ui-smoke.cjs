@@ -700,7 +700,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   assert.equal(await page.locator('header.top nav.tabs [data-tab=outcome]').isVisible(),false,'Duplicate Profile navigation should be hidden');
   const headerIdentity=page.locator('header.top .atlasHeaderUtilities .paHeaderIdentity');
   assert.equal(await headerIdentity.locator('.paHeaderLabel').innerText(),'Profile','Guest header shows Profile');
-  assert.equal(await headerIdentity.locator('.paHeaderSessionAction').innerText(),'Sign in','Guest header offers Sign in');
+  assert.equal(await headerIdentity.locator('.paHeaderSessionAction').isVisible(),false,'Guest header shows Profile alone, without a Sign in link');
   await headerIdentity.locator('.paHeaderProfile').click();
   await page.waitForFunction(()=>document.getElementById('outcome')?.classList.contains('active'),null,{timeout:12000});
   assert.equal(await page.locator('#paJoinBanner').count(),1,'Existing Profile account banner should remain intact');

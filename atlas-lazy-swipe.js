@@ -39,6 +39,16 @@
    };
    document.body.append(script);
  };
+ // Open Swipe Mode as soon as its module has mounted. Used by the startup restore, #/swipe links and
+ // Back/Forward, which all run before the module exists. Returns false when Swipe Mode is already mounted.
+ const request=()=>{
+   if(document.getElementById('tinderMode'))return false;
+   pendingOpen=true;waitCount=0;
+   load();
+   if(loaded)showWhenReady();
+   return true;
+ };
+ window.AtlasLazySwipe={request,isPending:()=>pendingOpen};
  const open=event=>{
    if(document.getElementById('tinderMode'))return;
    // The first-paint tab exists before the Swipe Mode module is loaded.
@@ -57,13 +67,21 @@
    button.addEventListener('click',open,true);
    if(button.classList.contains('active')){pendingOpen=true;load();}
  };
+ // Someone who goes to another tab while Swipe Mode is still loading has changed their mind.
+ document.addEventListener('desk:before-navigation',event=>{
+   const to=event.detail?.to;
+   if(pendingOpen&&to&&to!=='tinderMode')pendingOpen=false;
+ });
  document.addEventListener('desk:after-navigation',event=>{
    if(event.detail?.to==='tinderMode'&&!document.getElementById('tinderMode')){
      pendingOpen=true;load();
    }
  });
+ // Preload on hover only where there is a real mouse. On phones a tap sends a synthetic mouseover first, and
+ // iOS Safari cancels the tap's click when that mouseover changes the page, so Swipe Mode would load without opening.
+ const realHover=window.matchMedia?.('(hover:hover) and (pointer:fine)');
  document.addEventListener('mouseover',event=>{
-   if(event.target.closest('[data-tab="tinderMode"]'))load();
+   if(realHover?.matches&&event.target.closest('[data-tab="tinderMode"]'))load();
  },{passive:true});
  document.addEventListener('focusin',event=>{
    if(event.target.closest('[data-tab="tinderMode"]'))load();

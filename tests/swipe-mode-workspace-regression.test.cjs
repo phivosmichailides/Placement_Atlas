@@ -44,3 +44,21 @@ test('the workspace stylesheet is versioned in the page and PWA cache',()=>{
   assert.match(sw,/CACHE_NAME='placement-atlas-shell-\d{4}-\d{2}-\d{2}-v\d+-[^']+'/);
   assert.match(html,/atlas-release" content="2026-11-21-[^"]+"/);
 });
+
+test('Swipe Mode reopens after a reload, from a #/swipe link and from Back/Forward',()=>{
+  // Swipe Mode is mounted on demand, so startup must ask the loader to open it instead of falling back to Explore.
+  const lazy=read('atlas-lazy-swipe.js'),session=read('session-ui.js');
+  assert.match(lazy,/window\.AtlasLazySwipe=\{request,isPending:/);
+  assert.match(session,/openWhenMounted\(saved\.tab\)/,'saved-view restore must open Swipe Mode once mounted');
+  assert.match(session,/want&&openWhenMounted\(want\)/,'a #/swipe link must open Swipe Mode once mounted');
+  assert.match(session,/if\(!document\.getElementById\(tab\)\)\{openWhenMounted\(tab\);return;\}/,'Back/Forward must open Swipe Mode once mounted');
+  assert.doesNotMatch(session,/const tab=available\.has\(saved\.tab\)\?saved\.tab:'explore'/,'never send a saved Swipe Mode view to Explore');
+  assert.match(session,/if\(!choseDuringStartup\(\)\)/,'a tab chosen during loading must win over the saved view');
+});
+
+test('a tap on Swipe Mode is never swallowed by the hover preload on phones',()=>{
+  // iOS Safari cancels a tap's click when the synthetic mouseover changes the page.
+  const lazy=read('atlas-lazy-swipe.js');
+  assert.match(lazy,/matchMedia\?\.\('\(hover:hover\) and \(pointer:fine\)'\)/);
+  assert.match(lazy,/realHover\?\.matches&&event\.target\.closest\('\[data-tab="tinderMode"\]'\)\)load\(\)/);
+});

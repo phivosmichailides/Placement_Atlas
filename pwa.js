@@ -50,10 +50,19 @@
       const active=document.activeElement;
       return !!active?.matches?.('input:not([type="button"]):not([type="submit"]):not([type="file"]),textarea,select,[contenteditable="true"]')||!!window.OrielMapDrawing?.isInteracting?.();
     };
+    // Never refresh more than once in ten minutes. If caches between the visitor and GitHub Pages ever hand out
+    // different copies of sw.js, each copy looks like an update; without this limit the page would refresh again and
+    // again. Versioned assets keep the current page working after a skipped refresh.
+    const REFRESH_KEY='placement-atlas-sw-refresh-at',REFRESH_GAP=10*60*1000;
+    const refreshedRecently=()=>{
+      try{const at=Number(sessionStorage.getItem(REFRESH_KEY)||localStorage.getItem(REFRESH_KEY));return at>0&&Date.now()-at<REFRESH_GAP;}catch{return false;}
+    };
     const refreshAfterControllerChange=()=>{
       if(!pendingControllerRefresh||refreshStarted||document.hidden||userIsEditing())return;
       pendingControllerRefresh=false;
+      if(refreshedRecently())return;
       refreshStarted=true;
+      try{const now=String(Date.now());sessionStorage.setItem(REFRESH_KEY,now);localStorage.setItem(REFRESH_KEY,now);}catch{}
       window.location.reload();
     };
     // skipWaiting() + clients.claim() activates the new shell immediately.
@@ -63,7 +72,7 @@
       navigator.serviceWorker.addEventListener('controllerchange',()=>{
         if(!navigator.serviceWorker.controller)return;
         pendingControllerRefresh=true;
-        toast('Placement Atlas has updated. Refreshing…');
+        if(!refreshedRecently())toast('Placement Atlas has updated. Refreshing…');
         refreshAfterControllerChange();
       });
       document.addEventListener('focusout',()=>Promise.resolve().then(refreshAfterControllerChange),true);
@@ -76,7 +85,9 @@
       if(navigator.onLine!==false)registration.update().catch(()=>{});
     };
     const registerWorker=()=>{
-      navigator.serviceWorker.register('./sw.js?v=20261114vector1',{scope:'./',updateViaCache:'none'})
+      // Plain sw.js, never sw.js?v=…: the CDN keeps ?v= files for a year, so a fixed ?v= on a file that changes every
+      // release left different edges serving different old workers, and each one triggered another refresh.
+      navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
         .then(registration=>{
           checkForUpdate(registration);
           window.addEventListener('online',()=>checkForUpdate(registration));

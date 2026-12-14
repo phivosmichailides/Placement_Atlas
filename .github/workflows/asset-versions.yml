@@ -1,0 +1,16 @@
+name: Versioned files and service worker caching
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  asset-versions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+      - name: Every changed file has a new ?v= tag, and sw.js is registered without one
+        run: python3 scripts/check_asset_versions.py

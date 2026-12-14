@@ -53,7 +53,7 @@ const sleep = t=>new Promise(resolve=>setTimeout(resolve,t));
     });
     const requiredAssets=[
       'programme-preview.js?v=20261111preview2','workspace-ux.js?v=20261120compacthero2',
-      'tube-stations.js?v=20261108tfl2','rail-stations.js?v=20261109national1','location-guides.js?v=20261109national1','design-refresh.css?v=20261120plusjakarta1',
+      'tube-stations.js?v=20261108tfl2','rail-stations.js?v=20261109national1','location-guides.js?v=20261214cdn1','design-refresh.css?v=20261120plusjakarta1',
       'app.js?v=20261120compacthero1','sector-map.js?v=20261119viewport1',
       'map-basemap.js?v=20261124qa1','generic-public.js?v=20261120accountaudit1',
       'map-focus.css?v=20261109fix3','session-ui.js?v=20261113responsive1',
@@ -138,8 +138,8 @@ const sleep = t=>new Promise(resolve=>setTimeout(resolve,t));
       'Placement Atlas automatic update / cache invalidation checks failed: '+JSON.stringify(pwaUpdateAudit));
     console.log('PWA UPDATE AUDIT:',JSON.stringify(pwaUpdateAudit));
     const [lightStyleResponse,darkStyleResponse]=await Promise.all([
-      page.request.get(new URL('map-styles/editorial-light.json?v=20261109roads3',page.url()).toString(),{headers:{'cache-control':'no-cache'}}),
-      page.request.get(new URL('map-styles/editorial-dark.json?v=20261109roads3',page.url()).toString(),{headers:{'cache-control':'no-cache'}})
+      page.request.get(new URL('map-styles/editorial-light.json?v=20261214cdn1',page.url()).toString(),{headers:{'cache-control':'no-cache'}}),
+      page.request.get(new URL('map-styles/editorial-dark.json?v=20261214cdn1',page.url()).toString(),{headers:{'cache-control':'no-cache'}})
     ]);
     assert(lightStyleResponse.ok()&&darkStyleResponse.ok(),'One or both Placement Atlas map styles could not be loaded');
     const [lightStyle,darkStyle]=await Promise.all([lightStyleResponse.json(),darkStyleResponse.json()]);

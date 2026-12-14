@@ -163,22 +163,22 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
       'Action buttons must be within the phone viewport without zooming out: '+JSON.stringify(metrics));
     assert(metrics.scrollWidth<=metrics.viewport.width+2,
       'Page should not require horizontal zoom: '+JSON.stringify(metrics));
-    for(const id of ['tdMobileUndo','tdMobileRedo','tdOpenRejected','tdOpenLiked','tinderNo','tinderYes','tinderSuper']){
-      assert(await page.locator('#'+id).isVisible(),'Missing compact mobile control '+id);
+    for(const id of ['tinderUndo','tinderNo','tinderYes','tinderSuper']){
+      assert(await page.locator('#'+id).isVisible(),'Missing mobile swipe action '+id);
     }
-    assert.equal(await page.locator('#tinderUndo').isVisible(),false,'Duplicate Undo should be hidden on mobile');
+    for(const id of ['tdMobileControlRow','tdMobileRedo','tdSwipeHeaderReveal']){
+      assert.equal(await page.locator('#'+id).count(),0,'Phone Swipe Mode should not show '+id);
+    }
+    assert.equal(await page.locator('#tdFloatingDecisions').isVisible(),false,'Like No / Like counters should not sit above the card');
     assert.equal(await page.locator('.atlasHistoryDisclosure').isVisible(),false,'History menu should not take space in Swipe Mode');
-    const inlineRow=page.locator('#tdMobileControlRow');
-    const rowBox=await inlineRow.boundingBox();
-    assert(rowBox && rowBox.x>=0 && rowBox.x+rowBox.width<=431,'Mobile controls must be centred and fit viewport');
-    const navControl=page.locator('#tdSwipeHeaderReveal');
+    // The header has its own space: at the top of the page it must not cover the Swipe settings.
+    const headerLayout=await page.evaluate(()=>({
+      header:document.querySelector('.shell>header.top').getBoundingClientRect().bottom,
+      settings:document.querySelector('#tinderMode .tdSettings').getBoundingClientRect().top}));
+    assert(headerLayout.header<=headerLayout.settings+1,'Header covers the Swipe settings: '+JSON.stringify(headerLayout));
     await page.waitForTimeout(1450);
-    assert(await page.locator('body').evaluate(el=>el.classList.contains('tdMobileHeaderHidden')),
-      'Swipe Mode header should auto-hide after entering the game');
-    assert(await navControl.isVisible(),'Navigation reveal should remain accessible');
-    await navControl.click();
     assert(!(await page.locator('body').evaluate(el=>el.classList.contains('tdMobileHeaderHidden'))),
-      'Navigation reveal must restore the header');
+      'Swipe Mode header must not hide by itself at the top of the page');
     // Simulate moving a card right while maintaining the current decision state.
     const badgeStatus=await page.evaluate(()=>{
       const card=document.getElementById('tinderActiveCard');
@@ -195,18 +195,18 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
       'Swiping right must reveal the persistent LIKE badge: '+JSON.stringify(badgeStatus));
     const firstCardName=await page.locator('#tinderActiveCard .tdProgrammeName').innerText();
     await page.locator('#tinderYes').click();
-    await page.waitForFunction(()=>!document.getElementById('tdMobileUndo')?.disabled,null,{timeout:15000});
-    await page.locator('#tdMobileUndo').click();
-    await page.waitForFunction(()=>!document.getElementById('tdMobileRedo')?.disabled,null,{timeout:15000});
+    await page.waitForFunction(()=>!document.getElementById('tinderUndo')?.disabled,null,{timeout:15000});
+    await page.locator('#tinderUndo').click();
+    await page.waitForFunction(()=>document.getElementById('tinderUndo')?.disabled,null,{timeout:15000});
     assert.equal(await page.locator('#tinderActiveCard .tdProgrammeName').innerText(),firstCardName,
       'Undo must restore the same programme card');
-    await page.locator('#tdMobileRedo').click();
     await page.waitForFunction(()=>{
       const data=JSON.parse(localStorage.getItem('oriel-tinder-mode-v1')||'{}');
-      return Array.isArray(data.future)&&data.future.length===0&&data.history?.length===1;
+      return data.history?.length===0;
     },null,{timeout:15000});
-    assert(await page.locator('#tdMobileRedo').isDisabled(),
-      'Redo button must disable when the redo stack is empty');
+    // Let the card finish dropping back in; Swipe Mode ignores gestures during that short animation.
+    await page.waitForFunction(()=>!document.querySelector('#tinderCardSlot.tdUndoGlowing'),null,{timeout:15000});
+    await page.waitForTimeout(150);
 
     // A touch-style upward gesture from the card header should commit Super Like,
     // send the whole card beyond the viewport, and trigger the blue celebration.
@@ -252,7 +252,7 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
       'Super Like celebration should cover the entire viewport: '+JSON.stringify(superState));
     await page.waitForFunction(()=>{
       const data=JSON.parse(localStorage.getItem('oriel-tinder-mode-v1')||'{}');
-      return data.history?.length===2&&data.history[1]?.action==='love';
+      return data.history?.length===1&&data.history[0]?.action==='love';
     },null,{timeout:15000});
 
     assert(!errors.some(msg=>/atlasLanguage|i18n|tinderSwipeBadge/i.test(msg)),

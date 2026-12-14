@@ -94,30 +94,33 @@ test('updated assets load in the website and offline application',()=>{
     "atlas-i18n-quiz.js?v=20261121quiz1",
     "atlas-i18n.css?v=20261121el7",
     "swipe-mobile-viewport.css?v=20261121mobile2",
-    "swipe-mobile-workspace.css?v=20261121mobile3",
-    "swipe-mobile-navigation.js?v=20261121mobile3",
-    "atlas-lazy-swipe.js?v=20261214swiperoute1"
+    "swipe-mobile-workspace.css?v=20261214swipeclean1",
+    "swipe-mobile-navigation.js?v=20261214swipeclean1",
+    "atlas-lazy-swipe.js?v=20261214swipeclean1"
 ]) {
     assert.ok(html.includes(asset),'homepage is missing '+asset);
     assert.ok(sw.includes(asset),'offline cache is missing '+asset);
   }
 });
 
-test('phone Swipe Mode has a non-floating actions row, real redo and auto-hiding header',()=>{
+test('phone Swipe Mode keeps one action row with Undo and a header that never covers the page',()=>{
   const gameCss=read('swipe-mobile-workspace.css');
   const headerJs=read('swipe-mobile-navigation.js');
-  for(const selector of ['tdMobileControlRow','tdMobileHistory','tdMobileUndo','tdMobileRedo','tdFloatingDecisions']){
-    assert.ok(gameCss.includes(selector)||swipe.includes(selector),'missing mobile control '+selector);
+  // No second row of Undo/Redo/count buttons above the card: Undo sits with the swipe actions.
+  for(const removed of ['tdMobileControlRow','tdMobileUndo','tdMobileRedo','mountMobileHistory','const redo=']){
+    assert.ok(!gameCss.includes(removed)&&!swipe.includes(removed),'phone Swipe Mode should not have '+removed);
   }
+  assert.doesNotMatch(gameCss,/#tinderUndo\{display:none/);
+  assert.match(gameCss,/\.tdFloatingDecisions\{display:none!important\}/);
   assert.match(gameCss,/#atlasOfferCongrats/);
-  assert.match(gameCss,/position:static!important/);
+  // The header stays in the page flow (no position:fixed) and only slides away once scrolled past.
+  assert.doesNotMatch(gameCss,/position:fixed/);
   assert.match(gameCss,/tdMobileHeaderHidden/);
+  assert.doesNotMatch(headerJs,/setTimeout\(hide/);
+  assert.doesNotMatch(headerJs,/tdSwipeHeaderReveal/);
+  assert.match(headerJs,/pastHeader/);
   assert.match(headerJs,/desk:after-navigation/);
   assert.match(headerJs,/touchmove/);
-  assert.match(swipe,/const redo=\(\)=>/);
-  assert.match(swipe,/game\.future\.push/);
-  assert.match(swipe,/game\.future=\[\]/);
-  assert.match(swipe,/mountMobileHistory\(\)/);
 });
 
 

@@ -185,6 +185,23 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
     assert(app.bar.bottom<=app.card.top+1&&app.card.bottom<=app.actions.top+1&&app.actions.bottom<=app.row.top+1&&app.row.bottom<=app.vh,
       'Expected top bar, card, actions, then the Undo/Redo/count strip, all on screen: '+JSON.stringify(app));
     assert.equal(app.disclosure,'none','Data notes belong in the info sheet, not under the game');
+    // The card is as tall as its content, not stretched with empty space; Show details lets it grow and scroll.
+    const fit=await page.evaluate(()=>{
+      const card=document.getElementById('tinderActiveCard'),deck=document.querySelector('#tinderMode .tdCardDeck');
+      const c=card.getBoundingClientRect(),d=deck.getBoundingClientRect();
+      const last=card.querySelector('.tdShowDetails').getBoundingClientRect();
+      return {gapBelowContent:c.bottom-last.bottom,overflowing:card.scrollHeight>card.clientHeight+1,
+        cardH:c.height,deckH:d.height,above:c.top-d.top,below:d.bottom-c.bottom};
+    });
+    assert(fit.overflowing||(fit.gapBelowContent<=40&&Math.abs(fit.above-fit.below)<=40),
+      'A card that fits should end just after its content and sit in the middle: '+JSON.stringify(fit));
+    await page.locator('#tinderActiveCard .tdShowDetails').click();
+    const opened=await page.evaluate(()=>{const c=document.getElementById('tinderActiveCard'),r=c.getBoundingClientRect(),
+      a=document.querySelector('#tinderMode .tdActions').getBoundingClientRect();
+      return {h:r.height,bottom:r.bottom,actionsTop:a.top,scrolls:c.scrollHeight>c.clientHeight+1}});
+    assert(opened.h>=fit.cardH&&opened.bottom<=opened.actionsTop+1,
+      'Show details should grow the card without covering the buttons: '+JSON.stringify(opened));
+    await page.locator('#tinderActiveCard .tdShowDetails').click();
     // ☰ shows the site menu as an overlay; ⓘ shows the notes.
     await page.locator('#tdAppMenu').click();
     assert(await page.locator('header.top nav.tabs').isVisible(),'Menu button must show the site navigation');

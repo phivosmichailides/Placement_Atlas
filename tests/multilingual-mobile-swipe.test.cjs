@@ -94,7 +94,7 @@ test('updated assets load in the website and offline application',()=>{
     "atlas-i18n-quiz.js?v=20261121quiz1",
     "atlas-i18n.css?v=20261121el7",
     "swipe-mobile-viewport.css?v=20261121mobile2",
-    "swipe-mobile-workspace.css?v=20261215cardfit1",
+    "swipe-mobile-workspace.css?v=20261215topbar1",
     "swipe-mobile-navigation.js?v=20261214swipeclean1",
     "atlas-lazy-swipe.js?v=20261214swipeclean1"
 ]) {

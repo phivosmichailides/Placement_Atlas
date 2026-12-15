@@ -104,9 +104,11 @@ pwa.css?v=20261108atlas1
 /* Start downloading the two map tiles at the centre of the opening London view straight away (the map is the page's
    largest image), instead of after every script has run. Must match map-basemap.js: default "fast" Streets style,
    streets-v4 / streets-v4-dark, 256px tiles, zoom 10 around 51.5074,-0.1278 (tiles 511/340 and 512/340). Skipped for
-   visitors who chose an Editorial vector map, which does not use these tiles. */
+   visitors who chose an Editorial vector map, which does not use these tiles. Below 1100px wide the map starts
+   well below the first screen, so there the tiles would only compete with the text people see first. */
 (function(){
   try{
+    if(window.matchMedia&&!window.matchMedia('(min-width:1100px)').matches)return;
     var saved=localStorage.getItem('oriel-basemap-style-v3')||localStorage.getItem('oriel-basemap-style-v2')||'fast';
     if(saved!=='fast'&&!(saved==='auto'&&!localStorage.getItem('oriel-basemap-fast-migration-20261119')))return;
     var style=document.documentElement.getAttribute('data-theme')==='dark'?'streets-v4-dark':'streets-v4';
@@ -608,7 +610,7 @@ atlas-premium.css?v=20261210profile1
 <script src="tube-stations.js?v=20261108tfl2" defer></script>
 <script src="rail-stations.js?v=20261109national1" defer></script>
 <script src="location-blacklist.js?v=20261209titles1" defer></script>
-<script src="app.js?v=20261214cdn1" defer></script>
+<script src="app.js?v=20261215speed1" defer></script>
 <script src="preferences-ui.js?v=20261124qa1" defer></script>
 <script src="theme-outcome.js?v=20261210premium1" defer></script>
 <script src="workspace-ux.js?v=20261211shortlistMap1" defer></script>
@@ -621,7 +623,7 @@ atlas-premium.css?v=20261210profile1
 <script src="interface-polish.js?v=20261107responsive2" defer></script>
 <script src="atlas-interactions.js?v=20261209titles1" defer></script>
 <script src="premium-discovery-preview.js?v=20261209titles1" defer></script>
-<script src="premium-card-tabs.js?v=20261211miniAttrib1" defer></script>
+<script src="premium-card-tabs.js?v=20261215speed1" defer></script>
 <script src="premium-workspace.js?v=20261209titles1" defer></script>
 <script src="pwa.js?v=20261214calm1" defer></script>
 <script src="placement-mobile-navigation.js?v=20261214header2" defer></script>

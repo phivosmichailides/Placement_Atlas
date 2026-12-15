@@ -299,14 +299,27 @@
     card.dataset.atlasSalary=String(salary);
     updateEstimate(card);
   }
+  // Cards are enhanced top first, in slices of about 8 ms, so a page of 36 cards on a phone is several short tasks
+  // rather than one long one. A newer pass (the list was redrawn) takes over from an older one.
+  let pass=0;
   function enhanceAll(){
     if(typeof placements==='undefined'||!Array.isArray(placements))return;
     const lookup=new Map(placements.map(p=>[String(p.id),p]));
-    for(const card of results.querySelectorAll(':scope > .placement[data-id]')){
-      if(card.dataset.atlasDetailTabs==='1')continue;
-      const p=lookup.get(card.dataset.id);
-      if(p)assembleCard(card,p);
-    }
+    const cards=[...results.querySelectorAll(':scope > .placement[data-id]')];
+    const mine=++pass;let i=0;
+    const run=()=>{
+      if(mine!==pass)return;
+      const until=performance.now()+8;
+      while(i<cards.length){
+        const card=cards[i++];
+        if(card.dataset.atlasDetailTabs==='1'||!card.isConnected)continue;
+        const p=lookup.get(card.dataset.id);
+        if(p)assembleCard(card,p);
+        if(performance.now()>=until)break;
+      }
+      if(i<cards.length)setTimeout(run,0);
+    };
+    run();
   }
   let scheduled=false;
   const queue=()=>{

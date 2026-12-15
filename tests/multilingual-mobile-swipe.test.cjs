@@ -103,29 +103,28 @@ test('updated assets load in the website and offline application',()=>{
   }
 });
 
-test('phone Swipe Mode puts Undo, Redo and counts under the game and keeps the header off the page',()=>{
+test('phone Swipe Mode is a full-screen app screen with Undo, Redo and counts under the game',()=>{
   const gameCss=read('swipe-mobile-workspace.css');
-  const headerJs=read('swipe-mobile-navigation.js');
+  const appJs=read('swipe-mobile-navigation.js');
   for(const selector of ['tdMobileControlRow','tdMobileHistory','tdMobileUndo','tdMobileRedo','tdFloatingDecisions']){
     assert.ok(gameCss.includes(selector)||swipe.includes(selector),'missing mobile control '+selector);
   }
   // The row is mounted after the action legend (under the buttons), never before the board.
   assert.match(swipe,/legend\.after\(controls\)/);
   assert.doesNotMatch(swipe,/board\?\.before\(controls\)/);
-  assert.match(gameCss,/#tinderUndo\{display:none!important\}/);
-  assert.match(gameCss,/\.tdExisting\{margin-top:/);
-  assert.match(gameCss,/#atlasOfferCongrats/);
-  assert.match(gameCss,/position:static!important/);
   assert.match(swipe,/const redo=\(\)=>/);
-  assert.match(swipe,/game\.future\.push/);
   assert.match(swipe,/mountMobileHistory\(\)/);
-  // The header stays in the page flow (no position:fixed) and only slides away once scrolled past.
-  assert.doesNotMatch(gameCss,/position:fixed/);
-  assert.match(gameCss,/tdMobileHeaderHidden/);
-  assert.doesNotMatch(headerJs,/setTimeout\(hide/);
-  assert.match(headerJs,/pastHeader/);
-  assert.match(headerJs,/desk:after-navigation/);
-  assert.match(headerJs,/touchmove/);
+  // Full-screen: fixed panel, locked page, header and footer hidden, notes in the ⓘ sheet.
+  assert.match(gameCss,/html\.tdAppMode,html\.tdAppMode body\{overflow:hidden!important/);
+  assert.match(gameCss,/#tinderMode\.active\{\s*position:fixed!important;inset:0!important/);
+  assert.match(gameCss,/header\.top\.atlasStickyHeader\{display:none!important\}/);
+  assert.match(gameCss,/footer\.atlasFooter\{display:none!important\}/);
+  assert.match(gameCss,/#tinderUndo\{display:none!important\}/);
+  assert.match(gameCss,/safe-area-inset-bottom/);
+  assert.match(appJs,/classList\.toggle\('tdAppMode'/);
+  assert.match(appJs,/tdAppMenu/);
+  assert.match(appJs,/tdInfoSheet/);
+  assert.match(appJs,/desk:after-navigation/);
 });
 
 

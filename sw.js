@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='placement-atlas-shell-2026-12-14-v173-swipe-clean';
+const CACHE_NAME='placement-atlas-shell-2026-12-15-v174-card-fit';
 const ROOT=new URL('./',self.registration.scope).href;
 const EXTRA_ASSETS=[
   'atlas-premium.css?v=20261210profile1','atlas-static-pages.css?v=20261210polish1','atlas-static-pages.js?v=20261211press1',
@@ -28,7 +28,7 @@ const EXTRA_ASSETS=[
   'locations-bundled.js?v=20261106a','tube-stations.js?v=20261108tfl2',
   'desk-enhancements.js?v=20261209history1','tinder-mode.js?v=20261214swipeclean1','atlas-lazy-swipe.js?v=20261214swipeclean1','tinder-mode.css?v=20261209swipe2',
   'swipe-mobile-viewport.css?v=20261121mobile2',
-  'swipe-mobile-workspace.css?v=20261214swipeclean1','swipe-mobile-navigation.js?v=20261214swipeclean1',
+  'swipe-mobile-workspace.css?v=20261215cardfit1','swipe-mobile-navigation.js?v=20261214swipeclean1',
   'atlas-i18n-parity.js?v=20261124qa1','atlas-i18n-quiz.js?v=20261121quiz1','atlas-i18n-east-asia.js?v=20261121eastasia1','atlas-i18n.js?v=20261210guidance1','atlas-i18n.css?v=20261121el7',
   'commute-guide.js?v=20261106a','commute-profile.js?v=20261106pcfix',
   'programme-preview.js?v=20261111preview2','location-guides.js?v=20261214cdn1',

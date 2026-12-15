@@ -15,11 +15,15 @@ function applySavedFilters(){const f={...FILTER_DEFAULTS,...(state.filters||{})}
 function persistFilters(){const next={...FILTER_DEFAULTS,quick:[...quick]};FILTER_VALUE_IDS.forEach(id=>{const el=$(id);if(el)next[id]=el.value});FILTER_CHECK_IDS.forEach(id=>{const el=$(id);if(el)next[id]=el.checked});state.filters=next;save();document.dispatchEvent(new CustomEvent('desk:filters-saved'));}
 window.OrielSaveFilters=persistFilters;
 function save(){try{localStorage.setItem(KEY,JSON.stringify({...state,filters:{...state.filters,search:''}}));document.dispatchEvent(new CustomEvent('desk:state-saved'))}catch{toast('Browser storage is unavailable. Download a backup to keep your choices.')}}function toast(m){const x=$('toast');x.textContent=m;x.classList.add('show');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('show'),1800)}function money(v){return Number(String(v??'').replace(/[£,\s]/g,''))||0}
-function parseCSV(source){
+function parseCSV(source){const parser=csvParser(source);parser.step(Infinity);return parser.records()}
+// The same parser in slices of about 8 ms, handing control back to the browser between them (startup on phones).
+async function parseCSVInSlices(source){const parser=csvParser(source);while(!parser.step(performance.now()+8))await yieldToBrowser();return parser.records()}
+function csvParser(source){
   // Oriel exports are RFC-4180-style CSV: quoted commas, escaped quotes
   // and newlines inside descriptions must all be preserved.
   // Same state machine as before, but runs of ordinary characters are copied with one slice instead of one array push
   // per character, which made parsing the 4 MB catalogue a large part of the startup work on phones.
+  // step(deadline) parses until the input ends (returns true) or the deadline passes (returns false).
   const input=String(source??'').replace(/^\uFEFF/,'');
   const records=[];
   const length=input.length;
@@ -31,7 +35,10 @@ function parseCSV(source){
     if(record.some(value=>value.trim()!==''))records.push(record);
     record=[];
   };
+  const step=deadline=>{
+  let checks=0;
   while(index<length){
+    if(++checks===8192){checks=0;if(deadline!==Infinity&&performance.now()>=deadline)return false;}
     const code=input.charCodeAt(index);
     if(code===34){
       flushRun(index);index++;
@@ -56,10 +63,14 @@ function parseCSV(source){
   flushRun(index);
   if(quoted)throw Error('CSV contains a quoted field without a closing quote');
   if(record.length||field.length)finishRecord();
-  return records;
+  return true;
+  };
+  return{step,records:()=>records};
 }
 function normSetting(s){return String(s||'').trim().replace(/^general practice$/i,'General Practice').replace(/^industry\s*$/i,'Industry')}
-function rowsToPlacements(csv){const R=parseCSV(csv);if(R.length<2)throw Error('No placement rows found');const h=R[0].map(x=>x.trim());if(!h.includes('Employer Name')||!h.includes('Programme Title'))throw Error('This does not look like an Oriel preference CSV');return R.slice(1).map((r,i)=>{const o={};h.forEach((k,j)=>o[k]=r[j]??'');const st=[];for(let n=1;n<5;n++){const s=normSetting(o['Setting '+n]),w=Number(o['Length '+n])||0;if(s)st.push([s,w])}const title=String(o['Programme Title']||'').trim();const employer=String(o['Employer Name']||'').trim();let locationText=(title+' '+employer).toUpperCase();locationText=locationText.replace(/\b([A-Z]{1,2})O(?=\s*\d[A-Z]{2}\b)/g,(_,prefix)=>prefix+'0').replace(/\b([A-Z]{1,2}\d[A-Z\d]?)\s*O(?=[A-Z]{2}\b)/g,(_,prefix)=>prefix+' 0');const postcodePattern=/\b[A-Z]{1,2}\s*\d[A-Z\d]?\s*\d[A-Z]{2}\b/g;const pcs=[...locationText.matchAll(postcodePattern)].map(x=>x[0].toUpperCase().replace(/\s+/g,' '));const fullOutcodes=new Set(pcs.map(pc=>(pc.match(/^[A-Z]{1,2}\d[A-Z\d]?/)||[])[0]).filter(Boolean));const candidates=[...locationText.replace(postcodePattern,' ').matchAll(/\b[A-Z]{1,2}\d[A-Z\d]?\b/g)].map(x=>x[0]);let outcodes=[...new Set(candidates.filter(code=>!fullOutcodes.has(code)&&!([...fullOutcodes].some(full=>full.startsWith(code)))))];if(!pcs.length&&!outcodes.length&&/\bWORKSOP\b/.test(locationText))outcodes.push('S80');return{id:String(o['Programme Number']||o.Preference||title||i),employer,title,desc:String(o['Programme Description']||'').trim(),region:String(o.Region||'').trim(),area:String(o['Area(Sector)']||'').trim(),type:String(o['Employer Type']||'Other').trim(),salary:money(o.Salary),hours:Number(o['Hours Per Week'])||0,places:Number(o['Places Available'])||0,provider:String(o['Training Provider']||'').trim(),website:String(o['Employer Website']||'').trim(),visa:/^yes$/i.test(String(o['Skilled worker visa']||'').trim())?true:/^no$/i.test(String(o['Skilled worker visa']||'').trim())?false:/\bSWV\b/i.test(String(o.Preference||''))?true:null,settings:st,postcodes:pcs,outcodes,orielRank:String(o['Current Assigned Rank']||'').trim(),start:String(o['Start Date']||'').trim()}}).filter(x=>x.title||x.employer)}
+function rowsToPlacements(csv){const R=parseCSV(csv);const convert=placementConverter(R);return R.slice(1).map(convert).filter(x=>x.title||x.employer)}
+async function rowsToPlacementsInSlices(csv){const R=await parseCSVInSlices(csv);const convert=placementConverter(R),out=[];let i=1;while(i<R.length){const until=performance.now()+8;do{const x=convert(R[i],i-1);if(x.title||x.employer)out.push(x);i++}while(i<R.length&&performance.now()<until);if(i<R.length)await yieldToBrowser()}return out}
+function placementConverter(R){if(R.length<2)throw Error('No placement rows found');const h=R[0].map(x=>x.trim());if(!h.includes('Employer Name')||!h.includes('Programme Title'))throw Error('This does not look like an Oriel preference CSV');return (r,i)=>{const o={};h.forEach((k,j)=>o[k]=r[j]??'');const st=[];for(let n=1;n<5;n++){const s=normSetting(o['Setting '+n]),w=Number(o['Length '+n])||0;if(s)st.push([s,w])}const title=String(o['Programme Title']||'').trim();const employer=String(o['Employer Name']||'').trim();let locationText=(title+' '+employer).toUpperCase();locationText=locationText.replace(/\b([A-Z]{1,2})O(?=\s*\d[A-Z]{2}\b)/g,(_,prefix)=>prefix+'0').replace(/\b([A-Z]{1,2}\d[A-Z\d]?)\s*O(?=[A-Z]{2}\b)/g,(_,prefix)=>prefix+' 0');const postcodePattern=/\b[A-Z]{1,2}\s*\d[A-Z\d]?\s*\d[A-Z]{2}\b/g;const pcs=[...locationText.matchAll(postcodePattern)].map(x=>x[0].toUpperCase().replace(/\s+/g,' '));const fullOutcodes=new Set(pcs.map(pc=>(pc.match(/^[A-Z]{1,2}\d[A-Z\d]?/)||[])[0]).filter(Boolean));const candidates=[...locationText.replace(postcodePattern,' ').matchAll(/\b[A-Z]{1,2}\d[A-Z\d]?\b/g)].map(x=>x[0]);let outcodes=[...new Set(candidates.filter(code=>!fullOutcodes.has(code)&&!([...fullOutcodes].some(full=>full.startsWith(code)))))];if(!pcs.length&&!outcodes.length&&/\bWORKSOP\b/.test(locationText))outcodes.push('S80');return{id:String(o['Programme Number']||o.Preference||title||i),employer,title,desc:String(o['Programme Description']||'').trim(),region:String(o.Region||'').trim(),area:String(o['Area(Sector)']||'').trim(),type:String(o['Employer Type']||'Other').trim(),salary:money(o.Salary),hours:Number(o['Hours Per Week'])||0,places:Number(o['Places Available'])||0,provider:String(o['Training Provider']||'').trim(),website:String(o['Employer Website']||'').trim(),visa:/^yes$/i.test(String(o['Skilled worker visa']||'').trim())?true:/^no$/i.test(String(o['Skilled worker visa']||'').trim())?false:/\bSWV\b/i.test(String(o.Preference||''))?true:null,settings:st,postcodes:pcs,outcodes,orielRank:String(o['Current Assigned Rank']||'').trim(),start:String(o['Start Date']||'').trim()}}}
 // The canonical 2026 catalogue is a direct Oriel CSV export supplied by the
 // product owner. Public programme data is stored separately from application
 // code, and we retain the original Preference identifiers so cloud decisions
@@ -87,7 +98,7 @@ async function loadData(){
       if(!response.ok)throw Error('Catalogue part missing: '+path+' ('+response.status+')');
       return response.text();
     }));
-    const rows=rowsToPlacements(parts.join(''));
+    const rows=await rowsToPlacementsInSlices(parts.join(''));
     if(rows.length!==4064)throw Error('Incomplete programme catalogue: '+rows.length+' of 4,064 rows');
     const ids=new Set(rows.map(p=>p.id));
     if(ids.size!==rows.length)throw Error('Programme catalogue contains duplicate identifiers');
@@ -358,7 +369,8 @@ function bindUpgrade(){
 $('exportRanked').onclick=exportRanked;$('fitMap').onclick=()=>{if(!mapLayer||!placementMap)return;if(typeof window.OrielFitMapToScope==='function'&&window.OrielFitMapToScope())return;const pts=mapLayer.getLayers().map(l=>l.getLatLng());if(pts.length)placementMap.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:14,animate:true});else toast('No mapped results match these filters.')};$('fitMap').insertAdjacentHTML('beforebegin','<button class="btn" id="locateBtn" title="Resolve postcodes for programmes matching your active filters">Locate matching sites</button>');$('locateBtn').onclick=locateMissing;$('restoreBtn').onclick=()=>$('restoreInput').click();$('restoreInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text()),next=validBackup(j);if(!confirm('Merge saved decisions from this backup? Matching programme decisions and preferences will use the backup values.'))return;state={...next,marks:{...state.marks,...next.marks}};if(j.uploaded){localStorage.setItem(DATAKEY,JSON.stringify(j.uploaded));placements=rowsToPlacements(j.uploaded.csv);populate()}state.orielSnapshot=ORIEL_SNAPSHOT.version;const profile=state.prefs.onboarding;localStorage.removeItem('phivos-onboarding-profile-v1');localStorage.removeItem('phivos-onboarding-v1');if(profile){localStorage.setItem('phivos-onboarding-profile-v1',JSON.stringify(profile));localStorage.setItem('phivos-onboarding-v1','1')}applySavedFilters();persistFilters();renderAll();document.dispatchEvent(new CustomEvent('desk:palette'));toast('Backup restored.')}catch(err){alert(err.message)}finally{e.target.value=''}};document.body.addEventListener('change',e=>{if(['hideAvoid','visa'].includes(e.target.id))reco()});}
 
 function yieldToBrowser(){return window.scheduler&&typeof window.scheduler.yield==='function'?window.scheduler.yield():new Promise(resolve=>setTimeout(resolve,0))}
-async function warmFitScores(){try{for(let i=0;i<placements.length;i+=250){for(const p of placements.slice(i,i+250))analyse(p);await yieldToBrowser()}}catch(err){console.warn('Fit scores will be computed during render.',err)}}
+// Score in slices of about 8 ms (time-based, so a slow phone gets smaller slices instead of 100 ms+ freezes).
+async function warmFitScores(){try{let i=0;while(i<placements.length){const until=performance.now()+8;do analyse(placements[i++]);while(i<placements.length&&performance.now()<until);await yieldToBrowser()}}catch(err){console.warn('Fit scores will be computed during render.',err)}}
 (async()=>{
   try{createBaseMap()}catch(err){console.warn('Base map will be created after the catalogue loads.',err);placementMap=null;}
   try{
@@ -379,10 +391,14 @@ async function warmFitScores(){try{for(let i=0;i<placements.length;i+=250){for(c
     // drawn once with those settings instead of being drawn here and then redrawn moments later.
     // Score the catalogue in small slices, handing control back to the browser between them, so first load is a
     // few short tasks instead of one long freeze. analyse() caches each result, so the render below reuses them.
-    await warmFitScores();
+    // Settings first: generic-public.js resets a first visit's preferences here, which changes every fit score, so
+    // scoring before this would be thrown away and redone in one long task by the render.
     window.__atlasFirstRenderPending=true;
     try{document.dispatchEvent(new CustomEvent('desk:catalogue-loaded'))}finally{window.__atlasFirstRenderPending=false}
+    await warmFitScores();
     renderAll();
+    // Card enhancements run on cards-ready; let the browser paint the cards first instead of one long task.
+    await yieldToBrowser();
     document.dispatchEvent(new CustomEvent('desk:cards-ready'));
   }catch(err){
     console.error('Programme rendering failed',err);

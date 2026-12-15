@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='placement-atlas-shell-2026-12-15-v175-top-bar';
+const CACHE_NAME='placement-atlas-shell-2026-12-15-v176-faster-start';
 const ROOT=new URL('./',self.registration.scope).href;
 const EXTRA_ASSETS=[
   'atlas-premium.css?v=20261210profile1','atlas-static-pages.css?v=20261210polish1','atlas-static-pages.js?v=20261211press1',
@@ -14,14 +14,14 @@ const EXTRA_ASSETS=[
   'atlas-completion.css?v=20261214cdn1','shortlist-refinement.css?v=20261123locationcol1','shortlist-refinement.js?v=20261209titles1','learning-library.js?v=20261210guidance1','learning-industry-guide.css?v=20261121industry2','industry-foundation-training.html',
   'atlas-interactions.js?v=20261209titles1','atlas-interactions.css?v=20261110ux1','atlas-footer.css?v=20261113responsive1',
   'premium-discovery-preview.js?v=20261209titles1','premium-discovery-preview.css?v=20261111makeover5',
-  'premium-card-tabs.js?v=20261211miniAttrib1','premium-card-tabs.css?v=20261111makeover5',
+  'premium-card-tabs.js?v=20261215speed1','premium-card-tabs.css?v=20261111makeover5',
   'premium-editorial-palettes.css?v=20261111makeover5','premium-workspace.css?v=20261120for-you-cta1','premium-quiet-interface.css?v=20261111quiet5','premium-workspace.js?v=20261209titles1',
   'placement-refinements.css?v=20261214cdn1','placement-profile.css?v=20261113security2',
   'placement-makeover.css?v=20261111cards2','placement-fixes.css?v=20261122areas1','placement-fixes.js?v=20261111fix3','placement-mobile-navigation.js?v=20261214header2',
   'placement-profile.js?v=20261210premium1','placement-titles.js?v=20261209titles1',
   'placement-atlas-globe.svg','favicon.svg','placement-atlas-compass-pin.webp?v=20261111logo2','manifest.webmanifest',
   'pwa.js?v=20261214calm1',
-  'atlas-turnstile.js?v=20261113turnstile1','cloud-password-auth.js?v=20261113turnstile1','supabase-cloud.js?v=20261210premium1','google-identity.js?v=20261113turnstile1','supabase-config.js?v=20261112gsi2','app.js?v=20261214cdn1','app-base.js?v=20261213chunks1','app-product.js?v=20261214cdn1','generic-public.js?v=20261124qa1',
+  'atlas-turnstile.js?v=20261113turnstile1','cloud-password-auth.js?v=20261113turnstile1','supabase-cloud.js?v=20261210premium1','google-identity.js?v=20261113turnstile1','supabase-config.js?v=20261112gsi2','app.js?v=20261215speed1','app-base.js?v=20261215speed1','app-product.js?v=20261215speed1','generic-public.js?v=20261124qa1',
   'sector-map.js?v=20261209titles1','onboarding.js?v=20261210premium1','deadline-dates.js?v=20261122perf1',
   'map-basemap.js?v=20261124qa1','workspace-ux.js?v=20261211shortlistMap1','rail-stations.js?v=20261109national1',
   'location-blacklist.js?v=20261209titles1','specialist-settings.js','area-rules.js',

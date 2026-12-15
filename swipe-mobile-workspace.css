@@ -1,97 +1,158 @@
-/* Compact mobile Swipe Mode: only this page changes. */
-#tinderMode .tdMobileControlRow,.tdSwipeHeaderReveal{display:none}
+/* Swipe Mode on phones runs full-screen, like an app: no page scrolling, no site header or footer.
+   Top bar: ☰ menu · region · Refine · Sound · ⓘ. Middle: the card fills the space. Bottom: ✕ ♥ ★ and a
+   strip with Undo, Redo and the Like No / Like counts. html.tdAppMode is set by swipe-mobile-navigation.js.
+   Desktop and other tabs are unchanged. */
+#tinderMode .tdMobileControlRow,#tinderMode .tdAppButton,.tdNavShade,.tdInfoSheet,.tdInfoShade{display:none}
 @media (max-width:690px) and (pointer:coarse){
-  html body[data-atlas-view="tinderMode"] #atlasOfferCongrats{display:none!important}
-  html body[data-atlas-view="tinderMode"] .shell>header.top.atlasStickyHeader{
-    position:fixed!important;
-    z-index:1650!important;
-    top:env(safe-area-inset-top,0px)!important;
-    left:max(6px,env(safe-area-inset-left,0px))!important;
-    right:max(6px,env(safe-area-inset-right,0px))!important;
-    width:auto!important;margin:0!important;
-    transition:transform .24s ease,opacity .24s ease!important;
-    transform:translate3d(0,0,0);
-    will-change:transform,opacity;
+  html.tdAppMode,html.tdAppMode body{overflow:hidden!important;overscroll-behavior:none}
+  html.tdAppMode body #atlasOfferCongrats{display:none!important}
+
+  /* The site menu only appears as an overlay from the ☰ button. */
+  html.tdAppMode body[data-atlas-view] .shell>header.top.atlasStickyHeader{display:none!important}
+  html.tdAppMode.tdNavOpen body[data-atlas-view] .shell>header.top.atlasStickyHeader{
+    display:grid!important;position:fixed!important;z-index:1700!important;
+    top:calc(env(safe-area-inset-top,0px) + 6px)!important;left:8px!important;right:8px!important;
+    width:auto!important;margin:0!important;transform:none!important;opacity:1!important;
+    box-shadow:0 18px 50px rgba(0,0,0,.32)!important;
   }
-  html body[data-atlas-view="tinderMode"].tdMobileHeaderHidden .shell>header.top.atlasStickyHeader{
-    transform:translate3d(0,calc(-100% - 24px),0)!important;
-    pointer-events:none!important;
-    opacity:0!important;
+  html.tdAppMode.tdNavOpen .tdNavShade{display:block;position:fixed;inset:0;z-index:1690;background:rgba(10,10,14,.45)}
+
+  /* The game is the screen. */
+  html.tdAppMode body[data-atlas-view="tinderMode"] #tinderMode.active{
+    position:fixed!important;inset:0!important;z-index:1500!important;
+    display:flex!important;flex-direction:column!important;
+    width:auto!important;max-width:none!important;min-height:0!important;height:auto!important;
+    margin:0!important;
+    padding:calc(env(safe-area-inset-top,0px) + 6px) 10px max(10px,env(safe-area-inset-bottom,0px))!important;
+    box-sizing:border-box!important;overflow:hidden!important;
+    background:var(--bg,var(--panel))!important;
+    -webkit-user-select:none;user-select:none;
   }
-  html body[data-atlas-view="tinderMode"] #tinderMode>.historyControls{display:none!important}
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdMobileControlRow{
-    display:flex!important;
-    width:min(100%,440px);
-    margin:4px auto 8px;
-    padding:6px;
-    align-items:center;
-    justify-content:center;
-    gap:clamp(4px,1.8vw,9px);
-    border:1px solid var(--line);
-    border-radius:16px;
-    background:var(--panel);
-    box-shadow:0 4px 16px #0000000b;
-    box-sizing:border-box;
-    direction:ltr;
-    min-width:0;
+  html.tdAppMode #tinderMode>.historyControls{display:none!important}
+
+  /* Top bar */
+  html.tdAppMode #tinderMode .tdSettings{
+    flex:none!important;display:grid!important;
+    grid-template-columns:auto minmax(0,1fr) auto auto auto!important;
+    align-items:center!important;gap:6px!important;
+    width:100%!important;max-width:440px!important;margin:0 auto!important;padding:0 0 6px!important;
   }
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdMobileHistory{
-    display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.8vw,9px);min-width:0;
+  html.tdAppMode #tinderMode .tdAppButton{
+    display:inline-grid!important;place-items:center;flex:none;
+    width:40px;height:40px;padding:0;
+    border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);
+    font:inherit;cursor:pointer;touch-action:manipulation;
   }
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdMobileHistoryButton,
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdFloatingDecisions .tdLauncher{
-    appearance:none;
-    display:inline-flex!important;align-items:center;justify-content:center;gap:4px;
-    flex:0 0 auto;min-width:0!important;min-height:43px!important;height:46px!important;
-    padding:5px clamp(5px,1.8vw,10px)!important;
-    border:1px solid var(--line)!important;border-radius:12px!important;
-    color:var(--ink)!important;background:var(--soft,var(--panel))!important;
-    box-shadow:none!important;transform:none!important;
-    font-family:inherit!important;font-size:clamp(10px,2.6vw,12px)!important;font-weight:750!important;line-height:1.15!important;
+  html.tdAppMode #tinderMode .tdAppButton svg{width:19px;height:19px}
+  html.tdAppMode #tinderMode #tdAppMenu{grid-column:1;grid-row:1}
+  html.tdAppMode #tinderMode .tdSettings>label{
+    grid-column:2;grid-row:1;width:auto!important;min-width:0;margin:0;font-size:0!important;gap:0!important;
+  }
+  html.tdAppMode #tinderMode .tdSettings #tinderRegion{
+    display:block!important;width:100%;min-width:0;height:40px;min-height:40px;padding:0 28px 0 10px;
+    border-radius:12px;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  html.tdAppMode #tinderMode .tdFilterToggle,
+  html.tdAppMode #tinderMode #tdSoundToggle{
+    grid-row:1;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+    padding:0!important;display:inline-grid!important;place-items:center;border-radius:12px!important;font-size:0!important;
+  }
+  html.tdAppMode #tinderMode .tdFilterToggle span,html.tdAppMode #tinderMode #tdSoundToggle span{display:none!important}
+  html.tdAppMode #tinderMode .tdFilterToggle svg,html.tdAppMode #tinderMode #tdSoundToggle svg{width:19px!important;height:19px!important;margin:0!important}
+  html.tdAppMode #tinderMode .tdFilterToggle[aria-expanded="true"]{background:var(--ink)!important;color:var(--panel)!important}
+  html.tdAppMode #tinderMode #tdAppInfo{grid-column:5;grid-row:1}
+  html.tdAppMode #tinderMode .tdRoundStats{
+    grid-column:1 / -1;grid-row:2;display:flex!important;justify-content:space-between;gap:8px;
+    margin:0;padding:0 2px;font-size:10.5px!important;line-height:1.2;opacity:.8;
+  }
+
+  /* Refine opens under the bar; the card shrinks to make room. */
+  html.tdAppMode #tinderMode .tdFilterPanel:not([hidden]){
+    flex:none;width:100%;max-width:440px;max-height:42dvh;overflow:auto;box-sizing:border-box;
+    margin:0 auto 6px!important;padding:10px!important;
+  }
+
+  /* Card area */
+  html.tdAppMode #tinderMode .tdBoard{
+    flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;
+    width:100%!important;max-width:440px!important;margin:0 auto!important;padding:0!important;
+  }
+  html.tdAppMode #tinderMode .tdSwipeHints{display:none!important}
+  html.tdAppMode #tinderMode .tdCardDeck{
+    flex:1 1 auto!important;position:relative!important;min-height:0!important;
+    width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;
+  }
+  html.tdAppMode #tinderMode .tdCardSlot{position:absolute!important;inset:0 0 16px 0!important;min-height:0!important}
+  html.tdAppMode #tinderMode .tdCardSlot>.tdSwipeCard:not(.tdNextCard),
+  html.tdAppMode #tinderMode .tdCardSlot>.tdFinished{
+    height:100%!important;max-height:none!important;min-height:0!important;box-sizing:border-box!important;
+  }
+  html.tdAppMode #tinderMode .tdSwipeCard{-webkit-user-select:text;user-select:text}
+
+  /* Bottom: actions and the history strip */
+  html.tdAppMode #tinderMode .tdActions{
+    position:relative!important;bottom:auto!important;flex:none;margin:0 auto!important;
+  }
+  html.tdAppMode #tinderMode .tdActions #tinderUndo{display:none!important}
+  html.tdAppMode #tinderMode .tdActionLegend{display:none!important}
+  html.tdAppMode #tinderMode .tdMobileControlRow{
+    display:flex!important;flex:none;align-items:center;justify-content:center;gap:6px;
+    width:100%;margin:8px auto 0;padding:0;border:0;background:none;box-shadow:none;direction:ltr;min-width:0;
+  }
+  html.tdAppMode #tinderMode .tdMobileHistory{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+  html.tdAppMode #tinderMode .tdMobileHistoryButton,
+  html.tdAppMode #tinderMode .tdFloatingDecisions .tdLauncher{
+    appearance:none;display:inline-flex!important;align-items:center;justify-content:center;gap:4px;
+    flex:0 0 auto;min-width:0!important;min-height:36px!important;height:36px!important;
+    padding:0 11px!important;border:1px solid var(--line)!important;border-radius:999px!important;
+    color:var(--ink)!important;background:var(--panel)!important;box-shadow:none!important;transform:none!important;
+    font-family:inherit!important;font-size:12px!important;font-weight:750!important;line-height:1!important;
     cursor:pointer;touch-action:manipulation;
   }
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdMobileHistoryButton svg,
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdFloatingDecisions .tdLauncher svg{
-    width:17px!important;height:17px!important;flex:none;
-  }
-  html body[data-atlas-view="tinderMode"] #tinderMode #tdMobileRedo svg{transform:scaleX(-1)!important}
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdMobileHistoryButton:disabled{opacity:.38;cursor:not-allowed}
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdFloatingDecisions{
+  html.tdAppMode #tinderMode .tdMobileHistoryButton svg,
+  html.tdAppMode #tinderMode .tdFloatingDecisions .tdLauncher svg{width:15px!important;height:15px!important;flex:none}
+  html.tdAppMode #tinderMode #tdMobileRedo svg{transform:scaleX(-1)!important}
+  html.tdAppMode #tinderMode .tdMobileHistoryButton:disabled{opacity:.38;cursor:not-allowed}
+  html.tdAppMode #tinderMode .tdFloatingDecisions{
     position:static!important;inset:auto!important;transform:none!important;
-    display:flex!important;align-items:center;justify-content:center;
-    gap:clamp(4px,1.8vw,9px)!important;
-    width:auto!important;max-width:100%;margin:0!important;padding:0!important;
-    z-index:auto!important;direction:ltr;
+    display:flex!important;align-items:center;gap:6px!important;
+    width:auto!important;margin:0!important;padding:0!important;z-index:auto!important;
   }
-  html body[data-atlas-view="tinderMode"] #tinderMode #tdOpenRejected{color:var(--td-red)!important}
-  html body[data-atlas-view="tinderMode"] #tinderMode #tdOpenLiked{color:var(--td-green)!important}
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdLauncher span{font-size:11px!important}
-  html body[data-atlas-view="tinderMode"] .tdSwipeHeaderReveal{
-    display:flex;align-items:center;justify-content:center;
-    position:fixed;z-index:1649;top:env(safe-area-inset-top,0px);
-    left:50%;transform:translateX(-50%);
-    width:auto;min-width:74px;height:26px;
-    border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;
-    padding:1px 10px;background:var(--panel);color:var(--ink);
-    box-shadow:0 3px 12px #00000013;font-size:11px;font-weight:700;cursor:pointer;
+  /* The footer is not part of the app screen; without this its "in view" state would hide the counts. */
+  html.tdAppMode body footer.atlasFooter{display:none!important}
+  html.tdAppMode body #tinderMode .tdFloatingDecisions[data-atlas-footer-hidden],
+  html.tdAppMode body.atlasFooterInView #tinderMode .tdFloatingDecisions{
+    display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
   }
-  html body[data-atlas-view="tinderMode"]:not(.tdMobileHeaderHidden) .tdSwipeHeaderReveal{display:none!important}
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdActions{margin-top:7px!important}
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdActions #tinderUndo{display:none!important}
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdActionLegend span:first-child{display:none!important}
-  html body[data-atlas-view="tinderMode"] #tinderMode{
-    --td-mobile-space:clamp(270px,calc(100dvh - 285px - env(safe-area-inset-bottom,0px)),575px);
+  html.tdAppMode #tinderMode #tdOpenRejected{color:var(--td-red)!important}
+  html.tdAppMode #tinderMode #tdOpenLiked{color:var(--td-green)!important}
+
+  /* Status lines stay for screen readers; the notes move to the ⓘ sheet. */
+  html.tdAppMode #tinderMode .tdExisting,
+  html.tdAppMode #tinderMode .tdNotice{
+    position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;
+    overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important;
+  }
+  html.tdAppMode #tinderMode .tdDisclosure{display:none!important}
+
+  /* ⓘ sheet */
+  html.tdAppMode .tdInfoShade:not([hidden]){display:block;position:fixed;inset:0;z-index:1690;background:rgba(10,10,14,.45)}
+  html.tdAppMode .tdInfoSheet:not([hidden]){
+    display:block;position:fixed;z-index:1700;left:8px;right:8px;
+    bottom:max(8px,env(safe-area-inset-bottom,0px));
+    max-height:70dvh;overflow:auto;box-sizing:border-box;padding:18px 18px 16px;
+    border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);
+    box-shadow:0 -12px 50px rgba(0,0,0,.3);font-size:13px;line-height:1.5;
+  }
+  html.tdAppMode .tdInfoSheet h2{margin:0 0 10px;font-size:16px}
+  html.tdAppMode .tdInfoSheet ul{margin:0 0 12px;padding-inline-start:18px}
+  html.tdAppMode .tdInfoSheet p{margin:0 0 12px;color:var(--mut)}
+  html.tdAppMode .tdInfoSheet button{
+    width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;
+    background:var(--soft,var(--panel));color:var(--ink);font:inherit;font-weight:750;cursor:pointer;
   }
 }
-@media (max-width:375px) and (pointer:coarse){
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdMobileControlRow{padding:4px;gap:3px}
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdMobileHistoryButton,
-  html body[data-atlas-view="tinderMode"] #tinderMode .tdFloatingDecisions .tdLauncher{
-    height:42px!important;padding:3px 5px!important;font-size:10px!important
-  }
-}
-@media (prefers-reduced-motion:reduce){
-  html body[data-atlas-view="tinderMode"] .shell>header.top.atlasStickyHeader{
-    transition:none!important
-  }
+@media (max-width:690px) and (pointer:coarse) and (max-height:620px){
+  html.tdAppMode #tinderMode .tdRoundStats{display:none!important}
+  html.tdAppMode #tinderMode .tdMobileControlRow{margin-top:5px}
 }

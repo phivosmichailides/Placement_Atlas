@@ -66,7 +66,7 @@ test('programme mini-map credits are unobtrusive but remain accessible and versi
   const html=read('index.html'),sw=read('sw.js'),workspace=read('workspace-ux.js'),css=read('atlas-cohesion.css');
   assertAssetSynced(html,sw,'workspace-ux.js');
   assertAssetSynced(html,sw,'atlas-cohesion.css');
-  assert.match(sw,/placement-atlas-shell-2026-12-14-v171-header-profile/);
+  assert.match(sw,/placement-atlas-shell-2026-12-14-v173-swipe-clean/);
   assert.ok(workspace.includes('function attachMiniMapCredits(map,holder)'));
   assert.ok(workspace.includes('attributionControl?.getContainer?.()'));
   assert.ok(workspace.includes('mapFrame.append(map);panel.append(mapFrame)'));
@@ -152,9 +152,9 @@ test('Tinder Mode preloads a visible three-card stack and keeps it isolated', ()
   const js=read('tinder-mode.js'),css=read('tinder-mode.css');
   const html=read('index.html'),sw=read('sw.js');
   assertAssetSynced(html,sw,'atlas-lazy-swipe.js');
-  assert.ok(read('atlas-lazy-swipe.js').includes('tinder-mode.js?v=20261209titles1'));
+  assert.ok(read('atlas-lazy-swipe.js').includes('tinder-mode.js?v=20261214swipeclean1'));
   assert.ok(html.includes('tinder-mode.css?v=20261209swipe2'));
-  assert.ok(sw.includes('tinder-mode.js?v=20261209titles1'));
+  assert.ok(sw.includes('tinder-mode.js?v=20261214swipeclean1'));
   assert.ok(sw.includes('tinder-mode.css?v=20261209swipe2'));
   assert.ok(js.includes('const build=(p,underlay=false,depth=1)=>'));
   assert.ok(js.includes('cardSlot.append(thirdCard)'));
@@ -174,7 +174,7 @@ test('Tinder Mode preloads a visible three-card stack and keeps it isolated', ()
 test('Tinder Mode-only directional shines, instruction hints and decision drawers remain scoped', () => {
   const html=read('index.html'),sw=read('sw.js'),js=read('tinder-mode.js'),css=read('tinder-mode.css');
   assertAssetSynced(html,sw,'atlas-lazy-swipe.js');
-   assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\.js\?v=20261209titles1/);
+   assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\.js\?v=20261214swipeclean1/);
   assert.match(html,/tinder-mode\.css\?v=20261209swipe2/);
   assert.match(sw,/tinder-mode\.js\?v=[0-9a-z_-]+/);
   assert.match(sw,/tinder-mode\.css\?v=20261209swipe2/);

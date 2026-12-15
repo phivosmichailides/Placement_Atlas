@@ -512,6 +512,8 @@
       setTimeout(()=>{
         animating=false;
         $('tinderCardSlot')?.classList.remove('tdUndoGlowing');
+        // The drop-in animation fills forwards; leaving it on would override the card's drag and exit transforms.
+        $('tinderActiveCard')?.classList.remove('tdUndoReturning');
         const current=nextProgramme();
         $('tinderUndo').disabled=!game.history.length;
         syncMobileHistory();
@@ -557,8 +559,10 @@
       controls.innerHTML='<div class="tdMobileHistory">'+
         '<button type="button" id="tdMobileUndo" class="tdMobileHistoryButton" aria-label="Undo last swipe" title="Undo last swipe">'+icon.undo+'<span>Undo</span></button>'+
         '<button type="button" id="tdMobileRedo" class="tdMobileHistoryButton" aria-label="Redo last swipe" title="Redo last swipe">'+icon.undo+'<span>Redo</span></button></div>';
+      // Sits right under the swipe buttons, as part of the game, never above the card where the header can cover it.
       const board=panel.querySelector('.tdBoard');
-      board?.before(controls);
+      const legend=board?.querySelector('.tdActionLegend');
+      if(legend)legend.after(controls);else board?.append(controls);
     }
     const relocate=()=>{
       if(!float)return;

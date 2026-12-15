@@ -151,12 +151,11 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
         cardWidth:card.clientWidth,scrollWidth:document.documentElement.scrollWidth};
     });
     assert(metrics.scroll==='auto','Card content should scroll inside the card: '+JSON.stringify(metrics));
-    assert(metrics.card.height <= 577,'Card exceeds reasonable phone height: '+JSON.stringify(metrics));
+    assert(metrics.card.bottom <= metrics.action.top+1,'Card must end above the swipe buttons: '+JSON.stringify(metrics));
     assert(metrics.nextDisplay!=='none'&&metrics.thirdDisplay!=='none',
       'Both inert preview cards should be visible on mobile: '+JSON.stringify(metrics));
     assert(metrics.next.width>0&&metrics.third.width>0&&metrics.third.top>metrics.next.top,
       'Mobile deck should show a stepped three-card stack: '+JSON.stringify(metrics));
-    assert(metrics.actionPosition==='sticky','Actions should stay visible while moving down the page');
     assert(metrics.action.left>=0&&metrics.action.right<=metrics.viewport.width+1,
       'Action buttons are too wide for phone: '+JSON.stringify(metrics));
     assert(metrics.action.top>=0&&metrics.action.bottom<=metrics.viewport.height+2,
@@ -171,14 +170,30 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
     const inlineRow=page.locator('#tdMobileControlRow');
     const rowBox=await inlineRow.boundingBox();
     assert(rowBox && rowBox.x>=0 && rowBox.x+rowBox.width<=431,'Mobile controls must be centred and fit viewport');
-    const navControl=page.locator('#tdSwipeHeaderReveal');
-    await page.waitForTimeout(1450);
-    assert(await page.locator('body').evaluate(el=>el.classList.contains('tdMobileHeaderHidden')),
-      'Swipe Mode header should auto-hide after entering the game');
-    assert(await navControl.isVisible(),'Navigation reveal should remain accessible');
-    await navControl.click();
-    assert(!(await page.locator('body').evaluate(el=>el.classList.contains('tdMobileHeaderHidden'))),
-      'Navigation reveal must restore the header');
+    // Phone Swipe Mode is a full-screen app screen: top bar, card, then ✕ ♥ ★ and the Undo/Redo/count strip.
+    const app=await page.evaluate(()=>{
+      const r=s=>{const b=document.querySelector(s).getBoundingClientRect();return {top:b.top,bottom:b.bottom}};
+      return {appMode:document.documentElement.classList.contains('tdAppMode'),
+        scroll:document.documentElement.scrollHeight,vh:innerHeight,
+        header:getComputedStyle(document.querySelector('.shell>header.top')).display,
+        footer:getComputedStyle(document.querySelector('footer.atlasFooter')).display,
+        bar:r('#tinderMode .tdSettings'),card:r('#tinderActiveCard'),actions:r('#tinderMode .tdActions'),row:r('#tdMobileControlRow'),
+        disclosure:getComputedStyle(document.querySelector('#tinderMode .tdDisclosure')).display};
+    });
+    assert(app.appMode&&app.header==='none'&&app.footer==='none'&&app.scroll<=app.vh+1,
+      'Phone Swipe Mode should fill the screen without the site header, footer or page scrolling: '+JSON.stringify(app));
+    assert(app.bar.bottom<=app.card.top+1&&app.card.bottom<=app.actions.top+1&&app.actions.bottom<=app.row.top+1&&app.row.bottom<=app.vh,
+      'Expected top bar, card, actions, then the Undo/Redo/count strip, all on screen: '+JSON.stringify(app));
+    assert.equal(app.disclosure,'none','Data notes belong in the info sheet, not under the game');
+    // ☰ shows the site menu as an overlay; ⓘ shows the notes.
+    await page.locator('#tdAppMenu').click();
+    assert(await page.locator('header.top nav.tabs').isVisible(),'Menu button must show the site navigation');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('header.top').isVisible(),false,'Escape must close the site menu');
+    await page.locator('#tdAppInfo').click();
+    assert.match(await page.locator('#tdInfoSheet').innerText(),/Oriel CSV/);
+    await page.locator('#tdInfoClose').click();
+    assert.equal(await page.locator('#tdInfoSheet').isVisible(),false,'Info sheet must close');
     // Simulate moving a card right while maintaining the current decision state.
     const badgeStatus=await page.evaluate(()=>{
       const card=document.getElementById('tinderActiveCard');
@@ -207,6 +222,9 @@ const base = process.env.TARGET || 'http://127.0.0.1:8000/';
     },null,{timeout:15000});
     assert(await page.locator('#tdMobileRedo').isDisabled(),
       'Redo button must disable when the redo stack is empty');
+    // Let the card finish dropping back in; Swipe Mode ignores gestures during that short animation.
+    await page.waitForFunction(()=>!document.querySelector('#tinderCardSlot.tdUndoGlowing'),null,{timeout:15000});
+    await page.waitForTimeout(150);
 
     // A touch-style upward gesture from the card header should commit Super Like,
     // send the whole card beyond the viewport, and trigger the blue celebration.

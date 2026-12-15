@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='placement-atlas-shell-2026-12-14-v171-header-profile';
+const CACHE_NAME='placement-atlas-shell-2026-12-14-v173-swipe-clean';
 const ROOT=new URL('./',self.registration.scope).href;
 const EXTRA_ASSETS=[
   'atlas-premium.css?v=20261210profile1','atlas-static-pages.css?v=20261210polish1','atlas-static-pages.js?v=20261211press1',
@@ -20,15 +20,15 @@ const EXTRA_ASSETS=[
   'placement-makeover.css?v=20261111cards2','placement-fixes.css?v=20261122areas1','placement-fixes.js?v=20261111fix3','placement-mobile-navigation.js?v=20261214header2',
   'placement-profile.js?v=20261210premium1','placement-titles.js?v=20261209titles1',
   'placement-atlas-globe.svg','favicon.svg','placement-atlas-compass-pin.webp?v=20261111logo2','manifest.webmanifest',
-  'pwa.js?v=20261214cdn1',
+  'pwa.js?v=20261214calm1',
   'atlas-turnstile.js?v=20261113turnstile1','cloud-password-auth.js?v=20261113turnstile1','supabase-cloud.js?v=20261210premium1','google-identity.js?v=20261113turnstile1','supabase-config.js?v=20261112gsi2','app.js?v=20261214cdn1','app-base.js?v=20261213chunks1','app-product.js?v=20261214cdn1','generic-public.js?v=20261124qa1',
   'sector-map.js?v=20261209titles1','onboarding.js?v=20261210premium1','deadline-dates.js?v=20261122perf1',
   'map-basemap.js?v=20261124qa1','workspace-ux.js?v=20261211shortlistMap1','rail-stations.js?v=20261109national1',
   'location-blacklist.js?v=20261209titles1','specialist-settings.js','area-rules.js',
   'locations-bundled.js?v=20261106a','tube-stations.js?v=20261108tfl2',
-  'desk-enhancements.js?v=20261209history1','tinder-mode.js?v=20261209titles1','atlas-lazy-swipe.js?v=20261214swiperoute1','tinder-mode.css?v=20261209swipe2',
+  'desk-enhancements.js?v=20261209history1','tinder-mode.js?v=20261214swipeclean1','atlas-lazy-swipe.js?v=20261214swipeclean1','tinder-mode.css?v=20261209swipe2',
   'swipe-mobile-viewport.css?v=20261121mobile2',
-  'swipe-mobile-workspace.css?v=20261121mobile3','swipe-mobile-navigation.js?v=20261121mobile3',
+  'swipe-mobile-workspace.css?v=20261214swipeclean1','swipe-mobile-navigation.js?v=20261214swipeclean1',
   'atlas-i18n-parity.js?v=20261124qa1','atlas-i18n-quiz.js?v=20261121quiz1','atlas-i18n-east-asia.js?v=20261121eastasia1','atlas-i18n.js?v=20261210guidance1','atlas-i18n.css?v=20261121el7',
   'commute-guide.js?v=20261106a','commute-profile.js?v=20261106pcfix',
   'programme-preview.js?v=20261111preview2','location-guides.js?v=20261214cdn1',
@@ -63,7 +63,7 @@ const trimMapTileCache=async cache=>{
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE_NAME);
-    const urls=new Set([localURL('./'),localURL('index.html'),localURL('manifest.webmanifest'),localURL('icons/placement-atlas-192.png'),localURL('pwa.css?v=20261108atlas1'),localURL('pwa.js?v=20261214cdn1'),...EXTRA_ASSETS.map(localURL)]);
+    const urls=new Set([localURL('./'),localURL('index.html'),localURL('manifest.webmanifest'),localURL('icons/placement-atlas-192.png'),localURL('pwa.css?v=20261108atlas1'),localURL('pwa.js?v=20261214calm1'),...EXTRA_ASSETS.map(localURL)]);
     // Do not activate a new worker unless the current app shell was
     // successfully fetched. This preserves the previous working offline app
     // if an update is attempted during a connection failure.
@@ -83,7 +83,9 @@ self.addEventListener('install',event=>{
         try{
           const existing=/[?&]v=/.test(new URL(url).search)?await caches.match(url):null;
           if(existing){await cache.put(url,existing);continue;}
-          const response=await fetch(url,{cache:'reload'});
+          // no-cache revalidates with the browser's copy, so an unchanged file (such as the ~5 MB catalogue) costs a
+          // 304 instead of a full download on every release.
+          const response=await fetch(url,{cache:'no-cache'});
           if(response.ok&&response.type==='basic')await cache.put(url,response.clone());
         }catch{}
       }

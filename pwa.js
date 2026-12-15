@@ -57,27 +57,34 @@
     const refreshedRecently=()=>{
       try{const at=Number(sessionStorage.getItem(REFRESH_KEY)||localStorage.getItem(REFRESH_KEY));return at>0&&Date.now()-at<REFRESH_GAP;}catch{return false;}
     };
+    // Once someone has started tapping, swiping or typing, a reload would throw away what they are doing and feels
+    // like the app stalling. Only refresh straight away if the update lands before the first interaction; otherwise
+    // wait until they leave the app (switch tabs, lock the phone) and refresh when they come back.
+    let interacted=false,hiddenSinceUpdate=false;
+    const markInteracted=()=>{interacted=true;};
+    for(const type of ['pointerdown','touchstart','keydown','wheel'])
+      window.addEventListener(type,markInteracted,{capture:true,passive:true,once:true});
     const refreshAfterControllerChange=()=>{
       if(!pendingControllerRefresh||refreshStarted||document.hidden||userIsEditing())return;
+      if(interacted&&!hiddenSinceUpdate)return;
       pendingControllerRefresh=false;
       if(refreshedRecently())return;
       refreshStarted=true;
       try{const now=String(Date.now());sessionStorage.setItem(REFRESH_KEY,now);localStorage.setItem(REFRESH_KEY,now);}catch{}
+      if(!hiddenSinceUpdate)toast('Placement Atlas has updated. Refreshing…');
       window.location.reload();
     };
-    // skipWaiting() + clients.claim() activates the new shell immediately.
-    // Reload the old document as soon as that new worker takes control, but
-    // never interrupt someone who is actively editing a field.
+    // skipWaiting() + clients.claim() activates the new shell immediately. Versioned assets keep the current page
+    // working until the refresh above happens.
     if(hadController){
       navigator.serviceWorker.addEventListener('controllerchange',()=>{
         if(!navigator.serviceWorker.controller)return;
-        pendingControllerRefresh=true;
-        if(!refreshedRecently())toast('Placement Atlas has updated. Refreshing…');
+        pendingControllerRefresh=true;hiddenSinceUpdate=false;
         refreshAfterControllerChange();
       });
-      document.addEventListener('focusout',()=>Promise.resolve().then(refreshAfterControllerChange),true);
       document.addEventListener('visibilitychange',()=>{
-        if(!document.hidden)refreshAfterControllerChange();
+        if(document.hidden){if(pendingControllerRefresh)hiddenSinceUpdate=true;return;}
+        refreshAfterControllerChange();
       });
     }
 

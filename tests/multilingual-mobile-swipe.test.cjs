@@ -94,30 +94,37 @@ test('updated assets load in the website and offline application',()=>{
     "atlas-i18n-quiz.js?v=20261121quiz1",
     "atlas-i18n.css?v=20261121el7",
     "swipe-mobile-viewport.css?v=20261121mobile2",
-    "swipe-mobile-workspace.css?v=20261121mobile3",
-    "swipe-mobile-navigation.js?v=20261121mobile3",
-    "atlas-lazy-swipe.js?v=20261214swiperoute1"
+    "swipe-mobile-workspace.css?v=20261214swipeclean1",
+    "swipe-mobile-navigation.js?v=20261214swipeclean1",
+    "atlas-lazy-swipe.js?v=20261214swipeclean1"
 ]) {
     assert.ok(html.includes(asset),'homepage is missing '+asset);
     assert.ok(sw.includes(asset),'offline cache is missing '+asset);
   }
 });
 
-test('phone Swipe Mode has a non-floating actions row, real redo and auto-hiding header',()=>{
+test('phone Swipe Mode is a full-screen app screen with Undo, Redo and counts under the game',()=>{
   const gameCss=read('swipe-mobile-workspace.css');
-  const headerJs=read('swipe-mobile-navigation.js');
+  const appJs=read('swipe-mobile-navigation.js');
   for(const selector of ['tdMobileControlRow','tdMobileHistory','tdMobileUndo','tdMobileRedo','tdFloatingDecisions']){
     assert.ok(gameCss.includes(selector)||swipe.includes(selector),'missing mobile control '+selector);
   }
-  assert.match(gameCss,/#atlasOfferCongrats/);
-  assert.match(gameCss,/position:static!important/);
-  assert.match(gameCss,/tdMobileHeaderHidden/);
-  assert.match(headerJs,/desk:after-navigation/);
-  assert.match(headerJs,/touchmove/);
+  // The row is mounted after the action legend (under the buttons), never before the board.
+  assert.match(swipe,/legend\.after\(controls\)/);
+  assert.doesNotMatch(swipe,/board\?\.before\(controls\)/);
   assert.match(swipe,/const redo=\(\)=>/);
-  assert.match(swipe,/game\.future\.push/);
-  assert.match(swipe,/game\.future=\[\]/);
   assert.match(swipe,/mountMobileHistory\(\)/);
+  // Full-screen: fixed panel, locked page, header and footer hidden, notes in the ⓘ sheet.
+  assert.match(gameCss,/html\.tdAppMode,html\.tdAppMode body\{overflow:hidden!important/);
+  assert.match(gameCss,/#tinderMode\.active\{\s*position:fixed!important;inset:0!important/);
+  assert.match(gameCss,/header\.top\.atlasStickyHeader\{display:none!important\}/);
+  assert.match(gameCss,/footer\.atlasFooter\{display:none!important\}/);
+  assert.match(gameCss,/#tinderUndo\{display:none!important\}/);
+  assert.match(gameCss,/safe-area-inset-bottom/);
+  assert.match(appJs,/classList\.toggle\('tdAppMode'/);
+  assert.match(appJs,/tdAppMenu/);
+  assert.match(appJs,/tdInfoSheet/);
+  assert.match(appJs,/desk:after-navigation/);
 });
 
 

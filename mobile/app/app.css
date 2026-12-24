@@ -1,4 +1,7 @@
 /* Only for the app. The website never loads this file. */
+/* The app fills the whole screen, so keep clear of the clock and camera, and stop text scrolling behind them. */
+html[data-atlas-app] body .shell { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+html[data-atlas-app] body::after { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 900; background: var(--bg, #f5f5f2); pointer-events: none; }
 #installAppBtn, #cloudGoogleRegion, #cloudAuthDivider, a[href*="buymeacoffee.com"] { display: none !important; }
 .atlasAppCard { margin-top: 14px; scroll-margin-top: 160px; }
 .atlasAppCard[hidden], .atlasAppCard [hidden] { display: none !important; }
@@ -14,5 +17,5 @@
 .atlasAppList li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
 .atlasAppList li div { display: grid; min-width: 0; overflow-wrap: anywhere; }
 .atlasAppList li span { font-size: 13px; color: var(--mut); }
-.atlasAppCard .btn.atlasAppDanger { color: #a3261b; background: transparent; border-color: currentColor; }
-[data-theme="dark"] .atlasAppCard .btn.atlasAppDanger { color: #ff9d92; }
+.atlasAppCard .btn.atlasAppDanger { color: #a3261b !important; background: transparent !important; border-color: currentColor !important; }
+[data-theme="dark"] .atlasAppCard .btn.atlasAppDanger { color: #ff9d92 !important; }

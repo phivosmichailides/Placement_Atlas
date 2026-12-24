@@ -20,6 +20,11 @@ const serve = dir => new Promise(done => { const s = http.createServer((q, r) =>
       assert.deepEqual(asked.filter(u => /sentry|licdn|linkedin|jsdelivr|accounts\.google|\/sw\.js/.test(u)), []); assert.equal(await page.locator('#atlasCookieNotice, a[href*=buymeacoffee]').count(), 0);
       if (shots) await page.screenshot({ path: `${shots}/app-home.png` });
     }),
+    test('keeps clear of the clock and camera on a full-screen phone', async (page, asked, context) => {
+      await (await context.newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 62, bottom: 34 } }); await open(page); await page.waitForTimeout(1500);
+      const box = q => page.locator(q).first().boundingBox(), header = await box('header.top'), intro = await box('.productIntro'); assert.ok(header.y >= 62, `header at ${header.y}`); assert.ok(intro.y >= header.y + header.height, 'the header covers the introduction');
+      if (shots) { await page.mouse.wheel(0, 900); await page.waitForTimeout(800); await page.screenshot({ path: `${shots}/app-inset.png` }); }
+    }),
     test('reminders: refuses a past date, adds, survives reopening, removes', async page => {
       await prefs(page); const card = page.locator('#atlasAppReminders'), add = card.getByRole('button', { name: 'Add reminder' }), day = new Date(Date.now() + 20 * 864e5).toISOString().slice(0, 10);
       await card.getByLabel('What for').fill('<b>Offer</b>'); await card.getByLabel('Date').fill('2020-01-01'); await add.click(); assert.match(await card.innerText(), /in the future/);

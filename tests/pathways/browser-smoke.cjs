@@ -85,7 +85,7 @@ const groups = {
     p.setDefaultTimeout(30000); await p.goto(`${base}/index.html`); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.waitForFunction(async () => !(await navigator.serviceWorker.getRegistration()).installing);
     await t.context.setOffline(true); const opened = await p.goto(`${base}/pathways/`).then(() => true, () => false); t.ok(!opened, 'never visited and offline: the pharmacy page is not shown in its place'); await t.context.setOffline(false); await p.goto('about:blank');
     await t.go('#/medicine/overview', '.stages'); await p.waitForFunction(() => navigator.serviceWorker.controller?.scriptURL.endsWith('/pathways/sw.js'));
-    await t.context.setOffline(true); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: medicine opens offline'); await p.goto(`${base}/pathways/#/dentistry/overview`); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: so does dentistry');
+    await t.context.setOffline(true); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: medicine opens offline'); await p.goto(`${base}/pathways/#/dentistry/overview`); await p.waitForFunction(() => document.documentElement.dataset.profession === 'dentistry' && document.querySelector('.stages')?.textContent.includes('DFT')); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: so does dentistry');
     t.ok((await cached()).length === 0, 'the pharmacy worker keeps no copy of these pages'); await p.goto(`${base}/index.html`); await p.waitForFunction(() => document.body.innerText.length > 500); t.ok(/Placement Atlas/.test(await p.title()), 'pharmacy still opens offline');
   }],
   'pharmacy': [{}, async t => {

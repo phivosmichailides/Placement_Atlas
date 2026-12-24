@@ -1,6 +1,6 @@
 # Placement Atlas for medicine and dentistry
 
-A preview that adds medicine and dentistry next to the pharmacy planner. It lives in `/pathways/`, is switched off on the live site, and changes no pharmacy file.
+A preview that adds medicine and dentistry next to the pharmacy planner. It lives in `/pathways/`, is switched off on the live site, and changes one pharmacy file: the offline worker, so that it leaves these pages alone.
 
 **Try it on your own computer** (Python 3 is enough):
 
@@ -30,4 +30,4 @@ Then open `http://localhost:8000/pathways/`.
 | 14 | Release blockers | [06-launch.md](06-launch.md#release-blockers) |
 | 15 | Decisions for the owner | [06-launch.md](06-launch.md#decisions-for-the-owner) |
 
-**To go back:** the code before this work is commit `dccd509`. Deleting `pathways/`, `scripts/pathways/`, `tests/pathways/`, `supabase/expansion/`, `docs/expansion/` and `.github/workflows/pathways.yml` removes all of it.
+**To go back:** the code before this work is commit `dccd509`. Deleting `pathways/`, `scripts/pathways/`, `tests/pathways/`, `supabase/expansion/`, `docs/expansion/` and `.github/workflows/pathways.yml` removes all of it, apart from the few lines about `pathways` in `sw.js`, which then do nothing.

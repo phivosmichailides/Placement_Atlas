@@ -79,6 +79,15 @@ const groups = {
     const p = t.page; await stage(t, 'medicine', 'applied'); await t.go('#/medicine/explore'); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.reload(); await p.waitForSelector('.card'); await t.context.setOffline(true); await p.reload(); await p.waitForSelector('.card'); t.ok(await p.locator('.card').count() === 18, 'works offline, and does not fall back to the pharmacy page');
     t.ok((await p.evaluate(async () => (await navigator.serviceWorker.getRegistration()).scope)).endsWith('/pathways/'), 'its worker covers this folder only');
   }],
+  'offline after pharmacy': [{ serviceWorkers: 'allow' }, async t => {
+    // Someone who already uses pharmacy has its worker, which answers for the whole site until ours is installed.
+    const p = t.page, cached = () => p.evaluate(async () => (await Promise.all((await caches.keys()).filter(k => k.startsWith('placement-atlas-')).map(async k => (await (await caches.open(k)).keys()).map(r => r.url)))).flat().filter(u => u.includes('/pathways/')));
+    p.setDefaultTimeout(30000); await p.goto(`${base}/index.html`); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.waitForFunction(async () => !(await navigator.serviceWorker.getRegistration()).installing);
+    await t.context.setOffline(true); await p.goto(`${base}/pathways/`).catch(() => {}); t.ok(!/Placement Atlas/.test(await p.title()), 'never visited and offline: the pharmacy page is not shown in its place'); await t.context.setOffline(false);
+    await t.go('#/medicine/overview', '.stages'); await p.waitForFunction(() => navigator.serviceWorker.controller?.scriptURL.endsWith('/pathways/sw.js'));
+    await t.context.setOffline(true); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: medicine opens offline'); await p.goto(`${base}/pathways/#/dentistry/overview`); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: so does dentistry');
+    t.ok((await cached()).length === 0, 'the pharmacy worker keeps no copy of these pages'); await p.goto(`${base}/index.html`); await p.waitForFunction(() => document.body.innerText.length > 500); t.ok(/Placement Atlas/.test(await p.title()), 'pharmacy still opens offline');
+  }],
   'pharmacy': [{}, async t => {
     const p = t.page; await p.goto(`${base}/index.html`); await p.waitForFunction(() => document.body.innerText.length > 500); const keys = await p.evaluate(() => Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)]).filter(([k]) => /phivos-desk|oriel/.test(k)));
     await stage(t, 'medicine', 'applied'); await t.go('#/medicine/explore'); await p.locator('.card').first().getByRole('button', { name: 'Add to ranking' }).click(); await t.go('#/medicine/data'); p.on('dialog', d => d.accept()); await p.getByRole('button', { name: 'Delete everything' }).click(); await p.waitForTimeout(100);

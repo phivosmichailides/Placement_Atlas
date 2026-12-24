@@ -15,7 +15,7 @@ flowchart LR
   E --> U[Pages]
 ```
 
-**A separate folder, not a change to the app.** `/pathways/` uses JavaScript modules and has its own style sheet, storage, offline worker and security policy. Pharmacy files are byte for byte the same, and a test checks that.
+**A separate folder, not a change to the app.** `/pathways/` uses JavaScript modules and has its own style sheet, storage, offline worker and security policy. One pharmacy file changes: `sw.js`, the offline worker, now ignores `/pathways/`. Without that, a pharmacy user who lost connection on a first visit saw the pharmacy home page instead. A test checks that no other pharmacy file changes.
 
 **A shared core with an extension for each profession.** Cycles, releases, sources, dates, rules and places are common. Schools, groups, programmes and placements belong to medicine. Schemes, practices and trainers belong to dentistry. Nothing is stored as an empty pharmacy column.
 

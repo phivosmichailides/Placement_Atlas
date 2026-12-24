@@ -104,7 +104,13 @@ test('10,000 programmes score and sort in well under a second', () => {
 });
 
 const base = (() => { try { return execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: new URL('../../', import.meta.url), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } })();
-test('no file of the live pharmacy app is changed by this branch', { skip: !base && 'origin/main is not in this checkout' }, () => {
-  const changed = execFileSync('git', ['diff', '--name-only', base, '--'], { cwd: root }).toString().trim().split('\n').filter(Boolean), ours = /^(pathways\/|scripts\/pathways\/|tests\/pathways\/|docs\/expansion\/|supabase\/expansion\/|\.github\/workflows\/pathways\.yml$|\.gitignore$)/;
+test('the only live pharmacy file this branch changes is its offline worker', { skip: !base && 'origin/main is not in this checkout' }, () => {
+  const changed = execFileSync('git', ['diff', '--name-only', base, '--'], { cwd: root }).toString().trim().split('\n').filter(Boolean), ours = /^(sw\.js$|tests\/independence\.test\.cjs$|pathways\/|scripts\/pathways\/|tests\/pathways\/|docs\/expansion\/|supabase\/expansion\/|\.github\/workflows\/pathways\.yml$|\.gitignore$)/;
   assert.deepEqual(changed.filter(f => !ours.test(f)), []);
+});
+
+test('the offline list has every app file, and nothing that does not exist', () => {
+  const sw = readFileSync(new URL('../../pathways/sw.js', import.meta.url), 'utf8'), listed = [...sw.slice(sw.indexOf('const SHELL'), sw.indexOf('];')).matchAll(/'([^'\n]+)'/g)].map(m => m[1]);
+  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'pathways/app', 'pathways/data'], { cwd: root }).toString().trim().split('\n').map(f => f.slice('pathways/'.length)).filter(f => f !== 'data/review.json');
+  assert.deepEqual(files.filter(f => !listed.includes(f)), []); for (const f of listed) assert.ok(existsSync(new URL(f.startsWith('/') ? `../..${f}` : `../../pathways/${f}`, import.meta.url)), f);
 });

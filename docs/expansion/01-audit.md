@@ -11,7 +11,7 @@ Audited at commit `dccd509`, 24 December 2026.
 | Maps | Leaflet and MapLibre, with OpenStreetMap as a fallback. | Leaflet is reused as it is. |
 | Search, filters, ranking, swipe | Built around settings, sectors and pharmacy regions. | The ideas carry over. The code does not. |
 | Oriel import | Reads the pharmacy CSV by its exact columns. | Medicine files will differ by school, so columns have to be matched by the person. |
-| Offline | One service worker for the whole site. When offline it shows the pharmacy home page for any address. | `/pathways/` needs its own worker. |
+| Offline | One service worker for the whole site. When offline it shows the pharmacy home page for any address. | `/pathways/` needs its own worker, and the pharmacy worker has to leave those pages alone. |
 | Languages | 25-language picker with a large pharmacy dictionary. | The preview is in English only. |
 | Analytics | Sentry, and LinkedIn after consent. | The preview uses neither. |
 | Deployment | GitHub Pages from `main`. | Merging is deploying, so new pages must be closed by default. |

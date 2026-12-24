@@ -4,11 +4,11 @@ Run on 24 December 2026.
 
 | Test | Result |
 | --- | --- |
-| Rules, data and isolation: `node --test tests/pathways/*.test.mjs` | 45 of 45 pass |
+| Rules, data and isolation: `node --test tests/pathways/*.test.mjs` | 46 of 46 pass |
 | Import pipeline: `python3 -m unittest discover -s tests/pathways` | 7 of 7 pass |
 | Release files: `python3 scripts/pathways/validate.py` | 4 of 4 pass, and the 2 held releases |
 | Database: `bash supabase/expansion/test.sh` | 32 checks pass, or 34 with the held releases |
-| Browser: `node tests/pathways/browser-smoke.cjs` | 50 checks pass |
+| Browser: `node tests/pathways/browser-smoke.cjs` | 55 checks pass |
 | Accessibility (axe, WCAG 2.2 AA rules) | 16 screens, light and dark, phone and desktop: no violations |
 | Scoring 10,000 programmes | Under 1.5 seconds (limit in the test) |
 
@@ -16,11 +16,13 @@ Run on 24 December 2026.
 
 | Test | Result |
 | --- | --- |
-| Unit tests | 121 of 123 pass |
+| Unit tests | 123 of 125 pass |
 | Browser tests | 7 of 8 pass |
 | Asset versions and catalogue snapshot | Pass |
 
-The three failures are not new. Two are in `visa-map-regression.test.cjs` and one is `browser-smoke.cjs`, and all three fail in the same way on the code before this work. None is run by the existing automated checks. `multilingual-mobile-browser-smoke.cjs` timed out once when four browser tests ran together, and passed when run again.
+The three failures are not new. Two are in `visa-map-regression.test.cjs` and one is `browser-smoke.cjs`, and all three fail in the same way on the code before this work. None is run by the existing automated checks. `multilingual-mobile-browser-smoke.cjs` timed out once when four browser tests ran together, and passed when run again. `shortlist-badge-smoke.cjs` also times out now and then, with and without this work.
+
+The change to the pharmacy offline worker was also tried as an update over the current live version: saved data was kept, the old copy was cleared, and pharmacy still opened offline.
 
 **Not tested:** real phones, Safari, Firefox, screen readers with real users, a real Oriel medicine file, and the live Supabase project. Automated accessibility checks find only some problems.
 

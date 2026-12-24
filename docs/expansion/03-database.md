@@ -35,6 +35,6 @@ Employers are a field on each placement, and supervisors are not stored, because
 4. Load a release with `atlas_private.load_release`, check it, then publish it.
 5. Add people to `beta_access` and set the profession to `beta`.
 6. Add sign-in to `/pathways/`, with a clear choice before device data is copied to an account.
-7. Add the new tables to the account export, account deletion and privacy page. Deleting an account already removes its rows.
+7. Before that sign-in opens to anyone, add the new tables to the account export, account deletion and privacy page. Deleting an account already removes its rows.
 
 **To undo:** export `profession_workspaces`, then run the down file. The test confirms that this leaves the database as it was.

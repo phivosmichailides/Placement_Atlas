@@ -71,8 +71,18 @@ const groups = {
     await p.evaluate(() => localStorage.setItem('atlas-pathways-v1:medicine:unreadable', 'x')); await t.go('#/medicine/data'); p.on('dialog', d => d.accept()); await p.getByRole('button', { name: 'Delete everything' }).click(); await p.getByText('Where are you up to?').waitFor();
     t.ok(await kept() === 0 && await p.evaluate(() => !Object.keys(localStorage).some(k => k.startsWith('atlas-pathways-v1:medicine'))), 'choices, loaded files and unreadable copies are gone'); await p.reload(); await p.getByText('Where are you up to?').waitFor();
     await stage(t, 'medicine', 'applied'); await p.evaluate(() => { IDBObjectStore.prototype.clear = () => { throw new Error('no'); }; }); await t.go('#/medicine/import'); await p.setInputFiles('[name=file]', FIXTURE); await p.getByRole('button', { name: 'Load 2 programmes' }).click(); await p.waitForSelector('.card'); await t.go('#/medicine/data'); await p.getByRole('button', { name: 'Delete everything' }).click();
-    await p.getByRole('alert').getByText('would not remove the files').waitFor(); t.ok(await kept() === 1, 'if the browser refuses, the page says so');
+    await p.getByRole('alert').getByText('would not remove loaded files').waitFor(); t.ok(await kept() === 1, 'if the browser refuses, the page says so');
     t.ok(await p.locator('footer a[href^="/privacy.html"]').count() === 1 && fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8').includes('id="medicine-dentistry"'), 'every page links to the privacy section');
+  }],
+  'delete with two tabs': [{}, async t => {
+    const p = t.page, q = await t.context.newPage(), saved = () => p.evaluate(() => localStorage.getItem('atlas-pathways-v1:dentistry') || ''); p.on('dialog', d => d.accept()); q.setDefaultTimeout(8000);
+    const add = async (name, place) => { await p.fill('[name=trainer]', name); await p.fill('[name=place]', place); await p.getByRole('button', { name: 'Add', exact: true }).click(); };
+    await stage(t, 'dentistry', 'scotland'); await t.go('#/dentistry/scotland'); await add('Trainer One', 'Perth'); await p.waitForSelector('.visit'); await q.goto(`${t.base}/pathways/#/dentistry/scotland`); await q.waitForSelector('.visit');
+    // The second tab misses the message, as a sleeping tab on a phone can.
+    await q.evaluate(() => addEventListener('storage', e => e.stopImmediatePropagation(), true)); const wipe = async () => { await t.go('#/dentistry/data'); await p.getByRole('button', { name: 'Delete everything' }).click(); await p.getByText('Where are you up to?').waitFor(); }; await wipe();
+    await q.evaluate(() => document.querySelector('[data-act=trainer-rank]')?.click()); await q.getByText('Where are you up to?').waitFor(); t.ok(!(await saved()).includes('Trainer One'), 'an old tab cannot bring deleted choices back');
+    let answer; await t.context.route(/api\.postcodes\.io/, async r => { await new Promise(f => { answer = f; }); await r.fulfill({ json: { status: 200, result: { latitude: 56.4, longitude: -3.4 } }, headers: { 'access-control-allow-origin': '*' } }); });
+    await stage(t, 'dentistry', 'scotland'); await t.go('#/dentistry/scotland'); await add('Trainer Late', 'PH1 5AA'); for (let i = 0; i < 50 && !answer; i++) await p.waitForTimeout(50); await wipe(); answer(); await p.waitForTimeout(400); t.ok(!(await saved()).includes('Trainer Late'), 'a slow lookup does not bring a trainer back');
   }],
   'dentistry': [{}, async t => {
     const p = t.page; await stage(t, 'dentistry', 'applied'); await t.go('#/dentistry/explore?kind=schemes'); t.ok(/70 schemes/.test(await p.textContent('.found')), 'schemes are listed'); await p.selectOption('[name=sort]', 'filled'); await p.waitForTimeout(100); await p.locator('.card h2 a').first().click(); await p.waitForSelector('.ranks');

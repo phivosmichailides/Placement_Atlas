@@ -114,3 +114,9 @@ test('the offline list has every app file, and nothing that does not exist', () 
   const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'pathways/app', 'pathways/data'], { cwd: root }).toString().trim().split('\n').map(f => f.slice('pathways/'.length)).filter(f => f !== 'data/review.json');
   assert.deepEqual(files.filter(f => !listed.includes(f)), []); for (const f of listed) assert.ok(existsSync(new URL(f.startsWith('/') ? `../..${f}` : `../../pathways/${f}`, import.meta.url)), f);
 });
+
+test('the privacy page names every outside service these pages may contact', () => {
+  const csp = /Content-Security-Policy" content="([^"]+)"/.exec(readFileSync(new URL('../../pathways/index.html', import.meta.url), 'utf8'))[1], page = readFileSync(new URL('../../privacy.html', import.meta.url), 'utf8'), section = page.slice(page.indexOf('id="medicine-dentistry"'), page.indexOf('<h2>11.'));
+  const names = { 'https://tile.openstreetmap.org': 'OpenStreetMap', 'https://api.postcodes.io': 'Postcodes.io' };
+  for (const host of csp.match(/https:[^ ;]+/g)) assert.ok(names[host] && section.includes(names[host]), `${host} is not in section 10`);
+});

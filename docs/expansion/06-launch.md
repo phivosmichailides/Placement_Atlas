@@ -45,7 +45,7 @@ Prices checked on 24 December 2026 at [Supabase](https://supabase.com/pricing), 
 
 **Before accounts**
 
-6. The database plan is run on a test project first, with a backup of the live one.
+6. The database plan is run on a test project first, with a backup of the live one. Section 10 of the privacy page is updated before sign-in opens, as it promises.
 
 **Before dentistry opens**
 

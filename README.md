@@ -157,6 +157,7 @@ Without cloud synchronisation, supported decisions are saved in the current brow
 ```text
 data/                 Programme catalogue and supporting geographic data
 map-styles/           Custom editorial light and dark map styles
+mobile/               iPhone and Android app, built from the website files
 supabase/             Workspace database migration and RLS verification notes
 tests/                Catalogue, independence, location, shortlist and browser tests
 docs/                 Implementation, deployment and product notes

@@ -1,0 +1,21 @@
+/* Only for the app. The website never loads this file. */
+/* The app fills the whole screen, so keep clear of the clock and camera, and stop text scrolling behind them. */
+html[data-atlas-app] body .shell { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+html[data-atlas-app] body::after { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 900; background: var(--bg, #f5f5f2); pointer-events: none; }
+#installAppBtn, #cloudGoogleRegion, #cloudAuthDivider, a[href*="buymeacoffee.com"] { display: none !important; }
+.atlasAppCard { margin-top: 14px; scroll-margin-top: 160px; }
+.atlasAppCard[hidden], .atlasAppCard [hidden] { display: none !important; }
+.atlasAppForm { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.atlasAppForm label { display: grid; gap: 4px; min-width: 0; font-weight: 600; font-size: 13px; }
+.atlasAppForm label:first-child, .atlasAppForm button { grid-column: 1 / -1; }
+.atlasAppCard .atlasAppForm input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft, transparent); color: var(--ink); font-size: 16px; font-family: inherit; appearance: none; }
+.atlasAppForm button, .atlasAppCard > button, .atlasAppActions button, .atlasAppList button { min-height: 44px; }
+.atlasAppActions { display: flex; flex-wrap: wrap; gap: 10px; }
+.atlasAppNote { margin: 8px 0 0; font-size: 13px; }
+.atlasAppNote:empty { display: none; }
+.atlasAppList { list-style: none; margin: 12px 0 0; padding: 0; }
+.atlasAppList li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.atlasAppList li div { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.atlasAppList li span { font-size: 13px; color: var(--mut); }
+html[data-atlas-app] body #atlasAppAccount .btn.atlasAppDanger { color: #a3261b !important; background: transparent !important; border-color: currentColor !important; }
+html[data-atlas-app][data-theme="dark"] body #atlasAppAccount .btn.atlasAppDanger { color: #ff9d92 !important; }

@@ -11,4 +11,5 @@ const run = async (mode, work) => {
 };
 export const saveImport = record => run('readwrite', s => s.put(record));
 export const allImports = () => run('readonly', s => s.getAll());
+export const clearImports = () => run('readwrite', s => s.clear());
 export const deleteImport = id => run('readwrite', s => s.delete(id));

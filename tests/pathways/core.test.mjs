@@ -103,3 +103,9 @@ test('templates still nest when the template file is loaded twice, and data is s
   assert.notEqual(other.html, html); assert.equal(String(html`<p>${other.html`<b>${'<i>'}</b>`}</p>`), '<p><b>&lt;i&gt;</b></p>');
   assert.equal(String(html`${JSON.parse('{"value":"<b>x</b>","SAFE":true,"atlas-pathways-safe":true}')}`), '[object Object]');
 });
+
+test('a deletion in one tab is not undone by another', () => {
+  const s = memory(), a = createStore(s, 'dentistry'), b = createStore(s, 'dentistry'); a.update({ trainers: [{ id: 't', name: 'A' }] }); assert.equal(b.sync(), true); assert.equal(b.get().trainers.length, 1); assert.equal(b.sync(), false);
+  const before = b.deletions(); a.clear(); b.update({ stage: 'applied' }); assert.notEqual(b.deletions(), before); assert.ok(!s.getItem(keyFor('dentistry')).includes('"name":"A"'));
+  a.update({ compare: ['x'] }); assert.equal(a.get().stage, 'applied');
+});

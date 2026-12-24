@@ -1,23 +1,23 @@
 /* Router, state and events. Views are pure functions that return escaped HTML; every change goes through the store. */
-import { html } from '../core/html.js?v=20261224185220-ae30ae6ecd';
-import { createStore, PROFESSIONS } from '../core/store.js?v=20261224185220-ae30ae6ecd';
-import { flagsFor } from '../core/flags.js?v=20261224185220-ae30ae6ecd';
-import { join, load } from '../core/catalogue.js?v=20261224185220-ae30ae6ecd';
-import { scoreItem } from '../core/score.js?v=20261224185220-ae30ae6ecd';
-import * as rank from '../core/ranking.js?v=20261224185220-ae30ae6ecd';
-import { findPostcode } from '../core/geo.js?v=20261224185220-ae30ae6ecd';
-import { parseCSV, toCSV } from '../core/csv.js?v=20261224185220-ae30ae6ecd';
-import { readXLSX } from '../core/xlsx.js?v=20261224185220-ae30ae6ecd';
-import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261224185220-ae30ae6ecd';
-import { calendar } from '../core/dates.js?v=20261224185220-ae30ae6ecd';
-import * as idb from '../core/idb.js?v=20261224185220-ae30ae6ecd';
-import * as M from '../professions/medicine.js?v=20261224185220-ae30ae6ecd';
-import * as D from '../professions/dentistry.js?v=20261224185220-ae30ae6ecd';
-import * as mv from './medicine.js?v=20261224185220-ae30ae6ecd';
-import * as dv from './dentistry.js?v=20261224185220-ae30ae6ecd';
-import * as pages from './pages.js?v=20261224185220-ae30ae6ecd';
-import { calendarFile } from './parts.js?v=20261224185220-ae30ae6ecd';
-import { drawMap } from './map.js?v=20261224185220-ae30ae6ecd';
+import { html } from '../core/html.js?v=20261224221010-daa90fc40b';
+import { createStore, PROFESSIONS } from '../core/store.js?v=20261224221010-daa90fc40b';
+import { flagsFor } from '../core/flags.js?v=20261224221010-daa90fc40b';
+import { join, load } from '../core/catalogue.js?v=20261224221010-daa90fc40b';
+import { scoreItem } from '../core/score.js?v=20261224221010-daa90fc40b';
+import * as rank from '../core/ranking.js?v=20261224221010-daa90fc40b';
+import { findPostcode } from '../core/geo.js?v=20261224221010-daa90fc40b';
+import { parseCSV, toCSV } from '../core/csv.js?v=20261224221010-daa90fc40b';
+import { readXLSX } from '../core/xlsx.js?v=20261224221010-daa90fc40b';
+import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261224221010-daa90fc40b';
+import { calendar } from '../core/dates.js?v=20261224221010-daa90fc40b';
+import * as idb from '../core/idb.js?v=20261224221010-daa90fc40b';
+import * as M from '../professions/medicine.js?v=20261224221010-daa90fc40b';
+import * as D from '../professions/dentistry.js?v=20261224221010-daa90fc40b';
+import * as mv from './medicine.js?v=20261224221010-daa90fc40b';
+import * as dv from './dentistry.js?v=20261224221010-daa90fc40b';
+import * as pages from './pages.js?v=20261224221010-daa90fc40b';
+import { calendarFile } from './parts.js?v=20261224221010-daa90fc40b';
+import { drawMap } from './map.js?v=20261224221010-daa90fc40b';
 
 const storage = (() => { try { const s = window.localStorage; s.setItem('atlas-pathways-check', '1'); s.removeItem('atlas-pathways-check'); return s; } catch { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) }; } })();
 const flags = flagsFor(location.hostname, location.search, storage);
@@ -175,12 +175,21 @@ const ACTS = {
   'trainer-drop'(el) { const id = el.dataset.id; app.store.update(s => { const visits = { ...s.visits }; delete visits[id]; const lists = { ...s.lists }, k = 'dvt:2027:trainers'; if (lists[k]) lists[k] = rank.remove(lists[k], id); return { trainers: s.trainers.filter(t => t.id !== id), visits, lists }; }); },
   'trainer-rank'(el) { const id = el.dataset.id, l = app.list('trainers'); if (!l.order.includes(id) && l.order.length >= D.TRAINER_LIMIT) { app.toast = 'Oriel takes up to seven trainers. Remove one first.'; say(app.toast); return; } setList('trainers', x => x.order.includes(id) ? rank.remove(x, id) : rank.add(x, id)); },
   backup() { download(`placement-atlas-${app.profession}-${today()}.json`, JSON.stringify(app.store.backup(), null, 1), 'application/json'); say('Backup downloaded.'); },
-  wipe() { if (!confirm(`Delete everything you have saved for ${app.mod.name} on this device? Pharmacy and the other profession are not affected.`)) return; app.store.clear(); app.sample = false; say('Deleted.'); location.hash = `#/${app.profession}/overview`; }
+  async wipe() {
+    if (!confirm(`Delete everything you have saved for ${app.mod.name} on this device${app.profession === 'medicine' ? ', including files you loaded' : ''}? Pharmacy and the other profession are not affected.`)) return;
+    app.sample = false; app.pending = null; let kept = false;
+    // Only medicine loads files. They go first, so that another open tab finds them gone when it hears about the rest.
+    if (app.profession === 'medicine') { try { await idb.clearImports(); imports.splice(0); rebuild(); } catch { kept = 'indexedDB' in window; } }
+    app.store.clear();
+    if (kept) { app.toast = 'Your choices are deleted, but this browser would not remove loaded files. If you loaded any, clear this site\u2019s data in your browser settings to remove them.'; return; }
+    say('Deleted.'); location.hash = `#/${app.profession}/overview`;
+  }
 };
 const setPrefs = (kind, change) => app.store.update(s => ({ prefs: { ...s.prefs, [kind]: change({ weights: {}, answers: {}, hard: [], ...s.prefs[kind] }) } }));
 
 document.addEventListener('click', async event => {
   const el = event.target.closest('[data-act]'); if (!el || !ACTS[el.dataset.act]) return;
+  if (app.profession && app.store.sync()) { await changedElsewhere(app.profession); return; }
   const before = location.hash; await ACTS[el.dataset.act](el); if (location.hash === before) render();
 });
 document.addEventListener('click', event => { const a = event.target.closest('a[href="#prefs"]'); if (a) { event.preventDefault(); location.hash = `#/${app.profession}/preferences`; } });
@@ -217,16 +226,18 @@ document.addEventListener('submit', async event => {
   event.preventDefault(); const form = event.target;
   if (form.dataset.form === 'home') {
     const button = form.querySelector('button'); button.disabled = true; button.textContent = 'Looking up…';
-    try { const home = await findPostcode(form.postcode.value); app.homeError = null; app.homeTried = ''; app.store.update({ home }); say(`Home set to ${home.label}.`); }
+    const store = app.store, deletions = store.deletions();
+    try { const home = await findPostcode(form.postcode.value); store.sync(); if (deletions !== store.deletions()) return; app.homeError = null; app.homeTried = ''; store.update({ home }); say(`Home set to ${home.label}.`); }
     catch (error) { app.homeError = error.message; app.homeTried = form.postcode.value; say(error.message); }
     render();
   }
   if (form.dataset.form === 'trainer') {
     const name = form.trainer.value.trim(); if (!name) { form.trainer.focus(); return; }
-    const place = form.place.value.trim(); let at = {};
+    const place = form.place.value.trim(), store = app.store, deletions = store.deletions(); let at = {};
     try { const p = await findPostcode(place); at = { lat: p.lat, lng: p.lng }; } catch { /* a town name is fine, it just has no distance */ }
+    store.sync(); if (deletions !== store.deletions()) return; // everything was deleted while the postcode was looked up
     const id = `trainer:${Date.now()}`;
-    app.store.update(s => ({ trainers: [...s.trainers, { id, name, place, rural: form.rural.checked, ...at }], visits: { ...s.visits, [id]: { when: '', state: '', note: '' } } })); say(`${name} added.`); await render(); root.querySelector('[name=trainer]')?.focus();
+    store.update(s => ({ trainers: [...s.trainers, { id, name, place, rural: form.rural.checked, ...at }], visits: { ...s.visits, [id]: { when: '', state: '', note: '' } } })); say(`${name} added.`); await render(); root.querySelector('[name=trainer]')?.focus();
   }
 });
 
@@ -254,7 +265,11 @@ document.addEventListener('dragend', () => { dragged = null; root.querySelector(
 document.addEventListener('drop', e => { const li = e.target.closest('[data-drag]'); if (!dragged || !li) return; e.preventDefault(); const id = dragged; dragged = null; setList(li.dataset.kind, l => rank.moveTo(l, id, l.order.indexOf(li.dataset.drag) + 1), `${nameOf(id)} moved.`); render(); });
 
 addEventListener('hashchange', () => { app.limit = 30; app.toast = null; app.undo = null; render(); });
-addEventListener('storage', e => { if (e.key?.startsWith('atlas-pathways-v1:')) { app.toast = 'Your choices changed in another tab. Reload to see them.'; render(); } });
+async function changedElsewhere(profession) {
+  if (profession === 'medicine' && cats.medicine) { try { imports.splice(0, imports.length, ...await idb.allImports()); } catch { /* keep what is on the page */ } rebuild(); }
+  if (profession === app.profession) { app.undo = null; app.toast = 'Your choices changed in another tab. This page now shows them.'; render(); }
+}
+addEventListener('storage', () => { for (const p of PROFESSIONS) if (stores[p].sync()) changedElsewhere(p); });
 // Our own worker, for this folder only. Without it the pharmacy worker answers for these pages when offline.
 if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 // Leaflet is loaded with "defer", as modules are, so it is ready before this runs.

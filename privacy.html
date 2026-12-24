@@ -53,11 +53,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:24px;text-ali
 <main id="main">
 <div class="eyebrow">Placement Atlas · Site information</div>
 <h1>Privacy Policy</h1>
-<p class="intro">Your choices should remain yours. This notice explains what Placement Atlas processes when you browse programmes, sign in with Google or email, save a shortlist, or use map and diagnostic features.</p>
-<p class="date">Last updated: 21 November 2026</p>
+<p class="intro">Your choices should remain yours. This notice explains what Placement Atlas processes when you browse programmes, sign in with Google or email, save a shortlist, or use map and diagnostic features. The medicine and dentistry pages work differently: see <a href="#medicine-dentistry">section 10</a>.</p>
+<p class="date">Last updated: 24 December 2026</p>
 <article>
 <section><h2>1. Who we are and how to contact us</h2>
-<p>Placement Atlas (<a href="https://placementatlas.co.uk/">placementatlas.co.uk</a>) is an independent web application created by <strong>Phivos Michailides</strong> to help prospective foundation pharmacists explore and compare training programmes in England and Wales. It is not operated by Oriel, NHS England, a training provider or the General Pharmaceutical Council.</p>
+<p>Placement Atlas (<a href="https://placementatlas.co.uk/">placementatlas.co.uk</a>) is an independent web application created by <strong>Phivos Michailides</strong> to help prospective foundation pharmacists explore and compare training programmes in England and Wales. Pages for UK medicine and dentistry applicants are being built. Placement Atlas is not operated by Oriel, NHS England, NHS Education for Scotland, the UK Foundation Programme Office, a foundation school, a training provider or the General Pharmaceutical Council.</p>
 <p>For questions about this notice, your personal data, or a request to access or delete an account and its saved information, contact <a href="mailto:placementatlas@hotmail.com">placementatlas@hotmail.com</a>.</p></section>
 <section><h2>2. Information you provide and information we process</h2>
 <h3>Browsing without an account</h3><p>You can explore Placement Atlas without signing in. The app stores choices in your browser, including shortlist decisions, rankings, notes, comparison selections, quiz answers, filters, display settings and optional commute starting points. Uploaded programme CSV files and locally prepared exports may also be saved in browser storage. Browser data normally remains on that device unless you clear it, export it or choose to sync it to an account.</p>
@@ -76,13 +76,15 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:24px;text-ali
 <p>We use external providers to operate particular parts of the app. The information each receives depends on which features you use:</p>
 <ul>
 <li><strong>Supabase</strong> — account authentication and optional private cloud-workspace storage.</li>
-<li><strong>Google</strong> — identity authentication, only when you select Google sign-in.</li>
+<li><strong>Google sign-in</strong> — identity authentication, if you select it. Google’s sign-in code loads when you open the sign-in window, so Google receives ordinary connection data then, even if you use email instead.</li>
+<li><strong>Cloudflare Turnstile</strong> — a security check that loads when you open the sign-in window, to tell people from automated programs.</li>
+<li><strong>Google Maps</strong> — your saved starting postcode and the training site’s location, only when you follow a “Directions from my postcode” link.</li>
 <li><strong>Sentry</strong> — application error reports and technical diagnostics.</li>
 <li><strong>Map and location providers</strong> (including OpenStreetMap-based tile providers and MapTiler where enabled) — map assets and necessary connection or map-view requests.</li>
 <li><strong>Postcodes.io</strong> — postcode lookups when you choose a postcode search.</li>
 <li><strong>Transport for London (TfL)</strong> — relevant starting and destination locations when you request travel estimates.</li>
 <li><strong>LinkedIn (only if you opt in)</strong> — the LinkedIn Insight Tag for measuring advertising performance, attributed website visits and eligible retargeting audiences. The tag does not load unless you choose to allow it.</li>
-<li><strong>GitHub Pages and content-delivery providers</strong> — delivery of the public website and its assets.</li>
+<li><strong>GitHub Pages, Cloudflare and jsDelivr</strong> — delivery of the public website, its assets and the code libraries it uses. They receive ordinary connection data when a page loads.</li>
 </ul>
 <p>These services may independently process connection details and operate under their own privacy notices. Some providers may process information outside the United Kingdom; applicable safeguards and provider arrangements govern those transfers.</p></section>
 <section id="cookies"><h2>6. Browser storage and cookies</h2>
@@ -96,7 +98,30 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:24px;text-ali
 <p>We use HTTPS and Supabase authentication and database access controls to help protect saved accounts. No online service can guarantee absolute security. If you want to delete your Placement Atlas account and its cloud workspace, email <a href="mailto:placementatlas@hotmail.com">placementatlas@hotmail.com</a> from your account email address (or explain how we can verify ownership). We will assess and process the request in accordance with applicable law.</p></section>
 <section><h2>9. Your data protection rights</h2>
 <p>Depending on the law that applies to you, you may have rights to request access, correction, deletion, restriction, portability, or to object to certain processing. You may also complain to the UK's <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">Information Commissioner's Office</a>. Contact us first if you would like help exercising a right or understanding which information is stored.</p></section>
-<section><h2>10. Research features, external links and policy changes</h2>
+<section id="medicine-dentistry"><h2>10. Medicine and dentistry pages</h2>
+<p>This section covers the pages at placementatlas.co.uk/pathways/. They are a preview and may not be open yet. They have no accounts or sign-in, and what you save there is not sent to us. Postcode lookups and maps do contact other services, listed below.</p>
+<p>Sections 1, 7, 8 and 9 (who we are, legal bases, keeping data and your rights) also apply to these pages, except where they describe accounts or optional advertising. The LinkedIn tag and Sentry error reports are not used here.</p>
+<h3>What is kept on your device</h3>
+<ul>
+<li>Your stage, any school, group or scheme you pick, preferences and saved versions of them, rankings, comparisons and notes.</li>
+<li>For dentistry, the trainers you add, with their names and places, and your practice visits, with dates, progress and notes.</li>
+<li>A rough home location, if you enter a postcode: the first half of the postcode and a point accurate to about 100 metres. We do not save the full postcode. A place you type beside a trainer is kept as you typed it, with a rough point if it is a full postcode.</li>
+<li>For medicine, any programme spreadsheet you load. Your browser reads it, and it is not uploaded.</li>
+<li>Your light or dark setting, whether you used an invite link, and copies of the pages so that they open offline. If you also use the pharmacy planner, some map pictures may be kept with its offline files.</li>
+</ul>
+<p>Your choices and files are kept apart from the pharmacy planner’s and are not part of the account sync described in section 2. They stay until you delete them or your browser clears them. Anyone who uses the same browser may be able to see them. Please do not put health details or other sensitive information in notes, and only add what you need about other people.</p>
+<h3>What leaves your device</h3>
+<ul>
+<li><strong><a href="https://postcodes.io/" target="_blank" rel="noopener noreferrer">Postcodes.io</a></strong> receives a postcode when you look up your home, or when you type a full postcode beside a trainer.</li>
+<li><strong>OpenStreetMap</strong> receives requests for the area of any map shown, which can include the area around your home. See the <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap Foundation’s privacy policy</a>.</li>
+<li><strong>GitHub Pages and Cloudflare</strong> deliver the pages.</li>
+</ul>
+<p>Your browser contacts these services directly, so they also receive ordinary connection data such as your IP address. They may handle requests outside the United Kingdom. We use them only to work out distances, show maps and deliver the pages.</p>
+<h3>Copies and deletion</h3>
+<p>“Download a copy” in My data saves everything you saved for that profession to a file, except loaded spreadsheets. That includes your notes, your rough home location, and the names, places and visit details of trainers you added. Rankings and calendars you download can hold names, places and notes too. Keep these files private.</p>
+<p>“Delete everything” in My data removes what you saved for that profession, including loaded spreadsheets. It does not remove files you downloaded, the offline copies, any saved map pictures, or your display and invite settings. To remove everything except your downloads, clear this site’s data in your browser. That also clears anything the pharmacy planner has saved on that device. Do the same if the pages are closed or will not load.</p>
+<p>We do not hold what you save on these pages, so we cannot see it, recover it or delete it for you. If we add accounts to these pages, we will update this notice first.</p></section>
+<section><h2>11. Research features, external links and policy changes</h2>
 <p>A previous optional in-app usability study is paused. Existing study results may remain in browser storage until deleted or exported by the participant; signed-in workspace sync may include previously saved local study data. The app contains links to independent websites with separate privacy policies.</p>
 <p>This notice may change as features or providers change. We will update its date and, where required, provide further notice before making materially different uses of personal data.</p>
 <p class="note"><strong>Need help?</strong> Contact <a href="mailto:placementatlas@hotmail.com">placementatlas@hotmail.com</a> with privacy, account or deletion questions.</p></section>

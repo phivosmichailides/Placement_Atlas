@@ -104,8 +104,8 @@ test('10,000 programmes score and sort in well under a second', () => {
 });
 
 const base = (() => { try { return execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: new URL('../../', import.meta.url), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } })();
-test('the only live pharmacy file this branch changes is its offline worker', { skip: !base && 'origin/main is not in this checkout' }, () => {
-  const changed = execFileSync('git', ['diff', '--name-only', base, '--'], { cwd: root }).toString().trim().split('\n').filter(Boolean), ours = /^(sw\.js$|tests\/independence\.test\.cjs$|pathways\/|scripts\/pathways\/|tests\/pathways\/|docs\/expansion\/|supabase\/expansion\/|\.github\/workflows\/pathways\.yml$|\.gitignore$)/;
+test('the only live files changed outside these folders are the pharmacy offline worker and the privacy page', { skip: !base && 'origin/main is not in this checkout' }, () => {
+  const changed = execFileSync('git', ['diff', '--name-only', base, '--'], { cwd: root }).toString().trim().split('\n').filter(Boolean), ours = /^(sw\.js$|privacy\.html$|tests\/independence\.test\.cjs$|pathways\/|scripts\/pathways\/|tests\/pathways\/|docs\/expansion\/|supabase\/expansion\/|\.github\/workflows\/pathways\.yml$|\.gitignore$)/;
   assert.deepEqual(changed.filter(f => !ours.test(f)), []);
 });
 
@@ -113,4 +113,10 @@ test('the offline list has every app file, and nothing that does not exist', () 
   const sw = readFileSync(new URL('../../pathways/sw.js', import.meta.url), 'utf8'), listed = [...sw.slice(sw.indexOf('const SHELL'), sw.indexOf('];')).matchAll(/'([^'\n]+)'/g)].map(m => m[1]);
   const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'pathways/app', 'pathways/data'], { cwd: root }).toString().trim().split('\n').map(f => f.slice('pathways/'.length)).filter(f => f !== 'data/review.json');
   assert.deepEqual(files.filter(f => !listed.includes(f)), []); for (const f of listed) assert.ok(existsSync(new URL(f.startsWith('/') ? `../..${f}` : `../../pathways/${f}`, import.meta.url)), f);
+});
+
+test('the privacy page names every outside service these pages may contact', () => {
+  const csp = /Content-Security-Policy" content="([^"]+)"/.exec(readFileSync(new URL('../../pathways/index.html', import.meta.url), 'utf8'))[1], page = readFileSync(new URL('../../privacy.html', import.meta.url), 'utf8'), section = page.slice(page.indexOf('id="medicine-dentistry"'), page.indexOf('<h2>11.'));
+  const names = { 'https://tile.openstreetmap.org': 'OpenStreetMap', 'https://api.postcodes.io': 'Postcodes.io' };
+  for (const host of csp.match(/https:[^ ;]+/g)) assert.ok(names[host] && section.includes(names[host]), `${host} is not in section 10`);
 });

@@ -2,7 +2,7 @@
  *
  * The keys are not in the pharmacy app's cloud-sync list on purpose: that sync removes tracked keys it does not
  * recognise, and it must never touch these. Signing in from here is a later step (docs/expansion/03-database.md). */
-import { emptyList } from './ranking.js?v=20261224185220-ae30ae6ecd';
+import { emptyList } from './ranking.js?v=20261224221010-daa90fc40b';
 
 const BASE = 'atlas-pathways-v1';
 export const keyFor = profession => `${BASE}:${profession}`;
@@ -44,16 +44,27 @@ const visit = v => ({ when: typeof v.when === 'string' ? v.when.slice(0, 16) : '
 export function createStore(storage, profession, now = () => new Date()) {
   if (!PROFESSIONS.includes(profession)) throw new Error(`Unknown profession ${profession}`);
   const key = keyFor(profession), listeners = new Set();
-  let state, problem = null;
-  try { state = clean(JSON.parse(storage.getItem(key) || 'null')); }
+  let state, problem = null, saved = null, deletions = 0;
+  try { saved = storage.getItem(key); state = clean(JSON.parse(saved || 'null')); }
   catch { state = blank(); problem = 'Your saved choices could not be read, so this page started empty. The unreadable copy has been kept on this device.'; try { storage.setItem(`${key}:unreadable`, storage.getItem(key)); } catch { /* storage unavailable */ } }
   return {
     get: () => state,
     problem: () => problem,
+    /** How often the record has been deleted. A lookup that started before a deletion must not write its result afterwards. */
+    deletions: () => deletions,
+    /** Take over what another tab saved or deleted. Without this, an old tab would write its own copy back. True if anything changed. */
+    sync() {
+      let now; try { now = storage.getItem(key); } catch { return false; }
+      if (now === saved) return false;
+      saved = now; if (now === null) deletions++;
+      try { state = clean(JSON.parse(now || 'null')); } catch { return false; }
+      return true;
+    },
     update(change) {
+      this.sync();
       const nextState = { ...state, ...(typeof change === 'function' ? change(state) : change), updated: now().toISOString() };
       state = nextState;
-      try { storage.setItem(key, JSON.stringify(state)); problem = null; }
+      try { const text = JSON.stringify(state); storage.setItem(key, text); saved = text; problem = null; }
       catch { problem = 'This browser is not letting the page save. Your changes will be lost when you close it, so download a copy from My data.'; }
       listeners.forEach(fn => fn(state));
       return !problem;
@@ -65,6 +76,6 @@ export function createStore(storage, profession, now = () => new Date()) {
       if (file.profession !== profession) throw new Error(`That backup is for ${file.profession}, and you are in ${profession}. Switch profession first.`);
       return this.update(clean(file.state));
     },
-    clear() { storage.removeItem(key); state = blank(); listeners.forEach(fn => fn(state)); }
+    clear() { storage.removeItem(key); storage.removeItem(`${key}:unreadable`); saved = null; deletions++; state = blank(); listeners.forEach(fn => fn(state)); }
   };
 }

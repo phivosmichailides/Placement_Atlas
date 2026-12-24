@@ -2,7 +2,7 @@
  *
  * The keys are not in the pharmacy app's cloud-sync list on purpose: that sync removes tracked keys it does not
  * recognise, and it must never touch these. Signing in from here is a later step (docs/expansion/03-database.md). */
-import { emptyList } from './ranking.js?v=20261224185220-ae30ae6ecd';
+import { emptyList } from './ranking.js?v=20261224220413-741222498f';
 
 const BASE = 'atlas-pathways-v1';
 export const keyFor = profession => `${BASE}:${profession}`;
@@ -65,6 +65,6 @@ export function createStore(storage, profession, now = () => new Date()) {
       if (file.profession !== profession) throw new Error(`That backup is for ${file.profession}, and you are in ${profession}. Switch profession first.`);
       return this.update(clean(file.state));
     },
-    clear() { storage.removeItem(key); state = blank(); listeners.forEach(fn => fn(state)); }
+    clear() { storage.removeItem(key); storage.removeItem(`${key}:unreadable`); state = blank(); listeners.forEach(fn => fn(state)); }
   };
 }

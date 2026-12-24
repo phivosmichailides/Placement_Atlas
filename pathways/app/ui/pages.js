@@ -1,14 +1,14 @@
 /* Pages shared by medicine and dentistry. Anything that differs comes from the profession module. */
-import { html } from '../core/html.js?v=20261224185220-ae30ae6ecd';
-import { compareScenarios } from '../core/score.js?v=20261224185220-ae30ae6ecd';
-import { runPIA, runRankOrder } from '../core/allocation.js?v=20261224185220-ae30ae6ecd';
-import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261224185220-ae30ae6ecd';
-import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261224185220-ae30ae6ecd';
-import * as M from '../professions/medicine.js?v=20261224185220-ae30ae6ecd';
-import * as D from '../professions/dentistry.js?v=20261224185220-ae30ae6ecd';
-import * as mv from './medicine.js?v=20261224185220-ae30ae6ecd';
-import * as dv from './dentistry.js?v=20261224185220-ae30ae6ecd';
-import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261224185220-ae30ae6ecd';
+import { html } from '../core/html.js?v=20261224220413-741222498f';
+import { compareScenarios } from '../core/score.js?v=20261224220413-741222498f';
+import { runPIA, runRankOrder } from '../core/allocation.js?v=20261224220413-741222498f';
+import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261224220413-741222498f';
+import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261224220413-741222498f';
+import * as M from '../professions/medicine.js?v=20261224220413-741222498f';
+import * as D from '../professions/dentistry.js?v=20261224220413-741222498f';
+import * as mv from './medicine.js?v=20261224220413-741222498f';
+import * as dv from './dentistry.js?v=20261224220413-741222498f';
+import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261224220413-741222498f';
 
 const NAMES = { medicine: 'Medicine', dentistry: 'Dentistry' };
 const h1 = (over, text, sub = '') => html`<header class="page-head"><div>${over && eyebrow(over)}<h1 tabindex="-1">${text}</h1>${sub && html`<p>${sub}</p>`}</div></header>`;
@@ -22,7 +22,7 @@ export function shell(app, body) {
   <main id="main" class="wrap" tabindex="-1">
     ${app.sample && html`<div class="sample-bar" role="note"><b>Sample data.</b> <span>These hospitals, practices and programmes are made up. Nothing here can be applied for.</span> <button class="btn" data-act="real">Back to real data</button></div>`}
     ${toast && html`<p class="notice" role="alert">${toast}</p>`}${body}</main>
-  <footer class="wrap foot"><p><b>Preview.</b> Placement Atlas is independent. It is not run by the NHS, UKFPO, Oriel or any foundation school, and it never sends anything to Oriel. Always check dates and rules at the official source.</p></footer>`;
+  <footer class="wrap foot"><p><b>Preview.</b> Placement Atlas is independent. It is not run by the NHS, UKFPO, Oriel or any foundation school, and it never sends anything to Oriel. Always check dates and rules at the official source.</p><p><a href="/privacy.html#medicine-dentistry">Privacy</a></p></footer>`;
 }
 export const failed = () => empty('The data did not load', 'Check your connection and reload the page. Your saved choices are safe on this device.');
 export const broken = () => empty('This page did not open', 'Something went wrong on our side. Your saved choices are safe on this device. Try another tab, or reload.');

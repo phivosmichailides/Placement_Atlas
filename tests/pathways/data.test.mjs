@@ -104,8 +104,8 @@ test('10,000 programmes score and sort in well under a second', () => {
 });
 
 const base = (() => { try { return execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: new URL('../../', import.meta.url), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } })();
-test('the only live pharmacy file this branch changes is its offline worker', { skip: !base && 'origin/main is not in this checkout' }, () => {
-  const changed = execFileSync('git', ['diff', '--name-only', base, '--'], { cwd: root }).toString().trim().split('\n').filter(Boolean), ours = /^(sw\.js$|tests\/independence\.test\.cjs$|pathways\/|scripts\/pathways\/|tests\/pathways\/|docs\/expansion\/|supabase\/expansion\/|\.github\/workflows\/pathways\.yml$|\.gitignore$)/;
+test('the only live files changed outside these folders are the pharmacy offline worker and the privacy page', { skip: !base && 'origin/main is not in this checkout' }, () => {
+  const changed = execFileSync('git', ['diff', '--name-only', base, '--'], { cwd: root }).toString().trim().split('\n').filter(Boolean), ours = /^(sw\.js$|privacy\.html$|tests\/independence\.test\.cjs$|pathways\/|scripts\/pathways\/|tests\/pathways\/|docs\/expansion\/|supabase\/expansion\/|\.github\/workflows\/pathways\.yml$|\.gitignore$)/;
   assert.deepEqual(changed.filter(f => !ours.test(f)), []);
 });
 

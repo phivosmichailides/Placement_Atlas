@@ -2,7 +2,7 @@ name: Phone app
 on:
   pull_request:
     branches: [main]
-    paths: ['mobile/**', 'app-check.html', 'supabase/pending/**', 'index.html', 'map-basemap.js', 'supabase-cloud.js', 'onboarding.js', 'atlas-turnstile.js', '.github/workflows/mobile.yml']
+    paths: ['mobile/**', 'app-check.html', 'supabase/pending/**', 'index.html', 'map-basemap.js', 'supabase-cloud.js', 'onboarding.js', 'atlas-turnstile.js', '.github/workflows/mobile.yml', '.github/workflows/testflight.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,6 +43,22 @@ jobs:
         working-directory: mobile/android
       - uses: actions/upload-artifact@v4
         with: { name: android-test-app, path: mobile/android/app/build/outputs/apk/debug/app-debug.apk, retention-days: 14 }
+  iphone-package:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run sync ios
+        working-directory: mobile
+      - name: Pack the app as TestFlight would get it, unsigned
+        run: BUILD_NUMBER=7.1 mobile/ios/testflight.sh archive
+      - name: PROBE
+        run: |
+          openssl ecparam -name prime256v1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt > /tmp/k.p8
+          APPLE_TEAM_ID=ABCDE12345 APP_STORE_KEY_ID=ABCDE12345 APP_STORE_ISSUER_ID=11111111-2222-4333-8444-555555555555 APP_STORE_KEY="$(cat /tmp/k.p8)" mobile/ios/testflight.sh upload 2>&1 | tail -40 || true
   iphone:
     runs-on: macos-26
     timeout-minutes: 40

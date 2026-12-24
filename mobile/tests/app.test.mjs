@@ -61,3 +61,7 @@ test('no signing keys or passwords are in the app folder', () => {
   const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '.'], { cwd: fileURLToPath(root) }).toString();
   assert.doesNotMatch(tracked, /\.(p8|p12|jks|keystore|mobileprovision|cer)$/m); assert.ok(readdirSync(new URL('app', root)).length > 4);
 });
+test('only a person can start a TestFlight upload, and only from main', () => {
+  const flow = readFileSync(new URL('../.github/workflows/testflight.yml', root), 'utf8'), triggers = flow.slice(flow.indexOf('\non:'), flow.indexOf('\npermissions:'));
+  assert.equal(triggers.trim(), 'on:\n  workflow_dispatch:'); assert.match(flow, /if: github\.ref == 'refs\/heads\/main'/); assert.doesNotMatch(readFileSync(new URL('../.github/workflows/mobile.yml', root), 'utf8'), /secrets\./);
+});

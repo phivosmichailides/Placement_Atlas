@@ -21,7 +21,7 @@ const EXTRA_ASSETS=[
   'placement-profile.js?v=20261210premium1','placement-titles.js?v=20261209titles1',
   'placement-atlas-globe.svg','favicon.svg','placement-atlas-compass-pin.webp?v=20261111logo2','manifest.webmanifest',
   'pwa.js?v=20261214calm1',
-  'atlas-turnstile.js?v=20261113turnstile1','cloud-password-auth.js?v=20261113turnstile1','supabase-cloud.js?v=20261210premium1','google-identity.js?v=20261113turnstile1','supabase-config.js?v=20261112gsi2','app.js?v=20261215speed1','app-base.js?v=20261215speed1','app-product.js?v=20261215speed1','generic-public.js?v=20261124qa1',
+  'atlas-turnstile.js?v=20261113turnstile1','cloud-password-auth.js?v=20261113turnstile1','supabase-cloud.js?v=20261210premium1','google-identity.js?v=20261113turnstile1','supabase-config.js?v=20261112gsi2','app.js?v=20261224catalogue1','app-base.js?v=20261224catalogue1','app-product.js?v=20261224catalogue1','generic-public.js?v=20261124qa1',
   'sector-map.js?v=20261209titles1','onboarding.js?v=20261210premium1','deadline-dates.js?v=20261122perf1',
   'map-basemap.js?v=20261124qa1','workspace-ux.js?v=20261211shortlistMap1','rail-stations.js?v=20261109national1',
   'location-blacklist.js?v=20261209titles1','specialist-settings.js','area-rules.js',

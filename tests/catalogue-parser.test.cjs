@@ -48,7 +48,10 @@ test('published catalogue holds no email addresses or phone numbers',()=>{
   // Counts only: a failing test must not print the contact detail it found.
   const count=pattern=>(raw.match(pattern)||[]).length;
   assert.equal(count(/[\w.+-]+@[\w-]+\.\w/g),0,'email address in the catalogue');
-  assert.equal(count(/(?<![\w./=-])(?:\+44|\(?0)(?:[\s().-]*\d){9,10}(?!\w)/g),0,'phone number in the catalogue');
+  // Any run of 10 or more digits starting 0, +44 or 0044, except inside a web address.
+  const text=raw.replace(/(?:https?:\/\/|www\.)[^\s"]+/g,' ');
+  const runs=(text.match(/(?:\+44|0)(?:[\s().\u2010-\u2015-]*\d){9,}/g)||[]).filter(run=>!/^0\d?[\s.-]\d{1,2}(?!\d)/.test(run));
+  assert.equal(runs.length,0,'phone number in the catalogue');
 });
 test('catalogue builder removes contact details and never rewrites a programme identifier',()=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'catalogue-'));
@@ -67,6 +70,18 @@ test('catalogue builder removes contact details and never rewrites a programme i
     const note='[contact details: see Oriel]';
     assert.equal(row[header.indexOf('Programme Description')],`${note} or ${note}, ${note} or ${note}. ${kept}`);
     assert.equal(row[header.indexOf('Employer Website')],'https://example.co.uk');
+    const cases=[
+      ['Tel.0161 496 0000',`Tel.${note}`],['Mob.07700900123',`Mob.${note}`],['call/07700900123',`call/${note}`],
+      ['0161 496 0000/07700 900123',`${note}/${note}`],['on (+44) 161 496 0000',`on ${note}`],['on 0044 161 496 0000',`on ${note}`],
+      ['on 0161\u00a0496\u00a00000',`on ${note}`],['on 0161\u2013496\u20130000',`on ${note}`],['Jo Smith (Tel: 0161 496 0000)',`Jo Smith (Tel: ${note})`],
+      ...['Placement runs 01.08.2027 - 31.07.2028 full time','From 01-08-2027 31-07-2028','Start 02.08.2027 (52 weeks)',
+        'Open 09.00 - 17.30 37.5 hours','Pharmacy@Roxton','37.5hrs/week@24785.50','https://vimeo.com/01234567890'].map(text=>[text,text])
+    ];
+    for(const [before,after] of cases){
+      assert.equal(build('Example/London/E1 1AA/1',before,'').status,0);
+      const [names,cells]=parseCSV(Array.from({length:5},(_,i)=>fs.readFileSync(path.join(dir,'out',`oriel-2026.part-0${i+1}.txt`),'utf8')).join(''));
+      assert.equal(cells[names.indexOf('Programme Description')],after);
+    }
     const refused=build('Example/jo@example.org/1','Text','');
     assert.notEqual(refused.status,0);
     assert.match(refused.stderr,/Contact detail inside Preference/);

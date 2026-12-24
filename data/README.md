@@ -35,9 +35,10 @@ python3 scripts/build_catalogue.py "/path/to/new/pharmacy programmes.csv"
 ```
 
 This standard-library script verifies the required columns and unique IDs,
-strips any personal ranks or tags, removes email addresses and phone numbers,
-and regenerates the five parts. It cannot recognise people named elsewhere in a
-description, so read a new export for those before publishing it. Check the
+strips any personal ranks or tags, removes email addresses and UK phone numbers,
+and regenerates the five parts. It prints everything it removed: check that list.
+It cannot recognise people named elsewhere in a description, so read a new
+export for those before publishing it. Check the
 export date, that programme identifiers remain compatible, and whether the
 row count has changed. Then update the row-count assertion in
 `app-base.js` if appropriate, test locally, and commit the data changes.

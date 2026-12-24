@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Security check · Placement Atlas</title>
+<!-- Opened by the Placement Atlas phone app. It runs the same Cloudflare check as the website's sign-in window and
+     returns the one-time result to the app. It never sees an email address or password. -->
+<style>
+  :root{color-scheme:light dark;font-family:system-ui,sans-serif}
+  body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;background:#f5f5f2;color:#222825}
+  h1{font-size:22px;margin:0}p{margin:0;max-width:34ch;line-height:1.5}
+  a.btn{display:inline-block;padding:13px 22px;border-radius:999px;background:#1f5f4a;color:#fff;font-weight:700;text-decoration:none}[hidden]{display:none!important}
+  @media(prefers-color-scheme:dark){body{background:#141716;color:#f0f2ef}}
+</style>
+</head>
+<body>
+<h1>Quick security check</h1>
+<p id="message" role="status">This only takes a moment.</p>
+<div id="check"></div>
+<a class="btn" id="back" hidden>Return to the app</a>
+<script>
+(function(){
+  'use strict';
+  var query=new URLSearchParams(location.search),action=query.get('action')||'',state=query.get('state')||'';
+  var message=document.getElementById('message'),back=document.getElementById('back');
+  if(!/^[A-Za-z0-9_-]{1,32}$/.test(action)||!/^[0-9a-f-]{36}$/.test(state)){message.textContent='Open this page from the Placement Atlas app.';return;}
+  window.atlasCheckReady=function(){
+    window.turnstile.render('#check',{
+      sitekey:'0x4AAAAAAF_H_KvCURq8Ixkp',action:action,theme:query.get('theme')==='dark'?'dark':'light',
+      callback:function(token){
+        back.href='uk.co.placementatlas.app://check?'+new URLSearchParams({token:token,state:state});
+        back.hidden=false;message.textContent='Done. If the app doesn’t open, use the button.';location.href=back.href;
+      },
+      'expired-callback':function(){back.hidden=true;message.textContent='That check expired. Please try again.';},
+      'error-callback':function(){message.textContent='The check could not run. Close this page and try again.';}
+    });
+  };
+  var script=document.createElement('script');
+  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=atlasCheckReady';
+  script.onerror=function(){message.textContent='The check could not load. Check your connection, then try again.';};
+  document.head.appendChild(script);
+})();
+</script>
+</body>
+</html>

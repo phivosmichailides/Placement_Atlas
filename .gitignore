@@ -2,3 +2,6 @@
 scripts/pathways/raw/
 pathways/data/held/
 __pycache__/
+# Phone app: rebuilt by mobile/build.mjs
+mobile/node_modules/
+mobile/www/

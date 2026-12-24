@@ -1,0 +1,10 @@
+{
+  "appId": "uk.co.placementatlas.app",
+  "appName": "Placement Atlas",
+  "webDir": "www",
+  "backgroundColor": "#f5f5f2",
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#1f5f4a" }
+  }
+}

@@ -15,7 +15,7 @@ let base, port, browser; const passed = [];
 async function group(name, options, work) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', acceptDownloads: true, ...options }), page = await context.newPage(), errors = [];
   page.setDefaultTimeout(8000);
-  page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/404|ERR_FAILED|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  page.on('pageerror', e => errors.push(`${e.stack || e.message} on ${page.url()}`)); page.on('console', m => { if (m.type() === 'error' && !/404|ERR_FAILED|Failed to load resource/.test(m.text())) errors.push(m.text()); });
   await context.route(/tile\.openstreetmap\.org/, r => r.abort());
   await context.route(/api\.postcodes\.io/, r => /BS2/.test(r.request().url()) ? r.fulfill({ json: { status: 200, result: { postcode: 'BS2 8AE', outcode: 'BS2', latitude: 51.458, longitude: -2.596 } }, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, json: { status: 404, error: 'Postcode not found' }, headers: { 'access-control-allow-origin': '*' } }));
   const t = { page, context, go: async (hash, wait = 'h1') => { await page.goto(`${base}/pathways/${hash}`); await page.waitForSelector(wait); },

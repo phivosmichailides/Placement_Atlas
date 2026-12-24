@@ -100,9 +100,8 @@ test('10,000 programmes score and sort in well under a second', () => {
   const started = performance.now(), out = scoreAll(list, M.CRITERIA.programmes, prefs, { cat: med, home: { lat: 51.4, lng: -2.5 } }), ms = performance.now() - started; assert.equal(out.length, 10000); assert.ok(ms < 1500, `${ms} ms`);
 });
 
-test('no file of the live pharmacy app is changed by the expansion', { skip: !hasBase() && 'base commit not in this checkout' }, () => {
-  const changed = execFileSync('git', ['diff', '--name-only', `${BASE}`, '--'], { cwd: root }).toString().trim().split('\n').filter(Boolean), ours = /^(pathways\/|scripts\/pathways\/|tests\/pathways\/|docs\/expansion\/|supabase\/expansion\/|\.github\/workflows\/pathways\.yml$|\.gitignore$)/;
+const base = (() => { try { return execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: new URL('../../', import.meta.url), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } })();
+test('no file of the live pharmacy app is changed by this branch', { skip: !base && 'origin/main is not in this checkout' }, () => {
+  const changed = execFileSync('git', ['diff', '--name-only', base, '--'], { cwd: root }).toString().trim().split('\n').filter(Boolean), ours = /^(pathways\/|scripts\/pathways\/|tests\/pathways\/|docs\/expansion\/|supabase\/expansion\/|\.github\/workflows\/pathways\.yml$|\.gitignore$)/;
   assert.deepEqual(changed.filter(f => !ours.test(f)), []);
 });
-var BASE = 'dccd509611f7ae0a8460be9f3794ce9d92292ca6';
-function hasBase() { try { execFileSync('git', ['merge-base', '--is-ancestor', 'dccd509611f7ae0a8460be9f3794ce9d92292ca6', 'HEAD'], { cwd: new URL('../../', import.meta.url), stdio: 'ignore' }); return !existsSync(new URL('../../.git/MERGE_HEAD', import.meta.url)); } catch { return false; } }

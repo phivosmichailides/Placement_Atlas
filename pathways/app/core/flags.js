@@ -4,7 +4,7 @@
  *   on   - open to everyone
  * This only controls what the page shows. It is not access control: anything private has to be protected by the database. */
 export const PRODUCTION = { medicine: 'off', dentistry: 'off' };
-const LIVE = /(^|\.)placementatlas\.co\.uk$/;
+const LIVE = /(^|\.)(placementatlas\.co\.uk|github\.io)$/;
 const KEY = 'atlas-pathways-beta';
 
 export function flagsFor(hostname, search = '', storage = null, production = PRODUCTION) {

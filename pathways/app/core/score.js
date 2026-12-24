@@ -6,7 +6,8 @@
  *  - it does not treat missing information as a mark against an option.
  *
  * Each criterion returns how much of the answer is known (0..1) and, for the known part, how well it fits (0..1).
- * The unknown part widens the range that is shown; it never lowers the score.
+ * The unknown part counts as neither for nor against: it sits in the middle, and widens the range that is shown. So a gap
+ * is not a mark against an option, and an option we know little about cannot lead the list on one good fact.
  */
 
 export const MIN_COVERAGE = 0.5;
@@ -64,8 +65,7 @@ export function scoreItem(item, criteria, prefs, ctx = {}) {
 
   const base = { reasons, hard, failed, coverage: total ? known / total : 0, active: active.length };
   if (!total) return { ...base, state: failed.length ? 'excluded' : 'not-personalised' };
-  const mid = known ? sum / known : 0;
-  const low = sum / total, high = (sum + (total - known)) / total;
+  const low = sum / total, high = (sum + (total - known)) / total, mid = (low + high) / 2;
   const state = failed.length ? 'excluded' : base.coverage < MIN_COVERAGE ? 'insufficient' : 'scored';
   return { ...base, state, mid, low, high, band: state === 'scored' ? band(mid) : null };
 }

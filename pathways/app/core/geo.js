@@ -21,8 +21,8 @@ export async function findPostcode(text, fetcher = fetch) {
   if (!response.ok) throw new Error('The postcode service is not answering. Try again in a minute.');
   const { result } = await response.json();
   if (!Number.isFinite(result?.latitude)) throw new Error(`${code} has no location on record. Try a nearby postcode.`);
-  // About 100 m is enough for comparing distances, so the exact point is not kept.
-  return { label: code, lat: Math.round(result.latitude * 1000) / 1000, lng: Math.round(result.longitude * 1000) / 1000 };
+  // The first half of the postcode and a point to about 100 m are enough here, so nothing more exact is kept.
+  return { label: code.split(' ')[0], lat: Math.round(result.latitude * 1000) / 1000, lng: Math.round(result.longitude * 1000) / 1000 };
 }
 
 /** Visit order: nearest next, starting from home. A quick aid, not a route planner. */

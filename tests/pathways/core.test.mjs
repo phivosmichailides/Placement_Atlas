@@ -14,9 +14,10 @@ const memory = (init = {}) => { const m = new Map(Object.entries(init)); return 
 const value = (id, label = id) => ({ id, label, evaluate: item => item[id] === undefined ? unknown(`${label} not published`) : fact(item[id], `${label} is ${item[id]}`), must: (item, v) => item[id] === undefined ? { status: 'unknown', text: 'not published' } : item[id] >= v ? { status: 'pass', text: 'ok' } : { status: 'fail', text: `${label} too low` } });
 const C = [value('a'), value('b')], prefs = (a = 3, b = 3, hard = []) => ({ weights: { a, b }, answers: { a: 'x', b: 'x' }, hard });
 
-test('unknown widens the range and never lowers the score', () => {
-  const known = scoreItem({ a: 0.8, b: 0.8 }, C, prefs()), part = scoreItem({ a: 0.8 }, C, prefs());
-  assert.equal(part.mid, known.mid); assert.ok(part.low < part.mid && part.high > part.mid);
+test('an unknown counts as neither for nor against, and widens the range', () => {
+  const part = scoreItem({ a: 0.8 }, C, prefs()), middling = scoreItem({ a: 0.8, b: 0.5 }, C, prefs()), poor = scoreItem({ a: 0.8, b: 0.1 }, C, prefs());
+  assert.ok(Math.abs(part.mid - middling.mid) < 1e-9); assert.ok(part.mid > poor.mid); assert.ok(part.low < part.mid && part.high > part.mid);
+  assert.ok(scoreItem({ a: 0.95, b: 0.95 }, C, prefs()).mid > scoreItem({ a: 1 }, C, prefs()).mid, 'half-known does not beat well-known');
   assert.equal(part.reasons.find(r => r.id === 'b').direction, 'unknown');
 });
 test('no answers means no score, not a zero', () => assert.equal(scoreItem({ a: 1 }, C, { weights: {}, answers: {} }).state, 'not-personalised'));

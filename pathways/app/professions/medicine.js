@@ -110,7 +110,7 @@ const schoolCriteria = [
     id: 'distance', label: 'Distance from home', question: 'How far from home is comfortable?', type: 'one', options: DISTANCES, needsHome: true,
     evaluate(s, answer, ctx) {
       if (!ctx.home) return unknown('Add your postcode to compare distance');
-      const pts = schoolPoints(s, ctx.home); if (!pts.length) return unknown('No towns are mapped for this school');
+      const pts = schoolPoints(s, ctx.home); if (!pts.length) return unknown('This school lists counties, not towns, so distance is not known');
       const wanted = Number(answer);
       return fact(pts.reduce((sum, p) => sum + near(p.m, wanted), 0) / pts.length, `listed towns are ${roundMiles(pts[0].m)} to ${roundMiles(pts.at(-1).m)} miles away`, pts.length / s.towns.length);
     }

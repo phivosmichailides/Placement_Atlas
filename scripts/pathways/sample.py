@@ -41,7 +41,7 @@ def medicine():
 
 def dentistry():
     rng, practices, links = random.Random(2028), [], []
-    scheme = {"id": "den:sample:scheme", "name": "Sample Scheme", "region": "Fictional", "regionKey": "sample", "kind": "standard", "kindLabel": "12-month scheme", "pathway": "dft", "months": 12, "history": {}, "inLatest": True, "src": "sample"}
+    scheme = {"id": "den:sample:scheme", "name": "Sample Vale", "region": "Fictional", "regionKey": "sample", "kind": "standard", "kindLabel": "12-month scheme", "pathway": "dft", "months": 12, "history": {}, "inLatest": True, "src": "sample"}
     facilities, topics = ["digital-xray", "scanner", "rotary-endo", "opg", "cbct"], ["implants", "orthodontics", "sedation", "oral-surgery", "endodontics", "paediatric"]
     for n in range(1, 13):
         pid = f"den:practice:sample-{n:02d}"

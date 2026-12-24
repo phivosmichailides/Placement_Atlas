@@ -203,6 +203,7 @@ dt { color: var(--mut); font-size: .88rem; } dd { font-size: .94rem; }
 .leaflet-container .leaflet-popup-content-wrapper, .leaflet-container .leaflet-popup-tip { background: var(--panel); color: var(--ink); }
 .leaflet-container a, .leaflet-container .leaflet-popup-content a { color: var(--accent); }
 .leaflet-container .leaflet-control-attribution { background: var(--panel); color: var(--mut); }
+.leaflet-control-attribution a { text-decoration: underline !important; }
 .leaflet-bar a { color: #202622 !important; }
 
 .scroll { position: relative; overflow-x: auto; border-radius: 12px; }
@@ -210,7 +211,7 @@ table { border-collapse: collapse; width: 100%; font-size: .92rem; }
 th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
 thead th { font-weight: 700; } tbody th { font-weight: 600; }
 .compare { background: var(--panel); border: 1px solid var(--line); min-width: 620px; table-layout: fixed; }
-.compare thead td { width: 170px; } .compare thead .link { display: block; } .compare thead .badge { margin-left: 8px; }
+.compare thead td { width: 170px; } .compare thead a { display: inline-block; padding-block: 4px; } .compare thead .link { display: block; } .compare thead .badge { margin-left: 8px; }
 .compare tbody th { width: 170px; color: var(--mut); font-size: .88rem; }
 .compare .match { width: auto; max-width: 200px; }
 
@@ -234,7 +235,7 @@ thead th { font-weight: 700; } tbody th { font-weight: 600; }
 .pick { min-height: 40px; padding: 7px 14px; border-radius: 20px; border: 1px solid var(--control); background: var(--panel); font-size: .92rem; }
 .pick[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 650; }
 .outcome { background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; max-width: none; }
-.visits { display: grid; gap: 12px; } .visit { display: grid; gap: 12px; } .visit > * + * { margin: 0; } .under { margin-top: -4px; }
+.visits { display: grid; gap: 12px; } .visit { display: grid; gap: 12px; } .visit > * + * { margin: 0; }
 .foot { color: var(--mut); font-size: .87rem; padding-top: 8px; padding-bottom: 40px; }
 
 @media (max-width: 860px) {

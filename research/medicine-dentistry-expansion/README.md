@@ -1,34 +1,41 @@
 # Medicine and dentistry expansion: research
 
-Research into extending Placement Atlas to UK medicine and dentistry. Nothing here changes the live pharmacy site.
+Research into extending Placement Atlas to UK medical and dental graduates starting in 2027. Nothing here changes the pharmacy product, and nothing here is part of the live app.
 
-> **Status: UNVERIFIED early data drop, 24 December 2026.** Each row carries its source, but the independent check against primary sources has not run yet. Do not show these figures to users until this notice is replaced.
+**Start with the [executive report](01-executive-report.md).**
 
-## Rules for using this data
+Checked on 24 December 2026. Many 2027 dates are provisional, so use the official page linked beside each one before acting.
 
-- Medicine (UKFP) and dentistry (DFT, and VT in Scotland) use different allocation rules. Never apply one to the other.
-- Every row has a recruitment year. Years before 2027 are history, not current rules.
-- `provisional` dates can change. Link to the source beside any date shown to users.
-- No programme-level rows, practice contact details or trainer names are included. Those lists were read, not republished, because reuse terms differ by body.
-- Source documents are not stored here. `document_inventory.csv` gives the original filename, address, retrieval time and SHA-256 so each copy can be re-obtained and compared.
-
-## Files in `data/`
-
-| File | What it holds |
+| | Document |
 |---|---|
-| `source_register.csv` | Every source, with format, dates, reliability, licence and limitations |
-| `recruitment_timeline.csv` | Dated events by profession, pathway, nation and year |
-| `document_inventory.csv` | Downloaded documents with hashes |
-| `dataset_inventory.csv` | Structured datasets found, and how usable they are |
-| `ukfp_school_competition_2014_2026.csv` | Places, first preferences and ratios per foundation school |
-| `ukfp_school_policies_2027.csv` | School-level rules for 2027 (long answers shortened) |
-| `ukfp_local_school_map_2027.csv` | Medical school to local foundation school |
-| `ukfp_schools_england.csv`, `ukfp_groups_england_2027_sample.csv` | English schools; groups for the five schools whose public lists were summarised |
-| `ukfp_programme_list_schemas.csv`, `ukfp_programme_code_persistence.csv` | Column layouts of public lists, and how far codes survive between years |
-| `ukfp_allocation_by_preference_2023_2026.csv` | Share allocated to each preference |
-| `dft_schemes.csv`, `dft_history.csv`, `dental_scheme_practice_lists.csv` | Dental schemes, past results, and where practice lists are published |
-| `specialty_*.csv` | Later medical training stages |
-| `enrichment_datasets.csv` | Employer, place, pay and quality datasets, with a show or do-not-show verdict |
-| `student_needs_matrix.csv` | Student needs with evidence strength |
-| `competitors_medicine.csv`, `competitors_dentistry.csv` | Existing tools |
-| `atlas_code_portability.csv` | Which parts of the current code are reusable |
+| 1 | [Executive report](01-executive-report.md) |
+| 2 | [Medicine recruitment pathway](02-medicine-pathway.md) |
+| 3 | [Dentistry recruitment pathway](03-dentistry-pathway.md) |
+| 4 | [Regional differences](04-regional-differences.md) |
+| 5 to 8 | [Guide to the timeline, sources, documents and datasets](05-data-guide.md), with the tables in [data](data/) |
+| 9 | [Existing tools](09-competitors.md) |
+| 10 | [Student needs](10-student-needs.md) |
+| 11 | [Coverage and limitations](11-coverage-and-limitations.md) |
+| 12 | [Matching models](12-personalisation-models.md) |
+| 13 | [Feature priorities](13-feature-priorities.md) |
+| 14 | [First release for each profession](14-first-release.md) |
+| 15 | [Technical feasibility](15-technical-feasibility.md) |
+| 16 | [Licensing and republishing](16-licensing.md) |
+| 17 | [Effort and calendar](17-effort-estimate.md) |
+| 18 | Commercial assessment: kept by the project owner, not published |
+| 19 | [Questions to validate with students](19-validation-questions.md) |
+
+A working preview, built separately, is in [pull request 115](https://github.com/phivosmichailides/Placement_Atlas/pull/115). The executive report explains how the two fit together.
+
+## Using the tables
+
+- No table holds individual programmes, practices, trainers or applicants. Those lists are described and linked, because permission to republish them differs by owner.
+- Join foundation schools on `school_key`, not on the name.
+- A competition ratio or a past rank is history. It is not a chance of getting a place.
+- Medicine and dentistry follow different rules. In medicine, an unranked programme can still be given at random. In dentistry, a scheme marked "Not wanted" is not offered while it stays there.
+
+## How it was checked
+
+A second pass tested 243 claims against the original sources: 163 were confirmed, 51 needed a qualification, 24 were wrong and 5 could not be checked. Corrections were applied. The [log](data/verification_log.csv) lists 213 of them; the rest concern the existing product or files that were left out.
+
+Some websites ask AI agents not to fetch them. A few pages and files had already been fetched from such sites before this was noticed. Programme data from them was left out of the tables, and the source register marks them "open by hand".

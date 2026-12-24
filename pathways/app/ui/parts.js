@@ -1,0 +1,51 @@
+/* Small pieces used by both professions. */
+import { html, link } from '../core/html.js';
+import { display, explain } from '../core/score.js';
+import { calendar, daysUntil, inWords, range, show, status } from '../core/dates.js';
+
+const STATUS = { confirmed: ['Confirmed', 'ok'], 'subject-to-change': ['May change', 'warn'], provisional: ['May change', 'warn'], historical: ['Past list', 'warn'], fictional: ['Sample, not real', 'sample'], yours: ['Your file', 'info'] };
+export const badge = key => { const [text, tone] = STATUS[key] || [key, 'info']; return html`<span class="badge ${tone}">${text}</span>`; };
+export const chip = text => html`<span class="chip">${text}</span>`;
+export const eyebrow = text => html`<p class="eyebrow">${text}</p>`;
+export const out = (url, text) => html`<a href="${link(url)}" target="_blank" rel="noopener noreferrer">${text}<span class="sr"> (opens in a new tab)</span></a>`;
+export const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en-GB')} ${n === 1 ? one : many}`;
+
+export function source(cat, item) {
+  const s = cat.sources[item.src]; if (!s) return '';
+  return html`<p class="source">Source: ${s.url ? out(s.url, s.title) : s.title}, ${s.publisher}.${s.retrieved ? ` Checked ${show(s.retrieved)}.` : ''}</p>`;
+}
+
+/** Personal match. Never a percentage chance, never a quality mark. */
+export function match(result, { full = false } = {}) {
+  if (result.state === 'not-personalised') return html`<div class="match none"><b>No match shown</b> <a href="#prefs">Set your preferences</a></div>`;
+  const label = result.state === 'excluded' ? 'Ruled out by you' : result.state === 'insufficient' ? 'Not enough published' : result.band;
+  const low = display(result.low), high = display(result.high);
+  return html`<div class="match ${result.state}">
+    <b>${label}</b>
+    ${result.state === 'scored' && html`<span class="range" role="img" aria-label="${low === high ? low === 100 ? 'Meets everything you asked for' : `About ${low} out of 100` : `Between ${low} and ${high} out of 100, depending on what is not published`}"><i style="left:${low}%;width:${Math.max(3, high - low)}%"></i></span>
+      <span class="small">${low === high ? low === 100 ? 'Everything you asked for' : `About ${low} of 100` : `${low} to ${high} of 100`}</span>`}
+    ${full && html`<p>${explain(result)}</p>`}
+  </div>`;
+}
+
+export function reasons(result) {
+  if (!result.reasons.length && !result.hard.length) return '';
+  const word = { for: 'For you', against: 'Against', neutral: 'Neither', unknown: 'Not known' }, weight = ['', 'a little', 'a little', 'quite a bit', 'quite a bit', 'a lot'];
+  return html`<ul class="reasons">
+    ${result.hard.map(h => html`<li class="${h.status === 'fail' ? 'against' : h.status === 'unknown' ? 'unknown' : 'for'}"><b>Must-have</b><span>${h.label}: ${h.text}</span></li>`)}
+    ${result.reasons.map(r => html`<li class="${r.direction}"><b>${word[r.direction]}</b><span>${r.label}: ${r.text}${r.known > 0 && r.known < 1 ? html` <em>(${Math.round(r.known * 100)}% of this is published)</em>` : ''} <em>You said this matters ${weight[r.weight] || 'a little'}.</em></span></li>`)}
+  </ul>`;
+}
+
+export function timeline(items, cat, { now, limit = 99 }) {
+  const rows = [...items].sort((a, b) => String(a.start || a.end).localeCompare(String(b.start || b.end))).filter(i => limit === 99 || status(i, now) !== 'past').slice(0, limit);
+  return html`<ol class="timeline">${rows.map(i => { const s = status(i, now), day = i.start && s === 'upcoming' ? i.start : i.end || i.start, days = daysUntil(day, now);
+    return html`<li class="${s}"><div><b>${i.title}</b><span>${range(i)}</span>${i.appliesTo && i.appliesTo.length < 3 && i.pathway !== 'dvt' && html`<span class="small">${i.appliesTo.join(' and ')} only</span>`}${i.note && html`<span class="small">${i.note}</span>`}</div>
+      <div class="when">${i.status !== 'confirmed' && badge(i.status)}<span>${s === 'past' ? 'Done' : s === 'open' ? `Open now, ends ${inWords(days)}` : `${!i.start ? 'Due' : i.end ? 'Opens' : ''} ${inWords(days)}`.trim().replace(/^./, c => c.toUpperCase())}</span></div></li>`; })}</ol>`;
+}
+export const calendarFile = items => calendar(items.map(i => ({ id: i.id, title: i.end && !i.start ? `Deadline: ${i.title}` : i.title, when: i.end && i.title.startsWith('Rank') ? i.end : i.start || i.end, note: `${i.note ? `${i.note} ` : ''}Check the official timeline before relying on this date.` })));
+
+export const empty = (title, text, action = '') => html`<div class="empty"><h2>${title}</h2><p>${text}</p>${action}</div>`;
+export const field = (label, control, hint = '') => html`<label class="field"><span>${label}</span>${control}${hint && html`<small>${hint}</small>`}</label>`;
+export const select = (name, value, options, attrs = '') => html`<select name="${name}" data-change="${attrs || 'filter'}">${options.map(([v, l]) => html`<option value="${v}" ${String(value ?? '') === String(v) ? 'selected' : ''}>${l}</option>`)}</select>`;
+export const barRow = (label, value, max, text) => html`<li><span>${label}</span><span class="bar" aria-hidden="true"><i style="width:${max ? Math.max(2, value / max * 100) : 0}%"></i></span><b>${text}</b></li>`;

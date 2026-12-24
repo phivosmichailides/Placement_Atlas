@@ -1,0 +1,152 @@
+/* Medicine: UK Foundation Programme. Words, stages, filters and criteria that only make sense here. */
+import { fact, unknown } from '../core/score.js';
+import { miles, roundMiles } from '../core/geo.js';
+import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js';
+
+export const id = 'medicine';
+export const name = 'Medicine';
+export const strap = 'UK Foundation Programme, starting August 2027';
+
+/* Where the applicant is decides what is worth looking at. */
+export const STAGES = [
+  { id: 'exploring', label: 'Just looking', hint: 'You have not applied yet, or you are planning ahead.', focus: 'schools' },
+  { id: 'applied', label: 'Applied, waiting for a school', hint: 'You can still change your foundation school order in Oriel until 10 February 2027.', focus: 'schools' },
+  { id: 'school', label: 'I have my foundation school', hint: 'Next, you rank groups. In Northern Ireland you go straight to programmes.', focus: 'groups', needs: 'school' },
+  { id: 'group', label: 'I have my group', hint: 'Now you rank the programmes in it.', focus: 'programmes', needs: 'group' },
+  { id: 'programme', label: 'I have my programme', hint: 'Look at your rotations and plan the move.', focus: 'programmes', needs: 'group' }
+];
+export const KINDS = {
+  schools: { one: 'foundation school', many: 'Foundation schools', table: 'schools' },
+  groups: { one: 'group', many: 'Groups', table: 'groups' },
+  programmes: { one: 'programme', many: 'Programmes', table: 'programmes' }
+};
+export const TABS = [['overview', 'Overview'], ['explore', 'Explore'], ['compare', 'Compare'], ['ranking', 'My ranking'], ['preferences', 'Preferences'], ['allocation', 'How places are decided'], ['import', 'Load a file']];
+
+export const specialtyName = key => LABEL[key]?.label ?? 'Not recognised';
+/** In the middle of a sentence. */
+const lower = key => specialtyName(key).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
+export const title = item => item.name || item.code;
+
+/** Placements by area. Cells that name two specialties count once, under the first. */
+export function exposure(programme) {
+  const counts = Object.fromEntries(AREAS.map(a => [a, 0])); let unknownPosts = 0;
+  for (const p of programme.posts) if (LABEL[p.specialty]) counts[LABEL[p.specialty].area]++; else unknownPosts++;
+  return { rows: AREAS.map(a => ({ area: a, count: counts[a] })).filter(r => r.count).sort((x, y) => y.count - x.count), total: programme.posts.length, unknown: unknownPosts };
+}
+
+/** Where the placements are, and how far from home. Placements with no published hospital are counted, not guessed. */
+export function travel(programme, cat, home) {
+  const legs = programme.posts.map(p => { const site = p.siteId ? cat.byId.get(p.siteId) : null; return { post: p, site, miles: miles(home, site) }; });
+  const known = legs.filter(l => l.miles != null), named = [...new Set(legs.filter(l => l.site).map(l => l.site.id))];
+  return { legs, known: known.length, total: legs.length, furthest: known.length ? Math.max(...known.map(l => l.miles)) : null, average: known.length ? known.reduce((s, l) => s + l.miles, 0) / known.length : null, sites: named.length, noSite: legs.filter(l => !l.site).length };
+}
+
+const has = (programme, key) => programme.posts.some(p => p.specialty === key || p.also?.includes(key));
+const list = names => names.length < 2 ? names[0] || '' : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+/** 1 inside the distance wanted, falling to 0 at three times it. */
+const near = (distance, wanted) => distance <= wanted ? 1 : Math.max(0, 1 - (distance - wanted) / (2 * wanted));
+const DISTANCES = [['10', 'Within 10 miles'], ['25', 'Within 25 miles'], ['50', 'Within 50 miles'], ['100', 'Within 100 miles']];
+const specialtyOptions = SPECIALTIES.filter(s => !['colorectal', 'upper-gi', 'hepatobiliary', 'hepatology', 'breast', 'transplant', 'paediatric-surgery', 'medical-education', 'maxillofacial', 'rehabilitation', 'histopathology'].includes(s[0])).map(s => [s[0], s[1], s[2]]);
+
+const schoolPoints = (school, home) => school.towns.map(t => ({ t, m: miles(home, t) })).filter(x => x.m != null).sort((a, b) => a.m - b.m);
+
+const programmeCriteria = [
+  {
+    id: 'want', label: 'Specialties you want', question: 'Which specialties would you like to try?', type: 'many', options: specialtyOptions,
+    evaluate(p, answer) {
+      const known = p.posts.filter(x => x.specialty).length / (p.posts.length || 1), found = answer.filter(k => has(p, k));
+      if (!known) return unknown('Specialties are not published');
+      return fact(Math.min(1, found.length / Math.min(answer.length, 3)), found.length ? `includes ${list(found.map(lower))}` : `has none of the specialties you chose`, known);
+    },
+    must: (p, value) => has(p, value) ? { status: 'pass', text: `includes ${lower(value)}` } : p.posts.some(x => !x.specialty) ? { status: 'unknown', text: `may include ${lower(value)}: one placement is not published` } : { status: 'fail', text: `no ${lower(value)} placement` },
+    mustLabel: 'Must include', mustOptions: specialtyOptions
+  },
+  {
+    id: 'avoid', label: 'Specialties you would rather not do', question: 'Anything you would rather not do?', type: 'many', options: specialtyOptions,
+    evaluate(p, answer) {
+      const known = p.posts.filter(x => x.specialty).length / (p.posts.length || 1), found = answer.filter(k => has(p, k));
+      if (!known) return unknown('Specialties are not published');
+      return fact(found.length ? Math.max(0, 0.4 - 0.2 * (found.length - 1)) : 1, found.length ? `includes ${list(found.map(lower))}` : 'avoids what you would rather not do', known);
+    }
+  },
+  {
+    id: 'distance', label: 'Distance from home', question: 'How far from home is comfortable?', type: 'one', options: DISTANCES, needsHome: true,
+    evaluate(p, answer, ctx) {
+      if (!ctx.home) return unknown('Add your postcode to compare distance');
+      const t = travel(p, ctx.cat, ctx.home);
+      if (!t.known) return unknown('No placement has a published location');
+      const wanted = Number(answer), legs = t.legs.filter(l => l.miles != null);
+      return fact(legs.reduce((s, l) => s + near(l.miles, wanted), 0) / legs.length, `furthest known placement is ${roundMiles(t.furthest)} miles away`, t.known / t.total);
+    },
+    must(p, value, ctx) {
+      const t = travel(p, ctx.cat, ctx.home), limit = Number(value);
+      if (!ctx.home) return { status: 'unknown', text: 'distance needs your postcode' };
+      if (t.furthest > limit) return { status: 'fail', text: `a placement is ${roundMiles(t.furthest)} miles away` };
+      return t.known < t.total ? { status: 'unknown', text: `${t.total - t.known} of ${t.total} placements have no published location` } : { status: 'pass', text: `every placement is within ${limit} miles` };
+    },
+    mustLabel: 'Every placement within', mustOptions: DISTANCES.map(([v, l]) => [v, l.replace('Within ', '')])
+  },
+  {
+    id: 'settled', label: 'Staying in one place', question: 'Would you rather stay at one hospital?', type: 'one', options: [['one', 'Yes, as few moves as possible'], ['variety', 'No, I would like to see different hospitals']],
+    evaluate(p, answer, ctx) {
+      const t = travel(p, ctx.cat, null);
+      if (!t.sites) return unknown('Hospitals are not published');
+      const few = t.sites === 1 ? 1 : t.sites === 2 ? 0.5 : 0.15;
+      return fact(answer === 'one' ? few : 1 - few, t.sites === 1 ? 'one named hospital throughout' : `${t.sites} different named sites`, (t.total - t.noSite) / t.total);
+    }
+  },
+  {
+    id: 'mix', label: 'Mix of areas', question: 'Broad mix, or more depth?', type: 'one', options: [['broad', 'A broad mix'], ['deep', 'More time in fewer areas']],
+    evaluate(p, answer) {
+      const e = exposure(p); if (e.unknown === e.total) return unknown('Specialties are not published');
+      const spread = Math.min(1, (e.rows.length - 1) / 3);
+      return fact(answer === 'broad' ? spread : 1 - spread, `placements in ${e.rows.length} ${e.rows.length === 1 ? 'area' : 'areas'}`, 1 - e.unknown / e.total);
+    }
+  }
+];
+
+const schoolCriteria = [
+  {
+    id: 'distance', label: 'Distance from home', question: 'How far from home is comfortable?', type: 'one', options: DISTANCES, needsHome: true,
+    evaluate(s, answer, ctx) {
+      if (!ctx.home) return unknown('Add your postcode to compare distance');
+      const pts = schoolPoints(s, ctx.home); if (!pts.length) return unknown('This school lists counties, not towns, so distance is not known');
+      const wanted = Number(answer);
+      return fact(pts.reduce((sum, p) => sum + near(p.m, wanted), 0) / pts.length, `listed towns are ${roundMiles(pts[0].m)} to ${roundMiles(pts.at(-1).m)} miles away`, pts.length / s.towns.length);
+    }
+  },
+  {
+    id: 'settled', label: 'Staying in one place', question: 'Do you want both years in the same place?', type: 'one', options: [['yes', 'Yes, that matters to me']],
+    evaluate: s => s.sameLocation === 'yes' ? fact(1, 'both years are in one place or one trust') : s.sameLocation === 'no' ? fact(0, 'the school says you may move between years') : s.sameLocation === 'varies' ? fact(0.5, 'some programmes move between years, some do not') : unknown('The school does not say whether you would move')
+  },
+  {
+    id: 'linked', label: 'Linked applications', question: 'Are you applying linked with someone?', type: 'one', options: [['yes', 'Yes, we are linked']],
+    evaluate: s => ({ programme: fact(1, 'links are kept down to programme'), group: fact(0.75, 'links are kept to group level'), school: fact(0.4, 'links are kept to school level only'), none: fact(0.1, 'the school does not match linked applicants to a group or programme') })[s.linksKeptTo] || unknown('The linking policy is on the school website')
+  },
+  {
+    id: 'nation', label: 'Nation', question: 'Which nations would you live in?', type: 'many', options: [['England', 'England'], ['Scotland', 'Scotland'], ['Wales', 'Wales'], ['Northern Ireland', 'Northern Ireland']],
+    evaluate: (s, answer) => s.nation ? fact(answer.includes(s.nation) ? 1 : 0, `in ${s.nation}`) : unknown('Nation not given'),
+    must: (s, value) => s.nation === value ? { status: 'pass', text: `in ${value}` } : { status: 'fail', text: `not in ${value}` },
+    mustLabel: 'Must be in', mustOptions: [['England', 'England'], ['Scotland', 'Scotland'], ['Wales', 'Wales'], ['Northern Ireland', 'Northern Ireland']]
+  },
+  {
+    id: 'abroad', label: 'F2 abroad', question: 'Would you like the option of F2 abroad?', type: 'one', options: [['yes', 'Yes, I would like the option']],
+    evaluate: s => s.f2Abroad === 'yes' ? fact(1, 'allows F2 abroad') : s.f2Abroad === 'no' ? fact(0, 'does not allow F2 abroad') : unknown('Not stated')
+  }
+];
+export const CRITERIA = { programmes: programmeCriteria, schools: schoolCriteria, groups: [] };
+
+/** The list a ranking belongs to. Cycle, level and parent are all in the key, so lists never mix. */
+export const listKey = (kind, state, cat) => {
+  const cycle = kind === 'schools' ? 'ukfp:2027' : cat?.byId.get(state.schoolId)?.id.includes(':sample') ? 'sample' : 'ukfp:2027';
+  return kind === 'schools' ? `${cycle}:schools` : kind === 'groups' ? `${cycle}:groups:${state.schoolId || 'any'}` : `${cycle}:programmes:${state.groupId || 'any'}`;
+};
+
+/** What is relevant now. Schools before allocation; the matched school's groups after it; the matched group's programmes after that. */
+export function eligible(kind, state, cat) {
+  const matched = ['school', 'group', 'programme'].includes(state.stage), grouped = ['group', 'programme'].includes(state.stage);
+  if (kind === 'groups') return cat.groups.filter(g => !matched || !state.schoolId || g.schoolId === state.schoolId);
+  if (kind === 'programmes') return cat.programmes.filter(p => (!matched || !state.schoolId || p.schoolId === state.schoolId) && (!grouped || !state.groupId || p.groupId === state.groupId));
+  return cat.schools.filter(s => !s.fictional && s.firstPreferences && Object.keys(s.firstPreferences).length);
+}
+export const usesGroups = school => !school || school.stages.includes('group');

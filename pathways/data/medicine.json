@@ -1,0 +1,2498 @@
+{
+ "schemaVersion": 1,
+ "release": {
+  "id": "med-ukfp-2027-schools",
+  "profession": "medicine",
+  "pathway": "ukfp",
+  "cycle": "2027",
+  "title": "UK Foundation Programme 2027: schools and dates",
+  "dataStatus": "confirmed",
+  "scope": "All 18 foundation schools. No group or programme lists."
+ },
+ "sources": {
+  "ukfp-group-programme": {
+   "title": "Group and programme preferencing",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/application-process/group-and-programme-preferencing/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "98a67e959d4f517d80b466722be705bb99e75e295b3acf3d35b12eef2da3c427"
+  },
+  "ukfp-programme-match": {
+   "title": "Matching to a programme",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/application-process/programme-match/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "a1bc7e7a19da0c7df8dc8b6a8d1e03969f6fd5e447d19cbbc56177f65573b612"
+  },
+  "ukfp-ratios": {
+   "title": "First preference ratios",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/first-preference-ratios/",
+   "cycle": "2024-2026",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "3cb66a1568bf9f4d64fbdfbedd7d319f7657d98ae0c63726f251e73ee0251a55"
+  },
+  "ukfp-school-east-of-england": {
+   "title": "East of England foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/east-of-england-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "f430de036c0ba60c89b2e212e92670c7325f8e2a59bc84426d888ea9b40137dd"
+  },
+  "ukfp-school-kent-surrey-and-sussex": {
+   "title": "Kent, Surrey and Sussex foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/kent-surrey-and-sussex-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "babcac0a65015d1873906b174146d6af806a480c2083a07d959ccac1ae1e7b44"
+  },
+  "ukfp-school-leicestershire-northamptonshire-and-rutland": {
+   "title": "Leicestershire, Northamptonshire and Rutland foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/leicestershire-northamptonshire-and-rutland-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "408f0744f99ff7bda1256e5fc7cf24bac6886acae19833010176f1b4e9a24ade"
+  },
+  "ukfp-school-london": {
+   "title": "London foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/london-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "361aba9e5a26419c76c933430b2ce239937ef031e5445ee1108565b46240cec1"
+  },
+  "ukfp-school-north-west-of-england": {
+   "title": "North West of England foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/north-west-of-england-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "788fc20a46c626b5c8d2bf1ea52554af9f34275997fb4b7d8a684ac863db0477"
+  },
+  "ukfp-school-northern": {
+   "title": "Northern foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/northern-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "a2a4eae8b70d7492b5f89a6851055dad03c9ea48be8a07ba947fc029ebdcbdd9"
+  },
+  "ukfp-school-northern-ireland": {
+   "title": "Northern Ireland foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/northern-ireland-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "9dbbb6266edbaefa703a9f7b005ae86b207f99de2c10cd58b5f7e02ff7a378f5"
+  },
+  "ukfp-school-oxford-thames-valley": {
+   "title": "Thames Valley (Oxford) foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/oxford-thames-valley-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "519ecdcfec118b91acafefb4a3ef71bbe6519b2d26eb190f6334206797f99141"
+  },
+  "ukfp-school-peninsula": {
+   "title": "Peninsula foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/peninsula-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "9ac3213dd4d7efbace146a2725976f24e0f0dcc38af0ea38df27217e86f76fa0"
+  },
+  "ukfp-school-scotland": {
+   "title": "Scotland foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/scotland-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "81e6048902f67da6d5744c665fdb1077dfbe1ab32b46e8d5706e7197ba9bdf08"
+  },
+  "ukfp-school-severn": {
+   "title": "Severn foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/severn-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "6c12d193c52cc2a1c9aff0d8928049f8b88f70914ead8ad8f168c5a4ba2d6764"
+  },
+  "ukfp-school-trent": {
+   "title": "Trent foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/trent-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "7401c180c11828183c63dcc47709a596884f45de55981e4e7e11e38606c3a9c6"
+  },
+  "ukfp-school-wales": {
+   "title": "Wales foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/wales-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "15bab334a66a43fb966765e3f56a0a3c2ab96000c459b3e6e05932668cfcd84b"
+  },
+  "ukfp-school-wessex": {
+   "title": "Wessex foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/wessex-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "28b1e11b23af51c0307b7ab8754c450cceda3d708eb62dc9f32d271fe4a61623"
+  },
+  "ukfp-school-west-midlands-central": {
+   "title": "West Midlands Central foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-central-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "2033ed48fbf310c0b1574fdec6ac9a0591455d23662202322cbbe2b7f2a2311b"
+  },
+  "ukfp-school-west-midlands-north": {
+   "title": "West Midlands North foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-north-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "5615ac05ad6b92c30351cf8fec3bc1dbbf3afeb1791ac5181dbef8107a60a8c1"
+  },
+  "ukfp-school-west-midlands-south": {
+   "title": "West Midlands South foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-south-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "487144474fff65964cd5af3b46681f8124c756207528621c20b1b49eac6db630"
+  },
+  "ukfp-school-yorkshire-and-humber": {
+   "title": "Yorkshire and Humber foundation school page",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/yorkshire-and-humber-foundation-school/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "e5a8bdf3c546914812bd4cda2bdb9989ad144b5e697fb37690a6b7497259fcdf"
+  },
+  "ukfp-timeline": {
+   "title": "UKFP 2027 application timeline",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/ukfp-2027-application-timelines/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "c838b53413870e8cd8e188bdc1f36987331bc8133ffdc4939f85abe9be5bdfdb"
+  }
+ },
+ "timeline": [
+  {
+   "id": "med:ukfp:2027:date:applications",
+   "title": "Applications open and close",
+   "start": "2026-09-23",
+   "end": "2026-10-07T12:00",
+   "stage": "applied",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:preallocation-outcomes",
+   "title": "Pre-allocation outcomes, week beginning",
+   "start": "2026-12-14",
+   "end": null,
+   "stage": "applied",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:sfp1-withdraw",
+   "title": "Last chance to withdraw from an SFP pathway 1 offer",
+   "start": null,
+   "end": "2027-01-15T12:00",
+   "stage": "applied",
+   "appliesTo": [
+    "England"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:preallocation-withdraw",
+   "title": "Last chance to withdraw from pre-allocation or a Local Matching Scheme",
+   "start": null,
+   "end": "2027-01-27T12:00",
+   "stage": "applied",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:school-preferences",
+   "title": "Foundation school preferences due",
+   "start": null,
+   "end": "2027-02-10T12:00",
+   "stage": "applied",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:school-allocation",
+   "title": "Allocation to a foundation school",
+   "start": "2027-02-25",
+   "end": null,
+   "stage": "applied",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:references",
+   "title": "Reference window",
+   "start": "2027-02-25",
+   "end": "2027-04-29T12:00",
+   "stage": "school",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:group-preferences",
+   "title": "Rank your groups",
+   "start": "2027-02-25T12:00",
+   "end": "2027-03-10T12:00",
+   "stage": "school",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:ni-programme-preferences",
+   "title": "Rank your programmes (Northern Ireland)",
+   "start": "2027-02-25T12:00",
+   "end": "2027-03-31T12:00",
+   "stage": "school",
+   "appliesTo": [
+    "Northern Ireland"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:group-results",
+   "title": "Group results",
+   "start": "2027-03-18T15:00",
+   "end": null,
+   "stage": "school",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:programme-preferences",
+   "title": "Rank your programmes",
+   "start": "2027-03-18T15:00",
+   "end": "2027-03-31T12:00",
+   "stage": "group",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:programme-results",
+   "title": "Programme results",
+   "start": "2027-04-14",
+   "end": null,
+   "stage": "group",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:shadowing",
+   "title": "Induction and shadowing (employers may start earlier)",
+   "start": "2027-07-28",
+   "end": "2027-08-03",
+   "stage": "programme",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  },
+  {
+   "id": "med:ukfp:2027:date:start",
+   "title": "Foundation Programme starts",
+   "start": "2027-08-04",
+   "end": null,
+   "stage": "programme",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "status": "confirmed",
+   "src": "ukfp-timeline"
+  }
+ ],
+ "rules": [
+  {
+   "id": "same-rank",
+   "text": "Everyone gets one computer-generated rank. The same rank is used for school, group and programme, and you are not told it before you preference.",
+   "src": "ukfp-group-programme"
+  },
+  {
+   "id": "two-pass",
+   "text": "Each stage runs twice through the list. The first pass only gives people their first choice. The second pass places everyone still waiting in the highest choice that has room.",
+   "src": "ukfp-group-programme"
+  },
+  {
+   "id": "only-yours",
+   "text": "You can only rank programmes in the school and group you have been matched to.",
+   "src": "ukfp-group-programme"
+  },
+  {
+   "id": "random-programme",
+   "text": "If none of the programmes you ranked has room, you are placed at random in one that is still empty, after everyone else has been matched.",
+   "src": "ukfp-programme-match"
+  },
+  {
+   "id": "save",
+   "text": "Oriel does not save preferences for you. Press Save, use one tab, and do not use a phone.",
+   "src": "ukfp-group-programme"
+  },
+  {
+   "id": "export",
+   "text": "Once programme preferencing opens, Oriel lets you download the programme list as a spreadsheet. You can load that file here.",
+   "src": "ukfp-group-programme"
+  }
+ ],
+ "schools": [
+  {
+   "id": "med:ukfp:2027:east-of-england",
+   "key": "east-of-england",
+   "name": "East of England",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Cambridge",
+     "lat": 52.2049,
+     "lng": 0.1197
+    },
+    {
+     "name": "Colchester",
+     "lat": 51.8897,
+     "lng": 0.8993
+    },
+    {
+     "name": "Great Yarmouth",
+     "lat": 52.6082,
+     "lng": 1.7271
+    },
+    {
+     "name": "Huntingdon",
+     "lat": 52.3306,
+     "lng": -0.1843
+    },
+    {
+     "name": "Ipswich",
+     "lat": 52.0571,
+     "lng": 1.1528
+    },
+    {
+     "name": "King’s Lynn",
+     "lat": 52.7519,
+     "lng": 0.3954
+    },
+    {
+     "name": "Norwich",
+     "lat": 52.6289,
+     "lng": 1.2933
+    },
+    {
+     "name": "Peterborough",
+     "lat": 52.5725,
+     "lng": -0.2425
+    },
+    {
+     "name": "West Suffolk"
+    },
+    {
+     "name": "Basildon",
+     "lat": 51.5707,
+     "lng": 0.4524
+    },
+    {
+     "name": "Bedford",
+     "lat": 52.1368,
+     "lng": -0.4685
+    },
+    {
+     "name": "Chelmsford",
+     "lat": 51.737,
+     "lng": 0.4736
+    },
+    {
+     "name": "Clacton-on-Sea",
+     "lat": 51.7899,
+     "lng": 1.1535
+    },
+    {
+     "name": "Harlow",
+     "lat": 51.7688,
+     "lng": 0.0957
+    },
+    {
+     "name": "Hertford",
+     "lat": 51.797,
+     "lng": -0.0768
+    },
+    {
+     "name": "Luton",
+     "lat": 51.8795,
+     "lng": -0.4174
+    },
+    {
+     "name": "Maldon",
+     "lat": 51.7314,
+     "lng": 0.6785
+    },
+    {
+     "name": "North Hertfordshire"
+    },
+    {
+     "name": "Southend",
+     "lat": 51.4294,
+     "lng": -0.0112
+    },
+    {
+     "name": "Watford",
+     "lat": 51.6551,
+     "lng": -0.3958
+    },
+    {
+     "name": "West Hertfordshire"
+    },
+    {
+     "name": "Westcliff-on-Sea",
+     "lat": 51.54,
+     "lng": 0.6909
+    }
+   ],
+   "medicalSchools": [
+    "Norwich Medical School",
+    "University of Cambridge",
+    "Anglia Ruskin University"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "group",
+   "f2Abroad": "no",
+   "priorityProgrammes": "yes",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 802,
+     "firstChoices": 375,
+     "ratio": 0.47
+    },
+    "2025": {
+     "programmes": 898,
+     "firstChoices": 580,
+     "ratio": 0.65
+    },
+    "2026": {
+     "programmes": 921,
+     "firstChoices": 760,
+     "ratio": 0.83,
+     "primary": {
+      "firstChoices": 656,
+      "ratio": 0.71
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/east-of-england-foundation-school/",
+   "src": "ukfp-school-east-of-england"
+  },
+  {
+   "id": "med:ukfp:2027:kent-surrey-and-sussex",
+   "key": "kent-surrey-and-sussex",
+   "name": "Kent, Surrey and Sussex",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Ashford",
+     "lat": 51.4329,
+     "lng": -0.4621
+    },
+    {
+     "name": "Barnes Cray",
+     "lat": 51.4568,
+     "lng": 0.1948
+    },
+    {
+     "name": "Brighton",
+     "lat": 50.8236,
+     "lng": -0.1436
+    },
+    {
+     "name": "Canterbury",
+     "lat": 51.2797,
+     "lng": 1.0789
+    },
+    {
+     "name": "Chichester",
+     "lat": 50.8365,
+     "lng": -0.779
+    },
+    {
+     "name": "Chertsey",
+     "lat": 51.3922,
+     "lng": -0.5037
+    },
+    {
+     "name": "Dartford",
+     "lat": 51.4561,
+     "lng": 0.2467
+    },
+    {
+     "name": "Erith",
+     "lat": 51.4808,
+     "lng": 0.1792
+    },
+    {
+     "name": "Eastbourne",
+     "lat": 50.7664,
+     "lng": 0.2781
+    },
+    {
+     "name": "Frimley",
+     "lat": 51.3149,
+     "lng": -0.7396
+    },
+    {
+     "name": "Gillingham",
+     "lat": 51.3692,
+     "lng": 0.5786
+    },
+    {
+     "name": "Guildford",
+     "lat": 51.2394,
+     "lng": -0.5759
+    },
+    {
+     "name": "Haywards Heath",
+     "lat": 50.9959,
+     "lng": -0.1006
+    },
+    {
+     "name": "Maidstone",
+     "lat": 51.273,
+     "lng": 0.5206
+    },
+    {
+     "name": "Margate",
+     "lat": 51.3874,
+     "lng": 1.3808
+    },
+    {
+     "name": "Pembury",
+     "lat": 51.1429,
+     "lng": 0.3212
+    },
+    {
+     "name": "Redhill",
+     "lat": 51.2405,
+     "lng": -0.1712
+    },
+    {
+     "name": "St. Leonards-on-Sea",
+     "lat": 51.7556,
+     "lng": -0.6826
+    },
+    {
+     "name": "Worthing",
+     "lat": 50.8143,
+     "lng": -0.3712
+    }
+   ],
+   "medicalSchools": [
+    "Brighton and Sussex Medical School",
+    "Kent and Medway Medical School"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "yes",
+   "linksKeptTo": "group",
+   "f2Abroad": "no",
+   "priorityProgrammes": "yes",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 643,
+     "firstChoices": 407,
+     "ratio": 0.63
+    },
+    "2025": {
+     "programmes": 696,
+     "firstChoices": 665,
+     "ratio": 0.96
+    },
+    "2026": {
+     "programmes": 703,
+     "firstChoices": 630,
+     "ratio": 0.9,
+     "primary": {
+      "firstChoices": 600,
+      "ratio": 0.85
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/kent-surrey-and-sussex-foundation-school/",
+   "src": "ukfp-school-kent-surrey-and-sussex"
+  },
+  {
+   "id": "med:ukfp:2027:leicestershire-northamptonshire-and-rutland",
+   "key": "leicestershire-northamptonshire-and-rutland",
+   "name": "Leicestershire, Northamptonshire and Rutland",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Evington",
+     "lat": 52.6225,
+     "lng": -1.08
+    },
+    {
+     "name": "Kettering",
+     "lat": 52.3999,
+     "lng": -0.7283
+    },
+    {
+     "name": "Leicester",
+     "lat": 52.6336,
+     "lng": -1.1335
+    },
+    {
+     "name": "Northampton",
+     "lat": 52.2379,
+     "lng": -0.895
+    }
+   ],
+   "medicalSchools": [
+    "University of Leicester"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "none",
+   "f2Abroad": "no",
+   "priorityProgrammes": "yes",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 278,
+     "firstChoices": 146,
+     "ratio": 0.53
+    },
+    "2025": {
+     "programmes": 317,
+     "firstChoices": 227,
+     "ratio": 0.72
+    },
+    "2026": {
+     "programmes": 330,
+     "firstChoices": 275,
+     "ratio": 0.83,
+     "primary": {
+      "firstChoices": 249,
+      "ratio": 0.75
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/leicestershire-northamptonshire-and-rutland-foundation-school/",
+   "src": "ukfp-school-leicestershire-northamptonshire-and-rutland"
+  },
+  {
+   "id": "med:ukfp:2027:london",
+   "key": "london",
+   "name": "London",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Barking",
+     "lat": 52.1346,
+     "lng": 1.0201
+    },
+    {
+     "name": "Bethnal Green",
+     "lat": 51.5275,
+     "lng": -0.056
+    },
+    {
+     "name": "Belvedere"
+    },
+    {
+     "name": "Bexleyheath",
+     "lat": 51.4633,
+     "lng": 0.14
+    },
+    {
+     "name": "Braintree",
+     "lat": 51.8782,
+     "lng": 0.5531
+    },
+    {
+     "name": "Bromley",
+     "lat": 51.5251,
+     "lng": -0.0198
+    },
+    {
+     "name": "Camberwell",
+     "lat": 51.4763,
+     "lng": -0.0938
+    },
+    {
+     "name": "Carshalton",
+     "lat": 51.3655,
+     "lng": -0.16
+    },
+    {
+     "name": "Central and West Middlesex"
+    },
+    {
+     "name": "Charing Cross"
+    },
+    {
+     "name": "Chelsea",
+     "lat": 51.4878,
+     "lng": -0.1679
+    },
+    {
+     "name": "Croydon",
+     "lat": 52.1286,
+     "lng": -0.0787
+    },
+    {
+     "name": "Ealing",
+     "lat": 51.5138,
+     "lng": -0.3028
+    },
+    {
+     "name": "Eltham",
+     "lat": 51.4507,
+     "lng": 0.0572
+    },
+    {
+     "name": "Enfield",
+     "lat": 51.6522,
+     "lng": -0.0844
+    },
+    {
+     "name": "Epping",
+     "lat": 51.6983,
+     "lng": 0.1106
+    },
+    {
+     "name": "Epsom",
+     "lat": 51.3332,
+     "lng": -0.267
+    },
+    {
+     "name": "Halstead",
+     "lat": 51.9437,
+     "lng": 0.6326
+    },
+    {
+     "name": "Hammersmith",
+     "lat": 51.4928,
+     "lng": -0.2343
+    },
+    {
+     "name": "Harrow",
+     "lat": 51.5708,
+     "lng": -0.3395
+    },
+    {
+     "name": "Harwich",
+     "lat": 51.9464,
+     "lng": 1.2873
+    },
+    {
+     "name": "Havering"
+    },
+    {
+     "name": "Homerton",
+     "lat": 51.5452,
+     "lng": -0.0381
+    },
+    {
+     "name": "Hayes",
+     "lat": 51.3804,
+     "lng": 0.018
+    },
+    {
+     "name": "Ilford",
+     "lat": 51.5576,
+     "lng": 0.0735
+    },
+    {
+     "name": "Kingston",
+     "lat": 52.1789,
+     "lng": -0.0333
+    },
+    {
+     "name": "Lewisham",
+     "lat": 51.4571,
+     "lng": -0.0137
+    },
+    {
+     "name": "Leytonstone",
+     "lat": 51.5695,
+     "lng": 0.0081
+    },
+    {
+     "name": "Marylebone",
+     "lat": 51.5189,
+     "lng": -0.1497
+    },
+    {
+     "name": "Merton",
+     "lat": 51.4139,
+     "lng": -0.1836
+    },
+    {
+     "name": "Newham"
+    },
+    {
+     "name": "North Middlesex"
+    },
+    {
+     "name": "Plaistow",
+     "lat": 51.5256,
+     "lng": 0.0242
+    },
+    {
+     "name": "Redbridge",
+     "lat": 51.5776,
+     "lng": 0.0495
+    },
+    {
+     "name": "Richmond",
+     "lat": 53.3643,
+     "lng": -1.4026
+    },
+    {
+     "name": "Romford",
+     "lat": 51.5807,
+     "lng": 0.185
+    },
+    {
+     "name": "Sidcup",
+     "lat": 51.4356,
+     "lng": 0.102
+    },
+    {
+     "name": "Sutton",
+     "lat": 52.114,
+     "lng": -0.2278
+    },
+    {
+     "name": "Tooting"
+    },
+    {
+     "name": "Uxbridge",
+     "lat": 51.5462,
+     "lng": -0.4796
+    },
+    {
+     "name": "Welling",
+     "lat": 51.4623,
+     "lng": 0.1073
+    },
+    {
+     "name": "Westminster"
+    },
+    {
+     "name": "Whipps Cross"
+    },
+    {
+     "name": "Whitechapel",
+     "lat": 51.5164,
+     "lng": -0.0691
+    },
+    {
+     "name": "Woolwich",
+     "lat": 51.4905,
+     "lng": 0.0635
+    }
+   ],
+   "medicalSchools": [
+    "Queen Mary University of London",
+    "University College London",
+    "Imperial College London",
+    "King’s College London",
+    "St. George’s University London",
+    "Brunel Medical School"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "no",
+   "linksKeptTo": "none",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 1080,
+     "firstChoices": 2610,
+     "ratio": 2.42
+    },
+    "2025": {
+     "programmes": 1238,
+     "firstChoices": 2200,
+     "ratio": 1.78
+    },
+    "2026": {
+     "programmes": 1216,
+     "firstChoices": 2553,
+     "ratio": 2.1,
+     "primary": {
+      "firstChoices": 2484,
+      "ratio": 2.04
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/london-foundation-school/",
+   "src": "ukfp-school-london"
+  },
+  {
+   "id": "med:ukfp:2027:north-west-of-england",
+   "key": "north-west-of-england",
+   "name": "North West of England",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Barrow",
+     "lat": 53.8373,
+     "lng": -2.4025
+    },
+    {
+     "name": "Bebington",
+     "lat": 53.3321,
+     "lng": -2.9778
+    },
+    {
+     "name": "Blackburn",
+     "lat": 53.7501,
+     "lng": -2.4815
+    },
+    {
+     "name": "Blackpool",
+     "lat": 53.8209,
+     "lng": -3.0515
+    },
+    {
+     "name": "Bolton",
+     "lat": 53.5777,
+     "lng": -2.431
+    },
+    {
+     "name": "Burnley",
+     "lat": 53.7875,
+     "lng": -2.2444
+    },
+    {
+     "name": "Bury",
+     "lat": 53.5927,
+     "lng": -2.2988
+    },
+    {
+     "name": "Cheshire"
+    },
+    {
+     "name": "Chorley",
+     "lat": 53.6543,
+     "lng": -2.6328
+    },
+    {
+     "name": "Congleton",
+     "lat": 53.1629,
+     "lng": -2.2114
+    },
+    {
+     "name": "Crewe",
+     "lat": 53.095,
+     "lng": -2.4418
+    },
+    {
+     "name": "Isle of Man"
+    },
+    {
+     "name": "Lancaster",
+     "lat": 54.0501,
+     "lng": -2.8032
+    },
+    {
+     "name": "Liverpool",
+     "lat": 53.4093,
+     "lng": -2.9785
+    },
+    {
+     "name": "Macclesfield",
+     "lat": 53.2606,
+     "lng": -2.1255
+    },
+    {
+     "name": "Manchester",
+     "lat": 53.4789,
+     "lng": -2.2453
+    },
+    {
+     "name": "Oldham",
+     "lat": 53.5422,
+     "lng": -2.116
+    },
+    {
+     "name": "Ormskirk",
+     "lat": 53.5688,
+     "lng": -2.8849
+    },
+    {
+     "name": "Prescot",
+     "lat": 53.4296,
+     "lng": -2.8055
+    },
+    {
+     "name": "Preston",
+     "lat": 53.7606,
+     "lng": -2.6985
+    },
+    {
+     "name": "Rochdale",
+     "lat": 53.617,
+     "lng": -2.1567
+    },
+    {
+     "name": "Runcorn",
+     "lat": 53.3417,
+     "lng": -2.7313
+    },
+    {
+     "name": "Salford",
+     "lat": 53.4806,
+     "lng": -2.295
+    },
+    {
+     "name": "Southport",
+     "lat": 53.6473,
+     "lng": -3.0073
+    },
+    {
+     "name": "St. Helen’s",
+     "lat": 53.4553,
+     "lng": -2.7382
+    },
+    {
+     "name": "Stockport",
+     "lat": 53.408,
+     "lng": -2.159
+    },
+    {
+     "name": "Upton",
+     "lat": 53.3791,
+     "lng": -2.7704
+    },
+    {
+     "name": "Warrington",
+     "lat": 53.3896,
+     "lng": -2.5909
+    },
+    {
+     "name": "Wigan",
+     "lat": 53.5455,
+     "lng": -2.6297
+    },
+    {
+     "name": "Wirral"
+    }
+   ],
+   "medicalSchools": [
+    "University of Lancashire",
+    "University of Lancaster",
+    "University of Liverpool",
+    "University of Manchester",
+    "Edge Hill University"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "yes",
+   "linksKeptTo": "group",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 1001,
+     "firstChoices": 1354,
+     "ratio": 1.35
+    },
+    "2025": {
+     "programmes": 1062,
+     "firstChoices": 1437,
+     "ratio": 1.35
+    },
+    "2026": {
+     "programmes": 1081,
+     "firstChoices": 1306,
+     "ratio": 1.21,
+     "primary": {
+      "firstChoices": 1230,
+      "ratio": 1.14
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/north-west-of-england-foundation-school/",
+   "src": "ukfp-school-north-west-of-england"
+  },
+  {
+   "id": "med:ukfp:2027:northern",
+   "key": "northern",
+   "name": "Northern",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Bishop Auckland",
+     "lat": 54.6641,
+     "lng": -1.6791
+    },
+    {
+     "name": "Carlisle",
+     "lat": 54.8926,
+     "lng": -2.933
+    },
+    {
+     "name": "Darlington",
+     "lat": 54.5233,
+     "lng": -1.5536
+    },
+    {
+     "name": "Durham",
+     "lat": 54.7779,
+     "lng": -1.5826
+    },
+    {
+     "name": "Gateshead",
+     "lat": 54.9599,
+     "lng": -1.6049
+    },
+    {
+     "name": "Hartlepool",
+     "lat": 54.6854,
+     "lng": -1.2129
+    },
+    {
+     "name": "High Heaton",
+     "lat": 54.9982,
+     "lng": -1.5821
+    },
+    {
+     "name": "Middlesbrough",
+     "lat": 54.5764,
+     "lng": -1.2368
+    },
+    {
+     "name": "Newcastle",
+     "lat": 56.1942,
+     "lng": -3.2108
+    },
+    {
+     "name": "Northallerton",
+     "lat": 54.3409,
+     "lng": -1.4346
+    },
+    {
+     "name": "Northumberland"
+    },
+    {
+     "name": "Northumbria"
+    },
+    {
+     "name": "South Tyneside"
+    },
+    {
+     "name": "Stockton-on-Tees",
+     "lat": 54.564,
+     "lng": -1.3127
+    },
+    {
+     "name": "Sunderland",
+     "lat": 54.9022,
+     "lng": -1.3838
+    },
+    {
+     "name": "Tees"
+    },
+    {
+     "name": "White Haven",
+     "lat": 54.5507,
+     "lng": -3.5875
+    }
+   ],
+   "medicalSchools": [
+    "Newcastle University",
+    "University of Sunderland"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "yes",
+   "linksKeptTo": "school",
+   "f2Abroad": "no",
+   "priorityProgrammes": "yes",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 493,
+     "firstChoices": 402,
+     "ratio": 0.82
+    },
+    "2025": {
+     "programmes": 520,
+     "firstChoices": 490,
+     "ratio": 0.94
+    },
+    "2026": {
+     "programmes": 568,
+     "firstChoices": 487,
+     "ratio": 0.86,
+     "primary": {
+      "firstChoices": 432,
+      "ratio": 0.76
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/northern-foundation-school/",
+   "src": "ukfp-school-northern"
+  },
+  {
+   "id": "med:ukfp:2027:northern-ireland",
+   "key": "northern-ireland",
+   "name": "Northern Ireland",
+   "nation": "Northern Ireland",
+   "stages": [
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Antrim",
+     "lat": 54.7321,
+     "lng": -6.256
+    },
+    {
+     "name": "Belfast",
+     "lat": 54.5998,
+     "lng": -5.9285
+    },
+    {
+     "name": "Coleraine",
+     "lat": 55.1345,
+     "lng": -6.6553
+    },
+    {
+     "name": "Craigavon",
+     "lat": 54.4449,
+     "lng": -6.366
+    },
+    {
+     "name": "Downpatrick",
+     "lat": 54.3351,
+     "lng": -5.7022
+    },
+    {
+     "name": "Dundonald",
+     "lat": 54.5904,
+     "lng": -5.797
+    },
+    {
+     "name": "Enniskillen",
+     "lat": 54.345,
+     "lng": -7.6651
+    },
+    {
+     "name": "Lisburn",
+     "lat": 54.5229,
+     "lng": -6.0866
+    },
+    {
+     "name": "Londonderry",
+     "lat": 55.0104,
+     "lng": -7.3278
+    },
+    {
+     "name": "Newry",
+     "lat": 54.162,
+     "lng": -6.4412
+    },
+    {
+     "name": "Omagh",
+     "lat": 54.5703,
+     "lng": -7.3759
+    }
+   ],
+   "medicalSchools": [
+    "Queen’s University Belfast",
+    "Ulster University, School of Medicine"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "school",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 340,
+     "firstChoices": 223,
+     "ratio": 0.66
+    },
+    "2025": {
+     "programmes": 412,
+     "firstChoices": 349,
+     "ratio": 0.85
+    },
+    "2026": {
+     "programmes": 387,
+     "firstChoices": 313,
+     "ratio": 0.81,
+     "primary": {
+      "firstChoices": 304,
+      "ratio": 0.79
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/northern-ireland-foundation-school/",
+   "src": "ukfp-school-northern-ireland"
+  },
+  {
+   "id": "med:ukfp:2027:oxford-thames-valley",
+   "key": "oxford-thames-valley",
+   "name": "Thames Valley (Oxford)",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Aylesbury",
+     "lat": 51.8171,
+     "lng": -0.8107
+    },
+    {
+     "name": "Amersham",
+     "lat": 51.6769,
+     "lng": -0.6076
+    },
+    {
+     "name": "Ascot",
+     "lat": 51.4108,
+     "lng": -0.6754
+    },
+    {
+     "name": "Banbury",
+     "lat": 52.0621,
+     "lng": -1.3336
+    },
+    {
+     "name": "Berkshire"
+    },
+    {
+     "name": "Buckingham",
+     "lat": 52.0011,
+     "lng": -0.9864
+    },
+    {
+     "name": "High Wycombe",
+     "lat": 51.6288,
+     "lng": -0.7495
+    },
+    {
+     "name": "Milton Keynes",
+     "lat": 52.043,
+     "lng": -0.7541
+    },
+    {
+     "name": "Oxford",
+     "lat": 51.752,
+     "lng": -1.2576
+    },
+    {
+     "name": "Reading",
+     "lat": 51.4538,
+     "lng": -0.9738
+    },
+    {
+     "name": "Slough",
+     "lat": 51.5089,
+     "lng": -0.593
+    }
+   ],
+   "medicalSchools": [
+    "University of Oxford",
+    "University of Buckingham"
+   ],
+   "bothYearsKnown": "no",
+   "sameLocation": "varies",
+   "linksKeptTo": "none",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 334,
+     "firstChoices": 474,
+     "ratio": 1.42
+    },
+    "2025": {
+     "programmes": 364,
+     "firstChoices": 596,
+     "ratio": 1.64
+    },
+    "2026": {
+     "programmes": 342,
+     "firstChoices": 471,
+     "ratio": 1.38,
+     "primary": {
+      "firstChoices": 440,
+      "ratio": 1.29
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/oxford-thames-valley-foundation-school/",
+   "src": "ukfp-school-oxford-thames-valley"
+  },
+  {
+   "id": "med:ukfp:2027:peninsula",
+   "key": "peninsula",
+   "name": "Peninsula",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Barnstaple",
+     "lat": 51.0811,
+     "lng": -4.0584
+    },
+    {
+     "name": "Exeter",
+     "lat": 50.7226,
+     "lng": -3.5326
+    },
+    {
+     "name": "Plymouth",
+     "lat": 50.37,
+     "lng": -4.1421
+    },
+    {
+     "name": "Torquay",
+     "lat": 50.4688,
+     "lng": -3.5314
+    },
+    {
+     "name": "Truro",
+     "lat": 50.2633,
+     "lng": -5.051
+    }
+   ],
+   "medicalSchools": [
+    "Plymouth University",
+    "University of Exeter"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "unknown",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 302,
+     "firstChoices": 197,
+     "ratio": 0.65
+    },
+    "2025": {
+     "programmes": 313,
+     "firstChoices": 271,
+     "ratio": 0.87
+    },
+    "2026": {
+     "programmes": 319,
+     "firstChoices": 289,
+     "ratio": 0.91,
+     "primary": {
+      "firstChoices": 280,
+      "ratio": 0.88
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/peninsula-foundation-school/",
+   "src": "ukfp-school-peninsula"
+  },
+  {
+   "id": "med:ukfp:2027:scotland",
+   "key": "scotland",
+   "name": "Scotland",
+   "nation": "Scotland",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Angus"
+    },
+    {
+     "name": "Dundee",
+     "lat": 56.4584,
+     "lng": -2.9737
+    },
+    {
+     "name": "Perth",
+     "lat": 56.3955,
+     "lng": -3.4389
+    },
+    {
+     "name": "Aberdeen",
+     "lat": 57.1499,
+     "lng": -2.0938
+    },
+    {
+     "name": "Elgin",
+     "lat": 57.6502,
+     "lng": -3.315
+    },
+    {
+     "name": "Fort William",
+     "lat": 56.8196,
+     "lng": -5.106
+    },
+    {
+     "name": "Inverness",
+     "lat": 57.48,
+     "lng": -4.2262
+    },
+    {
+     "name": "Oban",
+     "lat": 56.412,
+     "lng": -5.4726
+    },
+    {
+     "name": "Orkney"
+    },
+    {
+     "name": "Shetland"
+    },
+    {
+     "name": "Stornoway",
+     "lat": 58.2077,
+     "lng": -6.3861
+    },
+    {
+     "name": "Wick",
+     "lat": 58.4427,
+     "lng": -3.0919
+    },
+    {
+     "name": "Bonnyrigg",
+     "lat": 55.874,
+     "lng": -3.1071
+    },
+    {
+     "name": "Dunfermline",
+     "lat": 56.0712,
+     "lng": -3.4639
+    },
+    {
+     "name": "Edinburgh",
+     "lat": 55.9533,
+     "lng": -3.1891
+    },
+    {
+     "name": "Fife"
+    },
+    {
+     "name": "Haddington",
+     "lat": 55.9554,
+     "lng": -2.7838
+    },
+    {
+     "name": "Howden",
+     "lat": 55.895,
+     "lng": -3.5155
+    },
+    {
+     "name": "Kirkcaldy",
+     "lat": 56.1096,
+     "lng": -3.1633
+    },
+    {
+     "name": "Livingstone",
+     "lat": 55.8841,
+     "lng": -3.5188
+    },
+    {
+     "name": "Melrose",
+     "lat": 55.5972,
+     "lng": -2.7194
+    },
+    {
+     "name": "Airdrie",
+     "lat": 55.866,
+     "lng": -3.9809
+    },
+    {
+     "name": "Ayr",
+     "lat": 55.4582,
+     "lng": -4.629
+    },
+    {
+     "name": "Dumfries",
+     "lat": 55.0698,
+     "lng": -3.6093
+    },
+    {
+     "name": "East Kilbride",
+     "lat": 55.7581,
+     "lng": -4.166
+    },
+    {
+     "name": "Glasgow",
+     "lat": 55.8636,
+     "lng": -4.2369
+    },
+    {
+     "name": "Greenock",
+     "lat": 55.9485,
+     "lng": -4.7572
+    },
+    {
+     "name": "Kilmarnock",
+     "lat": 55.6101,
+     "lng": -4.4945
+    },
+    {
+     "name": "Larbert",
+     "lat": 56.0217,
+     "lng": -3.8302
+    },
+    {
+     "name": "Paisley",
+     "lat": 55.8451,
+     "lng": -4.4284
+    },
+    {
+     "name": "Wishaw",
+     "lat": 55.7745,
+     "lng": -3.9211
+    }
+   ],
+   "medicalSchools": [
+    "University of Dundee",
+    "University of Aberdeen",
+    "The University of Edinburgh",
+    "University of Glasgow",
+    "St Andrews"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "group",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 934,
+     "firstChoices": 933,
+     "ratio": 1.0
+    },
+    "2025": {
+     "programmes": 1109,
+     "firstChoices": 1117,
+     "ratio": 1.01
+    },
+    "2026": {
+     "programmes": 1237,
+     "firstChoices": 1398,
+     "ratio": 1.13,
+     "primary": {
+      "firstChoices": 1340,
+      "ratio": 1.08
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/scotland-foundation-school/",
+   "src": "ukfp-school-scotland"
+  },
+  {
+   "id": "med:ukfp:2027:severn",
+   "key": "severn",
+   "name": "Severn",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Bath",
+     "lat": 51.3828,
+     "lng": -2.3593
+    },
+    {
+     "name": "Bristol",
+     "lat": 51.4531,
+     "lng": -2.601
+    },
+    {
+     "name": "Cheltenham",
+     "lat": 51.9007,
+     "lng": -2.0767
+    },
+    {
+     "name": "Gloucester",
+     "lat": 51.8646,
+     "lng": -2.2469
+    },
+    {
+     "name": "Swindon",
+     "lat": 51.5615,
+     "lng": -1.7855
+    },
+    {
+     "name": "Taunton",
+     "lat": 51.0134,
+     "lng": -3.1082
+    },
+    {
+     "name": "Weston-Super-Mare",
+     "lat": 51.3461,
+     "lng": -2.9763
+    },
+    {
+     "name": "Yeovil",
+     "lat": 50.9408,
+     "lng": -2.6335
+    }
+   ],
+   "medicalSchools": [
+    "University of Bristol"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "yes",
+   "linksKeptTo": "group",
+   "f2Abroad": "yes",
+   "priorityProgrammes": "yes",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 397,
+     "firstChoices": 667,
+     "ratio": 1.68
+    },
+    "2025": {
+     "programmes": 405,
+     "firstChoices": 496,
+     "ratio": 1.22
+    },
+    "2026": {
+     "programmes": 421,
+     "firstChoices": 577,
+     "ratio": 1.37,
+     "primary": {
+      "firstChoices": 554,
+      "ratio": 1.32
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/severn-foundation-school/",
+   "src": "ukfp-school-severn"
+  },
+  {
+   "id": "med:ukfp:2027:trent",
+   "key": "trent",
+   "name": "Trent",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Derbyshire"
+    },
+    {
+     "name": "Lincolnshire"
+    },
+    {
+     "name": "Nottinghamshire"
+    }
+   ],
+   "medicalSchools": [
+    "University of Nottingham",
+    "Lincoln Medical School"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "none",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 453,
+     "firstChoices": 225,
+     "ratio": 0.5
+    },
+    "2025": {
+     "programmes": 505,
+     "firstChoices": 237,
+     "ratio": 0.47
+    },
+    "2026": {
+     "programmes": 474,
+     "firstChoices": 293,
+     "ratio": 0.62,
+     "primary": {
+      "firstChoices": 255,
+      "ratio": 0.54
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/trent-foundation-school/",
+   "src": "ukfp-school-trent"
+  },
+  {
+   "id": "med:ukfp:2027:wales",
+   "key": "wales",
+   "name": "Wales",
+   "nation": "Wales",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Abergavenny",
+     "lat": 51.8219,
+     "lng": -3.0184
+    },
+    {
+     "name": "Aberystwyth",
+     "lat": 52.415,
+     "lng": -4.0837
+    },
+    {
+     "name": "Bangor",
+     "lat": 53.228,
+     "lng": -4.1282
+    },
+    {
+     "name": "Bodelwyddan",
+     "lat": 53.2689,
+     "lng": -3.5059
+    },
+    {
+     "name": "Bridgend",
+     "lat": 51.5078,
+     "lng": -3.5781
+    },
+    {
+     "name": "Cardiff",
+     "lat": 51.48,
+     "lng": -3.1769
+    },
+    {
+     "name": "Carmarthen",
+     "lat": 51.8565,
+     "lng": -4.3057
+    },
+    {
+     "name": "Cwmbran"
+    },
+    {
+     "name": "Haverfordwest",
+     "lat": 51.8036,
+     "lng": -4.9697
+    },
+    {
+     "name": "Llandough",
+     "lat": 51.4457,
+     "lng": -3.4477
+    },
+    {
+     "name": "Llanelli",
+     "lat": 51.6821,
+     "lng": -4.1637
+    },
+    {
+     "name": "Merthyr Tydfil",
+     "lat": 51.7459,
+     "lng": -3.3783
+    },
+    {
+     "name": "Newport",
+     "lat": 51.5879,
+     "lng": -2.9967
+    },
+    {
+     "name": "Port Talbot",
+     "lat": 51.5958,
+     "lng": -3.7837
+    },
+    {
+     "name": "Swansea",
+     "lat": 51.6201,
+     "lng": -3.9414
+    },
+    {
+     "name": "Wrexham",
+     "lat": 53.0479,
+     "lng": -2.9948
+    },
+    {
+     "name": "Ynysmaerdy",
+     "lat": 51.6409,
+     "lng": -3.8104
+    },
+    {
+     "name": "Ystrad Mynach",
+     "lat": 51.6413,
+     "lng": -3.2363
+    }
+   ],
+   "medicalSchools": [
+    "Cardiff University",
+    "Swansea University",
+    "Bangor University"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "yes",
+   "linksKeptTo": "group",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 485,
+     "firstChoices": 277,
+     "ratio": 0.57
+    },
+    "2025": {
+     "programmes": 463,
+     "firstChoices": 303,
+     "ratio": 0.65
+    },
+    "2026": {
+     "programmes": 460,
+     "firstChoices": 340,
+     "ratio": 0.74,
+     "primary": {
+      "firstChoices": 302,
+      "ratio": 0.66
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/wales-foundation-school/",
+   "src": "ukfp-school-wales"
+  },
+  {
+   "id": "med:ukfp:2027:wessex",
+   "key": "wessex",
+   "name": "Wessex",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Basingstoke",
+     "lat": 51.2678,
+     "lng": -1.0883
+    },
+    {
+     "name": "Bournemouth",
+     "lat": 50.721,
+     "lng": -1.8767
+    },
+    {
+     "name": "Dorchester",
+     "lat": 50.7153,
+     "lng": -2.4381
+    },
+    {
+     "name": "Isle of Wight",
+     "lat": 51.2949,
+     "lng": -0.3884
+    },
+    {
+     "name": "Jersey"
+    },
+    {
+     "name": "Poole",
+     "lat": 50.7189,
+     "lng": -1.9798
+    },
+    {
+     "name": "Portsmouth",
+     "lat": 50.7968,
+     "lng": -1.0912
+    },
+    {
+     "name": "Salisbury",
+     "lat": 51.0704,
+     "lng": -1.7964
+    },
+    {
+     "name": "Southampton",
+     "lat": 50.9049,
+     "lng": -1.4043
+    },
+    {
+     "name": "Winchester",
+     "lat": 51.0618,
+     "lng": -1.311
+    }
+   ],
+   "medicalSchools": [
+    "University of Southampton"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "none",
+   "f2Abroad": "no",
+   "priorityProgrammes": "yes",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 413,
+     "firstChoices": 209,
+     "ratio": 0.51
+    },
+    "2025": {
+     "programmes": 417,
+     "firstChoices": 252,
+     "ratio": 0.6
+    },
+    "2026": {
+     "programmes": 437,
+     "firstChoices": 275,
+     "ratio": 0.63,
+     "primary": {
+      "firstChoices": 256,
+      "ratio": 0.59
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/wessex-foundation-school/",
+   "src": "ukfp-school-wessex"
+  },
+  {
+   "id": "med:ukfp:2027:west-midlands-central",
+   "key": "west-midlands-central",
+   "name": "West Midlands Central",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Birmingham",
+     "lat": 52.4793,
+     "lng": -1.9029
+    },
+    {
+     "name": "Solihull",
+     "lat": 52.4128,
+     "lng": -1.7775
+    },
+    {
+     "name": "Sutton Coldfield",
+     "lat": 52.5631,
+     "lng": -1.8231
+    },
+    {
+     "name": "West Bromwich",
+     "lat": 52.5202,
+     "lng": -1.9969
+    }
+   ],
+   "medicalSchools": [
+    "University of Birmingham",
+    "Aston University"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "none",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 262,
+     "firstChoices": 354,
+     "ratio": 1.35
+    },
+    "2025": {
+     "programmes": 297,
+     "firstChoices": 330,
+     "ratio": 1.11
+    },
+    "2026": {
+     "programmes": 286,
+     "firstChoices": 410,
+     "ratio": 1.43,
+     "primary": {
+      "firstChoices": 398,
+      "ratio": 1.39
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-central-foundation-school/",
+   "src": "ukfp-school-west-midlands-central"
+  },
+  {
+   "id": "med:ukfp:2027:west-midlands-north",
+   "key": "west-midlands-north",
+   "name": "West Midlands North",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Black Country"
+    },
+    {
+     "name": "Shropshire"
+    },
+    {
+     "name": "Staffordshire"
+    }
+   ],
+   "medicalSchools": [
+    "Keele University"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "none",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 429,
+     "firstChoices": 169,
+     "ratio": 0.39
+    },
+    "2025": {
+     "programmes": 446,
+     "firstChoices": 171,
+     "ratio": 0.38
+    },
+    "2026": {
+     "programmes": 436,
+     "firstChoices": 238,
+     "ratio": 0.55,
+     "primary": {
+      "firstChoices": 175,
+      "ratio": 0.4
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-north-foundation-school/",
+   "src": "ukfp-school-west-midlands-north"
+  },
+  {
+   "id": "med:ukfp:2027:west-midlands-south",
+   "key": "west-midlands-south",
+   "name": "West Midlands South",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Coventry and Warwickshire"
+    },
+    {
+     "name": "Herefordshire"
+    },
+    {
+     "name": "Worcester and Redditch"
+    }
+   ],
+   "medicalSchools": [
+    "University of Warwick",
+    "Three Counties Medical School",
+    "University of Worcester"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "none",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 278,
+     "firstChoices": 125,
+     "ratio": 0.45
+    },
+    "2025": {
+     "programmes": 294,
+     "firstChoices": 159,
+     "ratio": 0.54
+    },
+    "2026": {
+     "programmes": 294,
+     "firstChoices": 173,
+     "ratio": 0.59,
+     "primary": {
+      "firstChoices": 152,
+      "ratio": 0.52
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-south-foundation-school/",
+   "src": "ukfp-school-west-midlands-south"
+  },
+  {
+   "id": "med:ukfp:2027:yorkshire-and-humber",
+   "key": "yorkshire-and-humber",
+   "name": "Yorkshire and Humber",
+   "nation": "England",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [
+    {
+     "name": "Bridlington",
+     "lat": 54.0844,
+     "lng": -0.1932
+    },
+    {
+     "name": "Grimsby",
+     "lat": 53.5651,
+     "lng": -0.0838
+    },
+    {
+     "name": "Hull",
+     "lat": 53.7446,
+     "lng": -0.3326
+    },
+    {
+     "name": "Scarborough",
+     "lat": 54.2816,
+     "lng": -0.4022
+    },
+    {
+     "name": "Scunthorpe",
+     "lat": 53.5919,
+     "lng": -0.6468
+    },
+    {
+     "name": "York",
+     "lat": 53.962,
+     "lng": -1.0837
+    },
+    {
+     "name": "Barnsley",
+     "lat": 53.5535,
+     "lng": -1.4826
+    },
+    {
+     "name": "Doncaster",
+     "lat": 53.5227,
+     "lng": -1.1324
+    },
+    {
+     "name": "Rotherham",
+     "lat": 53.4307,
+     "lng": -1.3547
+    },
+    {
+     "name": "Sheffield",
+     "lat": 53.3825,
+     "lng": -1.4685
+    },
+    {
+     "name": "Airedale",
+     "lat": 53.7249,
+     "lng": -1.3136
+    },
+    {
+     "name": "Bradford",
+     "lat": 53.7908,
+     "lng": -1.7546
+    },
+    {
+     "name": "Dewsbury",
+     "lat": 53.6917,
+     "lng": -1.6277
+    },
+    {
+     "name": "Halifax",
+     "lat": 53.7228,
+     "lng": -1.8602
+    },
+    {
+     "name": "Harrogate",
+     "lat": 53.9937,
+     "lng": -1.5431
+    },
+    {
+     "name": "Huddersfield",
+     "lat": 53.6443,
+     "lng": -1.7822
+    },
+    {
+     "name": "Leeds",
+     "lat": 53.8007,
+     "lng": -1.5503
+    },
+    {
+     "name": "Pontefract",
+     "lat": 53.6924,
+     "lng": -1.3096
+    },
+    {
+     "name": "Wakefield",
+     "lat": 53.6837,
+     "lng": -1.4982
+    }
+   ],
+   "medicalSchools": [
+    "Hull and York Medical School",
+    "The University of Sheffield",
+    "University of Leeds"
+   ],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "group",
+   "f2Abroad": "no",
+   "priorityProgrammes": "yes",
+   "firstPreferences": {
+    "2024": {
+     "programmes": 778,
+     "firstChoices": 555,
+     "ratio": 0.71
+    },
+    "2025": {
+     "programmes": 878,
+     "firstChoices": 758,
+     "ratio": 0.86
+    },
+    "2026": {
+     "programmes": 898,
+     "firstChoices": 760,
+     "ratio": 0.85,
+     "primary": {
+      "firstChoices": 703,
+      "ratio": 0.78
+     }
+    }
+   },
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/yorkshire-and-humber-foundation-school/",
+   "src": "ukfp-school-yorkshire-and-humber"
+  }
+ ],
+ "groups": [],
+ "programmes": [],
+ "sites": []
+}

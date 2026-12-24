@@ -1,0 +1,349 @@
+{
+ "schemaVersion": 1,
+ "release": {
+  "id": "den-sample",
+  "profession": "dentistry",
+  "pathway": "dft",
+  "cycle": "sample",
+  "title": "Fictional sample practices",
+  "dataStatus": "fictional",
+  "scope": "Made-up options for trying the tools. None of these places or programmes exist."
+ },
+ "sources": {
+  "sample": {
+   "title": "Fictional sample made for Placement Atlas",
+   "publisher": "Placement Atlas",
+   "url": null,
+   "cycle": "sample",
+   "licence": "own-work",
+   "retrieved": null,
+   "sha256": null
+  }
+ },
+ "timeline": [],
+ "rules": [],
+ "pathways": [],
+ "schemes": [
+  {
+   "id": "den:sample:scheme",
+   "name": "Sample Vale",
+   "region": "Fictional",
+   "regionKey": "sample",
+   "kind": "standard",
+   "kindLabel": "12-month scheme",
+   "pathway": "dft",
+   "months": 12,
+   "history": {},
+   "inLatest": true,
+   "src": "sample"
+  }
+ ],
+ "practices": [
+  {
+   "id": "den:practice:sample-01",
+   "name": "Sample Practice 1",
+   "facilities": [
+    "digital-xray",
+    "scanner"
+   ],
+   "topics": [
+    "paediatric",
+    "sedation"
+   ],
+   "surgeries": 4,
+   "lat": 52.7939,
+   "lng": -1.831,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "den:practice:sample-02",
+   "name": "Sample Practice 2",
+   "facilities": [
+    "cbct",
+    "digital-xray",
+    "opg",
+    "rotary-endo"
+   ],
+   "topics": [],
+   "surgeries": 5,
+   "lat": 52.4083,
+   "lng": -1.7292,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "den:practice:sample-03",
+   "name": "Sample Practice 3",
+   "facilities": [
+    "digital-xray",
+    "opg",
+    "rotary-endo",
+    "scanner"
+   ],
+   "topics": [
+    "endodontics",
+    "oral-surgery",
+    "paediatric"
+   ],
+   "surgeries": 3,
+   "lat": 52.6826,
+   "lng": -1.8526,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "den:practice:sample-04",
+   "name": "Sample Practice 4",
+   "facilities": [
+    "opg",
+    "rotary-endo",
+    "scanner"
+   ],
+   "topics": [
+    "endodontics"
+   ],
+   "lat": 52.5054,
+   "lng": -1.7862,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "den:practice:sample-05",
+   "name": "Sample Practice 5",
+   "facilities": [],
+   "topics": [
+    "endodontics",
+    "oral-surgery",
+    "paediatric"
+   ],
+   "surgeries": 6,
+   "lat": 52.5313,
+   "lng": -1.3619,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "den:practice:sample-06",
+   "name": "Sample Practice 6",
+   "facilities": [
+    "opg",
+    "rotary-endo",
+    "scanner"
+   ],
+   "topics": [
+    "paediatric"
+   ],
+   "surgeries": 3,
+   "lat": 52.436,
+   "lng": -1.3493,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "den:practice:sample-07",
+   "name": "Sample Practice 7",
+   "facilities": [
+    "cbct",
+    "rotary-endo",
+    "scanner"
+   ],
+   "topics": [
+    "oral-surgery",
+    "paediatric"
+   ],
+   "surgeries": 9,
+   "lat": 52.865,
+   "lng": -1.3996,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "den:practice:sample-08",
+   "name": "Sample Practice 8",
+   "facilities": [
+    "cbct"
+   ],
+   "topics": [
+    "endodontics",
+    "orthodontics"
+   ],
+   "lat": 52.9271,
+   "lng": -1.2228,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "den:practice:sample-09",
+   "name": "Sample Practice 9",
+   "facilities": [],
+   "topics": [
+    "endodontics",
+    "implants",
+    "paediatric"
+   ],
+   "surgeries": 5,
+   "lat": 52.5716,
+   "lng": -1.9142,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "den:practice:sample-10",
+   "name": "Sample Practice 10",
+   "facilities": [
+    "cbct",
+    "digital-xray",
+    "opg",
+    "scanner"
+   ],
+   "topics": [],
+   "surgeries": 2,
+   "lat": 52.6649,
+   "lng": -1.5978,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "den:practice:sample-11",
+   "name": "Sample Practice 11",
+   "facilities": [],
+   "topics": [
+    "orthodontics",
+    "paediatric",
+    "sedation"
+   ],
+   "surgeries": 7,
+   "lat": 52.5539,
+   "lng": -1.8082,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "den:practice:sample-12",
+   "name": "Sample Practice 12",
+   "facilities": [
+    "scanner"
+   ],
+   "topics": [
+    "implants",
+    "paediatric",
+    "sedation"
+   ],
+   "lat": 52.504,
+   "lng": -1.4581,
+   "precision": "fictional",
+   "src": "sample"
+  }
+ ],
+ "schemePractices": [
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-01",
+   "cycle": "sample",
+   "status": "general",
+   "note": null,
+   "posts": 1,
+   "src": "sample"
+  },
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-02",
+   "cycle": "sample",
+   "status": "general",
+   "note": null,
+   "posts": 1,
+   "src": "sample"
+  },
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-03",
+   "cycle": "sample",
+   "status": "general",
+   "note": null,
+   "posts": 1,
+   "src": "sample"
+  },
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-04",
+   "cycle": "sample",
+   "status": "general",
+   "note": null,
+   "posts": 1,
+   "src": "sample"
+  },
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-05",
+   "cycle": "sample",
+   "status": "general",
+   "note": null,
+   "posts": 1,
+   "src": "sample"
+  },
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-06",
+   "cycle": "sample",
+   "status": "general",
+   "note": null,
+   "posts": 1,
+   "src": "sample"
+  },
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-07",
+   "cycle": "sample",
+   "status": "general",
+   "note": null,
+   "posts": 1,
+   "src": "sample"
+  },
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-08",
+   "cycle": "sample",
+   "status": "general",
+   "note": null,
+   "posts": 1,
+   "src": "sample"
+  },
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-09",
+   "cycle": "sample",
+   "status": "general",
+   "note": null,
+   "posts": 1,
+   "src": "sample"
+  },
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-10",
+   "cycle": "sample",
+   "status": "general",
+   "note": null,
+   "posts": 1,
+   "src": "sample"
+  },
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-11",
+   "cycle": "sample",
+   "status": "general",
+   "note": null,
+   "posts": 1,
+   "src": "sample"
+  },
+  {
+   "schemeId": "den:sample:scheme",
+   "practiceId": "den:practice:sample-12",
+   "cycle": "sample",
+   "status": "separate",
+   "note": "Linked to a two-year JDFCT post",
+   "posts": 1,
+   "src": "sample"
+  }
+ ]
+}

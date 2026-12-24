@@ -1,0 +1,6 @@
+{
+  "name": "placement-atlas-pathways",
+  "private": true,
+  "type": "module",
+  "description": "Marks this folder as ES modules for Node's test runner. There is no build step and nothing to install."
+}

@@ -1,0 +1,31 @@
+{
+ "_note": "Cells the table reader could not read, or merged, in the Severn PDF. Each was read by eye from the page text. They apply only to the file with this SHA-256; a new edition must be checked again.",
+ "sha256": "d22833642e4f9c407b37fefb18aff9d46d34805bcafde143a4aa5bd59e6acfcd",
+ "cells": {
+  "SEV/GLOS/001": {
+   "f2p3": "Trauma and orthopaedic surgery"
+  },
+  "SEV/RUH/035": {
+   "f2p3": "Geriatric Medicine OPAU"
+  },
+  "SEV/GLOS/004": {
+   "f2p3": "Geriatric medicine"
+  },
+  "SEV/GLOS/005": {
+   "f2p3": "Otolaryngology"
+  },
+  "SEV/GLOS/023": {
+   "f1p2": "Clinical oncology",
+   "f1p3": "Respiratory medicine"
+  },
+  "SEV/GLOS/024": {
+   "f1p3": "Clinical oncology"
+  },
+  "SEV/GLOS/031": {
+   "f1e": "Gloucestershire Hospitals NHS Foundation Trust"
+  },
+  "SEV/GLOS/037": {
+   "f2p1": "Emergency medicine"
+  }
+ }
+}

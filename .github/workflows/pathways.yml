@@ -1,0 +1,31 @@
+name: Medicine and dentistry preview
+on:
+  pull_request:
+    branches: [main]
+    paths: ['pathways/**', 'scripts/pathways/**', 'tests/pathways/**', 'supabase/expansion/**', '.github/workflows/pathways.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04   # Playwright 1.56 has no Chromium for newer images
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Rules, data and pipeline
+        run: |
+          python3 scripts/pathways/validate.py
+          python3 -m unittest discover -s tests/pathways
+          node --test tests/pathways/*.test.mjs
+      - name: Database rules
+        run: bash supabase/expansion/test.sh
+      - name: Browser and accessibility
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1 axe-core@4.14.1
+          npx playwright install --with-deps chromium
+          AXE=node_modules/axe-core/axe.min.js node tests/pathways/browser-smoke.cjs

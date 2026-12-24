@@ -1,0 +1,272 @@
+{
+ "dft-offers": {
+  "retrieved": "2026-12-24",
+  "sha256": "80893d5a768922a1ce5a2bc182204abaa78feb57e8b78ec326b4c1f9afb2e831",
+  "content": "2aebbe8b44bcc330ce5724cd3c216d9e5f2ab635d3d0e43e1a4c52af393eb445",
+  "bytes": 36387
+ },
+ "dft-popularity-2017-2020": {
+  "retrieved": "2026-12-24",
+  "sha256": "f81a6b69be45fee34619b566ece5f7983138e302c8017dd5f1344387cc19d004",
+  "content": "f81a6b69be45fee34619b566ece5f7983138e302c8017dd5f1344387cc19d004",
+  "bytes": 96826
+ },
+ "dft-popularity-2023": {
+  "retrieved": "2026-12-24",
+  "sha256": "ea1f421dc14505295b7b867829c0156b1a44a31ba5a13ebe2e44b9c8c7462533",
+  "content": "ea1f421dc14505295b7b867829c0156b1a44a31ba5a13ebe2e44b9c8c7462533",
+  "bytes": 28020
+ },
+ "dft-popularity-2024": {
+  "retrieved": "2026-12-24",
+  "sha256": "a855483a66849b5eccc124c129f8525e6ea8fe012335b5a9ed9844ba5638a713",
+  "content": "a855483a66849b5eccc124c129f8525e6ea8fe012335b5a9ed9844ba5638a713",
+  "bytes": 29422
+ },
+ "dft-popularity-2025": {
+  "retrieved": "2026-12-24",
+  "sha256": "b464b4734d053cc95a9d89549db13f374dbbd0ff497e642f33550d41383db5e4",
+  "content": "b464b4734d053cc95a9d89549db13f374dbbd0ff497e642f33550d41383db5e4",
+  "bytes": 36497
+ },
+ "dft-popularity-page": {
+  "retrieved": "2026-12-24",
+  "sha256": "04346799de8ed3a7bcfc302ec75040f559e11e44f4ce96a94ca455f2cd06e563",
+  "content": "ab4bbb191847c9e2cfcd5e89e72599736f12e8f79d808b1bfeeee130d8966982",
+  "bytes": 22718
+ },
+ "dft-preferencing": {
+  "retrieved": "2026-12-24",
+  "sha256": "27384f1b45b312092c4e8e7f09ba7f8002cc7a7dccc30867d9339ad984836627",
+  "content": "85d04841cd942c717977c8592475b08229b693befdcceac13cedc439831aadc4",
+  "bytes": 36144
+ },
+ "dft-ranking": {
+  "retrieved": "2026-12-24",
+  "sha256": "7e9b3ceb15757d4a5fcae4a9041bffadc12c207a84c982706efe00ac60681853",
+  "content": "ad24dc2facf5055fff5077e0ae1ee1c9419b963b545b8fcb61ce99eaadf4b001",
+  "bytes": 45741
+ },
+ "dft-timeline": {
+  "retrieved": "2026-12-24",
+  "sha256": "644a3ab65598282b0580b4ddc04766f0fff269f8f14964976f2bb03217c35069",
+  "content": "4c285cb10bb0090e5b894388574524af8d40ffe4b5f49b2d1e44d1651f39982d",
+  "bytes": 33536
+ },
+ "peninsula-two-year": {
+  "retrieved": "2026-12-24",
+  "sha256": "d53cac5c5f7d5113bf0c5adabf7ca474e68058581528db8683f3c5e3b3aeba71",
+  "content": "a56f0c615ccc7833a178eb9308e27a59fae893df926b13c39fe330ba268122eb",
+  "bytes": 94098
+ },
+ "scot-dvt": {
+  "retrieved": "2026-12-24",
+  "sha256": "ecda493485ced5cec9efd8e89a2d18c819365fbd98bc6c4edfe8e09f1d5f4a98",
+  "content": "611efa381186deb0e6e1d63342059823cc47cb3510d601dfcadfb47cd6730e14",
+  "bytes": 44871
+ },
+ "scot-dvt-handbook": {
+  "retrieved": "2026-12-24",
+  "sha256": "811a41e7b5f1363368008302a96212eb18506bd15ba4c49c4494c12a3b78fb92",
+  "content": "811a41e7b5f1363368008302a96212eb18506bd15ba4c49c4494c12a3b78fb92",
+  "bytes": 981731
+ },
+ "severn-posts": {
+  "retrieved": "2026-12-24",
+  "sha256": "d22833642e4f9c407b37fefb18aff9d46d34805bcafde143a4aa5bd59e6acfcd",
+  "content": "d22833642e4f9c407b37fefb18aff9d46d34805bcafde143a4aa5bd59e6acfcd",
+  "bytes": 351073
+ },
+ "severn-trusts": {
+  "retrieved": "2026-12-24",
+  "sha256": "fbd158c2d8f52f5aad10e00f67a6afc673d860cfbdde73483e7db90c425c7ccb",
+  "content": "33b36f3aa0c72a1f2ba53b31799673fded3c5a0ef259b9f5d6d4e14792ee637c",
+  "bytes": 83825
+ },
+ "severn-two-year": {
+  "retrieved": "2026-12-24",
+  "sha256": "14576606d5eb80c82e22249af7fce487b7a284d6973b9dbc4dde9ac505a3d6d7",
+  "content": "405031368e2ff3b2e62b44da4292fd72c15e58a52362f091ef654f7af716c877",
+  "bytes": 81813
+ },
+ "sw-dft-schemes": {
+  "retrieved": "2026-12-24",
+  "sha256": "0907fe342db599d8f723a1c0643189ccc954d5917e145129ea59c12680baec00",
+  "content": "5985f56842d1170f5e36f84664f3dd4a4a81f168c0c7e940d181c5fc66cb0e0b",
+  "bytes": 84267
+ },
+ "sw-practices-bath-and-west": {
+  "retrieved": "2026-12-24",
+  "sha256": "03da7fff7c7793624fc7d1af5a2b68a6b3590aaa344706d97276c667bbbd9458",
+  "content": "4a3d2cfa507504ae4cf8fb010630954d5e40ee52fe7eff54703020b7698aab2b",
+  "bytes": 101428
+ },
+ "sw-practices-bristol-and-south-cotswold": {
+  "retrieved": "2026-12-24",
+  "sha256": "d623c39e07f934668f8b3ac96f83fd486cdb6b67a58556804e2f15ec928ecc30",
+  "content": "ddacabb26a101e063ed75132f4b934034d11d9e3b5d5d72782de5f54c5207879",
+  "bytes": 102760
+ },
+ "sw-practices-devon-and-coastal": {
+  "retrieved": "2026-12-24",
+  "sha256": "fc4ea49bdcf2b1f6bd83e9ae8dc9bef6a84a4650a201e304b1ab7968e5f2fd1c",
+  "content": "ebe6b310bee83a211b2a5d58f4b3d6aec1a46cf67877df4a41814dbc30364b56",
+  "bytes": 108537
+ },
+ "sw-practices-dorset-and-wiltshire": {
+  "retrieved": "2026-12-24",
+  "sha256": "4ba8198f0a7b77c9699a5e4c34a5049acef9604f54bafbb91e6edc27b6c33e7a",
+  "content": "91d48880b50b0c40b4acf0beca0468955638a742b84852e9b0d92fc854253228",
+  "bytes": 102052
+ },
+ "sw-practices-somerset": {
+  "retrieved": "2026-12-24",
+  "sha256": "6df2a2dc8b98571ecc746fe60a4f72c3ec254088f273efba2343213547eee244",
+  "content": "ecb249ff3b52f540bc2f376c26ba7ece385527e1aa6c4fc04b35aca6cbd9f55b",
+  "bytes": 102712
+ },
+ "sw-practices-west-devon-and-cornwall": {
+  "retrieved": "2026-12-24",
+  "sha256": "a2acda7f4468cc02a87bb0785aff5bd1a42269b14d25cd640e77287ca6d5d364",
+  "content": "af1394f14319f26394b4c099cd4b4895e75fe560e379ed31c27ef5b4f95041cb",
+  "bytes": 104474
+ },
+ "ukfp-group-programme": {
+  "retrieved": "2026-12-24",
+  "sha256": "98a67e959d4f517d80b466722be705bb99e75e295b3acf3d35b12eef2da3c427",
+  "content": "f3afe729e0fe5775f18acf2e7f1d5f371a9e595b38d61beb8e615f5f64efd1fe",
+  "bytes": 105810
+ },
+ "ukfp-programme-match": {
+  "retrieved": "2026-12-24",
+  "sha256": "a1bc7e7a19da0c7df8dc8b6a8d1e03969f6fd5e447d19cbbc56177f65573b612",
+  "content": "d0f5d6e5a3668bfe86beeced622265b51e143f127e3ab659c653b8f7bf8a1cd2",
+  "bytes": 101539
+ },
+ "ukfp-ratios": {
+  "retrieved": "2026-12-24",
+  "sha256": "3cb66a1568bf9f4d64fbdfbedd7d319f7657d98ae0c63726f251e73ee0251a55",
+  "content": "343da4d68388562ced30530c94074f1385fdec198db5bc39a869d4cfa52e8583",
+  "bytes": 110533
+ },
+ "ukfp-school-allocation": {
+  "retrieved": "2026-12-24",
+  "sha256": "566f605ba52dfd5b1731d717c3e058344a79d1e6fbbd9127b6ab435d2e638000",
+  "content": "2d2e35b284106e23ad0dba513abff477b15c769c03081fd91cddb8812948ba68",
+  "bytes": 106837
+ },
+ "ukfp-school-east-of-england": {
+  "retrieved": "2026-12-24",
+  "sha256": "f430de036c0ba60c89b2e212e92670c7325f8e2a59bc84426d888ea9b40137dd",
+  "content": "1eb672c44b24c3132a44da827a7a4a564a1de586c075c275bd69e43179f6bd39",
+  "bytes": 107689
+ },
+ "ukfp-school-kent-surrey-and-sussex": {
+  "retrieved": "2026-12-24",
+  "sha256": "babcac0a65015d1873906b174146d6af806a480c2083a07d959ccac1ae1e7b44",
+  "content": "c80be2047e3103bee4a623d07ff3c03735351a535002523cf1052541eb784ce4",
+  "bytes": 109027
+ },
+ "ukfp-school-leicestershire-northamptonshire-and-rutland": {
+  "retrieved": "2026-12-24",
+  "sha256": "408f0744f99ff7bda1256e5fc7cf24bac6886acae19833010176f1b4e9a24ade",
+  "content": "1253fbfcbf76e558e7aca8c2aa1c451aab9131e292c9cc8bb392c119a192f5df",
+  "bytes": 108022
+ },
+ "ukfp-school-london": {
+  "retrieved": "2026-12-24",
+  "sha256": "361aba9e5a26419c76c933430b2ce239937ef031e5445ee1108565b46240cec1",
+  "content": "618015f8d36688916ef73bf9e429340e940430123bd446c73471bf9ae50347e7",
+  "bytes": 107874
+ },
+ "ukfp-school-north-west-of-england": {
+  "retrieved": "2026-12-24",
+  "sha256": "788fc20a46c626b5c8d2bf1ea52554af9f34275997fb4b7d8a684ac863db0477",
+  "content": "2254083d979468efe6f0c5b8c7e8874f4b3b16c026ccf862a313b99e0417aa2a",
+  "bytes": 107728
+ },
+ "ukfp-school-northern": {
+  "retrieved": "2026-12-24",
+  "sha256": "a2a4eae8b70d7492b5f89a6851055dad03c9ea48be8a07ba947fc029ebdcbdd9",
+  "content": "04be21d90d9b2a9b5281493b9ec0592afdf76c4e8f20b7bb1bbd1bc414d55b13",
+  "bytes": 107907
+ },
+ "ukfp-school-northern-ireland": {
+  "retrieved": "2026-12-24",
+  "sha256": "9dbbb6266edbaefa703a9f7b005ae86b207f99de2c10cd58b5f7e02ff7a378f5",
+  "content": "b5ee197ecc20197501e7dd44920d0838bd2135cb1b2263dfad5432d5cfc0d0ea",
+  "bytes": 101172
+ },
+ "ukfp-school-oxford-thames-valley": {
+  "retrieved": "2026-12-24",
+  "sha256": "519ecdcfec118b91acafefb4a3ef71bbe6519b2d26eb190f6334206797f99141",
+  "content": "537121d69df953668bf5b492e1d605f405f6e483a5ab3d34826652d9b5f22afc",
+  "bytes": 108056
+ },
+ "ukfp-school-peninsula": {
+  "retrieved": "2026-12-24",
+  "sha256": "9ac3213dd4d7efbace146a2725976f24e0f0dcc38af0ea38df27217e86f76fa0",
+  "content": "f82e13dbb88311cd0b8be83a9d7a6198ee02437d20ce487b07e3ae7af32f691d",
+  "bytes": 110814
+ },
+ "ukfp-school-scotland": {
+  "retrieved": "2026-12-24",
+  "sha256": "81e6048902f67da6d5744c665fdb1077dfbe1ab32b46e8d5706e7197ba9bdf08",
+  "content": "e2489da18e262e0d90817f0d93a60a17086f0a87f8b13c1bdcd97e9bae333ff2",
+  "bytes": 108340
+ },
+ "ukfp-school-severn": {
+  "retrieved": "2026-12-24",
+  "sha256": "6c12d193c52cc2a1c9aff0d8928049f8b88f70914ead8ad8f168c5a4ba2d6764",
+  "content": "5ea8f8d85e2ba2035b1e736825ae8210ef2b1e58ec23e10812b93cb697e99f78",
+  "bytes": 109386
+ },
+ "ukfp-school-trent": {
+  "retrieved": "2026-12-24",
+  "sha256": "7401c180c11828183c63dcc47709a596884f45de55981e4e7e11e38606c3a9c6",
+  "content": "4ef6c2412eaa4f34f2a8662ce22571b245c18f142851b854fa7ad59660adef5a",
+  "bytes": 107463
+ },
+ "ukfp-school-wales": {
+  "retrieved": "2026-12-24",
+  "sha256": "15bab334a66a43fb966765e3f56a0a3c2ab96000c459b3e6e05932668cfcd84b",
+  "content": "02f19ed23b686977a5a89ec9673ff109b8db6dfc987194acf68472124a6a3b75",
+  "bytes": 107683
+ },
+ "ukfp-school-wessex": {
+  "retrieved": "2026-12-24",
+  "sha256": "28b1e11b23af51c0307b7ab8754c450cceda3d708eb62dc9f32d271fe4a61623",
+  "content": "9969292c14b8dcf38dcd706fa38b905c21bb71fb98849b3a9f3b1ccca55101b8",
+  "bytes": 107945
+ },
+ "ukfp-school-west-midlands-central": {
+  "retrieved": "2026-12-24",
+  "sha256": "2033ed48fbf310c0b1574fdec6ac9a0591455d23662202322cbbe2b7f2a2311b",
+  "content": "5022877de1aa1728684a00dca195831f76735a9025d69fd37a4bfc5a7ced8cc2",
+  "bytes": 107804
+ },
+ "ukfp-school-west-midlands-north": {
+  "retrieved": "2026-12-24",
+  "sha256": "5615ac05ad6b92c30351cf8fec3bc1dbbf3afeb1791ac5181dbef8107a60a8c1",
+  "content": "e42225ea54231bc062803fd89405dc552eba686d44f181ac370a1851280afea4",
+  "bytes": 107754
+ },
+ "ukfp-school-west-midlands-south": {
+  "retrieved": "2026-12-24",
+  "sha256": "487144474fff65964cd5af3b46681f8124c756207528621c20b1b49eac6db630",
+  "content": "716209e913255fc9ad431ffe36b9f7f77b0ec06e49f1444ead79863f554a767d",
+  "bytes": 107844
+ },
+ "ukfp-school-yorkshire-and-humber": {
+  "retrieved": "2026-12-24",
+  "sha256": "e5a8bdf3c546914812bd4cda2bdb9989ad144b5e697fb37690a6b7497259fcdf",
+  "content": "3dc55754b99d2d47e87a0a828e7fe01d35d946705c5f440c52e2b7bcea23ad73",
+  "bytes": 108158
+ },
+ "ukfp-timeline": {
+  "retrieved": "2026-12-24",
+  "sha256": "c838b53413870e8cd8e188bdc1f36987331bc8133ffdc4939f85abe9be5bdfdb",
+  "content": "e102e91faba4f4807b3f873a27acdb862cb7c838f47af242459ac9e23d9dcadb",
+  "bytes": 110439
+ }
+}

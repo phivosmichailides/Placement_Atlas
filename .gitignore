@@ -1,0 +1,4 @@
+# Placement Atlas Pathways: raw downloads and releases whose redistribution rights are not yet confirmed.
+scripts/pathways/raw/
+pathways/data/held/
+__pycache__/

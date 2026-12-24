@@ -1,0 +1,99 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { scoreItem, scoreAll, fact, unknown, explain, compareScenarios, display } from '../../pathways/app/core/score.js';
+import * as rank from '../../pathways/app/core/ranking.js';
+import { runPIA, runRankOrder } from '../../pathways/app/core/allocation.js';
+import { parseCSV, toCSV, safeCell } from '../../pathways/app/core/csv.js';
+import { html } from '../../pathways/app/core/html.js';
+import { flagsFor, PRODUCTION } from '../../pathways/app/core/flags.js';
+import { ukTime, status, next, daysUntil, calendar } from '../../pathways/app/core/dates.js';
+import { createStore, clean, keyFor } from '../../pathways/app/core/store.js';
+import { miles, visitOrder } from '../../pathways/app/core/geo.js';
+
+const memory = (init = {}) => { const m = new Map(Object.entries(init)); return { m, getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) }; };
+const value = (id, label = id) => ({ id, label, evaluate: item => item[id] === undefined ? unknown(`${label} not published`) : fact(item[id], `${label} is ${item[id]}`), must: (item, v) => item[id] === undefined ? { status: 'unknown', text: 'not published' } : item[id] >= v ? { status: 'pass', text: 'ok' } : { status: 'fail', text: `${label} too low` } });
+const C = [value('a'), value('b')], prefs = (a = 3, b = 3, hard = []) => ({ weights: { a, b }, answers: { a: 'x', b: 'x' }, hard });
+
+test('an unknown counts as neither for nor against, and widens the range', () => {
+  const part = scoreItem({ a: 0.8 }, C, prefs()), middling = scoreItem({ a: 0.8, b: 0.5 }, C, prefs()), poor = scoreItem({ a: 0.8, b: 0.1 }, C, prefs());
+  assert.ok(Math.abs(part.mid - middling.mid) < 1e-9); assert.ok(part.mid > poor.mid); assert.ok(part.low < part.mid && part.high > part.mid);
+  assert.ok(scoreItem({ a: 0.95, b: 0.95 }, C, prefs()).mid > scoreItem({ a: 1 }, C, prefs()).mid, 'half-known does not beat well-known');
+  assert.equal(part.reasons.find(r => r.id === 'b').direction, 'unknown');
+});
+test('no answers means no score, not a zero', () => assert.equal(scoreItem({ a: 1 }, C, { weights: {}, answers: {} }).state, 'not-personalised'));
+test('mostly unknown options are not scored', () => { const r = scoreItem({ a: 1 }, C, prefs(1, 5)); assert.equal(r.state, 'insufficient'); assert.equal(r.band, null); assert.match(explain(r), /Too little is published/); });
+test('must-haves exclude on a known failure and never on a gap', () => {
+  assert.equal(scoreItem({ a: 0.1, b: 1 }, C, prefs(3, 3, [{ id: 'a', value: 0.5 }])).state, 'excluded');
+  assert.notEqual(scoreItem({ b: 1 }, C, prefs(3, 3, [{ id: 'a', value: 0.5 }])).state, 'excluded');
+});
+test('ranking is stable, and unscored options come after scored ones but before excluded ones', () => {
+  const items = [{ id: 'z', a: 0.1, b: 1 }, { id: 'c', a: 0.7, b: 0.7 }, { id: 'b', a: 0.7, b: 0.7 }, { id: 'u' }, { id: 'w', a: 0.5, b: 0 }], p = prefs(3, 3, [{ id: 'a', value: 0.4 }]);
+  const once = scoreAll(items, C, p).map(x => x.item.id), again = scoreAll([...items].reverse(), C, p).map(x => x.item.id);
+  assert.deepEqual(once, ['b', 'c', 'w', 'u', 'z']); assert.deepEqual(again, once);
+});
+test('shown scores are rounded to 5, so nothing looks exact', () => assert.deepEqual([0.873, 0.5, 1.4, -1, NaN].map(display), [85, 50, 100, 0, 0]));
+test('every active preference is explained', () => { const r = scoreItem({ a: 1, b: 0 }, C, prefs()); assert.equal(r.reasons.length, 2); assert.match(explain(r), /For you: a is 1\. Against: b is 0\./); });
+test('scenarios show how the same options move', () => {
+  const items = [{ id: 'p', a: 1, b: 0 }, { id: 'q', a: 0, b: 1 }], rows = compareScenarios(items, C, [{ id: '1', name: 'A', prefs: prefs(5, 1) }, { id: '2', name: 'B', prefs: prefs(1, 5) }]);
+  assert.deepEqual(rows.map(r => [r.id, r.positions]), [['p', [1, 2]], ['q', [2, 1]]]);
+});
+
+test('manual ranking: hand-placed items survive a suggested order', () => {
+  let l = ['a', 'b', 'c', 'd'].reduce(rank.add, rank.emptyList()); l = rank.moveTo(l, 'd', 1); assert.deepEqual(l.order, ['d', 'a', 'b', 'c']);
+  l = rank.applySuggestion(l, ['c', 'b', 'a', 'd']); assert.deepEqual(l.order, ['d', 'c', 'b', 'a']);
+  l = rank.applySuggestion(rank.release(l, 'd'), ['a', 'b', 'c', 'd']); assert.deepEqual(l.order, ['a', 'b', 'c', 'd']);
+});
+test('manual ranking: limits, duplicates, unscored items, missing items', () => {
+  let l = ['a', 'b', 'c'].reduce(rank.add, rank.emptyList()); assert.equal(rank.add(l, 'a'), l);
+  assert.deepEqual(rank.moveTo(l, 'a', 99).order, ['b', 'c', 'a']); assert.deepEqual(rank.moveTo(l, 'c', -4).order, ['c', 'a', 'b']); assert.deepEqual(rank.moveTo(l, 'b', 'x').order, ['a', 'b', 'c']);
+  assert.deepEqual(rank.applySuggestion(l, ['c']).order, ['c', 'a', 'b']);
+  assert.deepEqual(rank.reconcile(l, ['a', 'c']), { present: ['a', 'c'], missing: ['b'] });
+  l = rank.note(l, 'a', 'x'); assert.deepEqual(rank.remove(l, 'a'), { order: ['b', 'c'], manual: {}, notes: {} });
+});
+
+test('preference informed allocation gives first choices before anyone gets a second', () => {
+  const people = [['p1', 1, 'AB'], ['p2', 2, 'AB'], ['p3', 3, 'BA']].map(([id, r, p]) => ({ id, rank: r, preferences: [...p] })), cap = { A: 1, B: 1, C: 1 };
+  const pia = runPIA(people, cap); assert.equal(pia.placed.p3.option, 'B'); assert.equal(pia.placed.p2, undefined);
+  const order = runRankOrder(people, cap); assert.equal(order.placed.p2.option, 'B'); assert.equal(order.placed.p3, undefined);
+  assert.deepEqual(cap, { A: 1, B: 1, C: 1 });
+});
+test('dental ranking never offers a scheme that was not wanted', () => assert.equal(runRankOrder([{ id: 'x', rank: 1, preferences: ['A'] }], { A: 0, B: 5 }).placed.x, undefined));
+
+test('CSV round trip and formula protection', () => {
+  const rows = [['a,b', 'say "hi"', 'two\nlines'], ['=1+1', '-2.5', '@x']]; const back = parseCSV(toCSV(rows));
+  assert.deepEqual(back, [rows[0], ["'=1+1", '-2.5', "'@x"]]);
+  assert.equal(safeCell('+44'), "'+44"); assert.throws(() => parseCSV('a,"b'), /cut short/);
+});
+test('templates escape text from files', () => assert.equal(String(html`<b title="${'"><img onerror=x>'}">${'<script>'}</b>`), '<b title="&quot;&gt;&lt;img onerror=x&gt;">&lt;script&gt;</b>'));
+
+test('flags: nothing is open on the live site by default, whatever the link says', () => {
+  assert.deepEqual(PRODUCTION, { medicine: 'off', dentistry: 'off' });
+  for (const host of ['placementatlas.co.uk', 'www.placementatlas.co.uk']) { const f = flagsFor(host, '?beta=on', memory()); assert.equal(f.medicine, false); assert.equal(f.dentistry, false); assert.equal(f.held, false); }
+  const beta = { medicine: 'beta', dentistry: 'off' }, s = memory(); assert.equal(flagsFor('placementatlas.co.uk', '', s, beta).medicine, false);
+  assert.equal(flagsFor('placementatlas.co.uk', '?beta=on', s, beta).medicine, true); assert.equal(flagsFor('placementatlas.co.uk', '', s, beta).medicine, true); assert.equal(flagsFor('placementatlas.co.uk', '?beta=off', s, beta).medicine, false);
+  assert.equal(flagsFor('evil.github.io', '', memory()).held, false); assert.equal(flagsFor('localhost', '', memory()).held, true);
+});
+
+test('dates are UK clock times, across the change to summer time', () => {
+  assert.equal(ukTime('2027-03-10T12:00').toISOString(), '2027-03-10T12:00:00.000Z'); assert.equal(ukTime('2027-03-31T12:00').toISOString(), '2027-03-31T11:00:00.000Z');
+  const item = { start: '2027-02-25T12:00', end: '2027-03-10T12:00' };
+  assert.equal(status(item, new Date('2027-02-25T11:59Z')), 'upcoming'); assert.equal(status(item, new Date('2027-03-10T11:59Z')), 'open'); assert.equal(status(item, new Date('2027-03-10T12:01Z')), 'past');
+  assert.equal(daysUntil('2027-03-31T12:00', new Date('2027-03-27T23:30Z')), 4);
+  assert.equal(next([{ id: 1, end: '2027-01-01' }, { id: 2, end: '2027-03-01' }], new Date('2027-02-01')).id, 2);
+});
+test('calendar files escape text', () => { const ics = calendar([{ id: 'a', title: 'x, y; z', when: '2027-03-31T12:00' }, { id: 'b', title: 'day', when: '2027-02-28' }], new Date('2026-12-24T00:00Z')); assert.match(ics, /SUMMARY:x\\, y\\; z/); assert.match(ics, /DTSTART:20270331T110000Z/); assert.match(ics, /DTEND;VALUE=DATE:20270301/); });
+
+test('professions never share saved choices, and pharmacy keys are never touched', () => {
+  const s = memory({ 'phivos-desk-v2': '{"ranked":[1]}' }), m = createStore(s, 'medicine'), d = createStore(s, 'dentistry');
+  m.update({ stage: 'applied', hidden: { x: true } }); assert.equal(d.get().stage, null); assert.equal(createStore(s, 'dentistry').get().stage, null); assert.equal(createStore(s, 'medicine').get().stage, 'applied');
+  assert.throws(() => d.restore(m.backup()), /medicine/); m.clear(); assert.equal(s.getItem('phivos-desk-v2'), '{"ranked":[1]}'); assert.deepEqual([...s.m.keys()], ['phivos-desk-v2']);
+  assert.throws(() => createStore(s, 'pharmacy'));
+});
+test('damaged or hostile saved data is dropped, and a damaged record is kept aside', () => {
+  const s = memory({ [keyFor('medicine')]: '{oops' }), store = createStore(s, 'medicine'); assert.ok(store.problem()); assert.equal(s.getItem(`${keyFor('medicine')}:unreadable`), '{oops');
+  const c = clean({ stage: 5, compare: ['a', 1, 'b', 'c', 'd', 'e'], lists: { k: { order: ['a', 'a', 3], manual: { z: 1 }, notes: { a: 9 } } }, home: { lat: 'x', lng: 1 }, __proto__: { bad: 1 }, junk: 1 });
+  assert.equal(c.stage, null); assert.equal(c.home, null); assert.deepEqual(c.compare, ['a', 'b', 'c', 'd']); assert.deepEqual(c.lists.k, { order: ['a'], manual: {}, notes: {} }); assert.ok(!('junk' in c));
+});
+test('a full or blocked browser store is reported', () => { const s = memory(); s.setItem = () => { throw new Error('quota'); }; const store = createStore(s, 'medicine'); assert.equal(store.update({ stage: 'applied' }), false); assert.match(store.problem(), /will be lost/); });
+
+test('distance', () => { const bristol = { lat: 51.4545, lng: -2.5879 }, bath = { lat: 51.3811, lng: -2.359 }; assert.ok(Math.abs(miles(bristol, bath) - 11) < 1); assert.equal(miles(bristol, {}), null); assert.deepEqual(visitOrder(bristol, [{ id: 1, lat: 55, lng: -3 }, { id: 2, ...bath }, { id: 3 }]).map(x => x.id), [2, 1, 3]); });

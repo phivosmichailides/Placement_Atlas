@@ -1,0 +1,234 @@
+{
+ "med-ukfp-2027-schools": [
+  {
+   "kind": "not-mapped",
+   "subject": "East of England: West Suffolk",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-east-of-england"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "East of England: North Hertfordshire",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-east-of-england"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "East of England: West Hertfordshire",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-east-of-england"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "London: Belvedere",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-london"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "London: Central and West Middlesex",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-london"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "London: Charing Cross",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-london"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "London: Havering",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-london"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "London: Newham",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-london"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "London: North Middlesex",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-london"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "London: Tooting",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-london"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "London: Westminster",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-london"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "London: Whipps Cross",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-london"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "North West of England: Cheshire",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-north-west-of-england"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "North West of England: Isle of Man",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-north-west-of-england"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "North West of England: Wirral",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-north-west-of-england"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Northern: Northumberland",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-northern"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Northern: Northumbria",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-northern"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Northern: South Tyneside",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-northern"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Northern: Tees",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-northern"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Thames Valley (Oxford): Berkshire",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-oxford-thames-valley"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Scotland: Angus",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-scotland"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Scotland: Orkney",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-scotland"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Scotland: Shetland",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-scotland"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Scotland: Fife",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-scotland"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Trent: Derbyshire",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-trent"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Trent: Lincolnshire",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-trent"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Trent: Nottinghamshire",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-trent"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Wales: Cwmbran",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-wales"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "Wessex: Jersey",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-wessex"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "West Midlands North: Black Country",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-west-midlands-north"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "West Midlands North: Shropshire",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-west-midlands-north"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "West Midlands North: Staffordshire",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-west-midlands-north"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "West Midlands South: Coventry and Warwickshire",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-west-midlands-south"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "West Midlands South: Herefordshire",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-west-midlands-south"
+  },
+  {
+   "kind": "not-mapped",
+   "subject": "West Midlands South: Worcester and Redditch",
+   "detail": "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.",
+   "source": "ukfp-school-west-midlands-south"
+  }
+ ],
+ "den-2027-schemes": [
+  {
+   "kind": "incomplete",
+   "subject": "2027 schemes",
+   "detail": "The official list of schemes and post numbers for September 2027 is not out. It is due by April 2027. Schemes shown are those that took trainees in 2025.",
+   "source": "dft-preferencing"
+  },
+  {
+   "kind": "structure-change",
+   "subject": "Schemes not in the 2025 data",
+   "detail": "Kept in the history, not offered for ranking: East Midlands: East Midlands (2024); East of England: Norfolk, Waveney and Suffolk (2023); Kent, Surrey and Sussex: Kent, Surrey and Sussex (2023); Kent, Surrey and Sussex: Kent, Surrey and Sussex (2023); London: London and Kent, Surrey and Sussex Pan (2023); London: South London and West London (2023); London: London (2023); North East: Central (2024); North East: West (2024); South West: Cornwall (2024); South West: Dorset (2023); South West: Somerset (2023); South West: Torbay (2024); Thames Valley and Wessex: Hampshire, Emsworth (2024); Thames Valley and Wessex: Oxfordshire, Didcot (2024); Thames Valley and Wessex: Oxfordshire, High Wycombe (2024)",
+   "source": "dft-popularity-page"
+  },
+  {
+   "kind": "structure-change",
+   "subject": "2017 to 2020 popularity",
+   "detail": "The regions were redrawn before 2023, so these years cannot be lined up with today's schemes. The workbook is kept but not shown.",
+   "source": "dft-popularity-page"
+  }
+ ]
+}

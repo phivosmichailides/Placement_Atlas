@@ -1,0 +1,2661 @@
+{
+ "schemaVersion": 1,
+ "release": {
+  "id": "med-sample",
+  "profession": "medicine",
+  "pathway": "ukfp",
+  "cycle": "sample",
+  "title": "Fictional sample programmes",
+  "dataStatus": "fictional",
+  "scope": "Made-up options for trying the tools. None of these places or programmes exist."
+ },
+ "sources": {
+  "sample": {
+   "title": "Fictional sample made for Placement Atlas",
+   "publisher": "Placement Atlas",
+   "url": null,
+   "cycle": "sample",
+   "licence": "own-work",
+   "retrieved": null,
+   "sha256": null
+  }
+ },
+ "timeline": [],
+ "rules": [],
+ "schools": [
+  {
+   "id": "med:sample:school",
+   "key": "sample",
+   "name": "Sample Foundation School",
+   "nation": "Fictional",
+   "stages": [
+    "group",
+    "programme"
+   ],
+   "towns": [],
+   "medicalSchools": [],
+   "bothYearsKnown": "yes",
+   "sameLocation": "varies",
+   "linksKeptTo": "group",
+   "f2Abroad": "no",
+   "priorityProgrammes": "no",
+   "firstPreferences": {},
+   "url": null,
+   "src": "sample"
+  }
+ ],
+ "groups": [
+  {
+   "id": "med:sample:school:one",
+   "schoolId": "med:sample:school",
+   "name": "Sample Group One",
+   "area": "Fictional",
+   "programmeCount": 20,
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:two",
+   "schoolId": "med:sample:school",
+   "name": "Sample Group Two",
+   "area": "Fictional",
+   "programmeCount": 20,
+   "src": "sample"
+  }
+ ],
+ "programmes": [
+  {
+   "id": "med:sample:school:SAMPLE/A/001",
+   "code": "SAMPLE/A/001",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/002",
+   "code": "SAMPLE/A/002",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/003",
+   "code": "SAMPLE/A/003",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/004",
+   "code": "SAMPLE/A/004",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/005",
+   "code": "SAMPLE/A/005",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/006",
+   "code": "SAMPLE/A/006",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/007",
+   "code": "SAMPLE/A/007",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/008",
+   "code": "SAMPLE/A/008",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/009",
+   "code": "SAMPLE/A/009",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/010",
+   "code": "SAMPLE/A/010",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/011",
+   "code": "SAMPLE/A/011",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/012",
+   "code": "SAMPLE/A/012",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/013",
+   "code": "SAMPLE/A/013",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/014",
+   "code": "SAMPLE/A/014",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/015",
+   "code": "SAMPLE/A/015",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/016",
+   "code": "SAMPLE/A/016",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/017",
+   "code": "SAMPLE/A/017",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/018",
+   "code": "SAMPLE/A/018",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/019",
+   "code": "SAMPLE/A/019",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:b",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/A/020",
+   "code": "SAMPLE/A/020",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:one",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:a",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/001",
+   "code": "SAMPLE/B/001",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/002",
+   "code": "SAMPLE/B/002",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/003",
+   "code": "SAMPLE/B/003",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/004",
+   "code": "SAMPLE/B/004",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/005",
+   "code": "SAMPLE/B/005",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/006",
+   "code": "SAMPLE/B/006",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/007",
+   "code": "SAMPLE/B/007",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/008",
+   "code": "SAMPLE/B/008",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/009",
+   "code": "SAMPLE/B/009",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/010",
+   "code": "SAMPLE/B/010",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/011",
+   "code": "SAMPLE/B/011",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/012",
+   "code": "SAMPLE/B/012",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/013",
+   "code": "SAMPLE/B/013",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/014",
+   "code": "SAMPLE/B/014",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/015",
+   "code": "SAMPLE/B/015",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/016",
+   "code": "SAMPLE/B/016",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "paediatrics",
+     "title": "Paediatrics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/017",
+   "code": "SAMPLE/B/017",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "obstetrics",
+     "title": "Obstetrics and gynaecology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/018",
+   "code": "SAMPLE/B/018",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "respiratory",
+     "title": "Respiratory medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/019",
+   "code": "SAMPLE/B/019",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "general-practice",
+     "title": "General practice",
+     "employer": "Sample NHS Trust",
+     "siteId": null,
+     "siteBasis": "unknown"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "geriatrics",
+     "title": "Geriatric medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:d",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "general-surgery",
+     "title": "General surgery",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:school:SAMPLE/B/020",
+   "code": "SAMPLE/B/020",
+   "schoolId": "med:sample:school",
+   "groupId": "med:sample:school:two",
+   "kind": "Standard",
+   "posts": [
+    {
+     "year": 1,
+     "order": 1,
+     "specialty": "psychiatry",
+     "title": "Psychiatry",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 2,
+     "specialty": "emergency-medicine",
+     "title": "Emergency medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 1,
+     "order": 3,
+     "specialty": "orthopaedics",
+     "title": "Trauma and orthopaedics",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 1,
+     "specialty": "intensive-care",
+     "title": "Intensive care medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 2,
+     "specialty": "cardiology",
+     "title": "Cardiology",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    },
+    {
+     "year": 2,
+     "order": 3,
+     "specialty": "acute-medicine",
+     "title": "Acute internal medicine",
+     "employer": "Sample NHS Trust",
+     "siteId": "med:sample:site:c",
+     "siteBasis": "stated"
+    }
+   ],
+   "src": "sample"
+  }
+ ],
+ "sites": [
+  {
+   "id": "med:sample:site:a",
+   "name": "Sample Hospital A",
+   "lat": 52.6,
+   "lng": -1.9,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:site:b",
+   "name": "Sample Hospital B",
+   "lat": 52.75,
+   "lng": -1.55,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:site:c",
+   "name": "Sample Hospital C",
+   "lat": 52.48,
+   "lng": -1.35,
+   "precision": "fictional",
+   "src": "sample"
+  },
+  {
+   "id": "med:sample:site:d",
+   "name": "Sample Hospital D",
+   "lat": 52.88,
+   "lng": -1.8,
+   "precision": "fictional",
+   "src": "sample"
+  }
+ ]
+}

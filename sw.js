@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME='placement-atlas-shell-2026-12-24-v177-contact-details';
+const CACHE_NAME='placement-atlas-shell-2026-12-24-v178-pathways-guard';
 const ROOT=new URL('./',self.registration.scope).href;
 const EXTRA_ASSETS=[
   'atlas-premium.css?v=20261210profile1','atlas-static-pages.css?v=20261210polish1','atlas-static-pages.js?v=20261211press1',
@@ -48,6 +48,9 @@ const EXTRA_ASSETS=[
   'fonts/PlusJakartaSans-VariableFont_wght.woff2?v=1'
 ];
 const localURL=value=>new URL(value,ROOT).href;
+// Medicine and dentistry have their own offline worker, so this one leaves their pages alone.
+const PATHWAYS=new URL('pathways',ROOT);
+const isPathways=url=>url.origin===PATHWAYS.origin&&(url.pathname===PATHWAYS.pathname||url.pathname.startsWith(PATHWAYS.pathname+'/'));
 const MAP_ASSET_CACHE='placement-atlas-map-assets-v1';
 const MAP_TILE_CACHE='placement-atlas-map-tiles-v1';
 const REMOTE_MAP_ASSETS=[
@@ -72,7 +75,7 @@ self.addEventListener('install',event=>{
     await cache.put(localURL('index.html'),response.clone());
     const html=await response.text();
     for(const match of html.matchAll(/(?:src|href)=["']([^"'#]+)["']/g)){
-      try{const url=new URL(match[1],ROOT);if(url.origin===self.location.origin)urls.add(url.href)}catch{}
+      try{const url=new URL(match[1],ROOT);if(url.origin===self.location.origin&&!isPathways(url))urls.add(url.href)}catch{}
     }
     // Bound parallel install traffic so a cold visitor can use the live app while offline assets download.
     const pending=[...urls].filter(url=>url!==localURL('index.html'));
@@ -134,7 +137,7 @@ self.addEventListener('fetch',event=>{
     })());
     return;
   }
-  if(url.origin!==self.location.origin)return;
+  if(url.origin!==self.location.origin||isPathways(url))return;
   if(request.mode==='navigate'){
     event.respondWith((async()=>{
       try{

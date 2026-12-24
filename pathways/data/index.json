@@ -1,0 +1,36 @@
+{
+ "releases": [
+  {
+   "file": "medicine.json",
+   "id": "med-ukfp-2027-schools",
+   "profession": "medicine",
+   "cycle": "2027",
+   "title": "UK Foundation Programme 2027: schools and dates",
+   "dataStatus": "confirmed"
+  },
+  {
+   "file": "medicine-sample.json",
+   "id": "med-sample",
+   "profession": "medicine",
+   "cycle": "sample",
+   "title": "Fictional sample programmes",
+   "dataStatus": "fictional"
+  },
+  {
+   "file": "dentistry.json",
+   "id": "den-2027-schemes",
+   "profession": "dentistry",
+   "cycle": "2027",
+   "title": "Dental schemes, pathways and dates",
+   "dataStatus": "provisional"
+  },
+  {
+   "file": "dentistry-sample.json",
+   "id": "den-sample",
+   "profession": "dentistry",
+   "cycle": "sample",
+   "title": "Fictional sample practices",
+   "dataStatus": "fictional"
+  }
+ ]
+}

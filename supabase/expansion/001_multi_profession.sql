@@ -75,6 +75,7 @@ create table public.foundation_schools (
 create table public.school_demand (            -- describes past years; never used to score a person
   release_id text not null, school_id text not null, year int not null,
   places int not null check (places >= 0), first_choices int not null check (first_choices >= 0),
+  main_first_choices int check (main_first_choices between 0 and first_choices),   -- from 2026: without people on the reserve list
   primary key (release_id, school_id, year), foreign key (release_id, school_id) references public.foundation_schools on delete cascade
 );
 create table public.programme_groups (
@@ -203,7 +204,7 @@ begin
   insert into public.allocation_rules select rid, x ->> 'id', x ->> 'pathway', x ->> 'text', x ->> 'src' from jsonb_array_elements(coalesce(doc -> 'rules', '[]')) x;
   insert into public.sites select rid, x ->> 'id', x ->> 'name', x ->> 'postcode', (x ->> 'lat')::float8, (x ->> 'lng')::float8, x ->> 'precision', x ->> 'src' from jsonb_array_elements(coalesce(doc -> 'sites', '[]')) x;
   insert into public.foundation_schools select rid, x ->> 'id', x ->> 'name', x ->> 'nation', array(select jsonb_array_elements_text(x -> 'stages')), x - array['id', 'name', 'nation', 'stages', 'src', 'firstPreferences'], x ->> 'src' from jsonb_array_elements(coalesce(doc -> 'schools', '[]')) x;
-  insert into public.school_demand select rid, x ->> 'id', y.key::int, (y.value ->> 'programmes')::int, (y.value ->> 'firstChoices')::int from jsonb_array_elements(coalesce(doc -> 'schools', '[]')) x, jsonb_each(coalesce(x -> 'firstPreferences', '{}')) y;
+  insert into public.school_demand select rid, x ->> 'id', y.key::int, (y.value ->> 'programmes')::int, (y.value ->> 'firstChoices')::int, (y.value -> 'primary' ->> 'firstChoices')::int from jsonb_array_elements(coalesce(doc -> 'schools', '[]')) x, jsonb_each(coalesce(x -> 'firstPreferences', '{}')) y;
   insert into public.programme_groups select rid, x ->> 'id', x ->> 'schoolId', x ->> 'name', x ->> 'area', x ->> 'src' from jsonb_array_elements(coalesce(doc -> 'groups', '[]')) x;
   insert into public.programmes select rid, x ->> 'id', x ->> 'groupId', x ->> 'code', x ->> 'name', coalesce(x ->> 'kind', 'Standard'), (x ->> 'places')::int, x ->> 'src' from jsonb_array_elements(coalesce(doc -> 'programmes', '[]')) x;
   insert into public.programme_placements select rid, x ->> 'id', (p ->> 'year')::int2, (p ->> 'order')::int2, p ->> 'specialty', array(select jsonb_array_elements_text(coalesce(p -> 'also', '[]'))), p ->> 'title', p ->> 'employer', p ->> 'siteId', p ->> 'siteBasis'

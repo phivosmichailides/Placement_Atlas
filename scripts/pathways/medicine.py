@@ -50,6 +50,14 @@ def ratios(review):
             row["ratio"] = float(m.group(1))
             if abs(row["firstChoices"] / row["programmes"] - row["ratio"]) > 0.0151:
                 review.add("conflict", f"{school} {year}", f"Published ratio {row['ratio']} does not match {row['firstChoices']} ÷ {row['programmes']}.", "ukfp-ratios")
+        # From 2026 some applicants wait on a reserve list. "Primary" leaves them out, so it is the one to set beside earlier years.
+        elif year and school and (m := re.match(r"First choice preference \(primary allocation only\): ([\d,]+)", line)):
+            out[school][year]["primary"] = {"firstChoices": int(m.group(1).replace(",", ""))}
+        elif year and school and (m := re.match(r"First preference ratio \(primary allocation only\): ([\d.]+)", line)):
+            row = out[school][year]
+            row["primary"]["ratio"] = float(m.group(1))
+            if abs(row["primary"]["firstChoices"] / row["programmes"] - row["primary"]["ratio"]) > 0.0151:
+                review.add("conflict", f"{school} {year}", f"Published primary ratio {row['primary']['ratio']} does not match {row['primary']['firstChoices']} ÷ {row['programmes']}.", "ukfp-ratios")
         elif re.match(r"(Number|First)", line) is None and year and len(line) < 60 and not line.startswith("UKFP"):
             if school and line[0].isupper() and ":" not in line and line.lower() not in names:
                 review.add("unmatched-name", line, "Heading in the ratio page that does not match a foundation school we hold.", "ukfp-ratios")
@@ -104,7 +112,7 @@ def national():
     return {
         "schemaVersion": 1,
         "release": {"id": "med-ukfp-2027-schools", "profession": "medicine", "pathway": "ukfp", "cycle": CYCLE, "title": "UK Foundation Programme 2027: schools and dates",
-                    "dataStatus": "confirmed", "scope": "All 18 foundation schools. No group or programme lists.", "programmeListOpens": "2027-03-18"},
+                    "dataStatus": "confirmed", "scope": "All 18 foundation schools. No group or programme lists."},
         "sources": source_entries(sources), "timeline": timeline, "rules": rules, "schools": schools, "groups": [], "programmes": [], "sites": sites,
     }, review.items
 

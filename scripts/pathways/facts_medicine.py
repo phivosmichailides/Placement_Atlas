@@ -70,6 +70,8 @@ RULES = [
      "ukfp-group-programme", "two-pass system"),
     ("only-yours", "You can only rank programmes in the school and group you have been matched to.",
      "ukfp-group-programme", "only able to preference programmes in your allocated foundation school and/or matched group"),
+    ("random-programme", "If none of the programmes you ranked has room, you are placed at random in one that is still empty, after everyone else has been matched.",
+     "ukfp-programme-match", "the system will randomly allocate you to a vacant programme"),
     ("save", "Oriel does not save preferences for you. Press Save, use one tab, and do not use a phone.",
      "ukfp-group-programme", "The system will not autosave your preferences"),
     ("export", "Once programme preferencing opens, Oriel lets you download the programme list as a spreadsheet. You can load that file here.",

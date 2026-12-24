@@ -5,7 +5,9 @@ import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, sourc
 
 const YES = { yes: 'Yes', no: 'No', varies: 'Depends on the programme', 'see-page': 'See the school page', unknown: 'See the school page' };
 const LINKS = { programme: 'Kept to programme', group: 'Kept to group', school: 'Kept to school only', none: 'Not kept past the school stage', unknown: 'See the school page' };
-const latest = s => { const y = Object.keys(s.firstPreferences || {}).sort().at(-1); return y ? { year: y, ...s.firstPreferences[y] } : null; };
+const latest = s => { const y = Object.keys(s.firstPreferences || {}).sort().at(-1); return y ? { year: y, ...main(s.firstPreferences[y]) } : null; };
+/* From 2026 some applicants wait on a reserve list. The main allocation leaves them out, as earlier years had no such list. */
+const main = y => ({ ...y, ...y.primary });
 export const demandText = f => !f?.ratio ? 'Not published' : f.ratio >= 1.05 ? `${Math.round(f.ratio * 10)} first choices for every 10 places` : f.ratio <= 0.95 ? `${Math.round(f.ratio * 10)} first choices for every 10 places` : 'About one first choice for every place';
 
 export function posts(programme, app, { compact = false } = {}) {
@@ -56,7 +58,7 @@ export const programmeMap = (item, app) => {
 };
 
 export function school(item, app) {
-  const { cat, view } = app, years = Object.entries(item.firstPreferences || {}), result = app.score('schools', item), max = Math.max(1.2, ...years.map(([, y]) => y.ratio || 0));
+  const { cat, view } = app, all = Object.entries(item.firstPreferences || {}), years = all.map(([y, d]) => [y, main(d)]), result = app.score('schools', item), max = Math.max(1.2, ...years.map(([, y]) => y.ratio || 0));
   const near = item.towns.map(t => ({ ...t, m: miles(view.home, t) }));
   const groups = cat.groups.filter(g => g.schoolId === item.id);
   return html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/medicine/explore?kind=schools">Foundation schools</a> / ${item.name}</nav>
@@ -73,8 +75,8 @@ export function school(item, app) {
     <section class="panel"><h2>How many people put it first</h2>
       <ul class="bars mark" style="--mark:${1 / max * 100}%">${years.map(([y, d]) => barRow(y, d.ratio || 0, max, d.ratio ? d.ratio.toFixed(2) : 'n/a'))}</ul>
       <p>First choices for each place. The line marks one each. ${years.at(-1)?.[1].ratio > 1 ? 'More people put it first than it had places.' : 'It had more places than first choices.'}</p>
-      <p class="small">This describes past years. It is not your chance of getting in, which depends on a random rank and on what others choose. The way UKFPO counted changed for 2026.</p>
-      <details><summary>Figures</summary><table><thead><tr><th scope="col">Year</th><th scope="col">Places</th><th scope="col">First choices</th><th scope="col">Per place</th></tr></thead><tbody>${years.map(([y, d]) => html`<tr><th scope="row">${y}</th><td>${d.programmes?.toLocaleString('en-GB')}</td><td>${d.firstChoices?.toLocaleString('en-GB')}</td><td>${d.ratio?.toFixed(2)}</td></tr>`)}</tbody></table></details></section>
+      <p class="small">This describes past years. It is not your chance of getting in, which depends on a random rank and on what others choose. For 2026 this counts the main allocation only. People on the reserve list are in the figures below.</p>
+      <details><summary>Figures</summary><table><thead><tr><th scope="col">Year</th><th scope="col">Places</th><th scope="col">First choices</th><th scope="col">Per place</th></tr></thead><tbody>${all.flatMap(([y, d]) => d.primary ? [[`${y}, main allocation`, main(d)], [`${y}, with reserve list`, d]] : [[y, d]]).map(([y, d]) => html`<tr><th scope="row">${y}</th><td>${d.programmes?.toLocaleString('en-GB')}</td><td>${d.firstChoices?.toLocaleString('en-GB')}</td><td>${d.ratio?.toFixed(2)}</td></tr>`)}</tbody></table></details></section>
     <section class="panel"><h2>Where it covers</h2><div class="map" data-map></div><ul class="chips">${near.map(t => html`<li>${chip(t.m != null ? `${t.name}, ${roundMiles(t.m)} mi` : t.name)}</li>`)}</ul><p class="small">Places the school lists. The school says the list is not complete. Points are town centres, not hospitals.</p></section>
     <section class="panel"><h2>How it fits you</h2>${match(result, { full: true })}${reasons(result)}</section>
   </div>

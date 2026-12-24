@@ -23,6 +23,13 @@ class Pipeline(unittest.TestCase):
         for name, build in (("medicine-sample.json", sample.medicine), ("dentistry-sample.json", sample.dentistry)):
             self.assertEqual(json.loads(json.dumps(build())), json.loads((ROOT / "pathways/data" / name).read_text("utf-8")))
 
+    def test_robots_rules_are_followed(self):
+        import fetch
+        self.assertTrue(fetch.allowed("", "https://a.example/x"))
+        self.assertTrue(fetch.allowed("User-agent: GPTBot\nDisallow: /", "https://a.example/x"))
+        self.assertFalse(fetch.allowed("User-agent: ClaudeBot\nDisallow: /", "https://a.example/x"))
+        self.assertFalse(fetch.allowed("User-agent: *\nDisallow: /private", "https://a.example/private/x"))
+
     def test_validator_catches_bad_records(self):
         good = sample.medicine(); self.assertEqual(self.problems(good), [])
         def broken(change):

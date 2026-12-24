@@ -27,7 +27,7 @@ People can also load their own Oriel spreadsheet (Excel or CSV). It is read on t
 | Data | Coverage | Status |
 | --- | --- | --- |
 | Foundation schools | 18 of 18 | Confirmed for 2027 |
-| First choices against places, 2024 to 2026 | 18 of 18 | Confirmed |
+| First choices against places, 2024 to 2026 | 18 of 18 | Confirmed. 2026 shows the main allocation, without the reserve list, so it can be set beside earlier years |
 | Towns each school lists | 263 listed, 228 mapped | 35 are counties or could not be matched, so they are listed but not mapped |
 | Medicine dates | 14 | Confirmed for 2027 |
 | Foundation programmes | Severn only: 409 programmes, 2,460 placements | **Held.** Not published |
@@ -54,7 +54,9 @@ UK Foundation Programme Office pages state no open licence. Only facts such as d
 
 ## Not read
 
-These sites refused automated reading, and this was not worked around: `london.hee.nhs.uk`, `heeoe.hee.nhs.uk`, `www.england.nhs.uk`, `nimdta.gov.uk` and `heiw.nhs.wales`. Welsh practice dates are missing for this reason.
+These sites refused automated reading, and this was not worked around: `london.hee.nhs.uk`, `heeoe.hee.nhs.uk`, `www.england.nhs.uk`, `nimdta.gov.uk` and `heiw.nhs.wales`. Two sets of Welsh dates are missing for this reason: practice allocation, and the separate Welsh rural offer (WERO) and academic posts. The second research exercise read WERO and academic applications as open from 2 to 26 February 2027, from pictures on the Welsh site. **Someone should check this by eye in January.** The dentistry overview tells people to check with Wales.
+
+The fetcher also follows each site's `robots.txt`, including rules aimed at AI agents. All 45 sources allow it.
 
 ## Independent check
 

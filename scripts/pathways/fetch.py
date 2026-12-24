@@ -6,19 +6,43 @@
     python3 scripts/pathways/fetch.py severn-    # only ids starting with this
 
 Raw files are kept unmodified in scripts/pathways/raw/ (git-ignored). sources.lock.json records date and SHA-256.
-It asks once per page, politely. If a site answers with a bot check, a login page or an error, that source is
+It asks once per page, politely, and follows each site's robots.txt, including rules for AI agents. If a site answers with a bot check, a login page or an error, that source is
 reported as unavailable and left alone: nothing here tries to get round an access control, and nothing logs in to Oriel.
 """
-import concurrent.futures, datetime, re, sys, urllib.request
+import concurrent.futures, datetime, functools, re, sys, urllib.error, urllib.request, urllib.robotparser
+from urllib.parse import urlsplit
 from common import LOCK, RAW, SOURCES, dump, load_lock, page_text, raw_path, sha256
 
 AGENT = "PlacementAtlasSourceCheck/1.0"
 MAGIC = {"pdf": b"%PDF", "xlsx": b"PK"}
 CHALLENGE = re.compile(rb"(?i)just a moment|cf-challenge|verify you are human|captcha|_Incapsula_|access denied")
 
+# This is often run by an AI assistant, so a rule for any of these names is followed too.
+NAMES = (AGENT, "ClaudeBot", "Claude-User", "Claude-SearchBot", "Claude-Web", "anthropic-ai")
+
+
+def allowed(rules, url):
+    robots = urllib.robotparser.RobotFileParser()
+    robots.parse(rules.splitlines())
+    return all(robots.can_fetch(name, url) for name in NAMES)
+
+
+@functools.lru_cache(None)
+def robots_txt(origin):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(origin + "/robots.txt", headers={"User-Agent": AGENT}), timeout=30) as response:
+            return response.read(500_000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as error:
+        if error.code in (404, 410):
+            return ""   # no rules published
+        raise RuntimeError(f"robots.txt could not be read (HTTP {error.code}), so the page was left alone")
+
 
 def get(source_id):
     meta = SOURCES[source_id]
+    where = urlsplit(meta["url"])
+    if not allowed(robots_txt(f"{where.scheme}://{where.netloc}"), meta["url"]):
+        raise RuntimeError("the site's robots.txt asks tools like this not to read the page")
     request = urllib.request.Request(meta["url"], headers={"User-Agent": AGENT})
     with urllib.request.urlopen(request, timeout=60) as response:
         if response.status != 200:

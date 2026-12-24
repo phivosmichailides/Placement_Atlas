@@ -62,6 +62,9 @@ test('a practice that does not mention something is not marked down', () => {
   const c = D.CRITERIA.practices, prefs = { weights: { facilities: 5 }, answers: { facilities: ['cbct'] }, hard: [] }, base = { id: 'p', facilities: [], topics: [] };
   assert.equal(scoreItem(base, c, prefs, { cat: den }).state, 'insufficient'); assert.equal(scoreItem({ ...base, facilities: ['cbct'] }, c, prefs, { cat: den }).mid, 1);
 });
+test('2026 demand is shown without the reserve list, as earlier years had none', () => {
+  for (const s of med.schools.filter(s => !s.fictional && s.firstPreferences?.['2026'])) { const y = s.firstPreferences['2026']; assert.ok(y.primary.firstChoices <= y.firstChoices, s.name); assert.ok(y.primary.ratio > 0); assert.equal(s.firstPreferences['2025'].primary, undefined); }
+});
 test('demand never affects the match', () => { const s = M.eligible('schools', {}, med)[0], p = { weights: { nation: 3, settled: 3 }, answers: { nation: ['England'], settled: 'yes' }, hard: [] }, hot = { ...s, firstPreferences: { 2026: { programmes: 1, firstChoices: 99, ratio: 99 } } }; assert.deepEqual(scoreItem(s, M.CRITERIA.schools, p, { cat: med }), scoreItem(hot, M.CRITERIA.schools, p, { cat: med })); });
 test('a must-have on distance keeps programmes whose locations are not published', () => {
   const cat = { ...med, byId: new Map([['a', { id: 'a', lat: 51.45, lng: -2.59 }]]) }, posts = [{ year: 1, order: 1, siteId: 'a' }, { year: 1, order: 2, siteId: null }], prefs = { weights: {}, answers: {}, hard: [{ id: 'distance', value: '10' }] };

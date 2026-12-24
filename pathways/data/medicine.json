@@ -7,8 +7,7 @@
   "cycle": "2027",
   "title": "UK Foundation Programme 2027: schools and dates",
   "dataStatus": "confirmed",
-  "scope": "All 18 foundation schools. No group or programme lists.",
-  "programmeListOpens": "2027-03-18"
+  "scope": "All 18 foundation schools. No group or programme lists."
  },
  "sources": {
   "ukfp-group-programme": {
@@ -19,6 +18,15 @@
    "licence": "none-stated",
    "retrieved": "2026-12-24",
    "sha256": "98a67e959d4f517d80b466722be705bb99e75e295b3acf3d35b12eef2da3c427"
+  },
+  "ukfp-programme-match": {
+   "title": "Matching to a programme",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/application-process/programme-match/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": "2026-12-24",
+   "sha256": "a1bc7e7a19da0c7df8dc8b6a8d1e03969f6fd5e447d19cbbc56177f65573b612"
   },
   "ukfp-ratios": {
    "title": "First preference ratios",
@@ -421,6 +429,11 @@
    "src": "ukfp-group-programme"
   },
   {
+   "id": "random-programme",
+   "text": "If none of the programmes you ranked has room, you are placed at random in one that is still empty, after everyone else has been matched.",
+   "src": "ukfp-programme-match"
+  },
+  {
    "id": "save",
    "text": "Oriel does not save preferences for you. Press Save, use one tab, and do not use a phone.",
    "src": "ukfp-group-programme"
@@ -571,7 +584,11 @@
     "2026": {
      "programmes": 921,
      "firstChoices": 760,
-     "ratio": 0.83
+     "ratio": 0.83,
+     "primary": {
+      "firstChoices": 656,
+      "ratio": 0.71
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/east-of-england-foundation-school/",
@@ -706,7 +723,11 @@
     "2026": {
      "programmes": 703,
      "firstChoices": 630,
-     "ratio": 0.9
+     "ratio": 0.9,
+     "primary": {
+      "firstChoices": 600,
+      "ratio": 0.85
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/kent-surrey-and-sussex-foundation-school/",
@@ -765,7 +786,11 @@
     "2026": {
      "programmes": 330,
      "firstChoices": 275,
-     "ratio": 0.83
+     "ratio": 0.83,
+     "primary": {
+      "firstChoices": 249,
+      "ratio": 0.75
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/leicestershire-northamptonshire-and-rutland-foundation-school/",
@@ -1016,7 +1041,11 @@
     "2026": {
      "programmes": 1216,
      "firstChoices": 2553,
-     "ratio": 2.1
+     "ratio": 2.1,
+     "primary": {
+      "firstChoices": 2484,
+      "ratio": 2.04
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/london-foundation-school/",
@@ -1203,7 +1232,11 @@
     "2026": {
      "programmes": 1081,
      "firstChoices": 1306,
-     "ratio": 1.21
+     "ratio": 1.21,
+     "primary": {
+      "firstChoices": 1230,
+      "ratio": 1.14
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/north-west-of-england-foundation-school/",
@@ -1320,7 +1353,11 @@
     "2026": {
      "programmes": 568,
      "firstChoices": 487,
-     "ratio": 0.86
+     "ratio": 0.86,
+     "primary": {
+      "firstChoices": 432,
+      "ratio": 0.76
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/northern-foundation-school/",
@@ -1414,7 +1451,11 @@
     "2026": {
      "programmes": 387,
      "firstChoices": 313,
-     "ratio": 0.81
+     "ratio": 0.81,
+     "primary": {
+      "firstChoices": 304,
+      "ratio": 0.79
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/northern-ireland-foundation-school/",
@@ -1507,7 +1548,11 @@
     "2026": {
      "programmes": 342,
      "firstChoices": 471,
-     "ratio": 1.38
+     "ratio": 1.38,
+     "primary": {
+      "firstChoices": 440,
+      "ratio": 1.29
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/oxford-thames-valley-foundation-school/",
@@ -1572,7 +1617,11 @@
     "2026": {
      "programmes": 319,
      "firstChoices": 289,
-     "ratio": 0.91
+     "ratio": 0.91,
+     "primary": {
+      "firstChoices": 280,
+      "ratio": 0.88
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/peninsula-foundation-school/",
@@ -1762,7 +1811,11 @@
     "2026": {
      "programmes": 1237,
      "firstChoices": 1398,
-     "ratio": 1.13
+     "ratio": 1.13,
+     "primary": {
+      "firstChoices": 1340,
+      "ratio": 1.08
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/scotland-foundation-school/",
@@ -1841,7 +1894,11 @@
     "2026": {
      "programmes": 421,
      "firstChoices": 577,
-     "ratio": 1.37
+     "ratio": 1.37,
+     "primary": {
+      "firstChoices": 554,
+      "ratio": 1.32
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/severn-foundation-school/",
@@ -1890,7 +1947,11 @@
     "2026": {
      "programmes": 474,
      "firstChoices": 293,
-     "ratio": 0.62
+     "ratio": 0.62,
+     "primary": {
+      "firstChoices": 255,
+      "ratio": 0.54
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/trent-foundation-school/",
@@ -2019,7 +2080,11 @@
     "2026": {
      "programmes": 460,
      "firstChoices": 340,
-     "ratio": 0.74
+     "ratio": 0.74,
+     "primary": {
+      "firstChoices": 302,
+      "ratio": 0.66
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/wales-foundation-school/",
@@ -2106,7 +2171,11 @@
     "2026": {
      "programmes": 437,
      "firstChoices": 275,
-     "ratio": 0.63
+     "ratio": 0.63,
+     "primary": {
+      "firstChoices": 256,
+      "ratio": 0.59
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/wessex-foundation-school/",
@@ -2166,7 +2235,11 @@
     "2026": {
      "programmes": 286,
      "firstChoices": 410,
-     "ratio": 1.43
+     "ratio": 1.43,
+     "primary": {
+      "firstChoices": 398,
+      "ratio": 1.39
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-central-foundation-school/",
@@ -2214,7 +2287,11 @@
     "2026": {
      "programmes": 436,
      "firstChoices": 238,
-     "ratio": 0.55
+     "ratio": 0.55,
+     "primary": {
+      "firstChoices": 175,
+      "ratio": 0.4
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-north-foundation-school/",
@@ -2264,7 +2341,11 @@
     "2026": {
      "programmes": 294,
      "firstChoices": 173,
-     "ratio": 0.59
+     "ratio": 0.59,
+     "primary": {
+      "firstChoices": 152,
+      "ratio": 0.52
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-south-foundation-school/",
@@ -2400,7 +2481,11 @@
     "2026": {
      "programmes": 898,
      "firstChoices": 760,
-     "ratio": 0.85
+     "ratio": 0.85,
+     "primary": {
+      "firstChoices": 703,
+      "ratio": 0.78
+     }
     }
    },
    "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/yorkshire-and-humber-foundation-school/",

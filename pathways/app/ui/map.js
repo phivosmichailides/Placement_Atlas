@@ -1,5 +1,5 @@
 /* A Leaflet map with a text list beside it, so nothing is only on the map. */
-import { escape } from '../core/html.js?v=20261224183627-ce81cdac47';
+import { escape } from '../core/html.js?v=20261224184127-97f97ce5c8';
 let current = null;
 export function drawMap(node, points, { home = null, label = 'Map' } = {}) {
   current?.remove(); current = null;

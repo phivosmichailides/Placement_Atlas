@@ -7,23 +7,26 @@ const ROOT = path.resolve(__dirname, '../..'), FIXTURE = path.join(__dirname, 'f
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
 /* `release` can hand out the same files as if they were another version, or refuse some of them, to rehearse an update. */
 const serve = (release = {}) => http.createServer((q, r) => {
-  if (release.refuse?.(q.url)) { q.socket.destroy(); return; }
+  if (release.down || release.refuse?.(q.url)) { q.socket.destroy(); return; }
   let file = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (file.endsWith('/')) file += 'index.html';
   const full = path.join(ROOT, file);
   if (!full.startsWith(ROOT + path.sep) || file.includes('/held/') || !fs.existsSync(full) || !fs.statSync(full).isFile()) { r.writeHead(404); r.end(); return; }
-  r.writeHead(200, { 'content-type': TYPES[path.extname(full)] || 'text/plain' }); 
+  r.writeHead(200, { 'content-type': TYPES[path.extname(full)] || 'text/plain', 'cache-control': `max-age=${/[?&]v=/.test(q.url) ? 31536000 : /\.(js|css)$/.test(file) ? 14400 : 600}` }); // as on the live site 
   if (release.version && file.startsWith('/pathways/') && /\.(html|js)$/.test(file) && !release.old?.(q.url)) r.end(fs.readFileSync(full, 'utf8').replaceAll(VERSION, release.version)); else fs.createReadStream(full).pipe(r);
-}), server = serve(), VERSION = /const VERSION = '([^']+)'/.exec(fs.readFileSync(path.join(ROOT, 'pathways/sw.js'), 'utf8'))[1];
-let base, port, browser; const passed = [];
-async function group(name, options, work) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', acceptDownloads: true, ...options }), page = await context.newPage(), errors = [];
+}), listen = s => new Promise(done => s.listen(0, '127.0.0.1', () => done(`http://127.0.0.1:${s.address().port}`)));
+const server = serve(), VERSION = /const VERSION = '([^']+)'/.exec(fs.readFileSync(path.join(ROOT, 'pathways/sw.js'), 'utf8'))[1];
+let browser; const passed = [];
+async function group(name, { browserCache, ...options }, work) {
+  // Each group has its own server, so it can really be stopped: older Playwright versions leave a service worker online when they are told to go offline.
+  const release = {}, own = serve(release), base = await listen(own), context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', acceptDownloads: true, ...options }), page = await context.newPage(), errors = [];
   page.setDefaultTimeout(8000);
   page.on('pageerror', e => errors.push(`${e.stack || e.message} on ${page.url()}`)); page.on('console', m => { if (m.type() === 'error' && !/404|ERR_FAILED|Failed to load resource/.test(m.text())) errors.push(m.text()); });
-  await context.route(/tile\.openstreetmap\.org/, r => r.abort());
-  await context.route(/api\.postcodes\.io/, r => /BS2/.test(r.request().url()) ? r.fulfill({ json: { status: 200, result: { postcode: 'BS2 8AE', outcode: 'BS2', latitude: 51.458, longitude: -2.596 } }, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, json: { status: 404, error: 'Postcode not found' }, headers: { 'access-control-allow-origin': '*' } }));
-  const t = { page, context, go: async (hash, wait = 'h1') => { await page.goto(`${base}/pathways/${hash}`); await page.waitForSelector(wait); },
+  // Playwright turns the browser's own cache off when requests are routed.
+  if (!browserCache) await context.route(/tile\.openstreetmap\.org/, r => r.abort());
+  if (!browserCache) await context.route(/api\.postcodes\.io/, r => /BS2/.test(r.request().url()) ? r.fulfill({ json: { status: 200, result: { postcode: 'BS2 8AE', outcode: 'BS2', latitude: 51.458, longitude: -2.596 } }, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, json: { status: 404, error: 'Postcode not found' }, headers: { 'access-control-allow-origin': '*' } }));
+  const t = { page, context, base, release, offline: async on => { release.down = on; if (on) own.closeAllConnections(); await context.setOffline(on); }, go: async (hash, wait = 'h1') => { await page.goto(`${base}/pathways/${hash}`); await page.waitForSelector(wait); },
     ok: (value, text) => { assert.ok(value, `${name}: ${text}`); passed.push(`${name}: ${text}`); } };
-  try { await work(t); assert.deepEqual(errors, [], `${name}: page errors`); } catch (e) { e.message = `[${name}] ${e.message}`; await page.screenshot({ path: path.join(require('node:os').tmpdir(), `pathways-${name.replace(/\W+/g, '-')}.png`) }).catch(() => {}); throw e; } finally { await context.close(); }
+  try { await work(t); assert.deepEqual(errors, [], `${name}: page errors`); } catch (e) { e.message = `[${name}] ${e.message}`; await page.screenshot({ path: path.join(require('node:os').tmpdir(), `pathways-${name.replace(/\W+/g, '-')}.png`) }).catch(() => {}); throw e; } finally { await context.close(); own.closeAllConnections(); own.close(); }
 }
 const stage = async (t, profession, id) => { await t.go(`#/${profession}/overview`); await t.page.click(`[data-act=stage][data-id=${id}]`); await t.page.waitForSelector('.path'); };
 const save = async (page, click) => { const [d] = await Promise.all([page.waitForEvent('download'), click()]); return fs.readFileSync(await d.path(), 'utf8'); };
@@ -85,52 +88,53 @@ const groups = {
     t.ok(asked.some(u => u.pathname.endsWith('/dentistry.json')) && asked.length > 25, 'code, styles and data were all asked for'); assert.deepEqual(plain, []); t.ok(versions.size === 1, 'every file is asked for with the same version');
   }],
   'offline': [{ serviceWorkers: 'allow' }, async t => {
-    const p = t.page; await stage(t, 'medicine', 'applied'); await t.go('#/medicine/explore'); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.reload(); await p.waitForSelector('.card'); await t.context.setOffline(true); await p.reload(); await p.waitForSelector('.card'); t.ok(await p.locator('.card').count() === 18, 'works offline, and does not fall back to the pharmacy page');
+    const p = t.page; await stage(t, 'medicine', 'applied'); await t.go('#/medicine/explore'); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.reload(); await p.waitForSelector('.card'); await t.offline(true); await p.reload(); await p.waitForSelector('.card'); t.ok(await p.locator('.card').count() === 18, 'works offline, and does not fall back to the pharmacy page');
     t.ok((await p.evaluate(async () => (await navigator.serviceWorker.getRegistration()).scope)).endsWith('/pathways/'), 'its worker covers this folder only');
   }],
-  'update': [{ serviceWorkers: 'allow' }, async t => {
-    const p = t.page, release = {}, own = serve(release); await new Promise(r => own.listen(0, '127.0.0.1', r)); const at = `http://127.0.0.1:${own.address().port}/pathways/`; p.setDefaultTimeout(30000);
-    const names = () => p.evaluate(() => caches.keys()), open = async hash => { await p.goto('about:blank'); await p.goto(at + hash); }, app = () => p.evaluate(() => document.querySelector('script[type=module]').src);
+  'update': [{ serviceWorkers: 'allow', browserCache: true }, async t => {
+    const p = t.page, { release } = t; p.setDefaultTimeout(30000);
+    const names = () => p.evaluate(() => caches.keys()), open = async (hash, base = t.base) => { await p.goto('about:blank'); await p.goto(`${base}/pathways/${hash}`); }, app = () => p.evaluate(() => document.querySelector('script[type=module]').src);
+    const mixed = serve({ version: 'next', old: url => url.includes('/sw.js') });
     try {
-      release.version = 'next'; release.old = url => url.includes('/sw.js'); await open('#/medicine/overview'); await p.waitForSelector('.stages');
+      await open('#/medicine/overview', await listen(mixed)); await p.waitForSelector('.stages');
       t.ok(await p.evaluate(async () => { const r = await navigator.serviceWorker.register('sw.js'), w = r.installing || r.waiting || r.active; if (!w) return false; while (!['redundant', 'activated'].includes(w.state)) await new Promise(f => setTimeout(f, 50)); return w.state === 'redundant'; }) && (await names()).length === 0, 'an old worker beside a new page is not installed');
-      delete release.version; delete release.old; await open('#/medicine/overview'); await p.waitForFunction(() => navigator.serviceWorker.controller); t.ok((await names()).join() === `atlas-pathways-${VERSION}`, 'the first version is saved');
-      release.version = 'next'; release.refuse = url => !/\/pathways\/$/.test(url); await open('#/medicine/overview'); t.ok((await app()).endsWith('v=next'), 'the connection drops after the new page arrives');
-      await t.context.setOffline(true); await open('#/medicine/overview'); await p.waitForSelector('.stages'); t.ok((await app()).endsWith(VERSION), 'the complete older copy still opens offline');
-      await t.context.setOffline(false); delete release.refuse; await open('#/medicine/overview'); for (let i = 0; i < 100 && (await names()).join() !== 'atlas-pathways-next'; i++) await p.waitForTimeout(100); t.ok((await names()).join() === 'atlas-pathways-next', 'back online, the new version replaces the old one');
-      await t.context.setOffline(true); await open('#/dentistry/overview'); await p.waitForSelector('.stages'); t.ok((await app()).endsWith('v=next') && /DFT/.test(await p.textContent('.stages')), 'and opens offline');
-    } finally { own.closeAllConnections(); own.close(); }
+    } finally { mixed.closeAllConnections(); mixed.close(); }
+    await open('#/medicine/overview'); await p.waitForFunction(() => navigator.serviceWorker.controller); t.ok((await names()).join() === `atlas-pathways-${VERSION}`, 'the first version is saved');
+    release.version = 'next'; release.refuse = url => !/\/pathways\/$/.test(url); await open('#/medicine/overview'); t.ok((await app()).endsWith('v=next'), 'a saved page does not hide the new one, and then the connection drops');
+    await t.offline(true); await open('#/medicine/overview'); await p.waitForSelector('.stages'); t.ok((await app()).endsWith(VERSION), 'the complete older copy still opens offline');
+    await t.offline(false); delete release.refuse; await open('#/medicine/overview'); for (let i = 0; i < 100 && (await names()).join() !== 'atlas-pathways-next'; i++) await p.waitForTimeout(100); t.ok((await names()).join() === 'atlas-pathways-next', 'back online, the new version replaces the old one');
+    await t.offline(true); await open('#/dentistry/overview'); await p.waitForSelector('.stages'); t.ok((await app()).endsWith('v=next') && /DFT/.test(await p.textContent('.stages')), 'and opens offline');
   }],
   'offline after pharmacy': [{ serviceWorkers: 'allow' }, async t => {
     // Someone who already uses pharmacy has its worker, which answers for the whole site until ours is installed.
     const p = t.page, cached = () => p.evaluate(async () => (await Promise.all((await caches.keys()).filter(k => k.startsWith('placement-atlas-')).map(async k => (await (await caches.open(k)).keys()).map(r => r.url)))).flat().filter(u => u.includes('/pathways/')));
-    p.setDefaultTimeout(30000); await p.goto(`${base}/index.html`); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); for (let i = 0; i < 300 && r.installing; i++) await new Promise(f => setTimeout(f, 50)); });
-    await t.context.setOffline(true); const opened = await p.goto(`${base}/pathways/`).then(() => true, () => false); t.ok(!opened, 'never visited and offline: the pharmacy page is not shown in its place'); await t.context.setOffline(false); await p.goto('about:blank');
+    p.setDefaultTimeout(30000); await p.goto(`${t.base}/index.html`); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); for (let i = 0; i < 300 && r.installing; i++) await new Promise(f => setTimeout(f, 50)); });
+    await t.offline(true); const opened = await p.goto(`${t.base}/pathways/`).then(() => true, () => false); t.ok(!opened, 'never visited and offline: the pharmacy page is not shown in its place'); await t.offline(false); await p.goto('about:blank');
     await t.go('#/medicine/overview', '.stages'); await p.waitForFunction(() => navigator.serviceWorker.controller?.scriptURL.endsWith('/pathways/sw.js'));
-    await t.context.setOffline(true); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: medicine opens offline'); await p.goto(`${base}/pathways/#/dentistry/overview`); await p.waitForFunction(() => document.documentElement.dataset.profession === 'dentistry' && document.querySelector('.stages')?.textContent.includes('DFT')); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: so does dentistry');
-    t.ok((await cached()).length === 0, 'the pharmacy worker keeps no copy of these pages'); await p.goto(`${base}/index.html`); await p.waitForFunction(() => document.body.innerText.length > 500); t.ok(/Placement Atlas/.test(await p.title()), 'pharmacy still opens offline');
+    await t.offline(true); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: medicine opens offline'); await p.goto(`${t.base}/pathways/#/dentistry/overview`); await p.waitForFunction(() => document.documentElement.dataset.profession === 'dentistry' && document.querySelector('.stages')?.textContent.includes('DFT')); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: so does dentistry');
+    t.ok((await cached()).length === 0, 'the pharmacy worker keeps no copy of these pages'); await p.goto(`${t.base}/index.html`); await p.waitForFunction(() => document.body.innerText.length > 500); t.ok(/Placement Atlas/.test(await p.title()), 'pharmacy still opens offline');
   }],
   'pharmacy': [{}, async t => {
-    const p = t.page; await p.goto(`${base}/index.html`); await p.waitForFunction(() => document.body.innerText.length > 500); const keys = await p.evaluate(() => Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)]).filter(([k]) => /phivos-desk|oriel/.test(k)));
+    const p = t.page; await p.goto(`${t.base}/index.html`); await p.waitForFunction(() => document.body.innerText.length > 500); const keys = await p.evaluate(() => Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)]).filter(([k]) => /phivos-desk|oriel/.test(k)));
     await stage(t, 'medicine', 'applied'); await t.go('#/medicine/explore'); await p.locator('.card').first().getByRole('button', { name: 'Add to ranking' }).click(); await t.go('#/medicine/data'); p.on('dialog', d => d.accept()); await p.getByRole('button', { name: 'Delete everything' }).click(); await p.waitForTimeout(100);
     t.ok(JSON.stringify(await p.evaluate(() => Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)]).filter(([k]) => /phivos-desk|oriel/.test(k)))) === JSON.stringify(keys), 'using and wiping medicine leaves pharmacy storage as it was'); t.ok(!(await fs.promises.readFile(path.join(ROOT, 'index.html'), 'utf8')).includes('pathways/'), 'the pharmacy page does not mention the preview');
   }]
 };
 const screens = ['#/', '#/medicine/overview', '#/medicine/explore?kind=schools', '#/medicine/school', '#/medicine/preferences?kind=programmes', '#/medicine/ranking?kind=schools', '#/medicine/compare', '#/medicine/allocation', '#/medicine/import', '#/medicine/data', '#/dentistry/overview', '#/dentistry/explore?kind=schemes', '#/dentistry/scheme', '#/dentistry/scotland', '#/dentistry/visits', '#/dentistry/allocation'];
 for (const [label, options] of [['phone light', { viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true }], ['phone dark', { viewport: { width: 390, height: 844 }, colorScheme: 'dark', hasTouch: true, isMobile: true }], ['desktop light', {}], ['desktop dark', { colorScheme: 'dark' }]]) groups[label] = [options, async t => {
-  const p = t.page, bad = []; await p.goto(`${base}/pathways/`); await p.evaluate(async () => { const m = (await (await fetch('data/medicine.json')).json()).schools.slice(0, 3).map(s => s.id), d = (await (await fetch('data/dentistry.json')).json()).schemes.slice(0, 2).map(s => s.id); const prefs = { schools: { weights: { nation: 3, settled: 3 }, answers: { nation: ['England'], settled: 'yes' }, hard: [] } };
+  const p = t.page, bad = []; await p.goto(`${t.base}/pathways/`); await p.evaluate(async () => { const m = (await (await fetch('data/medicine.json')).json()).schools.slice(0, 3).map(s => s.id), d = (await (await fetch('data/dentistry.json')).json()).schemes.slice(0, 2).map(s => s.id); const prefs = { schools: { weights: { nation: 3, settled: 3 }, answers: { nation: ['England'], settled: 'yes' }, hard: [] } };
     localStorage.setItem('atlas-pathways-v1:medicine', JSON.stringify({ stage: 'applied', compare: m, prefs, lists: { 'ukfp:2027:schools': { order: m, manual: { [m[1]]: true }, notes: {} } } })); localStorage.setItem('atlas-pathways-v1:dentistry', JSON.stringify({ stage: 'applied', compare: d, trainers: [{ id: 'trainer:1', name: 'A', place: 'Perth' }], visits: { 'trainer:1': {} } })); window.name = JSON.stringify({ m, d }); });
   const ids = JSON.parse(await p.evaluate(() => window.name)); await p.reload();
   for (let s of screens) {
     if (s.endsWith('/school')) s += `/${encodeURIComponent(ids.m[0])}`; if (s.endsWith('/scheme')) s += `/${encodeURIComponent(ids.d[0])}`;
-    await p.goto(`${base}/pathways/${s}`); await p.waitForFunction(h => document.querySelector('h1') && location.hash === h, s); await p.waitForTimeout(60);
+    await p.goto(`${t.base}/pathways/${s}`); await p.waitForFunction(h => document.querySelector('h1') && location.hash === h, s); await p.waitForTimeout(60);
     const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (wide > 0) bad.push(`${s} is ${wide}px too wide`);
     if (process.env.AXE) { if (!await p.evaluate(() => !!window.axe)) await p.evaluate(fs.readFileSync(process.env.AXE, 'utf8')); const r = await p.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] })); for (const v of r.violations) bad.push(`${s} ${v.id} (${v.impact}): ${v.nodes.slice(0, 2).map(n => `${n.target} ${n.any[0]?.message || ''}`).join(' | ')}`); }
   }
   assert.deepEqual(bad, []); t.ok(true, `${screens.length} screens fit${process.env.AXE ? ' and pass automated accessibility checks' : ''}`);
 }];
 (async () => {
-  await new Promise(r => server.listen(0, '127.0.0.1', r)); port = server.address().port; base = `http://127.0.0.1:${port}`;
+  const { port } = new URL(await listen(server));
   browser = await chromium.launch({ args: [`--host-resolver-rules=MAP placementatlas.co.uk 127.0.0.1:${port}`] });
   const only = process.argv[2], all = Object.entries(groups).filter(([n]) => !only || n.includes(only)), failed = []; let at = 0;
   await Promise.all(Array.from({ length: 4 }, async () => { while (at < all.length) { const [name, [options, work]] = all[at++]; try { await group(name, options, work); } catch (e) { failed.push(e); } } }));

@@ -1,6 +1,6 @@
 /* Dentistry: Dental Foundation Training in England, Wales and Northern Ireland, and vocational training in Scotland. */
-import { fact, unknown } from '../core/score.js?v=20261224183627-ce81cdac47';
-import { miles, roundMiles } from '../core/geo.js?v=20261224183627-ce81cdac47';
+import { fact, unknown } from '../core/score.js?v=20261224184127-97f97ce5c8';
+import { miles, roundMiles } from '../core/geo.js?v=20261224184127-97f97ce5c8';
 
 export const id = 'dentistry';
 export const name = 'Dentistry';

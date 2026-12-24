@@ -1,0 +1,48 @@
+module,lines,classification,evidence,change_needed,risk
+app-base.js,423,mixed,"CSV reader is generic (L10-70). Pharmacy: required headers and four Setting/Length pairs (L73); 4,064-row gate (L102); sector thresholds hospital/GP/community/industry (L128); fit keywords and pay bands (L132); backup enum (L367); London map start (L270). 83 top-level globals.","Extract CSV reader, storage and escaping to a core file. Put columns, expected row count, settings, scoring and regions in a profession config.","high: 53 of 63 other scripts name its globals (text match, upper bound)"
+app-product.js,510,mixed,"Overrides analyse, matches, card, stats, reco, explore (L217-423); keyword signals such as medicines optimisation, gsk (L46-47); setting quick filters (L237-258); 4,064 copy (L442).",Split filter and paging mechanics from scoring and labels.,high
+app.js,51,generic,Waits for OrielCloudReady then chains scripts (L5).,Take the script list and config from the page.,medium: load order is significant
+workspace-ux.js,1056,mixed,"Cards, paging, layout and mini-maps are generic; pay, station and rotation display assume pharmacy fields; palette forced to forest (L31).",Reuse after card fields come from config.,high: largest UI script; overrides explore
+sector-map.js,629,mixed,"Clustering generic; colours, labels and mixed-setting logic are fixed to four pharmacy settings (L17-19, L60-71).",Accept category list and colours as data. Medicine may need specialty or foundation-school colouring.,medium
+map-basemap.js,720,generic,Map styles and fallback; only key names mention Oriel.,None beyond key prefix.,low
+map-styles (2 JSON files),n/a,generic,Two styles of about 539 KB each.,Reuse.,low
+explore-map-resize.js,46,generic,No profession terms.,None.,low
+explore-efficiency.js,130,mixed,Active-filter chips name settings (13 term matches).,Labels from config.,low
+onboarding.js,378,pharmacy-specific,"Regions repeated (L162); environment step ""2 of 6 - Pharmacy"" (L182); salary step (L187); community-exposure step (L190).",New question set per profession; keep the dialog shell.,high if shared: answers write scoring weights
+simulator.js,211,mixed,"Three zones, ranking, undo and export are reusable; zone meaning follows the pharmacy Oriel form (L6); region names (L7); 4,064 in copy (L71).",Keep ranking code; model any two-stage allocation separately (Inference; confirm with pathway research).,medium
+tinder-mode.js,989,mixed,Card deck generic; checks and jokes use pharmacy pay and settings (L144-156); regions repeated (L43).,Replace checks(); remove jokes.,medium
+premium-card-tabs.js,349,mixed,"Hospital, GP, community, industry weeks (L95-107).",Drive from a rotation list of any length.,medium
+premium-discovery-preview.js,345,mixed,"Home copy ""FOUNDATION PHARMACIST TRAINING"" (L26); 4,064 (L30); setting shortcuts (L114, 205, 254).",Copy and shortcuts from config.,medium
+programme-preview.js,135,mixed,"Salary, take-home, hours are fixed rows.",Hide rows with no data.,low
+programme-title-format.js,161,pharmacy-specific,"Pharmacy word repairs and exceptions checked against this catalogue (L20, 64, 119-135).",New rules per dataset.,low if separate
+placement-titles.js,66,generic,Applies the shared title formatter.,None.,low
+pay-estimate.js,56,mixed,"England and Wales 2027/28 tax bands (L21); standard, NHS or no pension; Plan 5 or no loan (L14).","Add Scottish bands, more loan plans and banded pay if other nations or professions are covered.",medium: wrong pay figures mislead
+deadline-dates.js,172,pharmacy-specific,"Fixed 22 Oct 2026 deadline (L3); ""ORIEL 2027/28"" (L82); durations over 80 weeks rejected (L25).",Dates file per profession and cycle. A two-year programme would show no end date.,medium
+offer-journey.js,172,mixed,"Offer tracker generic; advice counts GP, hospital and community (L54-64).",Rewrite advice per pathway.,medium
+theme-outcome.js,270,generic,Theme and outcome record; code suggestions.,Key prefix.,low
+area-rules.js,37,mixed,London outer-town postcodes only.,Fine as an optional London helper.,low
+specialist-settings.js,35,mixed,"Prison and mental-health filters, with named London trusts.","Review meaning for medicine, where psychiatry is an ordinary rotation (Inference).",medium
+location-blacklist.js,379,generic,Matches listed postcodes to districts through postcodes.io.,None; needs site postcodes in the new data.,low
+location-guides.js,288,mixed,Written travel notes mostly for London (L19-68).,Reusable; add regions.,low
+"commute-guide.js, commute-profile.js",173,generic,"TfL journey lookups (commute-guide.js:19), so London only.",Optional.,low
+"rail-stations.js, tube-stations.js + data",44,generic,"England and Wales stations, ODbL licence (data/rail-stations-ew-ATTRIBUTION.md).",Add Scotland and Northern Ireland if a UK-wide pathway is covered.,low
+"locations-bundled.js, locations.json",3,pharmacy-specific,760 London-area postcodes from this catalogue.,Build per dataset.,low
+learning-library.js,388,pharmacy-specific,99 pharmacy terms; training-setting guidance.,Separate content per profession.,high if reused: wrong guidance
+member-profile.js,252,pharmacy-specific,"MPharm schools and copy (L7-24, 94-97). Its tables are not in the repo migrations (L60-61).",Profession field; commit the missing SQL.,high: schema cannot be rebuilt from the repo
+placement-profile.js,167,mixed,"""Pharmacist"", ""Join the pharmacy community"" (L12, 15, 64).",Copy.,low
+supabase-cloud.js,492,mixed,21-key allowlist (L7-29); whole workspace replaced on save (L217-218); missing keys deleted on load (L91-93); clears only listed keys on sign-out (L414).,Use a separate table or a row per profession; do not add medicine keys to this blob.,high: data loss
+"cloud-password-auth.js, google-identity.js, atlas-turnstile.js, supabase-config.js",528,generic,No pharmacy terms.,Reuse; add new page address to allowed redirects.,medium: shared accounts
+generic-public.js,161,pharmacy-specific,Migrates the creator's old settings (L6-45).,Do not carry over.,low if left out
+session-ui.js,373,mixed,Filter persistence and zoom generic; setting colours (L202-203).,"Fix the quick guard (L27), then reuse.",medium
+"shortlist-refinement.js, atlas-shortlist-onboarding.js",311,generic,"Order, print view.",Key prefix.,low
+"research.js, research-core.js",104,generic,Local study log.,Leave out of a new profession.,low
+"atlas-interactions.js, atlas-navigation.js",525,mixed,Statistic dialogs filter by setting (atlas-interactions.js:72-76).,Labels from config.,low
+atlas-i18n*.js (4 files),1702,mixed,241 KB; keyed by English text (atlas-i18n.js:958).,"Move to stable keys, or launch the new section in English only.",high: silent loss of translations
+desk-enhancements.js,97,generic,Undo history and distance search.,None.,low
+"UI helpers: motion-effects, interface-polish, footer-viewport, preferences-ui, placement-fixes, atlas-card-repairs, atlas-lazy-swipe, atlas-zoom-on-scroll, atlas-static-pages, premium-workspace, swipe-mobile-navigation, placement-mobile-navigation, linkedin-consent",1086,generic,Few or no profession terms.,Reuse selectively.,low
+pwa.js,121,generic,Registers sw.js for the whole site.,Decide scope before adding a path.,medium
+sw.js,163,mixed,Fixed list with five pharmacy files; controls every path; offline fallback is the pharmacy page.,"Exclude other sections by path, and answer their offline requests separately.","high: tested, see notes section 6"
+scripts/build_catalogue.py,74,pharmacy-specific,"Fixed 30-column requirement, five output parts, fixed file names.","One adapter per dataset, writing a common format.",low if separate
+index.html,648,mixed,"Title, structured data and hero are pharmacy (L55, 420, 541, 553).",New page per profession.,medium
+"CSS: 52 source files, 6 bundles",12878,generic,"661 KB of source, 5,272 !important, no @layer; bundle order decides the result.","Reuse the built bundles unchanged, or start a small new stylesheet with the same colour variables.",high to edit; low to reuse
+tests (28 files),5412,mixed,123 node tests; many match source text or exact version strings.,"Keep all; add behaviour tests on parsing, scoring and saved data before any extraction.",medium: brittle to refactoring

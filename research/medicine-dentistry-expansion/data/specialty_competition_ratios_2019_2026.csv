@@ -1,0 +1,567 @@
+recruitment_year,table_no,specialty_as_published,applications,posts,competition_ratio,ratio_recomputed,published_figure_inconsistent,source_url
+2019,1,Acute Care Common Stem (ACCS) Acute Medicine / Core Medical Training CT1,2229,1563,1.43,1.43,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,ACCS Anaesthetics / Core Anaesthetics CT1,1333,568,2.35,2.35,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,ACCS Emergency Medicine ST1/CT1,777,363,2.14,2.14,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Acute Internal Medicine ST3,322,110,2.93,2.93,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Allergy ST3,10,2,5.00,5.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Anaesthetics ST3,575,377,1.53,1.53,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Audiovestibular Medicine ST3,7,5,1.40,1.40,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Cardiology ST3,426,127,3.35,3.35,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Cardiothoracic Surgery ST1,101,12,8.42,8.42,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Cardiothoracic Surgery ST4,35,7,5.00,5.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Child and Adolescent Psychiatry ST1,120,14,8.57,8.57,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Child and Adolescent Psychiatry ST4,70,73,0.96,0.96,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Clinical Genetics ST3,27,14,1.93,1.93,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Clinical Neurophysiology ST3,23,7,3.29,3.29,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Clinical Oncology ST3,135,54,2.50,2.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Clinical Pharmacology and Therapeutics ST3,14,12,1.17,1.17,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Clinical Radiology ST1,1095,302,3.63,3.63,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Combined Infection Training ST3,144,65,2.22,2.22,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Community Sexual and Reproductive Health ST1,83,7,11.86,11.86,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Core Psychiatry Training CT1,814,473,1.72,1.72,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Core Surgical Training CT1,1896,648,2.93,2.93,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Dermatology ST3,132,39,3.38,3.38,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Diagnostic Neuropathology ST3,5,3,1.67,1.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Emergency Medicine ST3,88,60,5.08,1.47,yes,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Emergency Medicine ST4,81,57,1.47,1.42,yes,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Endocrinology and Diabetes Mellitus ST3,234,120,1.95,1.95,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Forensic Psychiatry ST4,35,31,1.13,1.13,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Forensic Psychiatry and Child and Adolescent Psychiatry ST4,4,3,1.33,1.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Gastroenterology ST3,273,92,2.97,2.97,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,General and Vascular Surgery ST3,428,198,2.16,2.16,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,General Practice ST1,5166,3861,1.34,1.34,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,General Psychiatry ST4,182,184,0.99,0.99,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,General Psychiatry and Medical Psychotherapy ST4,19,8,2.38,2.38,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,General Psychiatry and Old Age Psychiatry ST4,80,72,1.11,1.11,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Genitourinary Medicine ST3,20,46,0.43,0.43,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Geriatric Medicine ST3,248,211,1.18,1.18,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Haematology ST3,145,86,1.69,1.69,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Histopathology ST1,194,93,2.09,2.09,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Immunology ST3,19,6,3.17,3.17,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Intensive Care Medicine ST3,305,171,1.78,1.78,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Medical Oncology ST3,151,41,3.68,3.68,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Medical Ophthalmology ST3,12,7,1.71,1.71,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Medical Psychotherapy ST4,8,3,2.67,2.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Metabolic Medicine ST3,12,17,0.71,0.71,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Neurology ST3,138,52,2.65,2.65,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Neurosurgery ST1,157,24,6.54,6.54,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Neurosurgery ST3,21,3,7.00,7.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Nuclear Medicine ST3,7,2,3.50,3.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Obstetrics and Gynaecology ST1,529,262,2.02,2.02,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Obstetrics and Gynaecology ST3,261,78,3.35,3.35,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Occupational Medicine ST3,25,9,2.78,2.78,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Old Age Psychiatry ST4,62,57,1.09,1.09,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Ophthalmology ST1,356,110,3.24,3.24,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Oral and Maxillofacial Surgery ST1,29,7,4.14,4.14,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Oral and Maxillofacial Surgery ST3,23,24,0.96,0.96,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Otolaryngology ST3,136,53,2.57,2.57,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Paediatric Pathology ST3,3,4,0.75,0.75,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Paediatric Cardiology ST4,40,10,4.00,4.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Paediatric Surgery ST3,41,16,2.56,2.56,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Paediatrics ST1,564,476,1.18,1.18,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Paediatrics ST3,123,39,3.15,3.15,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Paediatrics ST4,126,57,2.21,2.21,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Palliative Medicine ST3,91,24,3.79,3.79,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Plastic Surgery ST3,149,38,3.92,3.92,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Psychiatry of Learning Disability and Child and Adolescent Psychiatry ST4,8,3,2.67,2.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Psychiatry of Learning Disability ST4,26,58,0.45,0.45,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Public Health Medicine ST1,804,86,9.35,9.35,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Rehabilitation Medicine ST3,23,26,0.88,0.88,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Renal Medicine ST3,150,66,2.27,2.27,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Respiratory Medicine ST3,267,101,2.64,2.64,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Rheumatology ST3,102,29,3.52,3.52,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Sport and Exercise Medicine ST3,42,14,3.00,3.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Trauma and Orthopaedic Surgery ST3,519,167,3.11,3.11,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2019,1,Urology ST3,141,68,2.07,2.07,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2019-competition-ratios
+2020,1,Acute Care Common Stem (ACCS) Anaesthetics / Core Anaesthetics CT1/ST1,1479,569,2.60,2.60,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,ACCS - Emergency Medicine CT1/ST1,863,348,2.48,2.48,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Broad Based Training CT1/ST1,109,13,8.38,8.38,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Cardiothoracic Surgery CT1/ST1,129,13,9.92,9.92,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Clinical Radiology CT1/ST1,1308,311,4.21,4.21,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Community Sexual and Reproductive Health CT1/ST1,108,6,18.00,18.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Core Psychiatry Training CT1/ST1,895,410,2.18,2.18,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Core Surgical Training CT1/ST1,2322,605,3.84,3.84,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,General Practice CT1/ST1,5770,3836,1.50,1.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Histopathology CT1/ST1,261,97,2.69,2.69,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Internal Medicine Training CT1/ST1,2798,1610,1.74,1.74,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Neurosurgery CT1/ST1,220,26,8.46,8.46,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Obstetrics and Gynaecology CT1/ST1,672,256,2.63,2.62,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Ophthalmology CT1/ST1,430,75,5.73,5.73,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Oral and Maxillofacial Surgery CT1/ST1,32,10,3.20,3.20,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Paediatrics CT1/ST1,712,461,1.54,1.54,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Public Health Medicine CT1/ST1,933,77,12.12,12.12,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Trauma and Orthopaedic Surgery (Scotland only) CT1/ST1,221,9,24.56,24.56,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Cardiothoracic Surgery ST3,41,7,5.86,5.86,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Neurosurgery ST3,22,1,22.00,22.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Ophthalmology ST3,65,22,2.95,2.95,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,1,Oral and Maxillofacial Surgery ST3,16,23,0.70,0.70,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Acute Internal Medicine ST3,510,94,5.43,5.43,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Allergy ST3,11,3,3.67,3.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Anaesthetics ST3,758,353,2.15,2.15,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Audiovestibular Medicine ST3,9,6,1.50,1.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Cardiology ST3,533,131,4.07,4.07,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Clinical Genetics ST3,40,13,3.08,3.08,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Clinical Neurophysiology ST3,31,10,3.10,3.10,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Clinical Oncology ST3,170,49,3.47,3.47,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Clinical Pharmacology and Therapeutics ST3,12,14,0.86,0.86,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Combined Infection Training ST3,206,54,3.81,3.81,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Dermatology ST3,166,42,3.95,3.95,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Diagnostic Neuropathology ST3,8,4,2.00,2.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Emergency Medicine ST3,141,47,3.00,3.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Endocrinology and Diabetes Mellitus ST3,325,74,4.39,4.39,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Gastroenterology ST3,373,79,4.72,4.72,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,General and Vascular Surgery ST3,574,123,4.67,4.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Genitourinary Medicine ST3,31,53,0.58,0.58,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Geriatric Medicine ST3,392,202,1.94,1.94,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Haematology ST3,195,73,2.67,2.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Immunology ST3,20,12,1.67,1.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Intensive Care Medicine ST3,430,289,1.49,1.49,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Medical Oncology ST3,185,39,4.74,4.74,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Medical Ophthalmology ST3,7,3,2.33,2.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Metabolic Medicine ST3,23,12,1.92,1.92,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Neurology ST3,207,50,4.14,4.14,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Occupational Medicine ST3,35,12,2.92,2.92,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Otolaryngology ST3,131,23,5.70,5.70,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Paediatric and Perinatal Pathology ST3,7,9,0.78,0.78,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Paediatric Surgery ST3,50,6,8.33,8.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Paediatrics ST3,203,45,4.51,4.51,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Paediatrics ST4,173,77,2.25,2.25,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Palliative Medicine ST3,137,49,2.80,2.80,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Plastic Surgery ST3,190,41,4.63,4.63,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Rehabilitation Medicine ST3,36,27,1.33,1.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Renal Medicine ST3,227,67,3.39,3.39,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Respiratory Medicine ST3,407,74,5.50,5.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Rheumatology ST3,199,33,6.03,6.03,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Sport and Exercise Medicine ST3,32,11,2.91,2.91,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Trauma and Orthopaedic Surgery ST3,715,125,5.72,5.72,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Urology ST3,146,64,2.28,2.28,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Child and Adolescent Psychiatry ST4,72,56,1.29,1.29,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Emergency Medicine ST4,103,57,1.81,1.81,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Forensic Psychiatry ST4,55,34,1.62,1.62,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Forensic Psychiatry and Child and Adolescent Psychiatry ST4,4,3,1.33,1.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,General Psychiatry ST4,174,155,1.12,1.12,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,General Psychiatry and Forensic Psychiatry ST4,6,2,3.00,3.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,General Psychiatry and Medical Psychotherapy ST4,35,9,3.89,3.89,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,General Psychiatry and Old Age Psychiatry ST4,79,63,1.25,1.25,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Medical Psychotherapy ST4,14,4,3.50,3.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Old Age Psychiatry ST4,57,60,0.95,0.95,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Paediatric Cardiology ST4,44,7,6.29,6.29,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Psychiatry of Learning Disability ST4,22,45,0.49,0.49,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2020,2,Psychiatry of Learning Disability and Child and Adolescent Psychiatry ST4,8,7,1.14,1.14,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2020-competition-ratios
+2021,1,Acute Care Common Stem (ACCS) Emergency Medicine CT1 ST1,1424,361,3.95,3.94,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Anaesthetics CT1,2046,566,3.61,3.61,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Cardiothoracic Surgery ST1,113,6,18.83,18.83,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Cardiothoracic Surgery ST3,47,2,23.50,23.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Clinical Radiology ST1,1677,358,4.68,4.68,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Community and Sexual Reproductive Health ST1,167,6,27.83,27.83,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Core Psychiatry Training CT1,1513,506,2.99,2.99,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Core Surgical Training CT1,2528,607,4.16,4.16,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,General Practice ST1,7640,4269,1.79,1.79,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Histopathology ST1,272,106,2.57,2.57,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Internal Medicine Training CT1,3590,1567,2.29,2.29,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Neurosurgery ST1,242,15,16.13,16.13,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Neurosurgery ST2,59,1,59.00,59.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Nuclear Medicine ST3,16,3,5.33,5.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Obstetrics and Gynaecology ST1,877,260,3.37,3.37,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Ophthalmology ST1,605,89,6.80,6.80,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Ophthalmology ST3,82,16,5.13,5.12,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Oral and Maxillofacial Surgery ST1,53,10,5.30,5.30,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Oral and Maxillofacial Surgery ST3,23,17,1.45,1.35,yes,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Paediatrics ST1,886,423,2.09,2.09,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,1,Public Health Medicine ST1,988,98,10.08,10.08,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Allergy ST3,21,4,5.25,5.25,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Anaesthetics ST3,1056,396,2.67,2.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Audiovestibular Medicine ST3,12,4,3.00,3.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Cardiology ST3,401,97,4.13,4.13,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Chemical Pathology ST3,16,11,1.45,1.45,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Clinical Genetics ST3,56,18,3.11,3.11,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Clinical Neurophysiology ST3,39,8,4.88,4.88,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Clinical Oncology ST3,203,86,2.36,2.36,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Combined Infection Training ST3,170,53,3.21,3.21,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Dermatology ST3,178,30,5.93,5.93,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Emergency Medicine ST3,237,37,6.41,6.41,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Emergency Medicine ST4,138,72,1.92,1.92,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,General and Vascular Surgery ST3,607,136,4.46,4.46,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Genitourinary Medicine ST3,30,38,0.79,0.79,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Haematology ST3,231,66,3.50,3.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Immunology ST3,33,6,5.50,5.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Intensive Care Medicine ST3,595,203,2.93,2.93,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Medical Oncology ST3,212,79,2.68,2.68,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Medical Ophthalmology ST3,21,4,5.25,5.25,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Neurology ST3,168,51,3.29,3.29,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Obstetrics and Gynaecology ST3,312,22,14.18,14.18,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Occupational Medicine ST3,25,5,5.00,5.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Otolaryngology ST3,155,35,4.43,4.43,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Paediatric and Perinatal Pathology ST3,4,4,1.00,1.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Paediatric Cardiology ST4,35,6,5.83,5.83,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Paediatric Surgery ST3,80,12,6.67,6.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Paediatrics ST3,222,23,9.65,9.65,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Paediatrics ST4,175,27,6.48,6.48,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Palliative Medicine ST3,66,27,2.44,2.44,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Plastic Surgery ST3,211,75,2.81,2.81,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Psychiatry ST4,453,410,1.10,1.10,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Rehabilitation Medicine ST3,42,14,3.00,3.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Sport and Exercise Medicine,35,6,5.83,5.83,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Trauma and Orthopaedic Surgery ST3,604,177,3.41,3.41,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2021,2,Urology ST3,199,51,3.90,3.90,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2021-competition-ratios
+2022,1,Acute Care Common Stem (ACCS) Emergency Medicine CT1 ST1,1606,361,4.45,4.45,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Anaesthetics CT1,2337,558,4.19,4.19,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Cardiothoracic Surgery ST1,137,7,19.57,19.57,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Cardiothoracic Surgery ST3,47,2,23.50,23.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Clinical Radiology ST1,2231,361,6.18,6.18,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Community and Sexual Reproductive Health ST1,199,13,15.31,15.31,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Core Psychiatry Training CT1,1876,484,3.88,3.88,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Core Surgical Training CT1,2302,622,3.70,3.70,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,General Practice ST1,8549,4137,2.07,2.07,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Histopathology ST1,286,112,2.55,2.55,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Internal Medicine Training CT1,4008,1639,2.45,2.45,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Neurosurgery ST1,255,16,15.94,15.94,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Neurosurgery ST2,53,1,53.00,53.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Nuclear Medicine ST3,15,2,7.50,7.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Obstetrics and Gynaecology ST1,1042,280,3.72,3.72,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Ophthalmology ST1,700,78,8.97,8.97,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Ophthalmology ST3,54,14,3.86,3.86,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Oral and Maxillofacial Surgery ST1,34,14,2.43,2.43,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Oral and Maxillofacial Surgery ST3,27,25,1.08,1.08,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Paediatrics ST1,1075,458,2.35,2.35,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Public Health Medicine ST1,1085,95,11.42,11.42,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,1,Thoracic Surgery ST4,19,3,6.33,6.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Acute Internal Medicine ST4,468,76,6.16,6.16,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Allergy ST3,31,3,10.33,10.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Audiovestibular Medicine ST3,9,4,2.25,2.25,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Cardiology ST4,412,130,3.17,3.17,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Chemical Pathology ST3,25,7,3.57,3.57,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Clinical Genetics ST3,60,12,5.00,5.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Clinical Neurophysiology ST3,40,12,3.33,3.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Clinical Oncology ST3,194,115,1.69,1.69,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Combined Infection Training ST3,162,34,4.76,4.76,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Combined Infection Training ST4,113,24,4.71,4.71,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Dermatology ST3,224,41,5.46,5.46,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Diagnostic Neuropathology ST3,6,8,0.75,0.75,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Emergency Medicine ST3,247,40,6.18,6.17,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Emergency Medicine ST4,133,65,2.05,2.05,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Endocrinology and Diabetes Mellitus ST4,359,80,4.49,4.49,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Gastroenterology ST4,347,103,3.37,3.37,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,General Surgery ST3,532,153,3.48,3.48,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Genitourinary Medicine ST3,17,35,0.49,0.49,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Geriatric Medicine ST4,343,160,2.14,2.14,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Haematology ST3,226,74,3.05,3.05,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Immunology ST3,46,1,46.00,46.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Intensive Care Medicine ST3,493,220,2.24,2.24,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Medical Oncology ST3,214,88,2.43,2.43,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Medical Ophthalmology ST3,6,6,1.00,1.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Neurology ST4,117,71,1.65,1.65,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Obstetrics and Gynaecology ST3,318,71,4.48,4.48,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Occupational Medicine ST3,43,3,14.33,14.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Otolaryngology ST3,169,47,3.60,3.60,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Paediatric and Perinatal Pathology ST3,9,6,1.50,1.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Paediatric Cardiology ST4,51,6,8.50,8.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Paediatric Surgery ST3,74,11,6.73,6.73,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Paediatrics ST3,301,24,12.54,12.54,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Paediatrics ST4,261,75,3.48,3.48,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Palliative Medicine ST4,53,51,1.04,1.04,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Plastic Surgery ST3,205,42,4.88,4.88,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Psychiatry ST4,438,384,1.14,1.14,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Rehabilitation Medicine ST3,38,12,3.17,3.17,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Renal Medicine ST4,216,75,2.88,2.88,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Respiratory Medicine ST4,480,155,3.17,3.10,yes,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Rheumatology ST4,201,67,3.00,3.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Sport and Exercise Medicine ST3,45,5,9.00,9.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Trauma and Orthopaedic Surgery ST3,527,142,3.71,3.71,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Urology ST3,235,59,3.98,3.98,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2022,2,Vascular Surgery ST3,138,26,5.31,5.31,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2022-competition-ratios
+2023,1,ACCS Emergency Medicine CT1/ST1,1803,361,4.99,4.99,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Anaesthetics CT1,2604,545,4.78,4.78,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Cardiothoracic Surgery ST1,298,11,27.09,27.09,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Clinical Radiology ST1,3068,350,8.77,8.77,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Community Sexual and Reproductive Health ST1,272,8,34.00,34.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Core Psychiatry Training CT1,2610,524,4.98,4.98,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Core Surgical Training CT1,2539,609,4.17,4.17,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,General Practice ST1,10514,3935,2.67,2.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Histopathology ST1,380,109,3.49,3.49,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Internal Medicine Training CT1,4406,1670,2.64,2.64,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Neurosurgery ST1,255,20,12.75,12.75,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Neurosurgery ST2,39,2,19.50,19.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Nuclear Medicine ST3,17,8,2.13,2.12,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Obstetrics and Gynaecology ST1,1347,312,4.32,4.32,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Ophthalmology ST1,971,98,9.91,9.91,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Ophthalmology ST3,73,21,3.48,3.48,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Oral and Maxillo Facial Surgery ST1,38,12,3.17,3.17,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Oral and Maxillo Facial Surgery ST3,22,30,0.73,0.73,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Paediatrics ST1,1231,506,2.43,2.43,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Public Health Medicine ST1,1258,124,10.15,10.15,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,1,Thoracic Surgery ST4,28,10,2.80,2.80,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Acute Internal Medicine ST4,335,82,4.09,4.09,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Allergy ST3,35,2,17.50,17.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Anaesthetics ST4,640,399,1.60,1.60,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Audiovestibular Medicine ST3,6,5,1.20,1.20,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Cardiology ST4,433,140,3.09,3.09,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Chemical Pathology ST3,12,7,1.71,1.71,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Clinical Genetics ST3,62,23,2.70,2.70,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Clinical Neurophysiology ST3,50,8,6.25,6.25,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Clinical Oncology ST3,171,136,1.26,1.26,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Clinical Pharmacology and Therapeutics ST4,25,12,2.08,2.08,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Combined Infection Training ST3,160,40,4.00,4.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Combined Infection Training ST4,88,21,4.19,4.19,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Dermatology ST3,241,32,7.53,7.53,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Diagnostic Neuropathology ST3,2,11,0.18,0.18,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Emergency Medicine (ACCS) ST3,28,17,1.65,1.65,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Emergency Medicine (DRE-EM) ST3,241,22,10.95,10.95,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Emergency Medicine ST4,131,103,1.27,1.27,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Endocrinology and Diabetes Mellitus ST4,282,84,3.36,3.36,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Gastroenterology ST4,309,111,2.78,2.78,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,General (Internal) Medicine ST4,103,29,3.55,3.55,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,General Surgery ST3,515,162,3.18,3.18,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Genitourinary Medicine ST4,23,49,0.47,0.47,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Geriatric Medicine ST4,266,148,1.80,1.80,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Haematology ST3,199,92,2.16,2.16,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Immunology ST3,42,7,6.00,6.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Intensive Care Medicine ST3,392,178,2.20,2.20,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Medical Oncology ST3,187,92,2.03,2.03,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Medical Ophthalmology ST3,15,5,3.00,3.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Neurology ST4,147,62,2.37,2.37,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Obstetrics and Gynaecology ST3,345,88,3.92,3.92,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Occupational Medicine ST3,50,7,7.14,7.14,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Otolaryngology ST3,152,60,2.53,2.53,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Paediatric and Perinatal Pathology ST3,6,7,0.86,0.86,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Paediatric Cardiology ST4,58,11,5.27,5.27,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Paediatric Surgery ST3,74,18,4.11,4.11,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Paediatrics ST3,340,57,5.96,5.96,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Paediatrics ST4,361,71,5.08,5.08,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Palliative Medicine ST4,69,60,1.15,1.15,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Plastic Surgery ST3,220,52,4.23,4.23,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Psychiatry (all specialties) ST4,478,393,1.22,1.22,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Rehabilitation Medicine ST3,41,14,2.93,2.93,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Renal Medicine ST4,163,52,3.13,3.13,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Respiratory Medicine ST4,343,109,3.15,3.15,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Rheumatology ST4,193,44,4.39,4.39,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Sport and Exercise Medicine ST3,62,9,6.89,6.89,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Trauma and Orthopaedic Surgery ST3,483,160,3.02,3.02,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Urology ST3,252,82,3.07,3.07,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2023,2,Vascular Surgery ST3,191,42,4.55,4.55,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2023-competition-ratios
+2024,1,ACCS Emergency Medicine CT1/ST1,2718,359,7.57,7.57,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Anaesthetics CT1,3522,542,6.50,6.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Cardiothoracic Surgery ST1,408,9,45.33,45.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Clinical Radiology ST1,3719,312,11.92,11.92,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Community Sexual and Reproductive Health ST1,461,18,25.61,25.61,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Core Psychiatry Training CT1,4650,492,9.45,9.45,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Core Surgical Training CT1,3384,645,5.25,5.25,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,General Practice ST1,15036,4096,3.67,3.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,General Practice and Public Health Medicine ST1 (Dual CCT Programme),1794,16,112.13,112.12,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Histopathology ST1,600,119,5.04,5.04,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Internal Medicine Training CT1,6273,1698,3.69,3.69,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Neurosurgery ST1,354,18,19.67,19.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Obstetrics and Gynaecology ST1,2170,310,7.00,7.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Ophthalmology ST1,1383,96,14.41,14.41,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Oral and Maxillo Facial Surgery ST1,34,18,1.89,1.89,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Paediatrics ST1,1583,479,3.30,3.30,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,1,Public Health Medicine ST1,1816,104,17.46,17.46,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Acute Internal Medicine ST4,367,85,4.32,4.32,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Allergy ST3,30,3,10.00,10.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Anaesthetics ST4,640,391,1.64,1.64,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Audiovestibular Medicine ST3,22,4,5.50,5.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Cardiology ST4,501,127,3.94,3.94,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Chemical Pathology ST3,26,18,1.44,1.44,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Clinical Genetics ST3,59,15,3.93,3.93,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Clinical Neurophysiology ST3,44,8,5.50,5.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Clinical Oncology ST3,232,130,1.78,1.78,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Clinical Pharmacology and Therapeutics ST4,23,5,4.60,4.60,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Clinical Radiology ST3,102,17,6.00,6.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Combined Infection Training ST3,153,39,3.92,3.92,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Combined Infection Training ST4,97,14,6.93,6.93,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Dermatology ST3,274,52,5.27,5.27,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Diagnostic Neuropathology ST3,6,6,1.00,1.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Emergency Medicine (ACCS) ST3,217,25,8.68,8.68,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Emergency Medicine (DRE-EM) ST3,23,20,1.15,1.15,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Emergency Medicine ST4,130,99,1.31,1.31,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Endocrinology and Diabetes Mellitus ST4,316,97,3.26,3.26,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Gastroenterology ST4,312,98,3.18,3.18,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,General (Internal) Medicine ST4,145,36,4.03,4.03,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,General Surgery ST3,681,181,3.76,3.76,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Genitourinary Medicine ST4,27,51,0.53,0.53,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Geriatric Medicine ST4,281,161,1.75,1.75,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Haematology ST3,207,79,2.62,2.62,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Immunology ST3,38,12,3.17,3.17,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Intensive Care Medicine ST3,426,184,2.32,2.32,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Medical Oncology ST3,265,87,3.05,3.05,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Medical Ophthalmology ST3,16,7,2.29,2.29,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Neurology ST4,189,70,2.70,2.70,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Obstetrics and Gynaecology ST3,377,89,4.24,4.24,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Occupational Medicine ST3,84,12,7.00,7.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Otolaryngology ST3,173,59,2.93,2.93,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Paediatric and Perinatal Pathology ST3,7,3,2.33,2.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Paediatric Cardiology ST4,53,12,4.42,4.42,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Paediatric Surgery ST3,84,9,9.33,9.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Paediatrics ST3,445,63,7.06,7.06,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Palliative Medicine ST4,101,65,1.55,1.55,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Plastic Surgery ST3,264,61,4.33,4.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Psychiatry (all specialties) ST4,486,422,1.15,1.15,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Rehabilitation Medicine ST3,58,16,3.63,3.62,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Renal Medicine ST4,181,56,3.23,3.23,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Respiratory Medicine ST4,367,109,3.37,3.37,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Rheumatology ST4,193,38,5.08,5.08,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Sport and Exercise Medicine ST3,77,9,8.56,8.56,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Trauma and Orthopaedic Surgery ST3,522,164,3.18,3.18,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Urology ST3,299,70,4.27,4.27,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2024,2,Vascular Surgery ST3,173,34,5.09,5.09,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2024-competition-ratios
+2025,1,ACCS Emergency Medicine CT1/ST1,5081,357,14.23,14.23,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Anaesthetics CT1,6770,539,12.56,12.56,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Cardiothoracic Surgery ST1,737,10,73.70,73.70,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Clinical Radiology ST1,4011,356,11.27,11.27,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Community Sexual and Reproductive Health ST1,1379,14,98.50,98.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Core Psychiatry Training CT1,10677,489,21.83,21.83,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Core Surgical Training CT1,5399,630,8.57,8.57,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,General Practice ST1,20995,4276,4.91,4.91,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,General Practice and Public Health Medicine (Dual CCT Programme) ST1,2173,13,167.15,167.15,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Histopathology ST1,985,104,9.47,9.47,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Internal Medicine Training CT1,8841,1678,5.27,5.27,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Neurosurgery ST1,561,21,26.71,26.71,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Obstetrics and Gynaecology ST1,4945,297,16.65,16.65,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Ophthalmology ST1,2197,102,21.54,21.54,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Oral and Maxillo Facial Surgery ST1,77,22,3.50,3.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Paediatrics ST1,2680,476,5.63,5.63,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,1,Public Health Medicine ST1,2710,95,28.53,28.53,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Acute Internal Medicine ST4,443,100,4.43,4.43,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Allergy ST3,29,3,9.67,9.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Anaesthetics ST4,699,423,1.65,1.65,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Audiovestibular Medicine ST3,32,2,16.00,16.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Cardiology ST4,540,134,4.03,4.03,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Chemical Pathology ST3,46,20,2.30,2.30,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Clinical Genetics ST3,84,15,5.60,5.60,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Clinical Neurophysiology ST3,41,9,4.56,4.56,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Clinical Oncology ST3,276,105,2.63,2.63,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Clinical Pharmacology and Therapeutics ST4,16,8,2.00,2.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Clinical Radiology ST3,88,9,9.78,9.78,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Combined Infection Training ST3,154,36,4.28,4.28,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Combined Infection Training ST4,112,10,11.20,11.20,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Dermatology ST3,261,57,4.58,4.58,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Diagnostic Neuropathology ST3,8,4,2.00,2.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Emergency Medicine ST3 (ACCS),9,11,0.82,0.82,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Emergency Medicine ST3 (DRE-EM),283,25,11.32,11.32,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Emergency Medicine ST4,104,71,1.46,1.46,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Endocrinology and Diabetes Mellitus ST4,362,73,4.96,4.96,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Gastroenterology ST4,383,104,3.68,3.68,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,General (Internal) Medicine ST4,191,17,11.24,11.24,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,General Surgery ST3,834,161,5.18,5.18,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Genitourinary Medicine ST4,46,45,1.02,1.02,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Geriatric Medicine ST4,323,157,2.06,2.06,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Haematology ST3,236,103,2.29,2.29,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Immunology ST3,37,5,7.40,7.40,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Intensive Care Medicine ST3,537,181,2.97,2.97,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Medical Oncology ST3,319,101,3.16,3.16,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Medical Ophthalmology ST3,14,3,4.67,4.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Neurology ST4,197,55,3.58,3.58,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Obstetrics and Gynaecology ST3,504,60,8.40,8.40,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Occupational Medicine ST3,119,7,17.00,17.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Otolaryngology ST3,243,41,5.93,5.93,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Paediatric Cardiology ST4,63,10,6.30,6.30,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Paediatric Surgery ST3,109,16,6.81,6.81,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Paediatrics ST3,507,49,10.35,10.35,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Palliative Medicine ST4,136,58,2.34,2.34,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Plastic Surgery ST3,281,42,6.69,6.69,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Psychiatry (all specialties) ST4,683,491,1.39,1.39,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Rehabilitation Medicine ST3,69,17,4.06,4.06,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Renal Medicine ST4,206,58,3.55,3.55,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Respiratory Medicine ST4,413,104,3.97,3.97,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Rheumatology ST4,240,51,4.71,4.71,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Sport and Exercise Medicine ST3,107,12,8.92,8.92,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Stroke Medicine/General (Internal) Medicine ST4,145,32,4.53,4.53,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Trauma and Orthopaedic Surgery ST3,684,150,4.56,4.56,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Urology ST3,343,74,4.64,4.64,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2025,2,Vascular Surgery ST3,225,35,6.43,6.43,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2025-competition-ratios
+2026,1,ACCS Emergency Medicine ST1,4410,357,12.35,12.35,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Anaesthetics CT1,5766,547,10.54,10.54,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Broad Based Training (Scotland) CT1,926,15,61.73,61.73,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Cardiothoracic Surgery ST1,202,14,14.43,14.43,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Clinical Radiology ST1,2849,327,8.71,8.71,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Community Sexual and Reproductive Health ST1,583,9,64.78,64.78,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Core Psychiatry Training CT1,11940,552,21.63,21.63,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Core Surgical Training CT1,4975,720,6.91,6.91,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Core Surgical Training (Northern Ireland) CT1,1013,42,24.12,24.12,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Emergency Medicine (Northern Ireland) ST1,768,10,76.80,76.80,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,General Practice ST1,24014,5064,4.74,4.74,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,General Practice and Public Health Medicine (Dual CCT Programme) ST1,800,13,61.54,61.54,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Histopathology ST1,681,79,8.62,8.62,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Internal Medicine Training CT1,8468,1683,5.03,5.03,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Internal Medicine Training (Scotland) CT1,885,124,7.14,7.14,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Neurosurgery ST1,378,16,23.63,23.62,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Obstetrics and Gynaecology ST1,3532,354,9.98,9.98,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Ophthalmology ST1,1141,115,9.92,9.92,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Oral and Maxillo Facial Surgery ST1,64,19,3.37,3.37,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Paediatrics ST1,2605,508,5.13,5.13,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Public Health Medicine ST1,2241,100,22.41,22.41,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,1,Trauma and Orthopaedic Surgery (Scotland) ST1,494,14,35.29,35.29,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Acute Internal Medicine ST4,502,86,5.84,5.84,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Acute Internal Medicine (Northern Ireland) ST4,34,1,34.00,34.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Allergy ST3,36,4,9.00,9.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Anaesthetics ST4,739,391,1.89,1.89,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Audiovestibular Medicine ST3,28,1,28.00,28.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Cardiology ST4,571,112,5.10,5.10,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Cardiology (Northern Ireland) ST4,90,4,22.50,22.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Chemical Pathology ST3,36,7,5.14,5.14,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Chemical Pathology (Northern Ireland) ST3,2,1,2.00,2.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Child and Adolescent Psychiatry (Northern Ireland) ST4,11,2,5.50,5.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Clinical Genetics ST3,84,15,5.60,5.60,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Clinical Neurophysiology ST3,35,8,4.38,4.38,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Clinical Oncology ST3,271,76,3.57,3.57,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Clinical Pharmacology and Therapeutics ST4,24,8,3.00,3.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Clinical Radiology ST3,45,5,9.00,9.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Combined Infection Training ST3,177,42,4.21,4.21,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Combined Infection Training ST4,109,13,8.38,8.38,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Combined Infection Training (Northern Ireland) ST3,13,3,4.33,4.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Dermatology ST3,276,44,6.27,6.27,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Dermatology (Northern Ireland) ST3,35,4,8.75,8.75,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Diagnostic Neuropathology ST3,12,6,2.00,2.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Emergency Medicine ACCS ST3,19,20,0.95,0.95,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Emergency Medicine DRE-EM ST3,305,18,16.94,16.94,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Emergency Medicine ST4,72,50,1.44,1.44,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Endocrinology and Diabetes Mellitus ST4,357,63,5.67,5.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Endocrinology and Diabetes Mellitus (Northern Ireland) ST4,32,2,16.00,16.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Forensic Histopathology (Scotland) ST3,16,1,16.00,16.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Gastroenterology ST4,437,108,4.05,4.05,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Gastroenterology (Northern Ireland) ST4,52,4,13.00,13.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,General (Internal) Medicine ST4,273,15,18.20,18.20,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,General Psychiatry (Northern Ireland) ST4,28,4,7.00,7.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,General Psychiatry and Medical Psychotherapy (Northern Ireland) ST4,10,1,10.00,10.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,General Surgery ST3,931,170,5.48,5.48,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Genitourinary Medicine ST4,57,46,1.24,1.24,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Genitourinary Medicine (Northern Ireland) ST4,5,2,2.50,2.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Geriatric Medicine ST4,394,146,2.70,2.70,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Geriatric Medicine (Northern Ireland) ST4,28,3,9.33,9.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Haematology ST4,236,86,2.74,2.74,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Haematology (Northern Ireland) ST4,16,3,5.33,5.33,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Immunology ST3,43,6,7.17,7.17,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Immunology (Northern Ireland) ST3,8,1,8.00,8.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Intensive Care Medicine ST3,606,196,3.09,3.09,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Medical Oncology ST3,381,67,5.69,5.69,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Medical Ophthalmology ST3,23,4,5.75,5.75,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Neurology ST4,222,49,4.53,4.53,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Obstetrics and Gynaecology ST3,425,96,4.43,4.43,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Occupational Medicine ST3,112,6,18.67,18.67,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Occupational Medicine (Northern Ireland) ST3,11,1,11.00,11.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Otolaryngology ST3,290,44,6.59,6.59,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Otolaryngology (Northern Ireland) ST3,39,3,13.00,13.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Otolaryngology (Wales) ST3,95,2,47.50,47.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Paediatric and Perinatal Pathology ST3,15,8,1.88,1.88,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Paediatric Cardiology ST4,60,8,7.50,7.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Paediatric Surgery ST3,130,12,10.83,10.83,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Paediatrics ST3,575,38,15.13,15.13,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Palliative Medicine ST4,140,41,3.41,3.41,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Plastic Surgery ST3,326,49,6.65,6.65,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Plastic Surgery (Northern Ireland) ST3,46,2,23.00,23.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Psychiatry (all specialties) ST4,758,355,2.14,2.14,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Psychiatry of Learning Disability (Northern Ireland) ST4,4,1,4.00,4.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Psychiatry of Learning Disability and Child and Adolescent Psychiatry (Northern Ireland) ST4,5,1,5.00,5.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Rehabilitation Medicine ST4,84,14,6.00,6.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Renal Medicine ST4,218,51,4.27,4.27,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Respiratory Medicine ST4,461,129,3.57,3.57,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Respiratory Medicine (Northern Ireland) ST4,42,3,14.00,14.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Rheumatology ST4,221,50,4.42,4.42,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Rheumatology (Northern Ireland) ST4,29,2,14.50,14.50,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Sport and Exercise Medicine ST3,92,7,13.14,13.14,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Stroke Medicine/General Internal Medicine ST4,184,21,8.76,8.76,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Trauma and Orthopaedic Surgery ST3,799,140,5.71,5.71,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Trauma and Orthopaedic Surgery (Northern Ireland) ST3,128,4,32.00,32.00,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Trauma and Orthopaedic Surgery (Wales) ST3,270,7,38.57,38.57,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Urology ST3,344,64,5.38,5.38,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios
+2026,2,Vascular Surgery ST3,267,27,9.89,9.89,,https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/competition-ratios/2026-competition-ratios

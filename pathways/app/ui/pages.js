@@ -1,14 +1,14 @@
 /* Pages shared by medicine and dentistry. Anything that differs comes from the profession module. */
-import { html } from '../core/html.js';
-import { compareScenarios } from '../core/score.js';
-import { runPIA, runRankOrder } from '../core/allocation.js';
-import { miles, roundMiles, visitOrder } from '../core/geo.js';
-import { daysUntil, inWords, next, range, show, status } from '../core/dates.js';
-import * as M from '../professions/medicine.js';
-import * as D from '../professions/dentistry.js';
-import * as mv from './medicine.js';
-import * as dv from './dentistry.js';
-import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js';
+import { html } from '../core/html.js?v=20261224182537-e0b4fd0d6a';
+import { compareScenarios } from '../core/score.js?v=20261224182537-e0b4fd0d6a';
+import { runPIA, runRankOrder } from '../core/allocation.js?v=20261224182537-e0b4fd0d6a';
+import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261224182537-e0b4fd0d6a';
+import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261224182537-e0b4fd0d6a';
+import * as M from '../professions/medicine.js?v=20261224182537-e0b4fd0d6a';
+import * as D from '../professions/dentistry.js?v=20261224182537-e0b4fd0d6a';
+import * as mv from './medicine.js?v=20261224182537-e0b4fd0d6a';
+import * as dv from './dentistry.js?v=20261224182537-e0b4fd0d6a';
+import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261224182537-e0b4fd0d6a';
 
 const NAMES = { medicine: 'Medicine', dentistry: 'Dentistry' };
 const h1 = (over, text, sub = '') => html`<header class="page-head"><div>${over && eyebrow(over)}<h1 tabindex="-1">${text}</h1>${sub && html`<p>${sub}</p>`}</div></header>`;

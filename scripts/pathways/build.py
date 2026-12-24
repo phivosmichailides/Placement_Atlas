@@ -2,10 +2,10 @@
 """Build the data releases from the saved sources:  python3 scripts/pathways/build.py
 
 Writes pathways/data/*.json, which may be published, and pathways/data/held/*.json, which is git-ignored because the
-right to redistribute it has not been confirmed. Prints what changed and writes review.json next to each set.
+right to redistribute it has not been confirmed. Prints what changed, writes review.json next to each set, and renews the version (stamp.py).
 """
 import json, sys
-import dentistry, medicine, sample
+import dentistry, medicine, sample, stamp
 from common import DATA, HELD, dump
 from diff_release import diff
 from validate import check
@@ -36,6 +36,7 @@ def main():
     for held, folder in ((False, DATA), (True, HELD)):
         dump(folder / "index.json", {"releases": index[held]})
         dump(folder / "review.json", review[held])
+    print("Version", stamp.stamp())
     return 0
 
 

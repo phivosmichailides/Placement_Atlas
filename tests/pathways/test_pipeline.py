@@ -1,10 +1,10 @@
 """Pipeline checks that need no network and no downloaded files:  python3 -m unittest discover -s tests/pathways"""
-import copy, json, subprocess, sys, tempfile, unittest
+import copy, json, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/pathways"))
-import sample, specialties, specialties_js, validate  # noqa: E402
+import sample, specialties, specialties_js, stamp, validate  # noqa: E402
 from diff_release import diff  # noqa: E402
 
 
@@ -22,6 +22,19 @@ class Pipeline(unittest.TestCase):
     def test_sample_builds_are_repeatable_and_match_the_committed_files(self):
         for name, build in (("medicine-sample.json", sample.medicine), ("dentistry-sample.json", sample.dentistry)):
             self.assertEqual(json.loads(json.dumps(build())), json.loads((ROOT / "pathways/data" / name).read_text("utf-8")))
+
+    def test_every_link_carries_the_current_version(self):
+        self.assertEqual(stamp.check(), [], "run: python3 scripts/pathways/stamp.py")
+
+    def test_any_change_needs_a_new_version(self):
+        for name in ("app/core/dates.js", "app/theme.js", "styles.css", "index.html", "sw.js", "data/medicine.json"):
+            with tempfile.TemporaryDirectory() as temp:
+                folder = Path(temp) / "pathways"; shutil.copytree(ROOT / "pathways", folder); old = stamp.current(folder)
+                self.assertEqual(stamp.stamp(folder), old, "no change, no new version")
+                path = folder / name; path.write_text(path.read_text("utf-8") + "\n", "utf-8")
+                self.assertIn("a file changed but the version did not", stamp.check(folder), name)
+                new = stamp.stamp(folder); self.assertNotEqual(new, old); self.assertEqual(stamp.check(folder), [])
+                for file in stamp.files(folder): self.assertNotIn(old, file.read_text("utf-8"), file.name)
 
     def test_robots_rules_are_followed(self):
         import fetch

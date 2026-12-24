@@ -1,7 +1,10 @@
 /* Service worker for /pathways/ only. The pharmacy app's worker covers the whole site and falls back to the pharmacy
  * home page when offline, so this narrower one takes over for these pages. Network first, so an update shows at once.
  * It only ever touches its own cache. */
-const CACHE = 'atlas-pathways-v1';
+/* Written by scripts/pathways/stamp.py, here and in every link between these files. Each version has its own cache. */
+const VERSION = '20261224182537-e0b4fd0d6a';
+const CACHE = `atlas-pathways-${VERSION}`;
+const versioned = file => /^(app|data)\/|^styles\.css$/.test(file) ? `${file}?v=${VERSION}` : file;
 /* Everything a first visit needs to work offline afterwards. A test checks that no app file is missing. */
 const SHELL = ['index.html', 'styles.css', 'app/theme.js',
   'app/core/allocation.js', 'app/core/catalogue.js', 'app/core/csv.js', 'app/core/dates.js', 'app/core/flags.js', 'app/core/geo.js', 'app/core/html.js', 'app/core/idb.js', 'app/core/import.js', 'app/core/ranking.js',
@@ -9,7 +12,7 @@ const SHELL = ['index.html', 'styles.css', 'app/theme.js',
   'app/ui/app.js', 'app/ui/dentistry.js', 'app/ui/map.js', 'app/ui/medicine.js', 'app/ui/pages.js', 'app/ui/parts.js',
   'data/index.json', 'data/medicine.json', 'data/dentistry.json', 'data/medicine-sample.json', 'data/dentistry-sample.json',
   '/vendor/leaflet.js', '/vendor/leaflet.css', '/fonts/PlusJakartaSans-VariableFont_wght.woff2', '/placement-atlas-globe.svg'];
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(versioned(u), { cache: 'no-cache' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('atlas-pathways-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const { request } = e, url = new URL(request.url);

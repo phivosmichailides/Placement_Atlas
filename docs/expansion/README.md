@@ -10,6 +10,12 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000/pathways/`.
 
+**After changing anything in `pathways/`**, run this, or the tests fail. It gives the files a new version, so people who have visited before get the change:
+
+```bash
+python3 scripts/pathways/stamp.py
+```
+
 ## Where each deliverable is
 
 | | Deliverable | Where |

@@ -20,6 +20,7 @@ jobs:
       - name: Rules, data and pipeline
         run: |
           python3 scripts/pathways/validate.py
+          python3 scripts/pathways/stamp.py --check
           python3 -m unittest discover -s tests/pathways
           node --test tests/pathways/*.test.mjs
       - name: Database rules

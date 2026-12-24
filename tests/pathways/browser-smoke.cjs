@@ -75,6 +75,12 @@ const groups = {
   'live site': [{}, async t => {
     const p = t.page, at = 'http://placementatlas.co.uk'; await p.goto(`${at}/pathways/?beta=on#/medicine/overview`); await p.waitForSelector('h1'); t.ok(/Medicine is not open yet/.test(await p.textContent('h1')), 'medicine is closed on the live address, even with a beta link'); await p.goto(`${at}/pathways/?beta=on#/dentistry/explore`); await p.waitForSelector('h1'); t.ok(/Dentistry is not open yet/.test(await p.textContent('h1')), 'dentistry is closed on the live address');
   }],
+  'versions': [{}, async t => {
+    const p = t.page, asked = []; p.on('request', r => { const u = new URL(r.url()); if (/^\/pathways\/.+\.(js|css|json)$/.test(u.pathname) && !u.pathname.includes('/held/')) asked.push(u); });
+    await t.go('#/medicine/overview', '.stages'); await t.go('#/dentistry/overview', '.stages'); await p.waitForFunction(() => document.documentElement.dataset.profession === 'dentistry');
+    const plain = asked.filter(u => !u.searchParams.get('v')).map(u => u.pathname), versions = new Set(asked.map(u => u.searchParams.get('v')));
+    t.ok(asked.some(u => u.pathname.endsWith('/dentistry.json')) && asked.length > 25, 'code, styles and data were all asked for'); assert.deepEqual(plain, []); t.ok(versions.size === 1, 'every file is asked for with the same version');
+  }],
   'offline': [{ serviceWorkers: 'allow' }, async t => {
     const p = t.page; await stage(t, 'medicine', 'applied'); await t.go('#/medicine/explore'); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.reload(); await p.waitForSelector('.card'); await t.context.setOffline(true); await p.reload(); await p.waitForSelector('.card'); t.ok(await p.locator('.card').count() === 18, 'works offline, and does not fall back to the pharmacy page');
     t.ok((await p.evaluate(async () => (await navigator.serviceWorker.getRegistration()).scope)).endsWith('/pathways/'), 'its worker covers this folder only');

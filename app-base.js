@@ -94,7 +94,8 @@ async function loadData(){
   }
   try{
     const parts=await Promise.all(CATALOGUE_PARTS.map(async path=>{
-      const response=await fetch('./'+path,{cache:'force-cache'});
+      // no-cache asks the server whether the file changed (usually a 304), so a corrected catalogue replaces an old copy.
+      const response=await fetch('./'+path,{cache:'no-cache'});
       if(!response.ok)throw Error('Catalogue part missing: '+path+' ('+response.status+')');
       return response.text();
     }));

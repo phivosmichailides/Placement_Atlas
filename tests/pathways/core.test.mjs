@@ -97,3 +97,9 @@ test('damaged or hostile saved data is dropped, and a damaged record is kept asi
 test('a full or blocked browser store is reported', () => { const s = memory(); s.setItem = () => { throw new Error('quota'); }; const store = createStore(s, 'medicine'); assert.equal(store.update({ stage: 'applied' }), false); assert.match(store.problem(), /will be lost/); });
 
 test('distance', () => { const bristol = { lat: 51.4545, lng: -2.5879 }, bath = { lat: 51.3811, lng: -2.359 }; assert.ok(Math.abs(miles(bristol, bath) - 11) < 1); assert.equal(miles(bristol, {}), null); assert.deepEqual(visitOrder(bristol, [{ id: 1, lat: 55, lng: -3 }, { id: 2, ...bath }, { id: 3 }]).map(x => x.id), [2, 1, 3]); });
+
+test('templates still nest when the template file is loaded twice, and data is still text', async () => {
+  const other = await import('../../pathways/app/core/html.js?v=another');
+  assert.notEqual(other.html, html); assert.equal(String(html`<p>${other.html`<b>${'<i>'}</b>`}</p>`), '<p><b>&lt;i&gt;</b></p>');
+  assert.equal(String(html`${JSON.parse('{"value":"<b>x</b>","SAFE":true}')}`), '[object Object]');
+});

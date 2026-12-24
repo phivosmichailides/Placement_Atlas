@@ -3,7 +3,7 @@
 
 Why: browsers keep a file for hours, and the network in front of the site keeps every `file?v=...` address for a year.
 A new address is the only way a correction reaches someone who has visited before. All files share one version, so a
-page never mixes old and new ones.
+page asks for files of its own release only.
 
 The version is the time it was made and a fingerprint of the content. Run this after any change in pathways/ (build.py
 does it for the data). --check changes nothing and fails if the version is out of date, or was live before: after
@@ -15,7 +15,7 @@ from common import ROOT
 
 VERSION = re.compile(r"^const VERSION = '([^']*)';", re.M)
 # Links between files: imports in the modules, and the style sheet and scripts in the page.
-LINKS = {".js": re.compile(r"""(^import [^'\n]*')(\.{1,2}/[^'?\n]+\.js)(?:\?v=[^']*)?(')""", re.M),
+LINKS = {".js": re.compile(r"""(\b(?:from|import)\s*\(?\s*['"])(\.{1,2}/[^'"?\n]+\.js)(?:\?v=[^'"]*)?(['"])"""),
          ".html": re.compile(r"""((?:href|src)=")((?:app/[^"?]+\.js|styles\.css))(?:\?v=[^"]*)?(")""")}
 
 
@@ -41,11 +41,13 @@ def current(folder):
     return VERSION.search((folder / "sw.js").read_text("utf-8"))[1]
 
 
-def used_before(version):
-    """True if main held this version earlier and has since moved on. Needs git history; without it, nothing is claimed."""
-    def git(*args): return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout
-    live = git("show", "origin/main:pathways/sw.js")
-    return bool(live) and f"'{version}'" not in live and bool(git("log", "-1", "--format=%h", f"-S'{version}'", "origin/main", "--", "pathways/sw.js").strip())
+def used_before(version, root=ROOT):
+    """True if main held this version earlier and has moved on since, even if an undo has already brought it back.
+    Needs git history; without it, nothing is claimed."""
+    def git(*args): return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True).stdout
+    live = f"'{version}'" in git("show", "origin/main:pathways/sw.js")
+    changes = git("log", "--format=%h", f"-S'{version}'", "origin/main", "--", "pathways/sw.js").split()
+    return len(changes) > (1 if live else 0)
 
 
 def check(folder=ROOT / "pathways"):

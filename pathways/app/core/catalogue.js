@@ -12,7 +12,7 @@ export function join(releases, profession) {
   return out;
 }
 
-/* The data is asked for with this file's own version, so code and data always come from the same release. */
+/* The data is asked for with this file's own version, so a new release is never answered with saved data from an old one. */
 const VERSION = new URL(import.meta.url).search;
 
 export async function load(profession, { base = 'data/', held = false, fetcher = fetch } = {}) {

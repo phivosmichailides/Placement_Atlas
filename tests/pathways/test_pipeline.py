@@ -27,7 +27,9 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(stamp.check(), [], "run: python3 scripts/pathways/stamp.py")
 
     def test_any_change_needs_a_new_version(self):
-        for name in ("app/core/dates.js", "app/theme.js", "styles.css", "index.html", "sw.js", "data/medicine.json"):
+        names = [p.relative_to(ROOT / "pathways").as_posix() for p in (ROOT / "pathways").rglob("*") if p.is_file() and "held" not in p.parts and p.name not in ("review.json", "package.json")]
+        self.assertGreater(len(names), 25)
+        for name in names:
             with tempfile.TemporaryDirectory() as temp:
                 folder = Path(temp) / "pathways"; shutil.copytree(ROOT / "pathways", folder); old = stamp.current(folder)
                 self.assertEqual(stamp.stamp(folder), old, "no change, no new version")
@@ -35,6 +37,19 @@ class Pipeline(unittest.TestCase):
                 self.assertIn("a file changed but the version did not", stamp.check(folder), name)
                 new = stamp.stamp(folder); self.assertNotEqual(new, old); self.assertEqual(stamp.check(folder), [])
                 for file in stamp.files(folder): self.assertNotIn(old, file.read_text("utf-8"), file.name)
+
+    def test_every_kind_of_link_is_versioned(self):
+        for line in ("import a from './x.js';", 'import "../x.js";', "import {\n a\n} from './x.js';", "export * from './x.js';", "await import('./x.js')"):
+            new = stamp.write(Path("a.js"), line, "V"); self.assertIn("x.js?v=V", new); self.assertEqual(stamp.write(Path("a.js"), new, ""), line)
+
+    def test_an_undone_release_needs_a_new_version(self):
+        with tempfile.TemporaryDirectory() as temp:
+            def git(*args): subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", *args], cwd=temp, check=True, capture_output=True)
+            def release(version): (folder / "sw.js").write_text(f"const VERSION = '{version}';\n"); git("add", "."); git("commit", "-m", version); git("update-ref", "refs/remotes/origin/main", "HEAD")
+            folder = Path(temp) / "pathways"; folder.mkdir(); git("init"); self.assertFalse(stamp.used_before("one", temp))
+            release("one"); self.assertFalse(stamp.used_before("one", temp)); release("two")
+            self.assertEqual([stamp.used_before(v, temp) for v in ("one", "two", "three")], [True, False, False])
+            release("one"); self.assertTrue(stamp.used_before("one", temp), "still true once the undo is live")
 
     def test_robots_rules_are_followed(self):
         import fetch

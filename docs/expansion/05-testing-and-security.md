@@ -4,11 +4,11 @@ Run on 24 December 2026.
 
 | Test | Result |
 | --- | --- |
-| Rules, data and isolation: `node --test tests/pathways/*.test.mjs` | 46 of 46 pass |
-| Import pipeline: `python3 -m unittest discover -s tests/pathways` | 9 of 9 pass |
+| Rules, data and isolation: `node --test tests/pathways/*.test.mjs` | 47 of 47 pass |
+| Import pipeline: `python3 -m unittest discover -s tests/pathways` | 11 of 11 pass |
 | Release files: `python3 scripts/pathways/validate.py` | 4 of 4 pass, and the 2 held releases |
 | Database: `bash supabase/expansion/test.sh` | 32 checks pass, or 34 with the held releases |
-| Browser: `node tests/pathways/browser-smoke.cjs` | 57 checks pass |
+| Browser: `node tests/pathways/browser-smoke.cjs` | 63 checks pass |
 | Accessibility (axe, WCAG 2.2 AA rules) | 16 screens, light and dark, phone and desktop: no violations |
 | Scoring 10,000 programmes | Under 1.5 seconds (limit in the test) |
 

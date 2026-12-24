@@ -2,7 +2,7 @@
  * home page when offline, so this narrower one takes over for these pages. Network first, so an update shows at once.
  * It only ever touches its own cache. */
 /* Written by scripts/pathways/stamp.py, here and in every link between these files. Each version has its own cache. */
-const VERSION = '20261224182537-e0b4fd0d6a';
+const VERSION = '20261224183627-ce81cdac47';
 const CACHE = `atlas-pathways-${VERSION}`;
 const versioned = file => /^(app|data)\/|^styles\.css$/.test(file) ? `${file}?v=${VERSION}` : file;
 /* Everything a first visit needs to work offline afterwards. A test checks that no app file is missing. */
@@ -12,7 +12,13 @@ const SHELL = ['index.html', 'styles.css', 'app/theme.js',
   'app/ui/app.js', 'app/ui/dentistry.js', 'app/ui/map.js', 'app/ui/medicine.js', 'app/ui/pages.js', 'app/ui/parts.js',
   'data/index.json', 'data/medicine.json', 'data/dentistry.json', 'data/medicine-sample.json', 'data/dentistry-sample.json',
   '/vendor/leaflet.js', '/vendor/leaflet.css', '/fonts/PlusJakartaSans-VariableFont_wght.woff2', '/placement-atlas-globe.svg'];
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(versioned(u), { cache: 'no-cache' })))).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil((async () => {
+  // For a few minutes after a release the network may hand out an old copy of this file beside a new page. Such a pair would not work offline, so wait for the next try.
+  const fresh = file => new Request(versioned(file), { cache: 'no-cache' }), page = await fetch(fresh('index.html'));
+  if (!page.ok || !(await page.clone().text()).includes(`?v=${VERSION}"`)) throw new Error('The page is from another version');
+  const cache = await caches.open(CACHE); await cache.addAll(SHELL.filter(f => f !== 'index.html').map(fresh)); await cache.put('index.html', page);
+  await self.skipWaiting();
+})()));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('atlas-pathways-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const { request } = e, url = new URL(request.url);
@@ -21,10 +27,11 @@ self.addEventListener('fetch', e => {
     const cache = await caches.open(CACHE);
     try {
       const response = await fetch(request);
-      if (response.ok && response.type === 'basic') cache.put(request, response.clone());
+      // Not the page: it may name files that are not saved yet. Offline, the installed page and its own files are used.
+      if (response.ok && response.type === 'basic' && request.mode !== 'navigate') cache.put(request, response.clone());
       return response;
     } catch (error) {
-      const saved = await cache.match(request, { ignoreSearch: request.mode === 'navigate' }) || (request.mode === 'navigate' && await cache.match('index.html'));
+      const saved = await cache.match(request.mode === 'navigate' ? 'index.html' : request);
       if (saved) return saved;
       throw error;
     }

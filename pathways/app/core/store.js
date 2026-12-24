@@ -2,7 +2,7 @@
  *
  * The keys are not in the pharmacy app's cloud-sync list on purpose: that sync removes tracked keys it does not
  * recognise, and it must never touch these. Signing in from here is a later step (docs/expansion/03-database.md). */
-import { emptyList } from './ranking.js?v=20261224182537-e0b4fd0d6a';
+import { emptyList } from './ranking.js?v=20261224183627-ce81cdac47';
 
 const BASE = 'atlas-pathways-v1';
 export const keyFor = profession => `${BASE}:${profession}`;

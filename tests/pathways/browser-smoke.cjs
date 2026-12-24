@@ -5,12 +5,15 @@ const { chromium } = require('playwright');
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const ROOT = path.resolve(__dirname, '../..'), FIXTURE = path.join(__dirname, 'fixtures/fictional-oriel-style.xlsx');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
-const server = http.createServer((q, r) => {
+/* `release` can hand out the same files as if they were another version, or refuse some of them, to rehearse an update. */
+const serve = (release = {}) => http.createServer((q, r) => {
+  if (release.refuse?.(q.url)) { q.socket.destroy(); return; }
   let file = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (file.endsWith('/')) file += 'index.html';
   const full = path.join(ROOT, file);
   if (!full.startsWith(ROOT + path.sep) || file.includes('/held/') || !fs.existsSync(full) || !fs.statSync(full).isFile()) { r.writeHead(404); r.end(); return; }
-  r.writeHead(200, { 'content-type': TYPES[path.extname(full)] || 'text/plain' }); fs.createReadStream(full).pipe(r);
-});
+  r.writeHead(200, { 'content-type': TYPES[path.extname(full)] || 'text/plain' }); 
+  if (release.version && file.startsWith('/pathways/') && /\.(html|js)$/.test(file) && !release.old?.(q.url)) r.end(fs.readFileSync(full, 'utf8').replaceAll(VERSION, release.version)); else fs.createReadStream(full).pipe(r);
+}), server = serve(), VERSION = /const VERSION = '([^']+)'/.exec(fs.readFileSync(path.join(ROOT, 'pathways/sw.js'), 'utf8'))[1];
 let base, port, browser; const passed = [];
 async function group(name, options, work) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', acceptDownloads: true, ...options }), page = await context.newPage(), errors = [];
@@ -77,7 +80,7 @@ const groups = {
   }],
   'versions': [{}, async t => {
     const p = t.page, asked = []; p.on('request', r => { const u = new URL(r.url()); if (/^\/pathways\/.+\.(js|css|json)$/.test(u.pathname) && !u.pathname.includes('/held/')) asked.push(u); });
-    await t.go('#/medicine/overview', '.stages'); await t.go('#/dentistry/overview', '.stages'); await p.waitForFunction(() => document.documentElement.dataset.profession === 'dentistry');
+    await t.go('#/medicine/overview', '.stages'); await t.go('#/dentistry/overview'); await p.waitForFunction(() => document.querySelector('.stages')?.textContent.includes('DFT'));
     const plain = asked.filter(u => !u.searchParams.get('v')).map(u => u.pathname), versions = new Set(asked.map(u => u.searchParams.get('v')));
     t.ok(asked.some(u => u.pathname.endsWith('/dentistry.json')) && asked.length > 25, 'code, styles and data were all asked for'); assert.deepEqual(plain, []); t.ok(versions.size === 1, 'every file is asked for with the same version');
   }],
@@ -85,10 +88,23 @@ const groups = {
     const p = t.page; await stage(t, 'medicine', 'applied'); await t.go('#/medicine/explore'); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.reload(); await p.waitForSelector('.card'); await t.context.setOffline(true); await p.reload(); await p.waitForSelector('.card'); t.ok(await p.locator('.card').count() === 18, 'works offline, and does not fall back to the pharmacy page');
     t.ok((await p.evaluate(async () => (await navigator.serviceWorker.getRegistration()).scope)).endsWith('/pathways/'), 'its worker covers this folder only');
   }],
+  'update': [{ serviceWorkers: 'allow' }, async t => {
+    const p = t.page, release = {}, own = serve(release); await new Promise(r => own.listen(0, '127.0.0.1', r)); const at = `http://127.0.0.1:${own.address().port}/pathways/`; p.setDefaultTimeout(30000);
+    const names = () => p.evaluate(() => caches.keys()), open = async hash => { await p.goto('about:blank'); await p.goto(at + hash); }, app = () => p.evaluate(() => document.querySelector('script[type=module]').src);
+    try {
+      release.version = 'next'; release.old = url => url.includes('/sw.js'); await open('#/medicine/overview'); await p.waitForSelector('.stages');
+      t.ok(await p.evaluate(async () => { const r = await navigator.serviceWorker.register('sw.js'), w = r.installing || r.waiting || r.active; if (!w) return false; while (!['redundant', 'activated'].includes(w.state)) await new Promise(f => setTimeout(f, 50)); return w.state === 'redundant'; }) && (await names()).length === 0, 'an old worker beside a new page is not installed');
+      delete release.version; delete release.old; await open('#/medicine/overview'); await p.waitForFunction(() => navigator.serviceWorker.controller); t.ok((await names()).join() === `atlas-pathways-${VERSION}`, 'the first version is saved');
+      release.version = 'next'; release.refuse = url => !/\/pathways\/$/.test(url); await open('#/medicine/overview'); t.ok((await app()).endsWith('v=next'), 'the connection drops after the new page arrives');
+      await t.context.setOffline(true); await open('#/medicine/overview'); await p.waitForSelector('.stages'); t.ok((await app()).endsWith(VERSION), 'the complete older copy still opens offline');
+      await t.context.setOffline(false); delete release.refuse; await open('#/medicine/overview'); for (let i = 0; i < 100 && (await names()).join() !== 'atlas-pathways-next'; i++) await p.waitForTimeout(100); t.ok((await names()).join() === 'atlas-pathways-next', 'back online, the new version replaces the old one');
+      await t.context.setOffline(true); await open('#/dentistry/overview'); await p.waitForSelector('.stages'); t.ok((await app()).endsWith('v=next') && /DFT/.test(await p.textContent('.stages')), 'and opens offline');
+    } finally { own.closeAllConnections(); own.close(); }
+  }],
   'offline after pharmacy': [{ serviceWorkers: 'allow' }, async t => {
     // Someone who already uses pharmacy has its worker, which answers for the whole site until ours is installed.
     const p = t.page, cached = () => p.evaluate(async () => (await Promise.all((await caches.keys()).filter(k => k.startsWith('placement-atlas-')).map(async k => (await (await caches.open(k)).keys()).map(r => r.url)))).flat().filter(u => u.includes('/pathways/')));
-    p.setDefaultTimeout(30000); await p.goto(`${base}/index.html`); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.waitForFunction(async () => !(await navigator.serviceWorker.getRegistration()).installing);
+    p.setDefaultTimeout(30000); await p.goto(`${base}/index.html`); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); for (let i = 0; i < 300 && r.installing; i++) await new Promise(f => setTimeout(f, 50)); });
     await t.context.setOffline(true); const opened = await p.goto(`${base}/pathways/`).then(() => true, () => false); t.ok(!opened, 'never visited and offline: the pharmacy page is not shown in its place'); await t.context.setOffline(false); await p.goto('about:blank');
     await t.go('#/medicine/overview', '.stages'); await p.waitForFunction(() => navigator.serviceWorker.controller?.scriptURL.endsWith('/pathways/sw.js'));
     await t.context.setOffline(true); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: medicine opens offline'); await p.goto(`${base}/pathways/#/dentistry/overview`); await p.waitForFunction(() => document.documentElement.dataset.profession === 'dentistry' && document.querySelector('.stages')?.textContent.includes('DFT')); await p.reload(); await p.waitForSelector('.stages'); t.ok(true, 'visited once: so does dentistry');

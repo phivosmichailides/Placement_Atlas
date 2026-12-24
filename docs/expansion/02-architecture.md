@@ -21,6 +21,8 @@ flowchart LR
 
 **Releases.** Each import is one file for one profession and one cycle, with the address, date and fingerprint of every source. Two cycles are never mixed. Identifiers are built from the cycle and the official code (`med:ukfp:2027:severn:…`), so a newer copy keeps a person's ranking.
 
+**One version for every file.** Browsers keep a file for up to four hours, so each address in `/pathways/` ends in a version (`?v=…`) that all the files share. `scripts/pathways/stamp.py` writes it, and `build.py` runs that for new data. A page therefore asks only for files of its own release, and a correction reaches a returning visitor once the page itself refreshes, which takes up to about ten minutes. After undoing a release, run `stamp.py` again, because the earlier version's addresses may already hold newer files.
+
 ## Recommendations
 
 Each person says what matters and how much. The engine then gives a range, not a single number.

@@ -1,10 +1,10 @@
 """Pipeline checks that need no network and no downloaded files:  python3 -m unittest discover -s tests/pathways"""
-import copy, json, subprocess, sys, tempfile, unittest
+import copy, json, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/pathways"))
-import sample, specialties, specialties_js, validate  # noqa: E402
+import sample, specialties, specialties_js, stamp, validate  # noqa: E402
 from diff_release import diff  # noqa: E402
 
 
@@ -22,6 +22,43 @@ class Pipeline(unittest.TestCase):
     def test_sample_builds_are_repeatable_and_match_the_committed_files(self):
         for name, build in (("medicine-sample.json", sample.medicine), ("dentistry-sample.json", sample.dentistry)):
             self.assertEqual(json.loads(json.dumps(build())), json.loads((ROOT / "pathways/data" / name).read_text("utf-8")))
+
+    def test_every_link_carries_the_current_version(self):
+        self.assertEqual(stamp.check(), [], "run: python3 scripts/pathways/stamp.py")
+
+    def test_any_change_needs_a_new_version(self):
+        names = [p.relative_to(ROOT / "pathways").as_posix() for p in (ROOT / "pathways").rglob("*") if p.is_file() and "held" not in p.parts and p.name not in ("review.json", "package.json")]
+        self.assertGreater(len(names), 25)
+        for name in names:
+            with tempfile.TemporaryDirectory() as temp:
+                folder = Path(temp) / "pathways"; shutil.copytree(ROOT / "pathways", folder); old = stamp.current(folder)
+                self.assertEqual(stamp.stamp(folder), old, "no change, no new version")
+                path = folder / name; path.write_text(path.read_text("utf-8") + "\n", "utf-8")
+                self.assertIn("a file changed but the version did not", stamp.check(folder), name)
+                new = stamp.stamp(folder); self.assertNotEqual(new, old); self.assertEqual(stamp.check(folder), [])
+                for file in stamp.files(folder): self.assertNotIn(old, file.read_text("utf-8"), file.name)
+
+    def test_every_kind_of_link_is_versioned(self):
+        for line in ("import a from './x.js';", 'import "../x.js";', "import {\n a\n} from './x.js';", "export * from './x.js';", "await import('./x.js')"):
+            new = stamp.write(Path("a.js"), line, "V"); self.assertIn("x.js?v=V", new); self.assertEqual(stamp.write(Path("a.js"), new, ""), line)
+
+    def test_an_undone_release_needs_a_new_version(self):
+        with tempfile.TemporaryDirectory() as temp:
+            def git(*args): subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", *args], cwd=temp, check=True, capture_output=True)
+            def release(version): (folder / "sw.js").write_text(f"const VERSION = '{version}';\n"); git("add", "."); git("commit", "-m", version); git("update-ref", "refs/remotes/origin/main", "HEAD")
+            folder = Path(temp) / "pathways"; folder.mkdir(); git("init"); self.assertFalse(stamp.used_before("one", temp))
+            release("one"); self.assertFalse(stamp.used_before("one", temp)); release("two")
+            self.assertEqual([stamp.used_before(v, temp) for v in ("one", "two", "three")], [True, False, False])
+            release("one"); self.assertTrue(stamp.used_before("one", temp), "still true once the undo is live")
+
+    def test_a_version_replaced_by_a_merge_is_remembered(self):
+        with tempfile.TemporaryDirectory() as temp:
+            def git(*args): subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", *args], cwd=temp, check=True, capture_output=True)
+            def commit(version): (folder / "sw.js").write_text(f"const VERSION = '{version}';\n"); git("add", "."); git("commit", "-m", version)
+            folder = Path(temp) / "pathways"; folder.mkdir(); git("init", "-b", "main"); commit("zero"); git("checkout", "-b", "work"); commit("draft"); git("checkout", "main"); commit("one")
+            git("checkout", "work"); git("merge", "-s", "ours", "main"); commit("two"); git("checkout", "main"); git("merge", "--no-ff", "work"); git("update-ref", "refs/remotes/origin/main", "HEAD")
+            self.assertEqual([stamp.used_before(v, temp) for v in ("one", "two", "draft")], [True, False, False])
+            git("revert", "-m", "1", "--no-edit", "HEAD"); git("update-ref", "refs/remotes/origin/main", "HEAD"); self.assertTrue(stamp.used_before("one", temp))
 
     def test_robots_rules_are_followed(self):
         import fetch

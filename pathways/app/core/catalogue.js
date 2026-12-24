@@ -12,10 +12,13 @@ export function join(releases, profession) {
   return out;
 }
 
+/* The data is asked for with this file's own version, so a new release is never answered with saved data from an old one. */
+const VERSION = new URL(import.meta.url).search;
+
 export async function load(profession, { base = 'data/', held = false, fetcher = fetch } = {}) {
   const json = async path => { const r = await fetcher(path); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); };
-  const read = async folder => Promise.all((await json(`${folder}index.json`)).releases.filter(r => r.profession === profession).map(r => json(folder + r.file)));
-  const main = await read(base);
+  const read = async (folder, version = '') => Promise.all((await json(`${folder}index.json${version}`)).releases.filter(r => r.profession === profession).map(r => json(folder + r.file + version)));
+  const main = await read(base, VERSION);
   let local = [];
   if (held) try { local = await read(`${base}held/`); } catch { /* not built on this machine */ }
   return [...main, ...local];

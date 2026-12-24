@@ -17,5 +17,5 @@ html[data-atlas-app] body::after { content: ""; position: fixed; inset: 0 0 auto
 .atlasAppList li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
 .atlasAppList li div { display: grid; min-width: 0; overflow-wrap: anywhere; }
 .atlasAppList li span { font-size: 13px; color: var(--mut); }
-.atlasAppCard .btn.atlasAppDanger { color: #a3261b !important; background: transparent !important; border-color: currentColor !important; }
-[data-theme="dark"] .atlasAppCard .btn.atlasAppDanger { color: #ff9d92 !important; }
+html[data-atlas-app] body #atlasAppAccount .btn.atlasAppDanger { color: #a3261b !important; background: transparent !important; border-color: currentColor !important; }
+html[data-atlas-app][data-theme="dark"] body #atlasAppAccount .btn.atlasAppDanger { color: #ff9d92 !important; }

@@ -21,6 +21,13 @@ All 4,064 uploaded `Current Assigned Rank` entries were 0 and all `Tags`
 entries were empty. This repository does not publish applicant-specific
 preference rankings or personal notes through its catalogue.
 
+Email addresses, phone numbers and the contact names beside those numbers were
+removed on 24 December 2026 and replaced with `[contact details: see Oriel]`.
+Three employer websites had a mailbox typed into the address; only the mailbox
+was dropped. People named in 23 programmes were removed by hand the same day:
+descriptions say `[name: see Oriel]`, and an employer given as a person shows the
+company or pharmacy name instead. Nothing else in the export was altered.
+
 ## Update the catalogue yourself with Python
 
 From the repository root:
@@ -30,7 +37,11 @@ python3 scripts/build_catalogue.py "/path/to/new/pharmacy programmes.csv"
 ```
 
 This standard-library script verifies the required columns and unique IDs,
-strips any personal ranks or tags, and regenerates the five parts. Check the
+strips any personal ranks or tags, removes email addresses and UK phone numbers,
+and regenerates the five parts. It prints everything it removed: check that list.
+It cannot recognise people named elsewhere, so read the descriptions and employer
+names in any export, including the 2026 original, and replace those names by hand
+before publishing it. Check the
 export date, that programme identifiers remain compatible, and whether the
 row count has changed. Then update the row-count assertion in
 `app-base.js` if appropriate, test locally, and commit the data changes.

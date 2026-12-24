@@ -27,7 +27,7 @@ export function shell(app, body) {
 export const failed = () => empty('The data did not load', 'Check your connection and reload the page. Your saved choices are safe on this device.');
 export const broken = () => empty('This page did not open', 'Something went wrong on our side. Your saved choices are safe on this device. Try another tab, or reload.');
 export const missing = app => empty('We cannot find that', 'It may have left the list, or it may be from a file that has been removed.', html`<a class="btn" href="#/${app.profession}/explore">Back to Explore</a>`);
-export const closed = app => html`${h1('', `${NAMES[app.profession]} is not open yet`, 'We are still testing it with a small group. The pharmacy planner is open to everyone.')}<p><a class="btn primary" href="/">Go to pharmacy</a></p>`;
+export const closed = app => html`${h1('', `${NAMES[app.profession]} is not open yet`, 'We are still building and checking it. The pharmacy planner is open to everyone.')}<p><a class="btn primary" href="/">Go to pharmacy</a></p>`;
 
 export function chooser(app, stores) {
   const list = [['medicine', 'Foundation schools, groups and programmes', 'For the UK Foundation Programme, starting August 2027.'], ['dentistry', 'Schemes, practices and Scottish vocational training', 'For dental foundation training, starting September 2027.']];

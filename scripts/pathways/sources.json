@@ -1,0 +1,401 @@
+{
+ "_note": "reuse: publish = may be redistributed with attribution; facts-and-links = store dates and facts, link to the page, copy no prose; hold = build locally only until rights are confirmed.",
+ "sources": {
+  "ukfp-timeline": {
+   "title": "UKFP 2027 application timeline",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/ukfp-2027-application-timelines/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-allocation": {
+   "title": "Allocation to a foundation school",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/application-process/allocation-to-a-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-group-programme": {
+   "title": "Group and programme preferencing",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/application-process/group-and-programme-preferencing/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-ratios": {
+   "title": "First preference ratios",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/first-preference-ratios/",
+   "cycle": "2024-2026",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-east-of-england": {
+   "title": "East of England foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/east-of-england-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-kent-surrey-and-sussex": {
+   "title": "Kent, Surrey and Sussex foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/kent-surrey-and-sussex-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-leicestershire-northamptonshire-and-rutland": {
+   "title": "Leicestershire, Northamptonshire and Rutland foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/leicestershire-northamptonshire-and-rutland-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-london": {
+   "title": "London foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/london-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-north-west-of-england": {
+   "title": "North West of England foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/north-west-of-england-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-northern": {
+   "title": "Northern foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/northern-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-northern-ireland": {
+   "title": "Northern Ireland foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/northern-ireland-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-oxford-thames-valley": {
+   "title": "Thames Valley (Oxford) foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/oxford-thames-valley-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-peninsula": {
+   "title": "Peninsula foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/peninsula-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-scotland": {
+   "title": "Scotland foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/scotland-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-severn": {
+   "title": "Severn foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/severn-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-trent": {
+   "title": "Trent foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/trent-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-wales": {
+   "title": "Wales foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/wales-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-wessex": {
+   "title": "Wessex foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/wessex-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-west-midlands-central": {
+   "title": "West Midlands Central foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-central-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-west-midlands-north": {
+   "title": "West Midlands North foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-north-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-west-midlands-south": {
+   "title": "West Midlands South foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/west-midlands-south-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "ukfp-school-yorkshire-and-humber": {
+   "title": "Yorkshire and Humber foundation school page",
+   "url": "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/foundation-schools/yorkshire-and-humber-foundation-school/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "UK Foundation Programme Office",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "severn-two-year": {
+   "title": "Severn two-year programmes",
+   "url": "https://southwest.pgmdeducation.nhs.uk/foundation/severn-foundation-school/severn-recruitment/two-year-programmes/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "NHS England, Working across the South West",
+   "licence": "ogl-unconfirmed",
+   "reuse": "facts-and-links"
+  },
+  "severn-trusts": {
+   "title": "Severn trusts",
+   "url": "https://southwest.pgmdeducation.nhs.uk/foundation/severn-foundation-school/trusts/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "NHS England, Working across the South West",
+   "licence": "ogl-unconfirmed",
+   "reuse": "facts-and-links"
+  },
+  "severn-posts": {
+   "title": "Severn post list, F1 2027 and F2 2028",
+   "url": "https://southwest.pgmdeducation.nhs.uk/wp-content/uploads/sites/31/2026/12/F1-2027-F2-2028-FINAL-Website-Dec-2026.pdf",
+   "cycle": "2027",
+   "format": "pdf",
+   "publisher": "NHS England, Working across the South West",
+   "licence": "ogl-unconfirmed",
+   "reuse": "hold"
+  },
+  "peninsula-two-year": {
+   "title": "Peninsula two-year recruitment process",
+   "url": "https://southwest.pgmdeducation.nhs.uk/foundation/peninsula-foundation-school/16675-2/two-year-recruitment-process/",
+   "cycle": "2026",
+   "format": "html",
+   "publisher": "NHS England, Working across the South West",
+   "licence": "ogl-unconfirmed",
+   "reuse": "facts-and-links"
+  },
+  "dft-timeline": {
+   "title": "DFT recruitment timeline, September 2027 intake",
+   "url": "https://dental.hee.nhs.uk/dental-trainee-recruitment/dental-foundation-training/applicant-guide/recruitment-timeline",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "NHS England, Dental Hub",
+   "licence": "ogl-3.0",
+   "reuse": "publish"
+  },
+  "dft-preferencing": {
+   "title": "DFT posts and preferencing",
+   "url": "https://dental.hee.nhs.uk/dental-trainee-recruitment/dental-foundation-training/applicant-guide/posts-and-preferencing",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "NHS England, Dental Hub",
+   "licence": "ogl-3.0",
+   "reuse": "publish"
+  },
+  "dft-ranking": {
+   "title": "DFT ranking, offers and post offers",
+   "url": "https://dental.hee.nhs.uk/dental-trainee-recruitment/dental-foundation-training/applicant-guide/ranking-offers-and-post-offers",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "NHS England, Dental Hub",
+   "licence": "ogl-3.0",
+   "reuse": "publish"
+  },
+  "dft-offers": {
+   "title": "DFT post offers process",
+   "url": "https://dental.hee.nhs.uk/dental-trainee-recruitment/dental-foundation-training/applicant-guide/post-offers-process",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "NHS England, Dental Hub",
+   "licence": "ogl-3.0",
+   "reuse": "publish"
+  },
+  "dft-popularity-page": {
+   "title": "DFT scheme popularity page",
+   "url": "https://dental.hee.nhs.uk/dental-trainee-recruitment/dental-foundation-training/dental-foundation-training-scheme-popularity",
+   "cycle": "2017-2025",
+   "format": "html",
+   "publisher": "NHS England, Dental Hub",
+   "licence": "ogl-3.0",
+   "reuse": "publish"
+  },
+  "sw-dft-schemes": {
+   "title": "South West DFT schemes",
+   "url": "https://southwest.pgmdeducation.nhs.uk/dental/dental-foundation-training-dft/dft-south-west-schemes/",
+   "cycle": "2026",
+   "format": "html",
+   "publisher": "NHS England, Working across the South West",
+   "licence": "ogl-unconfirmed",
+   "reuse": "facts-and-links"
+  },
+  "sw-practices-bath-and-west": {
+   "title": "Bath and West scheme educational supervisors 2026-2027",
+   "url": "https://southwest.pgmdeducation.nhs.uk/dental/dental-foundation-training-dft/dft-south-west-schemes/bath-and-west/bath-and-west-scheme-educational-supervisors-2026-2027/",
+   "cycle": "2026",
+   "format": "html",
+   "publisher": "NHS England, Working across the South West",
+   "licence": "ogl-unconfirmed",
+   "reuse": "hold"
+  },
+  "sw-practices-bristol-and-south-cotswold": {
+   "title": "Bristol and South Cotswold scheme educational supervisors 2026-2027",
+   "url": "https://southwest.pgmdeducation.nhs.uk/dental/dental-foundation-training-dft/dft-south-west-schemes/bristol-and-south-cotswold/bristol-and-south-cotswold-scheme-educational-supervisors-2026-2027/",
+   "cycle": "2026",
+   "format": "html",
+   "publisher": "NHS England, Working across the South West",
+   "licence": "ogl-unconfirmed",
+   "reuse": "hold"
+  },
+  "sw-practices-devon-and-coastal": {
+   "title": "Devon and Coastal scheme educational supervisors 2026-2027",
+   "url": "https://southwest.pgmdeducation.nhs.uk/dental/dental-foundation-training-dft/dft-south-west-schemes/devon-and-coastal/devon-and-coastal-scheme-educational-supervisors-2026-2027/",
+   "cycle": "2026",
+   "format": "html",
+   "publisher": "NHS England, Working across the South West",
+   "licence": "ogl-unconfirmed",
+   "reuse": "hold"
+  },
+  "sw-practices-dorset-and-wiltshire": {
+   "title": "Dorset and Wiltshire scheme educational supervisors 2026-2027",
+   "url": "https://southwest.pgmdeducation.nhs.uk/dental/dental-foundation-training-dft/dft-south-west-schemes/dorset-and-wiltshire/dorset-and-wiltshire-scheme-educational-supervisors-2026-2027/",
+   "cycle": "2026",
+   "format": "html",
+   "publisher": "NHS England, Working across the South West",
+   "licence": "ogl-unconfirmed",
+   "reuse": "hold"
+  },
+  "sw-practices-somerset": {
+   "title": "Somerset scheme educational supervisors 2026-2027",
+   "url": "https://southwest.pgmdeducation.nhs.uk/dental/dental-foundation-training-dft/dft-south-west-schemes/somerset/somerset-scheme-educational-supervisors-2026-2027/",
+   "cycle": "2026",
+   "format": "html",
+   "publisher": "NHS England, Working across the South West",
+   "licence": "ogl-unconfirmed",
+   "reuse": "hold"
+  },
+  "sw-practices-west-devon-and-cornwall": {
+   "title": "West Devon and Cornwall scheme educational supervisors 2026-2027",
+   "url": "https://southwest.pgmdeducation.nhs.uk/dental/dental-foundation-training-dft/dft-south-west-schemes/west-devon-and-cornwall/west-devon-and-cornwall-scheme-educational-supervisors-2026-2027/",
+   "cycle": "2026",
+   "format": "html",
+   "publisher": "NHS England, Working across the South West",
+   "licence": "ogl-unconfirmed",
+   "reuse": "hold"
+  },
+  "scot-dvt": {
+   "title": "Dental vocational training recruitment 2027/28",
+   "url": "https://www.nes.scot.nhs.uk/our-work/dental-vocational-foundation-training/",
+   "cycle": "2027",
+   "format": "html",
+   "publisher": "NHS Education for Scotland / PSD Scotland",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "scot-dvt-handbook": {
+   "title": "DVT applicant handbook, 2027 intake",
+   "url": "https://www.nes.scot.nhs.uk/media/zsgd0ssq/dvt-applicant-handbook-2026-2027-intake.pdf",
+   "cycle": "2027",
+   "format": "pdf",
+   "publisher": "NHS Education for Scotland / PSD Scotland",
+   "licence": "none-stated",
+   "reuse": "facts-and-links"
+  },
+  "dft-popularity-2025": {
+   "title": "DFT scheme popularity 2025",
+   "url": "https://dental.hee.nhs.uk/binaries/content/documents/dental/components/national/download-cards/recruitment/dental-foundation-training-dft/scheme-popularity-data/scheme-popularity-data/hee%3AfileLinks/hee%3Afile?forceDownload=true",
+   "cycle": "2017-2025",
+   "format": "xlsx",
+   "publisher": "NHS England, Dental Hub",
+   "licence": "ogl-3.0",
+   "reuse": "publish"
+  },
+  "dft-popularity-2024": {
+   "title": "DFT scheme popularity 2024",
+   "url": "https://dental.hee.nhs.uk/binaries/content/documents/dental/components/national/download-cards/recruitment/dental-foundation-training-dft/scheme-popularity-data/scheme-popularity-data/hee%3AfileLinks%5B2%5D/hee%3Afile?forceDownload=true",
+   "cycle": "2017-2025",
+   "format": "xlsx",
+   "publisher": "NHS England, Dental Hub",
+   "licence": "ogl-3.0",
+   "reuse": "publish"
+  },
+  "dft-popularity-2023": {
+   "title": "DFT scheme popularity 2023",
+   "url": "https://dental.hee.nhs.uk/binaries/content/documents/dental/components/national/download-cards/recruitment/dental-foundation-training-dft/scheme-popularity-data/scheme-popularity-data/hee%3AfileLinks%5B3%5D/hee%3Afile?forceDownload=true",
+   "cycle": "2017-2025",
+   "format": "xlsx",
+   "publisher": "NHS England, Dental Hub",
+   "licence": "ogl-3.0",
+   "reuse": "publish"
+  },
+  "dft-popularity-2017-2020": {
+   "title": "DFT scheme popularity 2017-2020",
+   "url": "https://dental.hee.nhs.uk/binaries/content/documents/dental/components/national/download-cards/recruitment/dental-foundation-training-dft/scheme-popularity-data/scheme-popularity-data/hee%3AfileLinks%5B4%5D/hee%3Afile?forceDownload=true",
+   "cycle": "2017-2025",
+   "format": "xlsx",
+   "publisher": "NHS England, Dental Hub",
+   "licence": "ogl-3.0",
+   "reuse": "publish"
+  }
+ }
+}

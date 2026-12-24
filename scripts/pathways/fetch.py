@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Download the registered official sources and record what was received.
+
+    python3 scripts/pathways/fetch.py            # fetch everything
+    python3 scripts/pathways/fetch.py --check    # report what has changed since the lock file, without saving
+    python3 scripts/pathways/fetch.py severn-    # only ids starting with this
+
+Raw files are kept unmodified in scripts/pathways/raw/ (git-ignored). sources.lock.json records date and SHA-256.
+It asks once per page, politely. If a site answers with a bot check, a login page or an error, that source is
+reported as unavailable and left alone: nothing here tries to get round an access control, and nothing logs in to Oriel.
+"""
+import concurrent.futures, datetime, re, sys, urllib.request
+from common import LOCK, RAW, SOURCES, dump, load_lock, page_text, raw_path, sha256
+
+AGENT = "PlacementAtlasSourceCheck/1.0"
+MAGIC = {"pdf": b"%PDF", "xlsx": b"PK"}
+CHALLENGE = re.compile(rb"(?i)just a moment|cf-challenge|verify you are human|captcha|_Incapsula_|access denied")
+
+
+def get(source_id):
+    meta = SOURCES[source_id]
+    request = urllib.request.Request(meta["url"], headers={"User-Agent": AGENT})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status}")
+        body = response.read(40 * 1024 * 1024)
+    magic = MAGIC.get(meta["format"])
+    if magic and not body.startswith(magic):
+        raise RuntimeError(f"expected a {meta['format']} file")
+    if meta["format"] == "html" and (len(body) < 2000 or CHALLENGE.search(body[:6000])):
+        raise RuntimeError("the site returned a check or an empty page instead of the content")
+    return body
+
+
+def main(args):
+    check = "--check" in args
+    prefixes = [a for a in args if not a.startswith("--")]
+    ids = [s for s in SOURCES if not prefixes or any(s.startswith(p) for p in prefixes)]
+    lock, today, failed = load_lock(), datetime.date.today().isoformat(), []
+    RAW.mkdir(parents=True, exist_ok=True)
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        jobs = {s: pool.submit(get, s) for s in ids}
+    for source_id, job in jobs.items():
+        try:
+            body = job.result()
+        except Exception as error:
+            failed.append(source_id)
+            print(f"UNAVAILABLE {source_id}: {error}")
+            continue
+        old = lock.get(source_id, {})
+        target = raw_path(source_id)
+        previous = target.read_bytes() if target.exists() else None
+        target.write_bytes(body)
+        # Pages carry changing tokens, so compare the readable text; files are compared byte for byte.
+        content = sha256(page_text(source_id).encode()) if SOURCES[source_id]["format"] == "html" else sha256(body)
+        state = "same" if old.get("content") == content else "CHANGED" if old else "new"
+        if state != "same":
+            print(f"{state} {source_id}")
+        if check:
+            target.unlink() if previous is None else target.write_bytes(previous)
+        else:
+            lock[source_id] = {"retrieved": today, "sha256": sha256(body), "content": content, "bytes": len(body)}
+    if not check:
+        dump(LOCK, dict(sorted(lock.items())))
+    print(f"{len(ids) - len(failed)} of {len(ids)} sources read")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

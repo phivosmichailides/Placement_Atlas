@@ -1,0 +1,303 @@
+/* Pages shared by medicine and dentistry. Anything that differs comes from the profession module. */
+import { html } from '../core/html.js';
+import { compareScenarios } from '../core/score.js';
+import { runPIA, runRankOrder } from '../core/allocation.js';
+import { miles, roundMiles, visitOrder } from '../core/geo.js';
+import { daysUntil, inWords, next, range, show, status } from '../core/dates.js';
+import * as M from '../professions/medicine.js';
+import * as D from '../professions/dentistry.js';
+import * as mv from './medicine.js';
+import * as dv from './dentistry.js';
+import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js';
+
+const NAMES = { medicine: 'Medicine', dentistry: 'Dentistry' };
+const h1 = (over, text, sub = '') => html`<header class="page-head"><div>${over && eyebrow(over)}<h1 tabindex="-1">${text}</h1>${sub && html`<p>${sub}</p>`}</div></header>`;
+
+export function shell(app, body) {
+  const p = app.profession, tabs = p && app.flags[p] ? app.mod.TABS : [], toast = app.toast || (p && app.store.problem()); app.toast = null;
+  return html`<header class="top"><div class="top-row"><a class="brand" href="#/"><img src="/placement-atlas-globe.svg" alt="" width="30" height="30"><span>Placement Atlas</span></a>
+      <nav class="switch" aria-label="Profession"><a href="/">Pharmacy</a>${Object.entries(NAMES).map(([k, n]) => html`<a href="#/${k}/overview" ${k === p ? html`aria-current="true"` : ''}>${n}</a>`)}</nav>
+      <button class="icon" data-act="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
+    ${tabs.length > 0 && html`<nav class="tabs" aria-label="${NAMES[p]}">${tabs.map(([id, label]) => html`<a href="#/${p}/${id}" ${app.page === id ? html`aria-current="page"` : ''}>${label}</a>`)}<a href="#/${p}/data" ${app.page === 'data' ? html`aria-current="page"` : ''}>My data</a></nav>`}</header>
+  <main id="main" class="wrap" tabindex="-1">
+    ${app.sample && html`<div class="sample-bar" role="note"><b>Sample data.</b> <span>These hospitals, practices and programmes are made up. Nothing here can be applied for.</span> <button class="btn" data-act="real">Back to real data</button></div>`}
+    ${toast && html`<p class="notice" role="alert">${toast}</p>`}${body}</main>
+  <footer class="wrap foot"><p><b>Preview.</b> Placement Atlas is independent. It is not run by the NHS, UKFPO, Oriel or any foundation school, and it never sends anything to Oriel. Always check dates and rules at the official source.</p></footer>`;
+}
+export const failed = () => empty('The data did not load', 'Check your connection and reload the page. Your saved choices are safe on this device.');
+export const broken = () => empty('This page did not open', 'Something went wrong on our side. Your saved choices are safe on this device. Try another tab, or reload.');
+export const missing = app => empty('We cannot find that', 'It may have left the list, or it may be from a file that has been removed.', html`<a class="btn" href="#/${app.profession}/explore">Back to Explore</a>`);
+export const closed = app => html`${h1('', `${NAMES[app.profession]} is not open yet`, 'We are still testing it with a small group. The pharmacy planner is open to everyone.')}<p><a class="btn primary" href="/">Go to pharmacy</a></p>`;
+
+export function chooser(app, stores) {
+  const list = [['medicine', 'Foundation schools, groups and programmes', 'For the UK Foundation Programme, starting August 2027.'], ['dentistry', 'Schemes, practices and Scottish vocational training', 'For dental foundation training, starting September 2027.']];
+  return html`${h1('', 'What are you training as?', 'Each profession keeps its own preferences and rankings. You can switch at any time.')}
+  <ul class="choices"><li><a href="/"><b>Pharmacy</b><span>Foundation pharmacist programmes</span><small>Opens the main Placement Atlas planner.</small></a></li>
+    ${list.map(([k, t, d]) => html`<li class="${k}"><a href="#/${k}/overview"><b>${NAMES[k]}</b><span>${t}</span><small>${app.flags[k] ? stores[k].get().stage ? 'Carry on where you left off.' : d : 'Not open yet.'}</small></a></li>`)}</ul>`;
+}
+export function start(app) {
+  return html`${h1(app.mod.name, 'Where are you up to?', 'We show what matters at your stage. You can change this later.')}
+  <ul class="stages">${app.mod.STAGES.map(s => html`<li><button data-act="stage" data-id="${s.id}"><b>${s.label}</b><span>${s.hint}</span></button></li>`)}</ul>`;
+}
+
+const stagePath = app => app.profession === 'medicine'
+  ? [['applied', 'School'], ...(M.usesGroups(app.cat.byId.get(app.state.schoolId)) ? [['school', 'Group']] : []), ['group', 'Programme'], ['programme', 'Start']]
+  : app.state.stage === 'scotland' ? [['scotland', 'Visits and matching'], ['practice', 'Start']] : [['applied', 'Scheme'], ['scheme', 'Practice'], ['practice', 'Start']];
+
+/** Dates that apply to this person: their nation, and for dentistry their route. */
+export function myDates(app) {
+  const s = app.state, nation = app.cat.byId.get(s.schoolId)?.nation;
+  return app.cat.timeline.filter(i => app.profession === 'medicine' ? !nation || !i.appliesTo || i.appliesTo.includes(nation) : s.stage === 'scotland' ? i.pathway === 'dvt' : s.stage === 'exploring' || i.pathway === 'dft');
+}
+
+/** The deadline that matters most at this stage. Smaller dates that come first are named under it. */
+function keyDate(app, dates, now) {
+  const s = app.state, ni = s.schoolId && !M.usesGroups(app.cat.byId.get(s.schoolId));
+  const want = app.profession === 'medicine' ? { applied: ['school-preferences', 'school-allocation'], school: ni ? ['ni-programme-preferences', 'programme-results'] : ['group-preferences', 'group-results'], group: ['programme-preferences', 'programme-results'], programme: ['shadowing', 'start'] } : { applied: ['preferencing', 'offers', 'upgrades'], scheme: ['regions', 'start'], practice: ['start'], scotland: ['sc-visits', 'sc-preferences', 'sc-results', 'sc-clearing', 'sc-start'] };
+  return (want[s.stage] || []).map(k => dates.find(d => d.id.endsWith(`:date:${k}`))).find(d => d && status(d, now) !== 'past') || null;
+}
+
+const matchPicker = app => {
+  const s = app.state, stage = app.mod.STAGES.find(x => x.id === s.stage);
+  if (!stage?.needs) return '';
+  const schools = app.profession === 'medicine' ? app.cat.schools.filter(x => !x.fictional) : app.cat.schemes.filter(x => !x.fictional && x.inLatest);
+  const groups = app.cat.groups.filter(g => g.schoolId === s.schoolId && !g.fictional), noun = app.profession === 'medicine' ? 'Your foundation school' : 'Your scheme';
+  return html`<div class="row">${field(noun, select('schoolId', s.schoolId, [['', 'Choose…'], ...schools.map(x => [x.id, app.profession === 'medicine' ? x.name : `${x.region}: ${x.name}${x.kind === 'standard' ? '' : ` (${x.kindLabel})`}`])], 'match'))}
+    ${stage.needs === 'group' && s.schoolId && groups.length > 0 && field('Your group', select('groupId', s.groupId, [['', 'Choose…'], ...groups.map(g => [g.id, g.name])], 'match'))}</div>`;
+};
+
+export function overview(app) {
+  const s = app.state, now = app.now(), dates = myDates(app), soonest = next(dates, now), upcoming = keyDate(app, dates, now) || soonest, stage = app.mod.STAGES.find(x => x.id === s.stage), p = app.profession, path = stagePath(app);
+  const at = s.stage === 'exploring' ? -1 : path.findIndex(([id]) => id === s.stage), kind = stage.focus, days = upcoming && daysUntil(status(upcoming, now) === 'open' || !upcoming.start ? upcoming.end || upcoming.start : upcoming.start, now);
+  const rankKind = kind === 'scotland' ? 'trainers' : kind, ranked = app.list(rankKind).order.length;
+  const todo = kind === 'scotland' ? [['scotland', 'Plan your visits and trainers', `${s.trainers.length} added`]] : [
+    ['preferences', Object.keys(app.prefs(kind).weights).length ? 'Adjust what matters to you' : 'Say what matters to you', s.home ? `Home: ${s.home.label}` : 'Add your postcode to compare distance'],
+    [`explore?kind=${kind}`, `Explore ${app.mod.KINDS[kind].many.toLowerCase()}`, stage.needs && s.schoolId ? `Only those in ${app.cat.byId.get(s.groupId)?.name || app.cat.byId.get(s.schoolId)?.name}` : 'Everything we hold'],
+    ['ranking', 'Build your order', ranked ? `${ranked} in your list` : 'Nothing in your list yet']];
+  return html`${h1(app.mod.strap, stage.label, stage.hint)}
+  <div class="panel"><ol class="path" aria-label="Your stage">${path.map(([, label], i) => html`<li class="${i < at ? 'done' : i === at ? 'now' : ''}" ${i === at ? html`aria-current="step"` : ''}>${label}</li>`)}</ol>${matchPicker(app)}<button class="link" data-act="restage">Change my stage</button></div>
+  ${p === 'dentistry' && s.stage !== 'scotland' && dv.steps(s.stage === 'scheme' || s.stage === 'practice' ? 'practice' : 'scheme')}
+  <div class="grid two">
+    ${upcoming && html`<section class="panel hero"><p class="eyebrow">${status(upcoming, now) === 'open' ? 'Open now' : soonest === upcoming ? 'Next date' : 'Your next big date'}</p><p class="big">${days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : `${days} days`}</p><h2>${upcoming.title}</h2><p>${range(upcoming)}${upcoming.status !== 'confirmed' ? html` ${badge(upcoming.status)}` : ''}</p>${soonest && soonest !== upcoming && html`<p class="small">Before that: ${soonest.title}, ${range(soonest)}.</p>`}</section>`}
+    <section class="panel"><h2>What to do now</h2><ul class="todo">${todo.map(([to, text, sub]) => html`<li><a href="#/${p}/${to}"><b>${text}</b><span>${sub}</span></a></li>`)}</ul></section>
+  </div>
+  <section class="panel"><div class="split"><h2>Your dates</h2><button class="btn" data-act="calendar">Add to my calendar</button></div>${timeline(dates, app.cat, { now })}
+    <p class="small">UK time. ${p === 'medicine' ? html`From the ${out(app.cat.sources['ukfp-timeline']?.url, 'UKFPO timeline')}, which is still being added to.` : html`From the ${out(app.cat.sources['dft-timeline']?.url, 'DFT timeline')} and ${out(app.cat.sources['scot-dvt']?.url, 'NHS Education for Scotland')}.`} Checked ${show(Object.values(app.cat.sources).map(x => x.retrieved).filter(Boolean).sort()[0])}.</p></section>`;
+}
+
+/* Explore ------------------------------------------------------------------------------------------------------- */
+export const kindOf = app => { const kinds = Object.keys(app.mod.KINDS), asked = app.query.get('kind'), focus = app.mod.STAGES.find(s => s.id === app.view.stage)?.focus; return kinds.includes(asked) ? asked : app.sample ? kinds.at(-1) : kinds.includes(focus) ? focus : kinds[0]; };
+const haystack = new WeakMap();
+function words(item, app) {
+  if (!haystack.has(item)) haystack.set(item, [item.name, item.code, item.region, item.nation, item.area, item.postcode, item.kindLabel, ...(item.towns || []).map(t => t.name), ...(item.medicalSchools || []),
+    ...(item.posts || []).flatMap(p => [p.title, p.employer, app.cat.byId.get(p.siteId)?.name, M.specialtyName(p.specialty)]), app.cat.byId.get(item.schoolId)?.name, app.cat.byId.get(item.groupId)?.name, ...(item.facilities ? app.cat.schemePractices.filter(l => l.practiceId === item.id).map(l => app.cat.byId.get(l.schemeId)?.name) : [])].filter(Boolean).join(' ').toLowerCase());
+  return haystack.get(item);
+}
+export function results(app, kind) {
+  const f = app.filters, group = app.query.get('group'), terms = String(f.q || '').toLowerCase().split(/\s+/).filter(Boolean), ctx = app.ctx();
+  const kept = app.items(kind).filter(i => {
+    if (group && kind === 'programmes' && i.groupId !== group) return false;
+    if (!f.hidden && app.state.hidden[i.id]) return false;
+    if (f.group && i.groupId !== f.group) return false;
+    if (f.nation && i.nation !== f.nation) return false;
+    if (f.region && i.regionKey !== f.region) return false;
+    if (f.length && String(i.months) !== f.length) return false;
+    if (f.kind && i.kind !== f.kind) return false;
+    if (f.specialty && !i.posts?.some(p => p.specialty === f.specialty || p.also?.includes(f.specialty))) return false;
+    if (f.site && !i.posts?.some(p => p.siteId === f.site)) return false;
+    if (f.scheme && !app.cat.schemePractices.some(l => l.practiceId === i.id && l.schemeId === f.scheme)) return false;
+    if (f.facility && !i.facilities?.includes(f.facility)) return false;
+    if (f.general && kind === 'practices' && !D.canRankPractice(i, app.cat)) return false;
+    if (terms.length) { const text = words(i, app); if (!terms.every(t => text.includes(t))) return false; }
+    return true;
+  }).map(item => ({ item, result: app.score(kind, item) }));
+  const order = { scored: 0, 'not-personalised': 1, insufficient: 1, excluded: 2 }, name = i => i.code || `${i.region || ''} ${i.name}`;
+  const distance = i => i.posts ? M.travel(i, app.cat, ctx.home).furthest : i.towns ? Math.min(...i.towns.map(t => miles(ctx.home, t) ?? Infinity)) : miles(ctx.home, i);
+  const lastRank = i => { const y = i.history && Object.keys(i.history).sort().at(-1); return y ? i.history[y].last ?? Infinity : Infinity; };
+  const sort = f.sort || 'match';
+  const byName = (a, b) => name(a.item).localeCompare(name(b.item), 'en', { numeric: true });
+  if (sort === 'distance' && ctx.home) { const d = new Map(kept.map(x => [x.item.id, distance(x.item) ?? Infinity])); kept.sort((a, b) => d.get(a.item.id) - d.get(b.item.id) || byName(a, b)); }
+  else if (sort === 'filled') kept.sort((a, b) => lastRank(a.item) - lastRank(b.item) || byName(a, b));
+  else if (sort === 'name') kept.sort(byName);
+  else kept.sort((a, b) => order[a.result.state] - order[b.result.state] || (a.result.state === 'scored' && b.result.state === 'scored' ? b.result.mid - a.result.mid || b.result.coverage - a.result.coverage : 0) || byName(a, b));
+  return kept;
+}
+function filterFields(app, kind) {
+  const f = app.filters, items = app.items(kind), any = [['', 'Any']], uniq = list => [...new Map(list)].sort((a, b) => a[1].localeCompare(b[1]));
+  if (kind === 'schools') return field('Nation', select('nation', f.nation, [...any, ...['England', 'Scotland', 'Wales', 'Northern Ireland'].map(n => [n, n])]));
+  if (kind === 'groups') return '';
+  if (kind === 'programmes') return html`${field('Includes', select('specialty', f.specialty, [...any, ...uniq(items.flatMap(i => i.posts.flatMap(p => [p.specialty, ...(p.also || [])]).filter(Boolean).map(k => [k, M.specialtyName(k)])))]))}
+    ${field('At', select('site', f.site, [...any, ...uniq(items.flatMap(i => i.posts.filter(p => p.siteId).map(p => [p.siteId, app.cat.byId.get(p.siteId)?.name || p.siteId])))]))}
+    ${!app.query.get('group') && field('Group', select('group', f.group, [...any, ...uniq(items.map(i => [i.groupId, app.cat.byId.get(i.groupId)?.name || 'Other']))]))}
+    ${field('Type', select('kind', f.kind, [...any, ...uniq(items.map(i => [i.kind, i.kind]))]))}`;
+  if (kind === 'schemes') return html`${field('Region', select('region', f.region, [...any, ...D.regions(app.cat)]))}${field('Length', select('length', f.length, [...any, ['12', '12 months'], ['24', '24 months']]))}`;
+  return html`${field('Scheme', select('scheme', f.scheme, [...any, ...uniq(app.cat.schemePractices.filter(l => items.some(i => i.id === l.practiceId)).map(l => [l.schemeId, app.cat.byId.get(l.schemeId)?.name || 'Other']))]))}${field('Mentions', select('facility', f.facility, [...any, ...Object.entries(D.FACILITIES)]))}
+    <label class="check"><input type="checkbox" name="general" data-change="filter" ${f.general ? 'checked' : ''}> General allocation only</label>`;
+}
+export function explore(app) {
+  const kind = kindOf(app), p = app.profession, all = app.items(kind), stage = app.mod.STAGES.find(s => s.id === app.view.stage), kinds = Object.entries(app.mod.KINDS), f = app.filters;
+  const tabs = html`<nav class="segments" aria-label="What to explore">${kinds.map(([k, d]) => html`<a href="#/${p}/explore?kind=${k}" ${k === kind ? html`aria-current="true"` : ''}>${d.many}</a>`)}</nav>`;
+  const head = h1('', app.mod.KINDS[kind].many, kind === 'practices' ? 'A scheme offer does not come with a practice. These lists show where a scheme has trained people before.' : kind === 'schemes' ? 'Schemes that took trainees in 2025. The 2027 list is due by April 2027.' : '');
+  if (!all.length) return html`${head}${tabs}${kind === 'practices' ? dv.noPractices(app) : mv.noProgrammes(app)}`;
+  const found = results(app, kind), shown = found.slice(0, app.limit), group = app.query.get('group'), personal = found.some(r => r.result.state !== 'not-personalised'), used = Object.entries(f).some(([k, v]) => v && k !== 'sort') || group;
+  const sorts = [...(app.mod.CRITERIA[kind]?.length ? [['match', personal ? 'Best match first' : 'Standard order']] : [['match', 'Standard order']]), ['name', 'A to Z'], ...(app.state.home && kind !== 'groups' && kind !== 'schemes' ? [['distance', 'Nearest first']] : []), ...(kind === 'schemes' ? [['filled', 'Filled earliest in 2025']] : [])];
+  const canMap = points(app).length > 0;
+  return html`${head}${tabs}
+  <div class="explore"><form class="panel filters" role="search" aria-label="Filter ${app.mod.KINDS[kind].many.toLowerCase()}" data-form="none">
+      ${field('Search', html`<input type="search" name="q" data-change="filter" value="${f.q || ''}" autocomplete="off" placeholder="${kind === 'programmes' ? 'Code, hospital or specialty' : 'Name or place'}">`)}
+      ${filterFields(app, kind)}<label class="check"><input type="checkbox" name="hidden" data-change="filter" ${f.hidden ? 'checked' : ''}> Show ones I have hidden</label>
+      ${used && html`<a class="btn quiet" href="#/${p}/explore?kind=${kind}" data-act="clear">Clear filters</a>`}</form>
+    <section aria-label="Results"><div class="split found"><p aria-live="polite"><b>${plural(found.length, app.mod.KINDS[kind].one)}</b>${group ? ` in ${app.cat.byId.get(group)?.name}` : stage?.needs && app.view.schoolId ? ` in ${app.cat.byId.get(app.view.groupId || app.view.schoolId)?.name}` : ''}</p>
+        <div class="row">${canMap && html`<button class="btn" data-act="map" aria-pressed="${app.mapOn}">${app.mapOn ? 'Hide map' : 'Show map'}</button>`}${field('Sort', select('sort', f.sort || 'match', sorts))}</div></div>
+      ${canMap && app.mapOn && html`<div class="map tall" data-map></div>`}
+      ${!personal && app.mod.CRITERIA[kind]?.length > 0 && html`<p class="notice"><a href="#prefs">Say what matters to you</a> to see how each one fits, and why.</p>`}
+      ${shown.length ? html`<ul class="cards">${shown.map(({ item, result }) => cardView(kind, item, result, app))}</ul>` : empty('Nothing matches', 'Try fewer filters.', html`<button class="btn" data-act="clear">Clear filters</button>`)}
+      ${found.length > shown.length && html`<p class="more"><button class="btn" data-act="more">Show ${Math.min(30, found.length - shown.length)} more</button> <span class="small">${shown.length} of ${found.length}</span></p>`}</section></div>`;
+}
+function cardView(kind, item, result, app) {
+  const c = app.views.card(kind, item, result, app), criteria = app.mod.CRITERIA[kind]?.length;
+  return html`<li class="card ${item.fictional ? 'is-sample' : ''} ${app.state.hidden[item.id] ? 'is-hidden' : ''}"><div class="card-main"><div>${eyebrow(c.eyebrow)}<h2><a href="${c.href}">${c.title}</a></h2>${c.sub && html`<p class="small">${c.sub}</p>`}
+      <p class="chips">${item.dataStatus !== 'confirmed' && badge(item.dataStatus)}${c.chips.filter(Boolean).map(chip)}</p></div>${criteria && result.state !== 'not-personalised' ? match(result) : ''}</div>
+    ${c.body}${result.reasons.length > 0 && html`<p class="why">${result.failed.length ? `Ruled out: ${result.failed.map(x => x.text).join('; ')}.` : result.reasons.filter(r => r.direction !== 'neutral').slice(0, 2).map(r => html`<span class="${r.direction}">${r.text}</span>`)}</p>`}
+    ${c.locked ? html`<div class="actions"><a class="btn" href="${c.href}">Details</a></div>` : app.actions(kind, item)}</li>`;
+}
+export function points(app) {
+  if (app.page === 'programme') { const i = app.cat.byId.get(app.args[0]); return i ? mv.programmeMap(i, app) : []; }
+  if (app.page === 'school') return mv.schoolMap(app.cat.byId.get(app.args[0]) || { towns: [] });
+  if (app.page === 'scheme') { const i = app.cat.byId.get(app.args[0]); return i ? dv.schemeMap(i, app) : []; }
+  if (app.page === 'practice') { const i = app.cat.byId.get(app.args[0]); return i?.lat ? [i] : []; }
+  if (app.page !== 'explore' || app.sample) return [];
+  const kind = kindOf(app), rows = results(app, kind).map(r => r.item);
+  if (kind === 'schools') return rows.flatMap(s => { const t = s.towns.filter(x => x.lat); return t.length ? [{ name: s.name, note: `Middle of ${t.length} listed towns`, lat: t.reduce((a, x) => a + x.lat, 0) / t.length, lng: t.reduce((a, x) => a + x.lng, 0) / t.length, href: `#/medicine/school/${encodeURIComponent(s.id)}` }] : []; });
+  if (kind === 'practices') return rows.filter(r => r.lat).map(r => ({ ...r, href: `#/dentistry/practice/${encodeURIComponent(r.id)}` }));
+  if (kind === 'programmes') { const by = new Map(); for (const r of rows) for (const id of new Set(r.posts.map(x => x.siteId))) { const s = app.cat.byId.get(id); if (s?.lat) by.set(id, { ...s, n: (by.get(id)?.n || 0) + 1 }); } return [...by.values()].map(s => ({ ...s, size: Math.sqrt(s.n) / 2, note: `${plural(s.n, 'programme')} with a placement here` })); }
+  return [];
+}
+
+/* Compare ------------------------------------------------------------------------------------------------------- */
+export function compare(app) {
+  const items = app.state.compare.map(id => app.cat.byId.get(id)).filter(Boolean), kind = Object.keys(app.mod.KINDS).find(k => items.length && app.cat[app.mod.KINDS[k].table].includes(items[0]));
+  const own = items.filter(i => app.cat[app.mod.KINDS[kind].table].includes(i));
+  return html`${h1('', 'Side by side', 'Up to four at a time. If a fact is missing, it is not in the sources we hold.')}
+  ${own.length ? html`<div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table class="compare"><thead><tr><td></td>${own.map(i => html`<th scope="col"><a href="${app.views.card(kind, i, app.score(kind, i), app).href}">${app.mod.title(i)}</a>${i.fictional ? badge('fictional') : ''}<button class="link" data-act="compare" data-id="${i.id}">Remove<span class="sr"> ${app.mod.title(i)}</span></button></th>`)}</tr></thead><tbody>${app.views.compareRows(kind, own, app)}</tbody></table></div>`
+    : empty('Nothing to compare yet', 'Choose Compare on any card in Explore.', html`<a class="btn primary" href="#/${app.profession}/explore">Explore</a>`)}
+  ${scenarios(app, kind || kindOf(app))}`;
+}
+function scenarios(app, kind) {
+  const saved = app.state.scenarios.filter(s => s.kind === kind); if (saved.length < 1 || !app.mod.CRITERIA[kind]?.length) return '';
+  const all = [{ id: 'now', name: 'Now', prefs: app.prefs(kind) }, ...saved.slice(-3)], rows = compareScenarios(app.items(kind), app.mod.CRITERIA[kind], all, app.ctx(), 8);
+  return html`<section class="panel"><h2>What if your priorities changed?</h2><p>Where each ${app.mod.KINDS[kind].one} lands under the versions you saved.</p><div class="scroll" tabindex="0" role="region" aria-label="Scenario table"><table><thead><tr><th scope="col">${app.mod.KINDS[kind].one}</th>${all.map(s => html`<th scope="col">${s.name}</th>`)}</tr></thead><tbody>${rows.slice(0, 15).map(r => html`<tr><th scope="row">${app.mod.title(r.item)}</th>${r.positions.map(x => html`<td>${x ?? 'Not scored'}</td>`)}</tr>`)}</tbody></table></div></section>`;
+}
+
+/* Ranking ------------------------------------------------------------------------------------------------------- */
+export function ranking(app) {
+  const p = app.profession, kinds = Object.keys(app.mod.KINDS), focus = kindOf(app), kind = focus, l = app.list(kind), k = app.mod.KINDS[kind], rows = l.order.map(id => ({ id, item: app.cat.byId.get(id) }));
+  const eligible = new Set(app.items(kind).map(i => i.id)), key = app.listKey(kind), wide = app.listKey(kind, { ...app.view, schoolId: null, groupId: null }), from = key !== wide && app.state.lists[wide]?.order.filter(id => eligible.has(id) && !l.order.includes(id)).length;
+  const text = { schools: 'Rank every school you would accept. Oriel needs your order by 10 February 2027.', groups: 'Rank every group in your school.', programmes: 'Rank as many as you can. Some schools place you at random if you rank none.', schemes: 'Rank only schemes you would accept. Leave out any you would turn down.', practices: 'Your region will send its own form and dates. Use this list to get ready.' }[kind];
+  return html`${h1('', `Rank your ${k.many.toLowerCase()}`, text)}<nav class="segments" aria-label="Which list">${kinds.map(x => html`<a href="#/${p}/ranking?kind=${x}" ${x === kind ? html`aria-current="true"` : ''}>${app.mod.KINDS[x].many} <span class="count">${app.list(x).order.length}</span></a>`)}</nav>
+  ${from > 0 && html`<p class="notice">${plural(from, 'choice')} from your earlier list ${from === 1 ? 'is' : 'are'} here too. <button class="link" data-act="bring" data-kind="${kind}" data-from="${wide}">Bring ${from === 1 ? 'it' : 'them'} over</button></p>`}
+  ${rows.length ? html`<div class="row tools">${app.mod.CRITERIA[kind]?.length > 0 && html`<button class="btn" data-act="suggest" data-kind="${kind}">Suggest an order</button>`}<button class="btn" data-act="undo" ${app.undo?.key === key ? '' : 'disabled'}>Undo</button><button class="btn primary" data-act="exportlist" data-kind="${kind}">Download spreadsheet</button><button class="btn" data-act="print">Print</button></div>
+    <p class="small">Placement Atlas does not send this to Oriel. You need to enter it there yourself, and press Save.</p>
+    <ol class="ranked">${rows.map(({ id, item }, i) => { const r = item && app.score(kind, item), name = item ? app.mod.title(item) : 'No longer in the list';
+      return html`<li data-drag="${id}" data-kind="${kind}" draggable="true" class="${item && eligible.has(id) ? '' : 'gone'}"><span class="grip" aria-hidden="true">⠿</span><input class="pos" type="number" inputmode="numeric" min="1" max="${rows.length}" value="${i + 1}" data-change="position" data-kind="${kind}" data-id="${id}" data-key="pos-${id}" aria-label="Position of ${name}">
+        <div class="what"><b>${item ? html`<a href="${app.views.card(kind, item, r, app).href}">${name}</a>` : name}</b> ${item?.fictional ? badge('fictional') : ''}<span class="small">${!item ? id : !eligible.has(id) ? 'Outside your current school, group or scheme' : kind === 'programmes' ? item.posts.map(x => x.specialty ? M.specialtyName(x.specialty) : x.title || '?').join(' · ') : item.region || item.nation || item.area || item.postcode || ''}</span>
+          <input class="note" data-change="note" data-kind="${kind}" data-id="${id}" value="${l.notes[id] || ''}" placeholder="Add a note" aria-label="Note about ${name}" maxlength="2000"></div>
+        <div class="side">${r?.state === 'scored' && html`<span class="small">${r.band}</span>`}${l.manual[id] && html`<button class="link" data-act="unfix" data-kind="${kind}" data-id="${id}">Placed by you<span class="sr">. Let suggestions move ${name}</span></button>`}
+          <span class="arrows"><button data-act="up" data-kind="${kind}" data-id="${id}" data-key="up-${id}" aria-label="Move ${name} up" ${i ? '' : 'disabled'}>↑</button><button data-act="down" data-kind="${kind}" data-id="${id}" data-key="down-${id}" aria-label="Move ${name} down" ${i < rows.length - 1 ? '' : 'disabled'}>↓</button><button data-act="rank" data-kind="${kind}" data-id="${id}" aria-label="Remove ${name}">×</button></span></div></li>`; })}</ol>`
+    : empty('Your list is empty', `Add ${k.many.toLowerCase()} from Explore, then put them in order here.`, html`<p class="row"><a class="btn primary" href="#/${p}/explore?kind=${kind}">Explore ${k.many.toLowerCase()}</a></p>`)}
+  ${(() => { const n = app.items(kind).filter(i => app.state.hidden[i.id] && !l.order.includes(i.id)).length; return n > 0 && app.profession === 'medicine' && html`<p class="notice">${plural(n, 'one', 'ones')} you hid ${n === 1 ? 'is' : 'are'} not in this list. Hiding only affects Placement Atlas. In Oriel, if none of your choices has room, you can be placed at random in one you left out.</p>`; })()}
+  ${eligible.size > rows.length && html`<p class="more"><button class="btn" data-act="addall" data-kind="${kind}">Add all ${eligible.size} to the end</button> <span class="small">Leaves out any you have hidden. ${kind === 'schemes' ? 'Only do this if you would accept every one.' : ''}</span></p>`}`;
+}
+
+/* Preferences --------------------------------------------------------------------------------------------------- */
+const homeForm = app => html`<form class="panel" data-form="home"><h2>Where is home?</h2>${app.state.home ? html`<p>Distances start from <b>${app.state.home.label}</b>. <button type="button" class="link" data-act="homeclear">Remove</button></p>` : ''}
+  <div class="row">${field('Postcode', html`<input name="postcode" autocomplete="postal-code" value="${app.homeTried || ''}" ${app.homeError ? html`aria-invalid="true" aria-describedby="home-error"` : ''}>`)}<button class="btn primary">${app.state.home ? 'Change' : 'Save'}</button></div>${app.homeError && html`<p id="home-error" class="error">${app.homeError}</p>`}
+  <p class="small">We send only the postcode to postcodes.io, an open UK postcode service, and keep a rough location on this device.</p></form>`;
+export function preferences(app) {
+  const kinds = Object.keys(app.mod.KINDS).filter(k => app.mod.CRITERIA[k].length), kind = kinds.includes(app.query.get('kind')) ? app.query.get('kind') : kinds.includes(kindOf(app)) ? kindOf(app) : kinds[0], p = app.prefs(kind), criteria = app.mod.CRITERIA[kind];
+  const saved = app.state.scenarios.filter(s => s.kind === kind), musts = criteria.filter(c => c.must);
+  return html`${h1('', 'What matters to you', 'Answer what you like and skip the rest. Anything you skip is left out.')}
+  <nav class="segments" aria-label="Preferences for">${kinds.map(k => html`<a href="#/${app.profession}/preferences?kind=${k}" ${k === kind ? html`aria-current="true"` : ''}>${app.mod.KINDS[k].many}</a>`)}</nav>
+  ${criteria.some(c => c.needsHome) && homeForm(app)}
+  ${criteria.map(c => { const options = c.options === 'regions' ? D.regions(app.cat) : c.options, a = p.answers[c.id], on = v => Array.isArray(a) ? a.includes(v) : a === v, answered = Array.isArray(a) ? a.length : a, w = p.weights[c.id] ?? 0;
+    return html`<fieldset class="panel question"><legend>${c.question}</legend><div class="picks">${options.map(([v, label]) => html`<button type="button" class="pick" data-act="pick" data-kind="${kind}" data-id="${c.id}" data-value="${v}" data-key="pick-${c.id}-${v}" aria-pressed="${!!on(v)}">${label}</button>`)}</div>
+      ${answered ? html`<div class="weights" role="group" aria-label="How much does ${c.label.toLowerCase()} matter?"><span>How much does it matter?</span>${[[0, 'Ignore'], [1, 'A little'], [3, 'Quite a bit'], [5, 'A lot']].map(([v, label]) => html`<button type="button" class="pick" data-act="weight" data-kind="${kind}" data-id="${c.id}" data-value="${v}" data-key="w-${c.id}-${v}" aria-pressed="${w === v}">${label}</button>`)}</div>` : ''}</fieldset>`; })}
+  ${musts.length > 0 && html`<section class="panel"><h2>Must-haves</h2><p>These rule options out. If a fact is not published, we keep the option and tell you.</p><ul class="plain">${p.hard.map((r, i) => { const c = criteria.find(x => x.id === r.id); return html`<li>${c?.mustLabel} <b>${c?.mustOptions.find(o => o[0] === r.value)?.[1] || r.value}</b> <button class="link" data-act="unhard" data-kind="${kind}" data-index="${i}">Remove</button></li>`; })}</ul>
+    ${field('Add a must-have', html`<select data-change="hard" data-kind="${kind}" name="hard"><option value="">Choose…</option>${musts.map(c => html`<optgroup label="${c.mustLabel}">${c.mustOptions.map(([v, label]) => html`<option value="${c.id}|${v}">${label}</option>`)}</optgroup>`)}</select>`)}</section>`}
+  <section class="panel"><h2>Save this version</h2><p>Keep a few versions, such as “near family” and “best rotations”, and compare what each one puts first.</p>${saved.length > 0 && html`<ul class="plain">${saved.map(s => html`<li><b>${s.name}</b> <button class="link" data-act="usescenario" data-id="${s.id}">Use</button> <button class="link" data-act="dropscenario" data-id="${s.id}">Delete</button></li>`)}</ul>`}
+    <div class="row">${field('Name', html`<input name="scenario" maxlength="60">`)}<button class="btn" data-act="savescenario" data-kind="${kind}">Save version</button>${saved.length > 0 && html`<a class="btn" href="#/${app.profession}/compare">Compare versions</a>`}</div></section>
+  <section class="panel"><h2>How the match works</h2><p>We compare each option with your answers, and count the ones you said matter more for more. If something is not published, we show a range, from the worst case to the best. If more than half is missing, we do not score it.</p><p><b>It is about you.</b> It does not measure how good the training is, or how likely you are to get it.</p>
+    <p><a class="btn primary" href="#/${app.profession}/explore?kind=${kind}">See ${app.mod.KINDS[kind].many.toLowerCase()}</a></p></section>`;
+}
+
+/* How places are decided ---------------------------------------------------------------------------------------- */
+const OPTIONS = { A: 'Ashdale', B: 'Brookmere', C: 'Cliffside', D: 'Dunmoor' };
+/** 80 made-up applicants whose first choices lean towards Ashdale, always the same so the example is repeatable. */
+export function crowd() {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length: 79 }, (_, i) => { const w = { A: 4, B: 2.4, C: 1.6, D: 1 }; return { id: `p${i}`, preferences: Object.keys(w).map(k => [k, rnd() ** (1 / w[k])]).sort((a, b) => b[1] - a[1]).map(x => x[0]) }; });
+}
+export function trial(profession, rank, prefs) {
+  const others = crowd().map((a, i) => ({ ...a, rank: i + 1 < rank ? i + 1 : i + 2 })), you = { id: 'you', rank, preferences: prefs }, capacity = { A: 20, B: 20, C: 20, D: 20 };
+  return (profession === 'medicine' ? runPIA : runRankOrder)([...others, you], capacity);
+}
+export function allocation(app) {
+  const med = app.profession === 'medicine', t = app.trial, r = trial(app.profession, t.rank, t.prefs), mine = r.placed.you, rules = app.cat.rules.filter(x => med || x.pathway === 'dft');
+  const skipped = r.log.find(x => x.id === 'you' && x.option === null && x.skipped);
+  return html`${h1('', med ? 'School, then group, then programme' : 'Scheme first, practice later', med ? 'Your rank is a random number, not a score. What you control is your order.' : 'Your SJT rank and your order decide the scheme. The region decides the practice.')}
+  ${!med && dv.steps('')}
+  <section class="panel"><h2>The rules</h2><ul class="ticks">${rules.map(x => html`<li>${x.text} <span class="small">${out(app.cat.sources[x.src]?.url, 'Source')}</span></li>`)}</ul></section>
+  <section class="panel"><h2>Try it with made-up people</h2><p>80 invented applicants, four invented places with 20 posts each. Ashdale is popular. Move your rank and your order to see what the rule does.</p>
+    <div class="row">${field(`Your rank: ${t.rank} of 80`, html`<input type="range" min="1" max="80" value="${t.rank}" data-change="trial-rank" data-key="trial-rank" name="trialrank">`)}${[0, 1, 2, 3].map(i => field(`Choice ${i + 1}`, select(`trial${i}`, t.prefs[i], Object.entries(OPTIONS), 'trial-pref')))}</div>
+    <p class="outcome" aria-live="polite"><b>${mine ? `You get ${OPTIONS[mine.option]}, your ${['first', 'second', 'third', 'fourth'][mine.choice - 1]} choice.` : 'You are not placed.'}</b> ${med ? (mine?.pass === 1 ? 'Your first choice still had room when your rank came up in the first pass.' : skipped ? `${OPTIONS[skipped.skipped]} was full when your rank came up. You waited for the second pass, after everyone else's first choices.` : '') : 'You were offered the highest choice that still had a post when your rank came up.'}</p>
+    <p class="small">This shows how the rule works. It cannot tell you what will happen to you.</p></section>
+  ${med ? html`<section class="panel"><h2>What this means for your order</h2><p>Put them in the order you want them. Under this rule, first choices are handled before anything else, so a very popular first choice can cost you a popular second one. Whether that is worth it is your call.</p><p>In Northern Ireland there is no group step. You rank programmes straight after the school result.</p></section>`
+    : html`<section class="panel"><h2>Before you mark one Not Wanted</h2><p>You will never be offered a scheme you marked Not Wanted, even if nothing else is left. Rank every scheme you would accept.</p><p>Going for Scotland? The rules are different. <a href="#/dentistry/scotland">See the Scottish steps</a>.</p></section>`}`;
+}
+
+/* Load a file --------------------------------------------------------------------------------------------------- */
+export function importPage(app) {
+  const p = app.pending;
+  const cols = p?.header ? [['', 'Not in this file'], ...p.header.map((h, i) => [i, h?.trim() || `Column ${i + 1}`])] : [];
+  return html`${h1('', 'Use the spreadsheet from Oriel', 'Once programme ranking opens, Oriel lets you download your list. Load it here to compare and rank it. The file stays on this device.')}
+  <section class="panel"><h2>Choose your file</h2><p>Excel (.xlsx) or CSV. We never ask for your Oriel password, and you should never give it to anyone.</p><label class="btn primary file">Choose a file<input type="file" accept=".xlsx,.csv,.xls" data-change="file" name="file"></label>${p?.error && html`<p class="error" role="alert">${p.error}</p>`}</section>
+  ${p?.sheets && html`<section class="panel"><h2>Check the columns</h2><p>${p.name}. We guessed these from the headings. Change any that are wrong.</p><div class="row">${p.sheets.length > 1 && field('Sheet', select('sheet', p.sheet, p.sheets.map((s, i) => [i, s.name]), 'sheet'))}
+      ${[['code', 'Programme code'], ['title', 'Title'], ['group', 'Group'], ['school', 'Foundation school'], ['places', 'Places'], ['employer1', 'F1 employer'], ['employer2', 'F2 employer']].map(([k, label]) => field(label, select(k, p.columns.fields[k], cols, 'column')))}</div>
+      <div class="row">${[1, 2].flatMap(y => [1, 2, 3].map(o => field(`F${y}, placement ${o}`, select(`post:${y}:${o}`, p.columns.posts.find(x => x.year === y && x.order === o && x.what === 'specialty')?.column, cols, 'postcolumn'))))}</div>
+      ${p.columns.unused.length > 0 && html`<p class="small">Kept, but not used for matching: ${p.columns.unused.map(i => p.header[i]).join(', ')}.</p>`}</section>
+    ${p.table && html`<section class="panel"><h2>${plural(p.table.programmes.length, 'programme')} found</h2>${p.table.issues.length > 0 && html`<details open><summary>${plural(p.table.issues.length, 'thing')} to check</summary><ul class="plain">${p.table.issues.slice(0, 30).map(i => html`<li>Row ${i.line}: ${i.text}</li>`)}${p.table.issues.length > 30 && html`<li>and ${p.table.issues.length - 30} more</li>`}</ul></details>`}
+      <div class="scroll" tabindex="0" role="region" aria-label="First rows"><table><thead><tr><th scope="col">Code</th><th scope="col">Group</th><th scope="col">Placements</th></tr></thead><tbody>${p.table.programmes.slice(0, 5).map(r => html`<tr><th scope="row">${r.code}</th><td>${r.group || 'Not given'}</td><td>${r.posts.map(x => x.title || 'Not given').join(' · ') || 'None found'}</td></tr>`)}</tbody></table></div>
+      ${field('Which foundation school is this?', select('pendingschool', p.schoolId || '', [['', 'Use the file, or not sure'], ...app.cat.schools.filter(s => !s.fictional && Object.keys(s.firstPreferences || {}).length).map(s => [s.id, s.name])], 'pendingschool'))}
+      <p class="row"><button class="btn primary" data-act="confirmimport">Load ${plural(p.table.programmes.length, 'programme')}</button><button class="btn" data-act="cancelimport">Cancel</button></p></section>`}`}
+  ${app.imports.length > 0 && html`<section class="panel"><h2>Files on this device</h2><ul class="plain">${app.imports.map(i => html`<li><b>${i.name}</b> · ${plural(i.rows, 'programme')} · loaded ${show(i.loadedAt.slice(0, 10))} ${i.issues.length ? `· ${plural(i.issues.length, 'thing')} to check` : ''} <button class="link" data-act="dropimport" data-id="${i.id}">Remove</button>${i.changes && html`<br><span class="small">Since the copy before: ${[['new', i.changes.added], ['gone', i.changes.removed], ['changed', i.changes.changed]].filter(([, x]) => x.length).map(([w, x]) => `${x.length} ${w} (${x.slice(0, 5).join(', ')}${x.length > 5 ? '…' : ''})`).join('; ') || 'nothing changed'}. Your ranking has been kept.</span>`}</li>`)}</ul></section>`}`;
+}
+
+/* Dentistry only ------------------------------------------------------------------------------------------------ */
+const visitRow = (app, id, v, place) => html`<li class="panel visit"><div class="split"><h3>${place?.name || 'No longer listed'}</h3><button class="link" data-act="${id.startsWith('trainer:') ? 'trainer-drop' : 'visit-drop'}" data-id="${id}">Remove<span class="sr"> ${place?.name}</span></button></div><p class="small">${place?.postcode || place?.place || ''}${place?.rural ? ' · Rural' : ''}${miles(app.state.home, place) != null ? ` · ${roundMiles(miles(app.state.home, place))} miles in a straight line` : ''}</p>
+  <div class="row">${field('When', html`<input type="datetime-local" name="when" value="${v.when}" data-change="visit" data-id="${id}">`)}${field('Where are you up to?', html`<select name="state" data-change="visit" data-id="${id}">${[['', 'Not contacted'], ['asked', 'Asked'], ['booked', 'Booked'], ['done', 'Visited']].map(([k, l]) => html`<option value="${k}" ${v.state === k ? 'selected' : ''}>${l}</option>`)}</select>`)}</div>
+  ${field('Notes', html`<textarea name="note" data-change="visit" data-id="${id}" rows="3" maxlength="2000">${v.note}</textarea>`)}</li>`;
+export function visits(app) {
+  const rows = Object.entries(app.state.visits).filter(([id]) => !id.startsWith('trainer:')).map(([id, v]) => ({ id, v, place: app.cat.byId.get(id) })), order = visitOrder(app.state.home || rows.find(r => r.place?.lat)?.place, rows.map(r => ({ ...r, lat: r.place?.lat, lng: r.place?.lng })));
+  return html`${h1('', 'Practice visits', 'Keep dates, notes and questions together. Check first that your region is happy for you to contact practices.')}
+  ${rows.length ? html`<div class="row"><button class="btn" data-act="visit-calendar">Add visits to my calendar</button></div>${rows.length > 2 && html`<p class="notice">A sensible order by distance${app.state.home ? ` from ${app.state.home.label}` : ''}: ${order.map(o => o.place?.name).filter(Boolean).join(', then ')}.</p>`}<ul class="visits">${rows.map(r => visitRow(app, r.id, r.v, r.place))}</ul>` : empty('No visits yet', 'Open a practice and choose Plan a visit. For Scotland, add trainers on the Scotland page.', html`<a class="btn primary" href="#/dentistry/explore?kind=practices">Explore practices</a>`)}`;
+}
+export function scotland(app) {
+  const s = app.state, now = app.now(), l = app.list('trainers'), dates = app.cat.timeline.filter(i => i.pathway === 'dvt'), rules = app.cat.rules.filter(r => r.pathway === 'dvt');
+  return html`${h1('Scotland', 'Dental Vocational Training', 'In Scotland you match with a trainer, not a scheme. You visit first, then both sides rank each other.')}
+  <section class="panel"><div class="split"><h2>The steps</h2><span class="small">${out(app.cat.sources['scot-dvt']?.url, 'Official page')}</span></div>${timeline(dates, app.cat, { now })}</section>
+  <section class="panel"><h2>The rules</h2><ul class="ticks">${rules.map(x => html`<li>${x.text}</li>`)}</ul><p class="small">${out(app.cat.sources['scot-dvt-handbook']?.url, 'Applicant handbook')}</p></section>
+  <form class="panel" data-form="trainer"><h2>Your trainers</h2><p>The list of trainers is only open to applicants, so add the ones you are interested in as you find them.</p><div class="row">${field('Trainer or practice', html`<input name="trainer" maxlength="120" autocomplete="off">`)}${field('Town, or postcode for distance', html`<input name="place" maxlength="120" autocomplete="off">`)}<label class="check"><input type="checkbox" name="rural"> Rural practice</label><button class="btn primary">Add</button></div><p class="small">Rural practices open for visits on 21 May 2027, three days before the rest, and can appoint directly.</p></form>
+  ${s.trainers.length > 0 && html`<ul class="visits">${s.trainers.map(t => html`${visitRow(app, t.id, s.visits[t.id] || { when: '', state: '', note: '' }, t)}<li class="under"><button class="btn ${l.order.includes(t.id) ? 'on' : ''}" data-act="trainer-rank" data-id="${t.id}" aria-pressed="${l.order.includes(t.id)}">${l.order.includes(t.id) ? 'In my seven' : 'Add to my seven'}<span class="sr">: ${t.name}</span></button></li>`)}</ul>
+    <section class="panel"><div class="split"><h2>My seven <span class="count">${l.order.length} of 7</span></h2><button class="btn" data-act="exportlist" data-kind="trainers" ${l.order.length ? '' : 'disabled'}>Download</button></div>
+      ${l.order.length ? html`<ol class="ranked">${l.order.map((id, i) => { const t = s.trainers.find(x => x.id === id); return html`<li data-drag="${id}" data-kind="trainers" draggable="true"><span class="grip" aria-hidden="true">⠿</span><b class="posn">${i + 1}</b><div class="what"><b>${t?.name}</b><span class="small">${t?.place}</span></div><span class="arrows"><button data-act="up" data-kind="trainers" data-id="${id}" data-key="up-${id}" aria-label="Move ${t?.name} up" ${i ? '' : 'disabled'}>↑</button><button data-act="down" data-kind="trainers" data-id="${id}" data-key="down-${id}" aria-label="Move ${t?.name} down" ${i < l.order.length - 1 ? '' : 'disabled'}>↓</button></span></li>`; })}</ol>` : html`<p>Nothing ranked yet.</p>`}</section>`}`;
+}
+
+/* My data ------------------------------------------------------------------------------------------------------- */
+export function data(app) {
+  const cat = app.cat, s = Object.entries(cat.sources).filter(([k]) => !['sample', 'import'].includes(k));
+  return html`${h1('', 'Your choices and our sources')}
+  <section class="panel"><h2>Your choices</h2><p>Saved on this device only, and kept apart from pharmacy and ${app.profession === 'medicine' ? 'dentistry' : 'medicine'}. Clearing your browser deletes them, so keep a copy.</p><p class="row"><button class="btn primary" data-act="backup">Download a copy</button><label class="btn file">Restore a copy<input type="file" accept="application/json,.json" data-change="restore" name="restore"></label><button class="btn danger" data-act="wipe">Delete everything</button></p></section>
+  <section class="panel"><h2>What we hold</h2><ul class="plain">${cat.releases.map(r => html`<li><b>${r.title}</b> ${badge(r.dataStatus)}<br><span class="small">${r.scope}</span></li>`)}</ul></section>
+  <section class="panel"><h2>Where it comes from</h2><div class="scroll" tabindex="0" role="region" aria-label="Sources"><table><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th><th scope="col">Checked</th></tr></thead><tbody>${s.map(([, x]) => html`<tr><th scope="row">${x.url ? out(x.url, x.title) : x.title}</th><td>${x.publisher}</td><td>${show(x.retrieved)}</td></tr>`)}</tbody></table></div>
+    <p class="small">Dental Hub material is used under the ${out('https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/', 'Open Government Licence v3.0')}. Place locations come from postcodes.io and contain OS data © Crown copyright and database right, Royal Mail data © Royal Mail copyright and database right, and National Statistics data © Crown copyright and database right.</p></section>`;
+}

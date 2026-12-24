@@ -40,7 +40,7 @@ const groups = {
     await p.fill('.pos >> nth=2', '1'); await p.keyboard.press('Tab'); await p.waitForTimeout(100); t.ok((await names())[0] === before[2], 'typing a number moves an item'); await p.getByRole('button', { name: 'Undo' }).click(); t.ok((await names())[0] === after[0], 'undo works');
     await p.locator('.note').first().fill('=HYPERLINK("x")'); await p.keyboard.press('Tab'); const csv = await save(p, () => p.getByRole('button', { name: 'Download spreadsheet' }).click()); t.ok(csv.includes(`"'=HYPERLINK`), 'the spreadsheet cannot run typed formulas'); t.ok(csv.split('\r\n')[1].startsWith('"1","' + after[0]), 'the spreadsheet keeps the order');
     await p.reload(); await p.waitForSelector('.ranked'); t.ok((await names())[0] === after[0], 'the order survives a reload');
-    await t.go('#/dentistry/ranking', '.stages'); t.ok(/Where are you up to/.test(await p.textContent('h1')), 'dentistry starts fresh'); 
+    await t.go('#/dentistry/ranking', '.stages'); t.ok(/Where are you up to/.test(await p.textContent('h1')), 'dentistry starts fresh');
   }],
   'groups and programmes': [{}, async t => {
     const p = t.page; await stage(t, 'medicine', 'school'); await p.selectOption('[name=schoolId]', { label: 'Northern Ireland' }); t.ok(!(await p.textContent('.path')).includes('Group'), 'Northern Ireland has no group step'); await p.selectOption('[name=schoolId]', { label: 'Severn' }); t.ok((await p.textContent('.path')).includes('Group'), 'Severn has a group step');

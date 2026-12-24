@@ -51,6 +51,15 @@ class Pipeline(unittest.TestCase):
             self.assertEqual([stamp.used_before(v, temp) for v in ("one", "two", "three")], [True, False, False])
             release("one"); self.assertTrue(stamp.used_before("one", temp), "still true once the undo is live")
 
+    def test_a_version_replaced_by_a_merge_is_remembered(self):
+        with tempfile.TemporaryDirectory() as temp:
+            def git(*args): subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", *args], cwd=temp, check=True, capture_output=True)
+            def commit(version): (folder / "sw.js").write_text(f"const VERSION = '{version}';\n"); git("add", "."); git("commit", "-m", version)
+            folder = Path(temp) / "pathways"; folder.mkdir(); git("init", "-b", "main"); commit("zero"); git("checkout", "-b", "work"); commit("draft"); git("checkout", "main"); commit("one")
+            git("checkout", "work"); git("merge", "-s", "ours", "main"); commit("two"); git("checkout", "main"); git("merge", "--no-ff", "work"); git("update-ref", "refs/remotes/origin/main", "HEAD")
+            self.assertEqual([stamp.used_before(v, temp) for v in ("one", "two", "draft")], [True, False, False])
+            git("revert", "-m", "1", "--no-edit", "HEAD"); git("update-ref", "refs/remotes/origin/main", "HEAD"); self.assertTrue(stamp.used_before("one", temp))
+
     def test_robots_rules_are_followed(self):
         import fetch
         self.assertTrue(fetch.allowed("", "https://a.example/x"))

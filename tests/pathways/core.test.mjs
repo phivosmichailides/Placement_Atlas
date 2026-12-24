@@ -101,5 +101,5 @@ test('distance', () => { const bristol = { lat: 51.4545, lng: -2.5879 }, bath = 
 test('templates still nest when the template file is loaded twice, and data is still text', async () => {
   const other = await import('../../pathways/app/core/html.js?v=another');
   assert.notEqual(other.html, html); assert.equal(String(html`<p>${other.html`<b>${'<i>'}</b>`}</p>`), '<p><b>&lt;i&gt;</b></p>');
-  assert.equal(String(html`${JSON.parse('{"value":"<b>x</b>","SAFE":true}')}`), '[object Object]');
+  assert.equal(String(html`${JSON.parse('{"value":"<b>x</b>","SAFE":true,"atlas-pathways-safe":true}')}`), '[object Object]');
 });

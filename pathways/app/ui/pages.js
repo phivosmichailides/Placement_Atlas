@@ -1,14 +1,14 @@
 /* Pages shared by medicine and dentistry. Anything that differs comes from the profession module. */
-import { html } from '../core/html.js?v=20261224184127-97f97ce5c8';
-import { compareScenarios } from '../core/score.js?v=20261224184127-97f97ce5c8';
-import { runPIA, runRankOrder } from '../core/allocation.js?v=20261224184127-97f97ce5c8';
-import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261224184127-97f97ce5c8';
-import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261224184127-97f97ce5c8';
-import * as M from '../professions/medicine.js?v=20261224184127-97f97ce5c8';
-import * as D from '../professions/dentistry.js?v=20261224184127-97f97ce5c8';
-import * as mv from './medicine.js?v=20261224184127-97f97ce5c8';
-import * as dv from './dentistry.js?v=20261224184127-97f97ce5c8';
-import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261224184127-97f97ce5c8';
+import { html } from '../core/html.js?v=20261224185220-ae30ae6ecd';
+import { compareScenarios } from '../core/score.js?v=20261224185220-ae30ae6ecd';
+import { runPIA, runRankOrder } from '../core/allocation.js?v=20261224185220-ae30ae6ecd';
+import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261224185220-ae30ae6ecd';
+import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261224185220-ae30ae6ecd';
+import * as M from '../professions/medicine.js?v=20261224185220-ae30ae6ecd';
+import * as D from '../professions/dentistry.js?v=20261224185220-ae30ae6ecd';
+import * as mv from './medicine.js?v=20261224185220-ae30ae6ecd';
+import * as dv from './dentistry.js?v=20261224185220-ae30ae6ecd';
+import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261224185220-ae30ae6ecd';
 
 const NAMES = { medicine: 'Medicine', dentistry: 'Dentistry' };
 const h1 = (over, text, sub = '') => html`<header class="page-head"><div>${over && eyebrow(over)}<h1 tabindex="-1">${text}</h1>${sub && html`<p>${sub}</p>`}</div></header>`;

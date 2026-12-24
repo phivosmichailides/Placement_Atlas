@@ -93,8 +93,8 @@ const groups = {
   }],
   'update': [{ serviceWorkers: 'allow', browserCache: true }, async t => {
     const p = t.page, { release } = t; p.setDefaultTimeout(30000);
-    const names = () => p.evaluate(() => caches.keys()), open = async (hash, base = t.base) => { await p.goto('about:blank'); await p.goto(`${base}/pathways/${hash}`); }, app = () => p.evaluate(() => document.querySelector('script[type=module]').src);
-    const mixed = serve({ version: 'next', old: url => url.includes('/sw.js') });
+    const names = () => p.evaluate(() => caches.keys()), cdp = await t.context.newCDPSession(p), open = async (hash, base = t.base) => { await p.goto('about:blank'); await cdp.send('ServiceWorker.stopAllWorkers'); /* as after closing the browser */ await p.goto(`${base}/pathways/${hash}`); }, app = () => p.evaluate(() => document.querySelector('script[type=module]').src);
+    await cdp.send('ServiceWorker.enable'); const mixed = serve({ version: 'next', old: url => url.includes('/sw.js') });
     try {
       await open('#/medicine/overview', await listen(mixed)); await p.waitForSelector('.stages');
       t.ok(await p.evaluate(async () => { const r = await navigator.serviceWorker.register('sw.js'), w = r.installing || r.waiting || r.active; if (!w) return false; while (!['redundant', 'activated'].includes(w.state)) await new Promise(f => setTimeout(f, 50)); return w.state === 'redundant'; }) && (await names()).length === 0, 'an old worker beside a new page is not installed');

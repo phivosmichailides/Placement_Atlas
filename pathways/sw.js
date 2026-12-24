@@ -2,7 +2,7 @@
  * home page when offline, so this narrower one takes over for these pages. Network first, so an update shows at once.
  * It only ever touches its own cache. */
 /* Written by scripts/pathways/stamp.py, here and in every link between these files. Each version has its own cache. */
-const VERSION = '20261224184127-97f97ce5c8';
+const VERSION = '20261224185220-ae30ae6ecd';
 const CACHE = `atlas-pathways-${VERSION}`;
 const versioned = file => /^(app|data)\/|^styles\.css$/.test(file) ? `${file}?v=${VERSION}` : file;
 /* Everything a first visit needs to work offline afterwards. A test checks that no app file is missing. */
@@ -27,7 +27,8 @@ self.addEventListener('fetch', e => {
     const cache = await caches.open(CACHE);
     try {
       // Ask the server about the page itself every time. The browser may still hold one from another version for ten minutes, even offline.
-      const response = await (request.mode === 'navigate' ? fetch(request, { cache: 'no-cache' }) : fetch(request));
+      // By address, because Chrome may answer the request itself from that saved copy while this worker starts.
+      const response = await (request.mode === 'navigate' ? fetch(url.href, { cache: 'no-cache', redirect: 'manual' }) : fetch(request));
       // Not the page: it may name files that are not saved yet. Offline, the installed page and its own files are used.
       if (response.ok && response.type === 'basic' && request.mode !== 'navigate') cache.put(request, response.clone());
       return response;

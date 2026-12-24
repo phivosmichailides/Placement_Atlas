@@ -46,7 +46,7 @@ def used_before(version, root=ROOT):
     Needs git history; without it, nothing is claimed."""
     def git(*args): return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True).stdout
     live = f"'{version}'" in git("show", "origin/main:pathways/sw.js")
-    changes = git("log", "--format=%h", f"-S'{version}'", "origin/main", "--", "pathways/sw.js").split()
+    changes = git("log", "--first-parent", "-m", "--format=%h", f"-S'{version}'", "origin/main", "--", "pathways/sw.js").split()
     return len(changes) > (1 if live else 0)
 
 

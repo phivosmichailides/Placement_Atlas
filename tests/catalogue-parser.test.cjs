@@ -3,7 +3,9 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+const os=require('node:os');
 const vm=require('node:vm');
+const {spawnSync}=require('node:child_process');
 
 const root=path.resolve(__dirname,'..');
 const appSource=fs.readFileSync(path.join(root,'app-base.js'),'utf8');
@@ -39,6 +41,36 @@ test('owner-supplied Oriel export contains 4,064 unique programmes across 12 reg
   assert.equal(new Set(rows.map(row=>row[byName('Region')])).size,12);
   assert(rows.every(row=>(row[byName('Current Assigned Rank')]||'0').trim()==='0'));
   assert(rows.every(row=>!String(row[byName('Tags')]||'').trim()));
+});
+
+test('published catalogue holds no email addresses or phone numbers',()=>{
+  const raw=Array.from({length:5},(_,i)=>fs.readFileSync(path.join(root,'data',`oriel-2026.part-0${i+1}.txt`),'utf8')).join('');
+  // Counts only: a failing test must not print the contact detail it found.
+  const count=pattern=>(raw.match(pattern)||[]).length;
+  assert.equal(count(/[\w.+-]+@[\w-]+\.\w/g),0,'email address in the catalogue');
+  assert.equal(count(/(?<![\w./=-])(?:\+44|\(?0)(?:[\s().-]*\d){9,10}(?!\w)/g),0,'phone number in the catalogue');
+});
+test('catalogue builder removes contact details and never rewrites a programme identifier',()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'catalogue-'));
+  const columns=['Preference','Employer Name','Programme Title','Programme Description','Region','Area(Sector)','Salary','Hours Per Week','Setting 1','Length 1','Employer Website'];
+  const quote=value=>'"'+value.replace(/"/g,'""')+'"';
+  const build=(preference,description,site)=>{
+    const row=[preference,'Example','Example',description,'London','Community','30000','40','Community','52',site];
+    fs.writeFileSync(path.join(dir,'in.csv'),[columns,row].map(cells=>cells.map(quote).join(',')).join('\n')+'\n');
+    return spawnSync('python3',[path.join(root,'scripts','build_catalogue.py'),path.join(dir,'in.csv'),'--output',path.join(dir,'out')],{encoding:'utf8',env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
+  };
+  try{
+    const kept='Pay £30,000. Study days 01/09/2027. See https://example.org/p/01234567890 or @example_team.';
+    const result=build('Example/London/E1 1AA/1',`Call Jo Smith (0161 496 0000) or 07700900123, +44 (0)20 7946 0000 or jo.smith@example.nhs.uk. ${kept}`,'https://admin@example.co.uk');
+    assert.equal(result.status,0,result.stderr);
+    const [header,row]=parseCSV(Array.from({length:5},(_,i)=>fs.readFileSync(path.join(dir,'out',`oriel-2026.part-0${i+1}.txt`),'utf8')).join(''));
+    const note='[contact details: see Oriel]';
+    assert.equal(row[header.indexOf('Programme Description')],`${note} or ${note}, ${note} or ${note}. ${kept}`);
+    assert.equal(row[header.indexOf('Employer Website')],'https://example.co.uk');
+    const refused=build('Example/jo@example.org/1','Text','');
+    assert.notEqual(refused.status,0);
+    assert.match(refused.stderr,/Contact detail inside Preference/);
+  }finally{fs.rmSync(dir,{recursive:true,force:true})}
 });
 
 test('shared titles repair joined names without corrupting genuine brands, initials or postcodes',()=>{

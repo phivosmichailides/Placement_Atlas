@@ -66,11 +66,16 @@ test('CSV round trip and formula protection', () => {
 });
 test('templates escape text from files', () => assert.equal(String(html`<b title="${'"><img onerror=x>'}">${'<script>'}</b>`), '<b title="&quot;&gt;&lt;img onerror=x&gt;">&lt;script&gt;</b>'));
 
-test('flags: nothing is open on the live site by default, whatever the link says', () => {
-  assert.deepEqual(PRODUCTION, { medicine: 'off', dentistry: 'off' });
-  for (const host of ['placementatlas.co.uk', 'www.placementatlas.co.uk']) { const f = flagsFor(host, '?beta=on', memory()); assert.equal(f.medicine, false); assert.equal(f.dentistry, false); assert.equal(f.held, false); }
-  const beta = { medicine: 'beta', dentistry: 'off' }, s = memory(); assert.equal(flagsFor('placementatlas.co.uk', '', s, beta).medicine, false);
-  assert.equal(flagsFor('placementatlas.co.uk', '?beta=on', s, beta).medicine, true); assert.equal(flagsFor('placementatlas.co.uk', '', s, beta).medicine, true); assert.equal(flagsFor('placementatlas.co.uk', '?beta=off', s, beta).medicine, false);
+test('flags: on the live site both are open by invite link only', () => {
+  assert.deepEqual(PRODUCTION, { medicine: 'beta', dentistry: 'beta' });
+  const both = f => [f.medicine, f.dentistry];
+  for (const host of ['placementatlas.co.uk', 'www.placementatlas.co.uk', 'someone.github.io']) {
+    const s = memory(); for (const search of ['', '?beta=', '?beta=1', '?beta=off', '?x=on']) assert.deepEqual(both(flagsFor(host, search, s)), [false, false], `${host}${search}`);
+    const f = flagsFor(host, '?beta=on', s); assert.deepEqual(both(f), [true, true]); assert.equal(f.held, false); assert.deepEqual(f.testing, { medicine: true, dentistry: true });
+    assert.deepEqual(both(flagsFor(host, '', s)), [true, true]); assert.deepEqual(both(flagsFor(host, '?beta=off', s)), [false, false]); assert.deepEqual(both(flagsFor(host, '', s)), [false, false]);
+  }
+  const off = { medicine: 'beta', dentistry: 'off' }, one = flagsFor('placementatlas.co.uk', '?beta=on', memory(), off); assert.deepEqual(both(one), [true, false]); assert.deepEqual(one.testing, { medicine: true, dentistry: false }); assert.deepEqual(one.invites, { medicine: true, dentistry: false });
+  const on = flagsFor('placementatlas.co.uk', '?beta=on', memory(), { medicine: 'on', dentistry: 'on' }); assert.deepEqual(both(on), [true, true]); assert.deepEqual(on.testing, { medicine: false, dentistry: false });
   assert.equal(flagsFor('evil.github.io', '', memory()).held, false); assert.equal(flagsFor('localhost', '', memory()).held, true);
 });
 

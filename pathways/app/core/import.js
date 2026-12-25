@@ -1,7 +1,7 @@
 /* Turn a spreadsheet the person exported from Oriel, or was sent by their school, into programmes.
  * Oriel's layout for 2027 is not public yet, so nothing is assumed: columns are guessed, then shown for the person to
  * confirm. Columns that are not used are kept with each row. Nothing is uploaded. */
-import { classify } from './specialty.js?v=20261224221010-daa90fc40b';
+import { classify } from './specialty.js?v=20261225001215-116abe391a';
 
 const NAMES = {
   code: ['programme code', 'programme number', 'programme ref', 'programme reference', 'preference code', 'reference', 'code', 'preference', 'programme id', 'post reference'],

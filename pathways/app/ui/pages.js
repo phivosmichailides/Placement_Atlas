@@ -1,14 +1,14 @@
 /* Pages shared by medicine and dentistry. Anything that differs comes from the profession module. */
-import { html } from '../core/html.js?v=20261224221010-daa90fc40b';
-import { compareScenarios } from '../core/score.js?v=20261224221010-daa90fc40b';
-import { runPIA, runRankOrder } from '../core/allocation.js?v=20261224221010-daa90fc40b';
-import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261224221010-daa90fc40b';
-import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261224221010-daa90fc40b';
-import * as M from '../professions/medicine.js?v=20261224221010-daa90fc40b';
-import * as D from '../professions/dentistry.js?v=20261224221010-daa90fc40b';
-import * as mv from './medicine.js?v=20261224221010-daa90fc40b';
-import * as dv from './dentistry.js?v=20261224221010-daa90fc40b';
-import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261224221010-daa90fc40b';
+import { html } from '../core/html.js?v=20261225001215-116abe391a';
+import { compareScenarios } from '../core/score.js?v=20261225001215-116abe391a';
+import { runPIA, runRankOrder } from '../core/allocation.js?v=20261225001215-116abe391a';
+import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261225001215-116abe391a';
+import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261225001215-116abe391a';
+import * as M from '../professions/medicine.js?v=20261225001215-116abe391a';
+import * as D from '../professions/dentistry.js?v=20261225001215-116abe391a';
+import * as mv from './medicine.js?v=20261225001215-116abe391a';
+import * as dv from './dentistry.js?v=20261225001215-116abe391a';
+import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261225001215-116abe391a';
 
 const NAMES = { medicine: 'Medicine', dentistry: 'Dentistry' };
 const h1 = (over, text, sub = '') => html`<header class="page-head"><div>${over && eyebrow(over)}<h1 tabindex="-1">${text}</h1>${sub && html`<p>${sub}</p>`}</div></header>`;
@@ -21,13 +21,15 @@ export function shell(app, body) {
     ${tabs.length > 0 && html`<nav class="tabs" aria-label="${NAMES[p]}">${tabs.map(([id, label]) => html`<a href="#/${p}/${id}" ${app.page === id ? html`aria-current="page"` : ''}>${label}</a>`)}<a href="#/${p}/data" ${app.page === 'data' ? html`aria-current="page"` : ''}>My data</a></nav>`}</header>
   <main id="main" class="wrap" tabindex="-1">
     ${app.sample && html`<div class="sample-bar" role="note"><b>Sample data.</b> <span>These hospitals, practices and programmes are made up. Nothing here can be applied for.</span> <button class="btn" data-act="real">Back to real data</button></div>`}
+    ${(p ? app.flags.testing[p] : Object.values(app.flags.testing).some(Boolean)) && html`<p class="test-bar" role="note"><b>Test version.</b> Something may be wrong, so check before you rely on it. <a href="mailto:placementatlas@hotmail.com?subject=Medicine%20and%20dentistry%20test">Tell us what you find</a></p>`}
     ${toast && html`<p class="notice" role="alert">${toast}</p>`}${body}</main>
   <footer class="wrap foot"><p><b>Preview.</b> Placement Atlas is independent. It is not run by the NHS, UKFPO, Oriel or any foundation school, and it never sends anything to Oriel. Always check dates and rules at the official source.</p><p><a href="/privacy.html#medicine-dentistry">Privacy</a></p></footer>`;
 }
 export const failed = () => empty('The data did not load', 'Check your connection and reload the page. Your saved choices are safe on this device.');
 export const broken = () => empty('This page did not open', 'Something went wrong on our side. Your saved choices are safe on this device. Try another tab, or reload.');
 export const missing = app => empty('We cannot find that', 'It may have left the list, or it may be from a file that has been removed.', html`<a class="btn" href="#/${app.profession}/explore">Back to Explore</a>`);
-export const closed = app => html`${h1('', `${NAMES[app.profession]} is not open yet`, 'We are still building and checking it. The pharmacy planner is open to everyone.')}<p><a class="btn primary" href="/">Go to pharmacy</a></p>`;
+export const closed = (app, saved) => html`${h1('', `${NAMES[app.profession]} is not open yet`, 'We are still building and checking it. The pharmacy planner is open to everyone.')}<p><a class="btn primary" href="/">Go to pharmacy</a></p>${app.flags.invites[app.profession] && html`<p class="small">Were you invited to test it? Open your invite link again in this browser.</p>`}
+  ${saved && html`<section class="panel"><h2>Your saved choices</h2><p>Your choices from before are still on this device.</p><p class="row"><button class="btn" data-act="backup">Download a copy</button><button class="btn danger" data-act="wipe">Delete everything</button></p></section>`}`;
 
 export function chooser(app, stores) {
   const list = [['medicine', 'Foundation schools, groups and programmes', 'For the UK Foundation Programme, starting August 2027.'], ['dentistry', 'Schemes, practices and Scottish vocational training', 'For dental foundation training, starting September 2027.']];

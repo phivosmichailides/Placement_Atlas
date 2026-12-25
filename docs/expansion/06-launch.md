@@ -27,12 +27,27 @@ Each step is separate from pharmacy, so none delays it.
 
 Prices checked on 24 December 2026 at [Supabase](https://supabase.com/pricing), [GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and [OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/).
 
+## Testing by invite link
+
+Both professions are in beta. Everyone else sees "not open yet".
+
+- **The link:** `https://placementatlas.co.uk/pathways/?beta=on`. It is remembered in that browser. `?beta=off` closes the pages again there.
+- **On an iPhone:** open it in Safari. Safari [clears saved choices](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/), and the invite, after seven days of use without a visit to the site. A copy on the Home Screen keeps its own choices, so testers should use one or the other.
+- **To close testing:** set the profession back to `off` in `pathways/app/core/flags.js` and run `scripts/pathways/stamp.py`. People can still download or delete what they saved.
+
+Testers should know that:
+
+1. Medicine has schools, dates and rules, but no groups or programmes. Those come from Oriel in February and March.
+2. Dentistry shows schemes from 2025. The 2027 list is due by April.
+3. They should check everything at the official source, and not use the pages for a real decision yet.
+4. Reports should not include Oriel screenshots or other people's names.
+
 ## Release blockers
 
-**Before a medicine beta**
+**Before medicine opens to everyone**
 
-1. The owner reviews the pages and turns medicine to beta.
-2. The privacy page names the new storage and the postcode lookup.
+1. The owner reviews the pages.
+2. Someone who knows UK data protection reads the privacy page. It names the new storage and the postcode lookup.
 3. A few students try it on their own phones, including iPhones.
 
 **Before programme ranking on 18 March**
@@ -47,14 +62,14 @@ Prices checked on 24 December 2026 at [Supabase](https://supabase.com/pricing), 
 
 6. The database plan is run on a test project first, with a backup of the live one. Section 10 of the privacy page is updated before sign-in opens, as it promises.
 
-**Before dentistry opens**
+**Before dentistry opens to everyone**
 
 7. The official 2027 scheme list is loaded and the June deadline conflict is settled with the national team.
 
 ## Decisions for the owner
 
-1. **Merge this work.** It would put the files on the live site, with both professions still closed.
+1. **Merge this work.** Done. Both professions are open by invite link only.
 2. **Ask for reuse permission** from the UK Foundation Programme Office and NHS England's South West team.
-3. **Open a medicine beta**, and to whom.
+3. **Who to invite** to test, and when to open medicine to everyone.
 4. **Apply the database changes** to Supabase. Needed only for accounts.
 5. **Pay for anything.** Nothing here costs money yet. The likely first cost is Supabase Pro, if the project is not on it already.

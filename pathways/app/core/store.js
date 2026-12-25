@@ -2,7 +2,7 @@
  *
  * The keys are not in the pharmacy app's cloud-sync list on purpose: that sync removes tracked keys it does not
  * recognise, and it must never touch these. Signing in from here is a later step (docs/expansion/03-database.md). */
-import { emptyList } from './ranking.js?v=20261224221010-daa90fc40b';
+import { emptyList } from './ranking.js?v=20261225001215-116abe391a';
 
 const BASE = 'atlas-pathways-v1';
 export const keyFor = profession => `${BASE}:${profession}`;
@@ -50,6 +50,8 @@ export function createStore(storage, profession, now = () => new Date()) {
   return {
     get: () => state,
     problem: () => problem,
+    /** Whether anything is saved on this device. */
+    saved: () => saved !== null,
     /** How often the record has been deleted. A lookup that started before a deletion must not write its result afterwards. */
     deletions: () => deletions,
     /** Take over what another tab saved or deleted. Without this, an old tab would write its own copy back. True if anything changed. */

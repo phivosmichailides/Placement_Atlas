@@ -1,23 +1,23 @@
 /* Router, state and events. Views are pure functions that return escaped HTML; every change goes through the store. */
-import { html } from '../core/html.js?v=20261224221010-daa90fc40b';
-import { createStore, PROFESSIONS } from '../core/store.js?v=20261224221010-daa90fc40b';
-import { flagsFor } from '../core/flags.js?v=20261224221010-daa90fc40b';
-import { join, load } from '../core/catalogue.js?v=20261224221010-daa90fc40b';
-import { scoreItem } from '../core/score.js?v=20261224221010-daa90fc40b';
-import * as rank from '../core/ranking.js?v=20261224221010-daa90fc40b';
-import { findPostcode } from '../core/geo.js?v=20261224221010-daa90fc40b';
-import { parseCSV, toCSV } from '../core/csv.js?v=20261224221010-daa90fc40b';
-import { readXLSX } from '../core/xlsx.js?v=20261224221010-daa90fc40b';
-import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261224221010-daa90fc40b';
-import { calendar } from '../core/dates.js?v=20261224221010-daa90fc40b';
-import * as idb from '../core/idb.js?v=20261224221010-daa90fc40b';
-import * as M from '../professions/medicine.js?v=20261224221010-daa90fc40b';
-import * as D from '../professions/dentistry.js?v=20261224221010-daa90fc40b';
-import * as mv from './medicine.js?v=20261224221010-daa90fc40b';
-import * as dv from './dentistry.js?v=20261224221010-daa90fc40b';
-import * as pages from './pages.js?v=20261224221010-daa90fc40b';
-import { calendarFile } from './parts.js?v=20261224221010-daa90fc40b';
-import { drawMap } from './map.js?v=20261224221010-daa90fc40b';
+import { html } from '../core/html.js?v=20261225001215-116abe391a';
+import { createStore, PROFESSIONS } from '../core/store.js?v=20261225001215-116abe391a';
+import { flagsFor } from '../core/flags.js?v=20261225001215-116abe391a';
+import { join, load } from '../core/catalogue.js?v=20261225001215-116abe391a';
+import { scoreItem } from '../core/score.js?v=20261225001215-116abe391a';
+import * as rank from '../core/ranking.js?v=20261225001215-116abe391a';
+import { findPostcode } from '../core/geo.js?v=20261225001215-116abe391a';
+import { parseCSV, toCSV } from '../core/csv.js?v=20261225001215-116abe391a';
+import { readXLSX } from '../core/xlsx.js?v=20261225001215-116abe391a';
+import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225001215-116abe391a';
+import { calendar } from '../core/dates.js?v=20261225001215-116abe391a';
+import * as idb from '../core/idb.js?v=20261225001215-116abe391a';
+import * as M from '../professions/medicine.js?v=20261225001215-116abe391a';
+import * as D from '../professions/dentistry.js?v=20261225001215-116abe391a';
+import * as mv from './medicine.js?v=20261225001215-116abe391a';
+import * as dv from './dentistry.js?v=20261225001215-116abe391a';
+import * as pages from './pages.js?v=20261225001215-116abe391a';
+import { calendarFile } from './parts.js?v=20261225001215-116abe391a';
+import { drawMap } from './map.js?v=20261225001215-116abe391a';
 
 const storage = (() => { try { const s = window.localStorage; s.setItem('atlas-pathways-check', '1'); s.removeItem('atlas-pathways-check'); return s; } catch { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) }; } })();
 const flags = flagsFor(location.hostname, location.search, storage);
@@ -80,7 +80,7 @@ async function render({ focus = false } = {}) {
   if (app.profession) document.documentElement.dataset.profession = app.profession; else delete document.documentElement.dataset.profession;
   let body;
   if (!app.profession) body = pages.chooser(app, stores);
-  else if (!flags[app.profession]) body = pages.closed(app);
+  else if (!flags[app.profession]) body = pages.closed(app, stores[app.profession].saved());
   else {
     try { await ensure(app.profession); } catch (error) { console.error(error); root.innerHTML = String(pages.shell(app, pages.failed())); return; }
     // Filters belong to one list. Coming back to the same list keeps them.
@@ -179,7 +179,7 @@ const ACTS = {
     if (!confirm(`Delete everything you have saved for ${app.mod.name} on this device${app.profession === 'medicine' ? ', including files you loaded' : ''}? Pharmacy and the other profession are not affected.`)) return;
     app.sample = false; app.pending = null; let kept = false;
     // Only medicine loads files. They go first, so that another open tab finds them gone when it hears about the rest.
-    if (app.profession === 'medicine') { try { await idb.clearImports(); imports.splice(0); rebuild(); } catch { kept = 'indexedDB' in window; } }
+    if (app.profession === 'medicine') { try { await idb.clearImports(); imports.splice(0); if (cats.medicine) rebuild(); } catch { kept = 'indexedDB' in window; } }
     app.store.clear();
     if (kept) { app.toast = 'Your choices are deleted, but this browser would not remove loaded files. If you loaded any, clear this site\u2019s data in your browser settings to remove them.'; return; }
     say('Deleted.'); location.hash = `#/${app.profession}/overview`;

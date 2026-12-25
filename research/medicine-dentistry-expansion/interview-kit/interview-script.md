@@ -4,16 +4,15 @@ One page to have open during each conversation. The questions are those in the [
 
 ## Before you start
 
-1. The university's answer on ethics is in hand.
-2. The person has had the [information sheet](information-sheet-and-consent.md) and has returned the consent form, or will agree aloud.
-3. The [notes sheet](notes-sheet.md) is open, with a code in place of their name.
-4. The [two sketches](sketches.html) are ready to share.
+1. The person has had the [information sheet](information-sheet-and-consent.md) and has returned the consent form, or will agree aloud.
+2. The [notes sheet](notes-sheet.md) is open, with a code in place of their name.
+3. The [two sketches](sketches.html) are ready to share.
 
 ## Say first (2 minutes)
 
 > Thank you for doing this. I'm Phivos, a pharmacy student. I built a placement tool for my own profession and I'm finding out whether medical or dental applicants need something similar.
 >
-> I'm independent of the NHS and Oriel, and I can't advise you on your application.
+> I'm independent of the NHS and Oriel, and I can't advise you on your application. This is informal feedback for something I'm building, not a university study.
 >
 > You can skip any question and stop at any point. Critical views are the most useful to me.
 >

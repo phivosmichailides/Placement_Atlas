@@ -35,10 +35,10 @@ Nothing here replaces an earlier document. Where a part is marked "added", the n
 
 ## What is still thin, in order
 
-1. **No student has been asked.** Every statement about what applicants want rests on surveys from 2011 to 2021 and on public posts. The [interview kit](interview-kit/README.md) is ready: consent form, script, notes sheet, survey and sketches. It waits on the university's answer about ethics review.
+1. **No student has been asked.** Every statement about what applicants want rests on surveys from 2011 to 2021 and on public posts. The [interview kit](interview-kit/README.md) is ready: consent form, script, notes sheet, survey and sketches. The conversations run as product feedback, not research.
 2. **No real 2027 Oriel export has been seen.** The import is tested on public spreadsheets and invented files only. The first real one can exist on 25 February 2027, in Northern Ireland.
-3. **No rival has been tried behind its sign-in.** The gap described in [existing tools](09-competitors.md) is a judgement from public pages.
+3. **No rival has been tried behind its sign-in.** The gap described in [existing tools](09-competitors.md) is a judgement from public pages. A [45-minute checklist](23-rival-tools-checklist.md) says what to look for. One rival, FYRanker, was offline when tried on 25 December.
 4. **Cost of living is now assessed in [document 22](22-cost-of-living.md),** with rent for 214 towns. Still missing: a figure for ten Northern Ireland towns and for the three schools whose town lists could not be read, and any evidence that applicants would use it.
 5. **The 2027 dental scheme list is not published.** The preview shows earlier schemes, labelled by year.
-6. **Reuse permission has not been requested.** The letter template is in [licensing](16-licensing.md).
+6. **Reuse permission has been requested but not answered.** Seven requests went out on 25 December 2026. Replies are due about 27 January 2027. The routes are in [licensing](16-licensing.md#where-each-request-goes).
 7. **Hospital and trust detail for medicine is school-level only.** Programme-level sites come from the applicant's own export, by design.

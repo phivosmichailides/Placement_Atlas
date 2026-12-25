@@ -1,6 +1,6 @@
 # Information sheet and consent form
 
-**For the owner, before use.** Fill in every part in [square brackets], then delete this paragraph. Do not send this until the university has answered the ethics question. Send it at least a day before the conversation, and go through the consent choices aloud at the start.
+**For the owner, before use.** Fill in every part in [square brackets], then delete this paragraph. Send it at least a day before the conversation, and go through the consent choices aloud at the start.
 
 ---
 
@@ -14,7 +14,7 @@ My name is Phivos Michailides. I am a final-year pharmacy student at UCL. I buil
 
 I work independently. I am not part of the NHS, Oriel, the UK Foundation Programme Office or any training body, and **I cannot advise you on your application.**
 
-[One sentence with the university's answer on ethics review. For example: "UCL has told me this work does not need ethics review" or "This work was reviewed by ..., reference ...".]
+This is informal feedback to help me decide what to build. It is not a university research study, and it has not been reviewed by an ethics committee.
 
 ### What I am asking you to do
 
@@ -36,7 +36,7 @@ Critical views are the most useful. You do not have to answer any question, and 
 | My notes, under a code in place of your name | Encrypted storage | Me, and one helper who checks how I read the notes. The helper never sees your name | 31 August 2027 |
 | A recording, only if you agree | The same encrypted storage | Only me | Within 14 days, once my notes are written |
 
-I will not use your name, your university or anything else that could identify you in anything I write. I may describe points you make in my own words. I will not quote you in a way that could identify you.
+I will not use your name, your university or anything else that could identify you in anything I write. I may describe points you make in my own words, for example on the Placement Atlas website. I will not quote you in a way that could identify you.
 
 ### Changing your mind
 
@@ -65,7 +65,7 @@ Please tick each line you agree to. The first three are needed to take part. The
 **Your choice**
 
 - [ ] I agree to the conversation being recorded, to help with note-taking. The recording will be deleted within 14 days.
-- [ ] I agree that points I make can be described, in the interviewer's own words and without identifying me, in published findings.
+- [ ] I agree that points I make can be described, in the interviewer's own words and without identifying me, when he writes about what he learned.
 - [ ] I agree to be contacted once more, to ask whether I would try an early version of the tool.
 
 Name: ____________________  Date: ____________________

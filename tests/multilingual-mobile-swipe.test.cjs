@@ -88,15 +88,15 @@ test('upward card gestures trigger the full-screen Love it celebration',()=>{
 
 test('updated assets load in the website and offline application',()=>{
   for(const asset of [
-    "atlas-i18n.js?v=20261225mobile3",
-    "atlas-i18n-east-asia.js?v=20261225mobile3",
-    "atlas-i18n-parity.js?v=20261225mobile3",
+    "atlas-i18n.js?v=20261225mobile4",
+    "atlas-i18n-east-asia.js?v=20261225mobile4",
+    "atlas-i18n-parity.js?v=20261225mobile4",
     "atlas-i18n-quiz.js?v=20261121quiz1",
     "atlas-i18n.css?v=20261121el7",
     "swipe-mobile-viewport.css?v=20261121mobile2",
     "swipe-mobile-workspace.css?v=20261215topbar1",
-    "swipe-mobile-navigation.js?v=20261225mobile3",
-    "atlas-lazy-swipe.js?v=20261225mobile3"
+    "swipe-mobile-navigation.js?v=20261225mobile4",
+    "atlas-lazy-swipe.js?v=20261225mobile4"
 ]) {
     assert.ok(html.includes(asset),'homepage is missing '+asset);
     assert.ok(sw.includes(asset),'offline cache is missing '+asset);

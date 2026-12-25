@@ -45,14 +45,14 @@ test('all versioned entrypoints load new map assets and the PWA retains them',()
   for(const name of ['map-focus.css','explore-map-resize.js']){
     assert.ok(html.includes(name+'?v=20261122mapstable1'),'Outdated HTML asset: '+name);
   }
-  assert.ok(html.includes('app.js?v=20261225mobile3'),'Outdated HTML asset: app.js');
+  assert.ok(html.includes('app.js?v=20261225mobile4'),'Outdated HTML asset: app.js');
   assert.ok(html.includes('session-ui.js?v=20261214swiperoute1'),'Outdated HTML asset: session-ui.js');
-  assert.ok(boot.includes('sector-map.js?v=20261225mobile3'));
-  assert.ok(boot.includes('app-product.js?v=20261225mobile3'));
-  assert.ok(product.includes('app-base.js?v=20261225mobile3'));
-  assert.ok(sw.includes('sector-map.js?v=20261225mobile3'),'Outdated offline asset: sector-map.js');
-  for(const [name,version] of [['app-product.js','20261225mobile3'],['app.js','20261225mobile3']])
+  assert.ok(boot.includes('sector-map.js?v=20261225mobile4'));
+  assert.ok(boot.includes('app-product.js?v=20261225mobile4'));
+  assert.ok(product.includes('app-base.js?v=20261225mobile4'));
+  assert.ok(sw.includes('sector-map.js?v=20261225mobile4'),'Outdated offline asset: sector-map.js');
+  for(const [name,version] of [['app-product.js','20261225mobile4'],['app.js','20261225mobile4']])
     assert.ok(sw.includes(name+'?v='+version),'Outdated offline asset: '+name);
-  assert.ok(sw.includes('app-base.js?v=20261225mobile3'),'Outdated offline asset: app-base.js');
+  assert.ok(sw.includes('app-base.js?v=20261225mobile4'),'Outdated offline asset: app-base.js');
   assert.ok(sw.includes('session-ui.js?v=20261214swiperoute1'),'Outdated offline asset: session-ui.js');
 });

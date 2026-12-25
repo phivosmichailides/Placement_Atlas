@@ -28,6 +28,7 @@
 }
 @media(max-width:359px){
   html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > .brand h1{font-size:14px!important}
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader:has(.atlasHeaderUtilities.paSignedIn) > .brand h1{font-size:12.5px!important}
   html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > .brand .logo{display:none!important}
   html.atlasPremiumPreview body:not([data-atlas-view="tinderMode"]) .atlasStickyHeader > nav.tabs > .tab svg{display:none!important}
 }

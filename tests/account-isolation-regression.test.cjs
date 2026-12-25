@@ -69,8 +69,8 @@ test('reset is complete and persisted, including specialist exclusions',()=>{
 });
 
 test('new-account script versions and PWA assets match to avoid stale logic',()=>{
-  const versions={'supabase-cloud.js':'20261225mobile3','app.js':'20261225mobile3',
-    'app-base.js':'20261225mobile3','app-product.js':'20261225mobile3',
+  const versions={'supabase-cloud.js':'20261225mobile4','app.js':'20261225mobile4',
+    'app-base.js':'20261225mobile4','app-product.js':'20261225mobile4',
     'generic-public.js':'20261124qa1','onboarding.js':'20261210premium1'};
   for(const [file,bundle] of Object.entries(versions)){
     if(file==='supabase-cloud.js'||file==='app.js')

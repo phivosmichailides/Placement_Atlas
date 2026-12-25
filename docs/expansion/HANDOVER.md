@@ -19,6 +19,7 @@ This file is in a public repository. It holds no commercial terms, no contact de
 | Research: 15 documents and 29 tables | [research/medicine-dentistry-expansion/](../../research/medicine-dentistry-expansion/README.md) | Merged in pull request 113. Checked by a second pass: 243 claims, corrections applied |
 | How this brief maps onto that research | [20-brief-coverage.md](../../research/medicine-dentistry-expansion/20-brief-coverage.md) | Added in this session |
 | Structured specifications for the build session | [research/medicine-dentistry-expansion/spec/](../../research/medicine-dentistry-expansion/spec/README.md) | Added in this session |
+| Ways to reach applicants, and the launch plan by date | [21-distribution-and-launch.md](../../research/medicine-dentistry-expansion/21-distribution-and-launch.md), `data/distribution_channels.csv` | Added in this session. Nobody has been contacted |
 | Working preview of both professions | `/pathways/`, described in [README.md](README.md) | Merged in pull requests 115, 116, 118, 119 and 121. Open by invite link only |
 | Phone app (iPhone and Android wrapper) | `mobile/`, `.github/workflows/mobile.yml`, `testflight.yml` | Merged in pull requests 117, 120, 122 and 123 |
 | Database plan for accounts | `supabase/expansion/`, [03-database.md](03-database.md) | Written and tested locally. **Not applied** to the live project |
@@ -74,6 +75,8 @@ Run on 25 December 2026 on `main` at `38d7b57`:
 | `python3 -m unittest discover -s tests/pathways` | 13 of 13 pass |
 | `node --test tests/pathways/*.test.mjs` | 54 of 54 pass |
 | `python3 scripts/check_asset_versions.py` | 129 versioned files match |
+| Live site, opened in a browser | `/pathways/` says "Not open yet" for medicine and dentistry. With the invite link, the medicine overview opens and shows the test-version notice |
+| All 30 dates in the preview's two data files, against the official pages | All confirmed. Details in [21-distribution-and-launch.md](../../research/medicine-dentistry-expansion/21-distribution-and-launch.md#dates-re-checked-on-25-december-2026) |
 
 **Not run in this session, so taken from [05-testing-and-security.md](05-testing-and-security.md) as written:** the browser tests (137 checks), the accessibility checks, the database tests, and the pharmacy test suites. That document lists three pharmacy test failures that were already present before the expansion.
 
@@ -85,6 +88,8 @@ In the order the calendar forces. Dates are in [recruitment_timeline.csv](../../
 
 | By | Task | Needs the owner? |
 | --- | --- | --- |
+| Before any payment, prize or grant is accepted | Read the three checks at the top of the owner's private commercial file | Yes |
+| Next build session | Add the support-needs form window (1 March to 12 May 2027) to the medicine dates, and the four Welsh dental dates to the timeline table. Mark six rows in `recruitment_timeline.csv` whose day or time is not printed on the source page | No |
 | 5 January 2027 | Send the reuse permission requests (template in [16-licensing.md](../../research/medicine-dentistry-expansion/16-licensing.md)) | Yes: approval to send |
 | 5 January | Try the rival medicine tools by hand with invented preferences | Yes: needs accounts |
 | From 11 January | Interview medical applicants (guide in [19-validation-questions.md](../../research/medicine-dentistry-expansion/19-validation-questions.md)) | Yes |

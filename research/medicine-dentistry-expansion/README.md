@@ -4,7 +4,7 @@ Research into extending Placement Atlas to UK medical and dental graduates start
 
 **Start with the [executive report](01-executive-report.md).**
 
-Checked on 24 December 2026. Many 2027 dates are provisional, so use the official page linked beside each one before acting.
+Checked on 24 December 2026. Every 2027 date in the preview was checked again on 25 December, and none had moved. Many 2027 dates are provisional, so use the official page linked beside each one before acting.
 
 | | Document |
 |---|---|
@@ -24,6 +24,9 @@ Checked on 24 December 2026. Many 2027 dates are provisional, so use the officia
 | 17 | [Effort and calendar](17-effort-estimate.md) |
 | 18 | Commercial assessment: kept by the project owner, not published |
 | 19 | [Questions to validate with students](19-validation-questions.md) |
+| 20 | [The brief of 25 December 2026, and where each part is answered](20-brief-coverage.md) |
+| 21 | [Reaching applicants, and the launch plan by date](21-distribution-and-launch.md) |
+| | [Structured specifications for the build session](spec/README.md) |
 
 A working preview, built separately, is in [pull request 115](https://github.com/phivosmichailides/Placement_Atlas/pull/115). The executive report explains how the two fit together.
 

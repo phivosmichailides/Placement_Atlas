@@ -2,7 +2,7 @@ name: Phone app
 on:
   pull_request:
     branches: [main]
-    paths: ['mobile/**', 'app-check.html', 'supabase/pending/**', 'index.html', 'map-basemap.js', 'supabase-cloud.js', 'onboarding.js', 'atlas-turnstile.js', '.github/workflows/mobile.yml', '.github/workflows/testflight.yml']
+    paths: ['mobile/**', 'app-check.html', 'privacy.html', 'supabase/pending/**', 'index.html', 'map-basemap.js', 'supabase-cloud.js', 'onboarding.js', 'atlas-turnstile.js', '.github/workflows/mobile.yml', '.github/workflows/testflight.yml']
   workflow_dispatch:
 permissions:
   contents: read

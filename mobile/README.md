@@ -39,7 +39,7 @@ Then, for each new version, run [Send to TestFlight](https://github.com/phivosmi
 1. Merge, so that `app-check.html` is on the website. Sign-in in the app needs it.
 2. Match the code to the live database, then apply the account deletion SQL.
 3. Test on a real iPhone: sign in, reminders, file sharing, account deletion.
-4. Update `privacy.html` for the app, and fill in the stores' privacy questions to match.
+4. Fill in the stores' privacy questions to match section 11 of `privacy.html`. Google Play also asks for a web link about account deletion: `https://placementatlas.co.uk/privacy.html#delete-account`.
 5. Register `uk.co.placementatlas.app` in both stores. It can't be changed after release.
 
 Signing keys never belong in this repository, which is public.

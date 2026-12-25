@@ -65,3 +65,13 @@ test('only a person can start a TestFlight upload, and only from main', () => {
   const flow = readFileSync(new URL('../.github/workflows/testflight.yml', root), 'utf8'), triggers = flow.slice(flow.indexOf('\non:'), flow.indexOf('\npermissions:'));
   assert.equal(triggers.trim(), 'on:\n  workflow_dispatch:'); assert.match(flow, /if: github\.ref == 'refs\/heads\/main'/); assert.doesNotMatch(readFileSync(new URL('../.github/workflows/mobile.yml', root), 'utf8'), /secrets\./);
 });
+test('the privacy page matches what the app contacts and asks for', () => {
+  const page = readFileSync(new URL('../privacy.html', root), 'utf8'), section = page.slice(page.indexOf('id="phone-app"'), page.indexOf('<h2>12.'));
+  const names = { 'api.maptiler.com': 'MapTiler', 'tile.openstreetmap.org': 'OpenStreetMap', 'api.postcodes.io': 'Postcodes.io', 'api.tfl.gov.uk': 'Transport for London', 'supabase.co': 'Supabase' };
+  const code = readdirSync(new URL('www/', root)).filter(f => /\.(js|html)$/.test(f)).map(www).join('\n');
+  const hosts = new Set([...code.matchAll(/https:\/\/(?:\w+\.(?=supabase\.co))?((?:api|tile|cdn)\.[a-z.]+[a-z]|supabase\.co)/g)].map(m => m[1]));
+  assert.deepEqual([...hosts].sort(), Object.keys(names).sort()); for (const name of Object.values(names)) assert.ok(section.includes(name), `${name} is not in section 11`);
+  assert.doesNotMatch(code, /geolocation|sentry-cdn|snap\.licdn/);
+  assert.deepEqual([...file('ios/App/App/Info.plist').matchAll(/<key>NS(\w+)UsageDescription/g)].map(m => m[1]).sort(), ['Camera', 'PhotoLibrary']);
+  assert.deepEqual([...file('android/app/src/main/AndroidManifest.xml').matchAll(/uses-permission android:name="([^"]+)"/g)].map(m => m[1]), ['android.permission.INTERNET']);
+});

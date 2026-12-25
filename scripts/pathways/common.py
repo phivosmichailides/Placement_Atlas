@@ -1,6 +1,7 @@
 """Shared helpers for the Pathways import scripts. Standard library only, except where a PDF or workbook is read."""
 import hashlib, html, json, re, unicodedata
 from pathlib import Path
+from ingest.provenance import by_hand, extras
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -8,6 +9,7 @@ RAW = HERE / "raw"
 LOCK = HERE / "sources.lock.json"
 DATA = ROOT / "pathways" / "data"
 HELD = DATA / "held"
+STAGING = ROOT / "pathways" / "staging"   # same shape and same rules as DATA; shown only to someone who switches staging on
 
 SOURCES = json.loads((HERE / "sources.json").read_text("utf-8"))["sources"]
 EXTENSION = {"html": "html", "pdf": "pdf", "xlsx": "xlsx"}
@@ -67,10 +69,11 @@ def source_entries(ids):
     """The provenance block published with a release."""
     lock, out = load_lock(), {}
     for source_id in sorted(set(ids)):
-        meta, seen = SOURCES[source_id], lock.get(source_id, {})
+        meta = SOURCES[source_id]
+        seen = {} if by_hand(meta) else lock.get(source_id, {})   # a page read by a person has no download to describe
         out[source_id] = {
             "title": meta["title"], "publisher": meta["publisher"], "url": meta["url"], "cycle": meta["cycle"],
-            "licence": meta["licence"], "retrieved": seen.get("retrieved"), "sha256": seen.get("sha256"),
+            "licence": meta["licence"], "retrieved": seen.get("retrieved"), "sha256": seen.get("sha256"), **extras(meta, seen),
         }
     return out
 
@@ -81,5 +84,7 @@ class Review:
     def __init__(self):
         self.items = []
 
-    def add(self, kind, subject, detail, source):
-        self.items.append({"kind": kind, "subject": subject, "detail": detail, "source": source})
+    def add(self, kind, subject, detail, source, *, severity=None, record_id=None, field=None, rule=None):
+        """The last four tie the item to one record in the quality report. They are left out when not given."""
+        more = {"severity": severity, "record_id": record_id, "field": field, "rule": rule}
+        self.items.append({"kind": kind, "subject": subject, "detail": detail, "source": source, **{k: v for k, v in more.items() if v is not None}})

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """What changed between two releases:  python3 scripts/pathways/diff_release.py old.json new.json"""
 import json, sys
-
-TABLES = ("timeline", "schools", "groups", "programmes", "sites", "schemes", "practices")
+from ingest.spec import WITH_ID as TABLES   # every table whose records have an id
 
 
 def diff(old, new):

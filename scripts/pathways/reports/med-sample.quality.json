@@ -1,0 +1,315 @@
+{
+ "report": 1,
+ "generated": "2026-12-25",
+ "release": {
+  "id": "med-sample",
+  "profession": "medicine",
+  "cycle": "sample",
+  "title": "Fictional sample programmes",
+  "dataStatus": "fictional"
+ },
+ "counts": {
+  "schools": 1,
+  "groups": 2,
+  "programmes": 40,
+  "programmes.posts": 240,
+  "sites": 4
+ },
+ "completeness": {
+  "schools": {
+   "id": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "key": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "name": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "nation": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "stages": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "towns": {
+    "have": 0,
+    "missing": 1,
+    "share": 0.0
+   },
+   "medicalSchools": {
+    "have": 0,
+    "missing": 1,
+    "share": 0.0
+   },
+   "bothYearsKnown": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "sameLocation": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "linksKeptTo": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "f2Abroad": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "priorityProgrammes": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "firstPreferences": {
+    "have": 0,
+    "missing": 1,
+    "share": 0.0
+   },
+   "url": {
+    "have": 0,
+    "missing": 1,
+    "share": 0.0
+   },
+   "src": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "groups": {
+   "id": {
+    "have": 2,
+    "missing": 0,
+    "share": 1.0
+   },
+   "schoolId": {
+    "have": 2,
+    "missing": 0,
+    "share": 1.0
+   },
+   "name": {
+    "have": 2,
+    "missing": 0,
+    "share": 1.0
+   },
+   "area": {
+    "have": 2,
+    "missing": 0,
+    "share": 1.0
+   },
+   "programmeCount": {
+    "have": 2,
+    "missing": 0,
+    "share": 1.0
+   },
+   "src": {
+    "have": 2,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "programmes": {
+   "id": {
+    "have": 40,
+    "missing": 0,
+    "share": 1.0
+   },
+   "code": {
+    "have": 40,
+    "missing": 0,
+    "share": 1.0
+   },
+   "schoolId": {
+    "have": 40,
+    "missing": 0,
+    "share": 1.0
+   },
+   "groupId": {
+    "have": 40,
+    "missing": 0,
+    "share": 1.0
+   },
+   "kind": {
+    "have": 40,
+    "missing": 0,
+    "share": 1.0
+   },
+   "places": {
+    "have": 0,
+    "missing": 40,
+    "share": 0.0
+   },
+   "posts": {
+    "have": 40,
+    "missing": 0,
+    "share": 1.0
+   },
+   "src": {
+    "have": 40,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "programmes.posts": {
+   "year": {
+    "have": 240,
+    "missing": 0,
+    "share": 1.0
+   },
+   "order": {
+    "have": 240,
+    "missing": 0,
+    "share": 1.0
+   },
+   "specialty": {
+    "have": 240,
+    "missing": 0,
+    "share": 1.0
+   },
+   "also": {
+    "have": 0,
+    "missing": 240,
+    "share": 0.0
+   },
+   "title": {
+    "have": 240,
+    "missing": 0,
+    "share": 1.0
+   },
+   "employer": {
+    "have": 240,
+    "missing": 0,
+    "share": 1.0
+   },
+   "siteId": {
+    "have": 216,
+    "missing": 24,
+    "share": 0.9
+   },
+   "siteBasis": {
+    "have": 240,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "sites": {
+   "id": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   },
+   "name": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   },
+   "postcode": {
+    "have": 0,
+    "missing": 4,
+    "share": 0.0
+   },
+   "lat": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   },
+   "lng": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   },
+   "precision": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   },
+   "nation": {
+    "have": 0,
+    "missing": 4,
+    "share": 0.0
+   },
+   "regionId": {
+    "have": 0,
+    "missing": 4,
+    "share": 0.0
+   },
+   "employerId": {
+    "have": 0,
+    "missing": 4,
+    "share": 0.0
+   },
+   "originalId": {
+    "have": 0,
+    "missing": 4,
+    "share": 0.0
+   },
+   "src": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   }
+  }
+ },
+ "duplicates": {
+  "duplicate.id": 0,
+  "duplicate.name-postcode": 0,
+  "duplicate.same-place": 0,
+  "duplicate.original-id": 0
+ },
+ "conflicts": {
+  "conflict.declared": 0,
+  "conflict.ratio": 0,
+  "conflict.date": 0,
+  "conflict.region": 0
+ },
+ "geography": {
+  "geography.outside-country": 0,
+  "geography.outside-nation": 0,
+  "geography.swapped": 0,
+  "geography.no-precision": 0
+ },
+ "sources": {
+  "staleAfterDays": 60,
+  "list": {
+   "sample": {
+    "readBy": "nobody",
+    "retrieved": null,
+    "verifiedOn": null,
+    "ageDays": null,
+    "records": 47
+   }
+  }
+ },
+ "licence": {
+  "recordsByReuse": {
+   "own work": 47
+  },
+  "recordsByLicence": {
+   "own-work": 47
+  }
+ },
+ "review": {},
+ "severity": {
+  "error": 0,
+  "warning": 0,
+  "note": 0
+ },
+ "findings": []
+}

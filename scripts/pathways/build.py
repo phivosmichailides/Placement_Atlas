@@ -3,11 +3,13 @@
 
 Writes pathways/data/*.json, which may be published, and pathways/data/held/*.json, which is git-ignored because the
 right to redistribute it has not been confirmed. Prints what changed, writes review.json next to each set, and renews the version (stamp.py).
+Last, it writes the quality reports, and the record of what each builder changed, beside the scripts (see ingest/).
 """
 import json, sys
 import dentistry, medicine, sample, stamp
 from common import DATA, HELD, dump
 from diff_release import diff
+from ingest import quality
 from validate import check
 
 RELEASES = [
@@ -18,9 +20,9 @@ RELEASES = [
 
 
 def main():
-    review, index = {False: {}, True: {}}, {False: [], True: []}
+    review, index, lineages = {False: {}, True: {}}, {False: [], True: []}, []
     for name, held, build in RELEASES:
-        data, items = build()
+        data, items, *lineage = build()   # a builder may add an ingest.provenance.Lineage
         target = (HELD if held else DATA) / name
         old = json.loads(target.read_text("utf-8")) if target.exists() else None
         dump(target, data)
@@ -30,6 +32,7 @@ def main():
             return 1
         release = data["release"]
         index[held].append({"file": name, **{k: release[k] for k in ("id", "profession", "cycle", "title", "dataStatus")}})
+        lineages += [(release["id"], held, line) for line in lineage]
         if items: review[held][release["id"]] = items
         changes = "new" if old is None else ", ".join(f"{t} +{len(r['added'])} -{len(r['removed'])} ~{len(r['changed'])}" for t, r in diff(old, data).items()) or "no change"
         print(f"{name}: {changes}; {len(items)} to review")
@@ -37,6 +40,7 @@ def main():
         dump(folder / "index.json", {"releases": index[held]})
         dump(folder / "review.json", review[held])
     print("Version", stamp.stamp())
+    for path in quality.write_sidecars(lineages): print("Report", path)
     return 0
 
 

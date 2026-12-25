@@ -1,23 +1,23 @@
 /* Router, state and events. Views are pure functions that return escaped HTML; every change goes through the store. */
-import { html } from '../core/html.js?v=20261225010022-1b400cf9bc';
-import { createStore, PROFESSIONS } from '../core/store.js?v=20261225010022-1b400cf9bc';
-import { flagsFor } from '../core/flags.js?v=20261225010022-1b400cf9bc';
-import { join, load } from '../core/catalogue.js?v=20261225010022-1b400cf9bc';
-import { scoreItem } from '../core/score.js?v=20261225010022-1b400cf9bc';
-import * as rank from '../core/ranking.js?v=20261225010022-1b400cf9bc';
-import { findPostcode } from '../core/geo.js?v=20261225010022-1b400cf9bc';
-import { parseCSV, toCSV } from '../core/csv.js?v=20261225010022-1b400cf9bc';
-import { readXLSX } from '../core/xlsx.js?v=20261225010022-1b400cf9bc';
-import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225010022-1b400cf9bc';
-import { calendar } from '../core/dates.js?v=20261225010022-1b400cf9bc';
-import * as idb from '../core/idb.js?v=20261225010022-1b400cf9bc';
-import * as M from '../professions/medicine.js?v=20261225010022-1b400cf9bc';
-import * as D from '../professions/dentistry.js?v=20261225010022-1b400cf9bc';
-import * as mv from './medicine.js?v=20261225010022-1b400cf9bc';
-import * as dv from './dentistry.js?v=20261225010022-1b400cf9bc';
-import * as pages from './pages.js?v=20261225010022-1b400cf9bc';
-import { calendarFile } from './parts.js?v=20261225010022-1b400cf9bc';
-import { drawMap } from './map.js?v=20261225010022-1b400cf9bc';
+import { html } from '../core/html.js?v=20261225111057-48d4af56d2';
+import { createStore, PROFESSIONS } from '../core/store.js?v=20261225111057-48d4af56d2';
+import { flagsFor } from '../core/flags.js?v=20261225111057-48d4af56d2';
+import { join, load } from '../core/catalogue.js?v=20261225111057-48d4af56d2';
+import { scoreItem } from '../core/score.js?v=20261225111057-48d4af56d2';
+import * as rank from '../core/ranking.js?v=20261225111057-48d4af56d2';
+import { findPostcode } from '../core/geo.js?v=20261225111057-48d4af56d2';
+import { parseCSV, toCSV } from '../core/csv.js?v=20261225111057-48d4af56d2';
+import { readXLSX } from '../core/xlsx.js?v=20261225111057-48d4af56d2';
+import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225111057-48d4af56d2';
+import { calendar } from '../core/dates.js?v=20261225111057-48d4af56d2';
+import * as idb from '../core/idb.js?v=20261225111057-48d4af56d2';
+import * as M from '../professions/medicine.js?v=20261225111057-48d4af56d2';
+import * as D from '../professions/dentistry.js?v=20261225111057-48d4af56d2';
+import * as mv from './medicine.js?v=20261225111057-48d4af56d2';
+import * as dv from './dentistry.js?v=20261225111057-48d4af56d2';
+import * as pages from './pages.js?v=20261225111057-48d4af56d2';
+import { calendarFile } from './parts.js?v=20261225111057-48d4af56d2';
+import { drawMap } from './map.js?v=20261225111057-48d4af56d2';
 
 // If the browser blocks storage, saving fails and the page says so. A full store can still be read and cleared.
 const storage = (() => { try { window.localStorage.getItem('x'); return window.localStorage; } catch { return { getItem: () => null, setItem() { throw new Error('storage is blocked'); }, removeItem() {} }; } })();

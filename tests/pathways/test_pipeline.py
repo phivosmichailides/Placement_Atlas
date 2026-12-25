@@ -37,7 +37,7 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(stamp.check(), [], "run: python3 scripts/pathways/stamp.py")
 
     def test_any_change_needs_a_new_version(self):
-        names = [p.relative_to(ROOT / "pathways").as_posix() for p in (ROOT / "pathways").rglob("*") if p.is_file() and "held" not in p.parts and p.name not in ("review.json", "package.json")]
+        names = [p.relative_to(ROOT / "pathways").as_posix() for p in (ROOT / "pathways").rglob("*") if p.is_file() and not {"held", "staging"} & set(p.parts) and p.name not in ("review.json", "package.json")]
         self.assertGreater(len(names), 25)
         for name in names:
             with tempfile.TemporaryDirectory() as temp:

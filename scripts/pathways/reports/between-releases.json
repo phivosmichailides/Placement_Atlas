@@ -1,0 +1,129 @@
+{
+ "report": 1,
+ "generated": "2026-12-25",
+ "releases": [
+  "den-2027-schemes",
+  "den-sample",
+  "med-sample",
+  "med-ukfp-2027-schools"
+ ],
+ "severity": {
+  "error": 0,
+  "warning": 0,
+  "note": 14
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "dft-offers",
+   "field": null,
+   "message": "dft-offers is registered, but no record in these releases points to it."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "dft-popularity-2017-2020",
+   "field": null,
+   "message": "dft-popularity-2017-2020 is registered, but no record in these releases points to it."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "peninsula-two-year",
+   "field": null,
+   "message": "peninsula-two-year is registered, but no record in these releases points to it."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "severn-posts",
+   "field": null,
+   "message": "severn-posts is registered, but no record in these releases points to it. It may not be published, so this is expected unless held releases were included."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "severn-trusts",
+   "field": null,
+   "message": "severn-trusts is registered, but no record in these releases points to it."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "severn-two-year",
+   "field": null,
+   "message": "severn-two-year is registered, but no record in these releases points to it."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "sw-dft-schemes",
+   "field": null,
+   "message": "sw-dft-schemes is registered, but no record in these releases points to it."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "sw-practices-bath-and-west",
+   "field": null,
+   "message": "sw-practices-bath-and-west is registered, but no record in these releases points to it. It may not be published, so this is expected unless held releases were included."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "sw-practices-bristol-and-south-cotswold",
+   "field": null,
+   "message": "sw-practices-bristol-and-south-cotswold is registered, but no record in these releases points to it. It may not be published, so this is expected unless held releases were included."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "sw-practices-devon-and-coastal",
+   "field": null,
+   "message": "sw-practices-devon-and-coastal is registered, but no record in these releases points to it. It may not be published, so this is expected unless held releases were included."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "sw-practices-dorset-and-wiltshire",
+   "field": null,
+   "message": "sw-practices-dorset-and-wiltshire is registered, but no record in these releases points to it. It may not be published, so this is expected unless held releases were included."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "sw-practices-somerset",
+   "field": null,
+   "message": "sw-practices-somerset is registered, but no record in these releases points to it. It may not be published, so this is expected unless held releases were included."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "sw-practices-west-devon-and-cornwall",
+   "field": null,
+   "message": "sw-practices-west-devon-and-cornwall is registered, but no record in these releases points to it. It may not be published, so this is expected unless held releases were included."
+  },
+  {
+   "severity": "note",
+   "rule": "source.not-used",
+   "table": "sources",
+   "record": "ukfp-school-allocation",
+   "field": null,
+   "message": "ukfp-school-allocation is registered, but no record in these releases points to it."
+  }
+ ]
+}

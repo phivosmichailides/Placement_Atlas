@@ -1,0 +1,712 @@
+{
+ "report": 1,
+ "generated": "2026-12-25",
+ "release": {
+  "id": "med-ukfp-2027-schools",
+  "profession": "medicine",
+  "cycle": "2027",
+  "title": "UK Foundation Programme 2027: schools and dates",
+  "dataStatus": "confirmed"
+ },
+ "counts": {
+  "timeline": 14,
+  "rules": 6,
+  "schools": 18,
+  "schools.towns": 263
+ },
+ "completeness": {
+  "timeline": {
+   "id": {
+    "have": 14,
+    "missing": 0,
+    "share": 1.0
+   },
+   "title": {
+    "have": 14,
+    "missing": 0,
+    "share": 1.0
+   },
+   "start": {
+    "have": 11,
+    "missing": 3,
+    "share": 0.7857
+   },
+   "end": {
+    "have": 9,
+    "missing": 5,
+    "share": 0.6429
+   },
+   "stage": {
+    "have": 14,
+    "missing": 0,
+    "share": 1.0
+   },
+   "appliesTo": {
+    "have": 14,
+    "missing": 0,
+    "share": 1.0
+   },
+   "status": {
+    "have": 14,
+    "missing": 0,
+    "share": 1.0
+   },
+   "pathway": {
+    "have": 0,
+    "missing": 14,
+    "share": 0.0
+   },
+   "note": {
+    "have": 0,
+    "missing": 14,
+    "share": 0.0
+   },
+   "isDeadline": {
+    "have": 0,
+    "missing": 14,
+    "share": 0.0
+   },
+   "src": {
+    "have": 14,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "rules": {
+   "id": {
+    "have": 6,
+    "missing": 0,
+    "share": 1.0
+   },
+   "text": {
+    "have": 6,
+    "missing": 0,
+    "share": 1.0
+   },
+   "pathway": {
+    "have": 0,
+    "missing": 6,
+    "share": 0.0
+   },
+   "src": {
+    "have": 6,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "schools": {
+   "id": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "key": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "name": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "nation": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "stages": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "towns": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "medicalSchools": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "bothYearsKnown": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "sameLocation": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "linksKeptTo": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "f2Abroad": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "priorityProgrammes": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "firstPreferences": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "url": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   },
+   "src": {
+    "have": 18,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "schools.towns": {
+   "name": {
+    "have": 263,
+    "missing": 0,
+    "share": 1.0
+   },
+   "lat": {
+    "have": 225,
+    "missing": 38,
+    "share": 0.8555
+   },
+   "lng": {
+    "have": 225,
+    "missing": 38,
+    "share": 0.8555
+   },
+   "precision": {
+    "have": 0,
+    "missing": 263,
+    "share": 0.0
+   }
+  }
+ },
+ "duplicates": {
+  "duplicate.id": 0,
+  "duplicate.name-postcode": 0,
+  "duplicate.same-place": 0,
+  "duplicate.original-id": 0
+ },
+ "conflicts": {
+  "conflict.declared": 0,
+  "conflict.ratio": 0,
+  "conflict.date": 0,
+  "conflict.region": 0
+ },
+ "geography": {
+  "geography.outside-country": 0,
+  "geography.outside-nation": 0,
+  "geography.swapped": 0,
+  "geography.no-precision": 1
+ },
+ "sources": {
+  "staleAfterDays": 60,
+  "list": {
+   "ukfp-group-programme": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 5
+   },
+   "ukfp-programme-match": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-ratios": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 0
+   },
+   "ukfp-school-east-of-england": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-kent-surrey-and-sussex": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-leicestershire-northamptonshire-and-rutland": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-london": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-north-west-of-england": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-northern": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-northern-ireland": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-oxford-thames-valley": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-peninsula": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-scotland": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-severn": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-trent": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-wales": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-wessex": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-west-midlands-central": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-west-midlands-north": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-west-midlands-south": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-school-yorkshire-and-humber": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "ukfp-timeline": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 14
+   }
+  }
+ },
+ "licence": {
+  "recordsByReuse": {
+   "facts-and-links": 38
+  },
+  "recordsByLicence": {
+   "none-stated": 38
+  }
+ },
+ "review": {
+  "not-mapped": 38
+ },
+ "severity": {
+  "error": 0,
+  "warning": 1,
+  "note": 39
+ },
+ "findings": [
+  {
+   "severity": "warning",
+   "rule": "source.not-pointed-at",
+   "table": "sources",
+   "record": "ukfp-ratios",
+   "field": null,
+   "message": "ukfp-ratios is listed as a source, but no record points to it. Facts taken from it cannot be traced to it."
+  },
+  {
+   "severity": "note",
+   "rule": "geography.no-precision",
+   "table": "schools.towns",
+   "record": null,
+   "field": "precision",
+   "message": "225 mapped places in schools.towns do not say how exact the position is."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "East of England: North Hertfordshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "East of England: West Hertfordshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "East of England: West Suffolk: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Kent, Surrey and Sussex: Ashford: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "London: Central and West Middlesex: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "London: Charing Cross: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "London: Havering: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "London: Hayes: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "London: Newham: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "London: North Middlesex: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "London: Plaistow: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "London: Westminster: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "London: Whipps Cross: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "North West of England: Cheshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "North West of England: Isle of Man: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "North West of England: Upton: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "North West of England: Wirral: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Northern: Northumberland: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Northern: Northumbria: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Northern: South Tyneside: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Northern: Tees: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Scotland: Angus: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Scotland: Fife: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Scotland: Orkney: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Scotland: Shetland: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Thames Valley (Oxford): Berkshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Trent: Derbyshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Trent: Lincolnshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Trent: Nottinghamshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Wessex: Isle of Wight: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Wessex: Jersey: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "West Midlands North: Black Country: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "West Midlands North: Shropshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "West Midlands North: Staffordshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "West Midlands South: Coventry and Warwickshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "West Midlands South: Herefordshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "West Midlands South: Worcester and Redditch: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  },
+  {
+   "severity": "note",
+   "rule": "review.not-mapped",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Yorkshire and Humber: Airedale: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
+  }
+ ]
+}

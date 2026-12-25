@@ -5,13 +5,16 @@
     python3 scripts/pathways/fetch.py --check    # report what has changed since the lock file, without saving
     python3 scripts/pathways/fetch.py severn-    # only ids starting with this
 
-Raw files are kept unmodified in scripts/pathways/raw/ (git-ignored). sources.lock.json records date and SHA-256.
+Raw files are kept unmodified in scripts/pathways/raw/ (git-ignored). sources.lock.json records date and SHA-256,
+the first day the content was seen, and one line for each earlier version of it.
 It asks once per page, politely, and follows each site's robots.txt, including rules for AI agents. If a site answers with a bot check, a login page or an error, that source is
 reported as unavailable and left alone: nothing here tries to get round an access control, and nothing logs in to Oriel.
+A source registered with an accessNote was read by a person because its site refuses tools, so it is never asked for.
 """
 import concurrent.futures, datetime, functools, re, sys, urllib.error, urllib.request, urllib.robotparser
 from urllib.parse import urlsplit
 from common import LOCK, RAW, SOURCES, dump, load_lock, page_text, raw_path, sha256
+from ingest.provenance import by_hand, lock_entry
 
 AGENT = "PlacementAtlasSourceCheck/1.0"
 MAGIC = {"pdf": b"%PDF", "xlsx": b"PK"}
@@ -40,6 +43,8 @@ def robots_txt(origin):
 
 def get(source_id):
     meta = SOURCES[source_id]
+    if by_hand(meta):
+        raise RuntimeError("this page is read by a person, not by a tool")
     where = urlsplit(meta["url"])
     if not allowed(robots_txt(f"{where.scheme}://{where.netloc}"), meta["url"]):
         raise RuntimeError("the site's robots.txt asks tools like this not to read the page")
@@ -60,6 +65,9 @@ def main(args):
     check = "--check" in args
     prefixes = [a for a in args if not a.startswith("--")]
     ids = [s for s in SOURCES if not prefixes or any(s.startswith(p) for p in prefixes)]
+    for source_id in [s for s in ids if by_hand(SOURCES[s])]:
+        print(f"READ BY HAND {source_id}: last checked {SOURCES[source_id].get('verifiedOn')}")
+        ids.remove(source_id)
     lock, today, failed = load_lock(), datetime.date.today().isoformat(), []
     RAW.mkdir(parents=True, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
@@ -83,7 +91,7 @@ def main(args):
         if check:
             target.unlink() if previous is None else target.write_bytes(previous)
         else:
-            lock[source_id] = {"retrieved": today, "sha256": sha256(body), "content": content, "bytes": len(body)}
+            lock[source_id] = lock_entry(old, today, sha256(body), content, len(body))
     if not check:
         dump(LOCK, dict(sorted(lock.items())))
     print(f"{len(ids) - len(failed)} of {len(ids)} sources read")

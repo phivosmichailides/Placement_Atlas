@@ -1,6 +1,7 @@
 /* Dentistry: Dental Foundation Training in England, Wales and Northern Ireland, and vocational training in Scotland. */
-import { fact, unknown } from '../core/score.js?v=20261225010022-1b400cf9bc';
-import { miles, roundMiles } from '../core/geo.js?v=20261225010022-1b400cf9bc';
+import { fact, unknown } from '../core/score.js?v=20261225111057-48d4af56d2';
+import { choice } from '../core/criteria.js?v=20261225111057-48d4af56d2';
+import { miles, roundMiles } from '../core/geo.js?v=20261225111057-48d4af56d2';
 
 export const id = 'dentistry';
 export const name = 'Dentistry';
@@ -28,19 +29,21 @@ const DISTANCES = [['5', 'Within 5 miles'], ['15', 'Within 15 miles'], ['30', 'W
 export const linksOf = (cat, schemeId) => cat.schemePractices.filter(l => l.schemeId === schemeId);
 export const practicesOf = (cat, schemeId) => linksOf(cat, schemeId).map(l => ({ link: l, practice: cat.byId.get(l.practiceId) })).filter(x => x.practice);
 
+/** Where the fact came from: the row's own source. */
+const own = item => item.src ?? null;
 const schemeCriteria = [
   {
-    id: 'region', label: 'Region', question: 'Which regions would you live in?', type: 'many', options: 'regions',
+    id: 'region', label: 'Region', dimension: 'geography', src: own, question: 'Which regions would you live in?', type: 'many', options: 'regions',
     evaluate: (s, answer) => fact(answer.includes(s.regionKey) ? 1 : 0, `in ${s.region}`)
   },
   {
-    id: 'length', label: 'Length', question: 'One year, or two?', type: 'one', options: [['12', '12 months'], ['24', '24 months, including core training']],
+    id: 'length', label: 'Length', dimension: 'career', src: own, question: 'One year, or two?', type: 'one', options: [['12', '12 months'], ['24', '24 months, including core training']],
     evaluate: (s, answer) => fact(String(s.months) === answer ? 1 : 0, `${s.months} months`),
     must: (s, value) => String(s.months) === value ? { status: 'pass', text: `${value} months` } : { status: 'fail', text: `it is ${s.months} months, not ${value}` },
     mustLabel: 'Must be', mustOptions: [['12', '12 months'], ['24', '24 months']]
   },
   {
-    id: 'distance', label: 'Distance from home', question: 'How far from home is comfortable?', type: 'one', options: DISTANCES, needsHome: true,
+    id: 'distance', label: 'Distance from home', dimension: 'geography', src: (s, answer, ctx) => own(linksOf(ctx.cat, s.id)[0] || {}), question: 'How far from home is comfortable?', type: 'one', options: DISTANCES, needsHome: true,
     evaluate(s, answer, ctx) {
       if (!ctx.home) return unknown('Add your postcode to compare distance');
       const pts = practicesOf(ctx.cat, s.id).map(x => miles(ctx.home, x.practice)).filter(m => m != null).sort((a, b) => a - b);
@@ -57,19 +60,55 @@ const mentions = (table, field) => (p, answer) => {
 };
 const practiceCriteria = [
   {
-    id: 'distance', label: 'Distance from home', question: 'How far from home is comfortable?', type: 'one', options: DISTANCES, needsHome: true,
+    id: 'distance', label: 'Distance from home', dimension: 'commute', src: own, question: 'How far from home is comfortable?', type: 'one', options: DISTANCES, needsHome: true,
     evaluate(p, answer, ctx) { const m = miles(ctx.home, p); return m == null ? unknown(ctx.home ? 'The practice is not mapped' : 'Add your postcode to compare distance') : fact(near(m, Number(answer)), `${roundMiles(m)} miles away`); },
     must(p, value, ctx) { const m = miles(ctx.home, p); return m == null ? { status: 'unknown', text: 'distance is not known' } : m > Number(value) ? { status: 'fail', text: `${roundMiles(m)} miles away` } : { status: 'pass', text: `${roundMiles(m)} miles away` }; },
     mustLabel: 'Must be within', mustOptions: DISTANCES.map(([v, l]) => [v, l.replace('Within ', '')])
   },
-  { id: 'facilities', label: 'Equipment', question: 'What equipment matters to you?', type: 'many', options: Object.entries(FACILITIES), evaluate: mentions(FACILITIES, 'facilities') },
-  { id: 'topics', label: 'Clinical interests', question: 'What would you like to see more of?', type: 'many', options: Object.entries(TOPICS), evaluate: mentions(TOPICS, 'topics') },
+  { id: 'facilities', label: 'Equipment', dimension: 'environment', src: own, question: 'What equipment matters to you?', type: 'many', options: Object.entries(FACILITIES), evaluate: mentions(FACILITIES, 'facilities') },
+  { id: 'topics', label: 'Clinical interests', dimension: 'specialty', src: own, question: 'What would you like to see more of?', type: 'many', options: Object.entries(TOPICS), evaluate: mentions(TOPICS, 'topics') },
   {
-    id: 'size', label: 'Practice size', question: 'What size of practice suits you?', type: 'one', options: [['small', 'Smaller, up to 5 surgeries'], ['large', 'Larger, 6 or more surgeries']],
+    id: 'size', label: 'Practice size', dimension: 'environment', src: own, question: 'What size of practice suits you?', type: 'one', options: [['small', 'Smaller, up to 5 surgeries'], ['large', 'Larger, 6 or more surgeries']],
     evaluate: (p, answer) => p.surgeries ? fact((p.surgeries <= 5) === (answer === 'small') ? 1 : 0.2, `${p.surgeries} surgeries`) : unknown('Number of surgeries is not given')
   }
 ];
 export const CRITERIA = { schemes: schemeCriteria, practices: practiceCriteria };
+
+/* The research's own model for schemes, made from the shared parts. Staging only, so it is kept out of CRITERIA, which
+ * the beta pages show in full. Past ranks and pay are facts to read, and never part of this. */
+const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+/** The days a scheme names. If it names two, it does not say which one you would get. */
+const studyDays = s => WEEKDAYS.filter(d => String(s.studyDay ?? '').toLowerCase().includes(d.toLowerCase()));
+/** How practices are given out, read from the scheme's own short description. Wording we do not recognise is unknown, not guessed. */
+export function practiceProcess(text) {
+  const t = String(text ?? '').toLowerCase();
+  const ranked = /^ranked$|\b(rank|preference) (all\b|them\b|(the |their )?practices\b)|\bsub-preferencing\b/.test(t), fixed = /^fixed$|^fixed post\b|\bthe stated practice\b/.test(t);
+  return ranked === fixed ? null : ranked ? 'ranked' : 'fixed';
+}
+const PROCESS = { ranked: 'you rank the practices', fixed: 'the practice is fixed in advance' };
+const stagedSchemeCriteria = [
+  choice({
+    id: 'lengthwish', label: 'Preferred length', dimension: 'career', stage: 'staging', src: own, question: 'One year, two years, or either?', type: 'one',
+    options: [['12', 'One year, but I would accept two'], ['24', 'Two years, but I would accept one'], ['either', 'Either']], either: 'either', other: 0.5,
+    read: s => s.months, say: m => `${m} months`, missing: 'The length is not given'
+  }),
+  // These two facts come from the scheme's own pack, not the page the scheme was listed on, so each names its own source or none.
+  choice({
+    id: 'studyday', label: 'Study day', dimension: 'environment', stage: 'staging', src: s => s.studyDaySrc ?? null, question: 'Which study days would suit you?',
+    options: WEEKDAYS.map(d => [d, d]), read: studyDays, say: d => `study day on ${d}`, missing: 'The study day is not published'
+  }),
+  choice({
+    id: 'process', label: 'How practices are given out', dimension: 'environment', stage: 'staging', src: s => s.allocationMethodSrc ?? null, question: 'Help choose your practice, or know it in advance?', type: 'one',
+    options: [['ranked', 'I want to rank the practices'], ['fixed', 'I want to know the practice in advance']], read: s => practiceProcess(s.allocationMethod), say: k => PROCESS[k], missing: 'How practices are given out is not described'
+  })
+];
+/** Everything there is to ask. Pass it through criteriaFor (core/recommend.js), which leaves out what this level must not show. */
+export const ALL_CRITERIA = { ...CRITERIA, schemes: [...schemeCriteria, ...stagedSchemeCriteria] };
+/** Whole dimensions with no published facts behind them. Shown as such, and unable to move anything. */
+export const DIMENSIONS_NOT_PUBLISHED = {
+  salary: 'Pay is not published for each scheme or practice, so it is left out of the match.',
+  lifestyle: 'Working hours are not published for each scheme or practice.'
+};
 
 export const listKey = (kind, state) => kind === 'schemes' ? 'dft:2027:schemes' : kind === 'trainers' ? 'dvt:2027:trainers' : `dft:2027:practices:${state.schoolId || 'any'}`;
 export const TRAINER_LIMIT = 7;

@@ -1,0 +1,333 @@
+{
+ "report": 1,
+ "generated": "2026-12-25",
+ "release": {
+  "id": "den-2027-schemes",
+  "profession": "dentistry",
+  "cycle": "2027",
+  "title": "Dental schemes, pathways and dates",
+  "dataStatus": "provisional"
+ },
+ "counts": {
+  "timeline": 16,
+  "rules": 7,
+  "pathways": 4,
+  "schemes": 86
+ },
+ "completeness": {
+  "timeline": {
+   "id": {
+    "have": 16,
+    "missing": 0,
+    "share": 1.0
+   },
+   "title": {
+    "have": 16,
+    "missing": 0,
+    "share": 1.0
+   },
+   "start": {
+    "have": 14,
+    "missing": 2,
+    "share": 0.875
+   },
+   "end": {
+    "have": 8,
+    "missing": 8,
+    "share": 0.5
+   },
+   "stage": {
+    "have": 16,
+    "missing": 0,
+    "share": 1.0
+   },
+   "appliesTo": {
+    "have": 16,
+    "missing": 0,
+    "share": 1.0
+   },
+   "status": {
+    "have": 16,
+    "missing": 0,
+    "share": 1.0
+   },
+   "pathway": {
+    "have": 16,
+    "missing": 0,
+    "share": 1.0
+   },
+   "note": {
+    "have": 1,
+    "missing": 15,
+    "share": 0.0625
+   },
+   "isDeadline": {
+    "have": 0,
+    "missing": 16,
+    "share": 0.0
+   },
+   "src": {
+    "have": 16,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "rules": {
+   "id": {
+    "have": 7,
+    "missing": 0,
+    "share": 1.0
+   },
+   "text": {
+    "have": 7,
+    "missing": 0,
+    "share": 1.0
+   },
+   "pathway": {
+    "have": 7,
+    "missing": 0,
+    "share": 1.0
+   },
+   "src": {
+    "have": 7,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "pathways": {
+   "id": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   },
+   "name": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   },
+   "short": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   },
+   "nations": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   },
+   "length": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   },
+   "lengthMonths": {
+    "have": 0,
+    "missing": 4,
+    "share": 0.0
+   },
+   "how": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   },
+   "src": {
+    "have": 4,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "schemes": {
+   "id": {
+    "have": 86,
+    "missing": 0,
+    "share": 1.0
+   },
+   "name": {
+    "have": 86,
+    "missing": 0,
+    "share": 1.0
+   },
+   "region": {
+    "have": 86,
+    "missing": 0,
+    "share": 1.0
+   },
+   "regionKey": {
+    "have": 86,
+    "missing": 0,
+    "share": 1.0
+   },
+   "kind": {
+    "have": 86,
+    "missing": 0,
+    "share": 1.0
+   },
+   "kindLabel": {
+    "have": 86,
+    "missing": 0,
+    "share": 1.0
+   },
+   "pathway": {
+    "have": 86,
+    "missing": 0,
+    "share": 1.0
+   },
+   "months": {
+    "have": 86,
+    "missing": 0,
+    "share": 1.0
+   },
+   "history": {
+    "have": 86,
+    "missing": 0,
+    "share": 1.0
+   },
+   "inLatest": {
+    "have": 86,
+    "missing": 0,
+    "share": 1.0
+   },
+   "originalId": {
+    "have": 0,
+    "missing": 86,
+    "share": 0.0
+   },
+   "src": {
+    "have": 86,
+    "missing": 0,
+    "share": 1.0
+   }
+  }
+ },
+ "duplicates": {
+  "duplicate.id": 0,
+  "duplicate.name-postcode": 0,
+  "duplicate.same-place": 0,
+  "duplicate.original-id": 0
+ },
+ "conflicts": {
+  "conflict.declared": 0,
+  "conflict.ratio": 0,
+  "conflict.date": 0,
+  "conflict.region": 0
+ },
+ "geography": {
+  "geography.outside-country": 0,
+  "geography.outside-nation": 0,
+  "geography.swapped": 0,
+  "geography.no-precision": 0
+ },
+ "sources": {
+  "staleAfterDays": 60,
+  "list": {
+   "dft-popularity-2023": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 8
+   },
+   "dft-popularity-2024": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 8
+   },
+   "dft-popularity-2025": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 70
+   },
+   "dft-popularity-page": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 1
+   },
+   "dft-preferencing": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 3
+   },
+   "dft-ranking": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 3
+   },
+   "dft-timeline": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 7
+   },
+   "scot-dvt": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 8
+   },
+   "scot-dvt-handbook": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 5
+   }
+  }
+ },
+ "licence": {
+  "recordsByReuse": {
+   "facts-and-links": 13,
+   "publish": 100
+  },
+  "recordsByLicence": {
+   "none-stated": 13,
+   "ogl-3.0": 100
+  }
+ },
+ "review": {
+  "incomplete": 1,
+  "structure-change": 2
+ },
+ "severity": {
+  "error": 0,
+  "warning": 0,
+  "note": 3
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "rule": "review.incomplete",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "2027 schemes: The official list of schemes and post numbers for September 2027 is not out. It is due by April 2027. Schemes shown are those that took trainees in 2025."
+  },
+  {
+   "severity": "note",
+   "rule": "review.structure-change",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "2017 to 2020 popularity: The regions were redrawn before 2023, so these years cannot be lined up with today's schemes. The workbook is kept but not shown."
+  },
+  {
+   "severity": "note",
+   "rule": "review.structure-change",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Schemes not in the 2025 data: Kept in the history, not offered for ranking: East Midlands: East Midlands (2024); East of England: Norfolk, Waveney and Suffolk (2023); Kent, Surrey and Sussex: Kent, Surrey and Sussex (2023); Kent, Surrey and Sussex: Kent, Surrey and Sussex (2023); London: London and Kent, Surrey and Sussex Pan (2023); London: South London and West London (2023); London: London (2023); North East: Central (2024); North East: West (2024); South West: Cornwall (2024); South West: Dorset (2023); South West: Somerset (2023); South West: Torbay (2024); Thames Valley and Wessex: Hampshire, Emsworth (2024); Thames Valley and Wessex: Oxfordshire, Didcot (2024); Thames Valley and Wessex: Oxfordshire, High Wycombe (2024)"
+  }
+ ]
+}

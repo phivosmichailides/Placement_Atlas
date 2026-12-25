@@ -230,7 +230,7 @@ write('owner_feature_list.json', {
         {'function': 'Rotation comparisons', 'medicine': [M+'03', M+'05'], 'dentistry': [D+'03'], 'note': 'Does not apply to dentistry beyond one line in the scheme guide.'},
         {'function': 'Specialty exposure', 'medicine': [M+'05'], 'dentistry': [D+'05'], 'note': 'Medicine: months counted. Dentistry: do not build; offer questions to ask.'},
         {'function': 'Commuting intelligence', 'medicine': [M+'04'], 'dentistry': [D+'04'], 'note': 'Next for medicine, later for dentistry. Wrong travel times are worse than none.'},
-        {'function': 'Cost-of-living comparisons', 'medicine': [M+'20'], 'dentistry': [D+'20'], 'note': 'Assessed only as part of relocation planning. Rent data covers broad areas, with gaps in Scotland and Northern Ireland. Not assessed on its own: a gap.'},
+        {'function': 'Cost-of-living comparisons', 'medicine': [M+'20'], 'dentistry': [D+'20'], 'note': 'Assessed in 22-cost-of-living.md. Show average rent for the area of each town as a dated fact, outside the score. No single cost score and no money-left-over figure. Tables: data/rent_by_school_town.csv, rent_by_school_summary.csv, rent_by_dental_region.csv.'},
         {'function': 'Preference quizzes', 'medicine': [M+'01', M+'15'], 'dentistry': [D+'01', D+'15'], 'note': 'A short set of questions that sets weights is "next". A career questionnaire is "do not build".'},
         {'function': 'Explainable recommendations', 'medicine': [M+'01'], 'dentistry': [D+'01'], 'note': 'Model and wording are in 12-personalisation-models.md.'},
         {'function': 'Personalised shortlists', 'medicine': [M+'12', M+'13'], 'dentistry': [D+'13'], 'note': 'Part of the ranking screens in the first release.'},
@@ -238,4 +238,4 @@ write('owner_feature_list.json', {
         {'function': 'Deadline tracking', 'medicine': [M+'14'], 'dentistry': [D+'14'], 'note': 'Calendar files first. Email reminders need a server.'},
         {'function': 'Exportable preferences', 'medicine': [M+'13'], 'dentistry': [D+'13'], 'note': 'A numbered list to type and tick off. No control of Oriel.'},
         {'function': 'Relocation planning', 'medicine': [M+'20'], 'dentistry': [D+'20'], 'note': 'Later. Link to official relocation rules now.'}]},
-    ['Owner brief of 25 December 2026', 'spec/features.json'])
+    ['Owner brief of 25 December 2026', 'spec/features.json', '22-cost-of-living.md'])

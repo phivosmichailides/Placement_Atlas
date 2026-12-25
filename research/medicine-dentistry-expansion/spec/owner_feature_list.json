@@ -3,7 +3,8 @@
  "generated": "2026-12-25",
  "derivedFrom": [
   "Owner brief of 25 December 2026",
-  "spec/features.json"
+  "spec/features.json",
+  "22-cost-of-living.md"
  ],
  "note": "Lifted from the research documents named in derivedFrom. If the two disagree, the document is right and this file needs rebuilding.",
  "what_this_is": "The functions named in the owner brief of 25 December 2026, each tied to the idea that assesses it in features.json. Where the two professions differ, both are given. \"none\" means the research did not assess it as its own idea.",
@@ -81,7 +82,7 @@
    "dentistry": [
     "den-idea-20"
    ],
-   "note": "Assessed only as part of relocation planning. Rent data covers broad areas, with gaps in Scotland and Northern Ireland. Not assessed on its own: a gap."
+   "note": "Assessed in 22-cost-of-living.md. Show average rent for the area of each town as a dated fact, outside the score. No single cost score and no money-left-over figure. Tables: data/rent_by_school_town.csv, rent_by_school_summary.csv, rent_by_dental_region.csv."
   },
   {
    "function": "Preference quizzes",

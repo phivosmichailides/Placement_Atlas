@@ -19,6 +19,7 @@ This file is in a public repository. It holds no commercial terms, no contact de
 | Research: 15 documents and 29 tables | [research/medicine-dentistry-expansion/](../../research/medicine-dentistry-expansion/README.md) | Merged in pull request 113. Checked by a second pass: 243 claims, corrections applied |
 | How this brief maps onto that research | [20-brief-coverage.md](../../research/medicine-dentistry-expansion/20-brief-coverage.md) | Added in this session |
 | Structured specifications for the build session | [research/medicine-dentistry-expansion/spec/](../../research/medicine-dentistry-expansion/spec/README.md) | Added in this session |
+| Cost of living, with rent tables for foundation school towns | [22-cost-of-living.md](../../research/medicine-dentistry-expansion/22-cost-of-living.md) | Added in this session |
 | Ways to reach applicants, and the launch plan by date | [21-distribution-and-launch.md](../../research/medicine-dentistry-expansion/21-distribution-and-launch.md), `data/distribution_channels.csv` | Added in this session. Nobody has been contacted |
 | Working preview of both professions | `/pathways/`, described in [README.md](README.md) | Merged in pull requests 115, 116, 118, 119 and 121. Open by invite link only |
 | Phone app (iPhone and Android wrapper) | `mobile/`, `.github/workflows/mobile.yml`, `testflight.yml` | Merged in pull requests 117, 120, 122 and 123 |
@@ -32,8 +33,8 @@ Re-check with `git fetch origin main && git log --oneline -5 origin/main` and th
 
 | Branch | Owner | State |
 | --- | --- | --- |
-| `main` | | `38d7b57`, "Add the database migrations GitHub was missing (#124)". Deploys to the live site on every merge |
-| `claude/intelligent-cori-civxg0` | This session | Research and specification files only. No code |
+| `main` | | Pull request 126 (this handover, the specifications and the channel register) was merged on 25 December 2026. Deploys to the live site on every merge |
+| `claude/intelligent-cori-civxg0` | This session | Restarted from `main` after pull request 126. Now holds the cost-of-living assessment. Research files only, no code |
 | `claude/inspiring-hopper-6mkijb` | Architecture session | Pull request 125 open: a fix to the phone app check |
 | `claude/fervent-wright-5scjih` | Earlier research session | Merged. Nothing open |
 

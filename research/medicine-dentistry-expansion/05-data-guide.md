@@ -30,6 +30,10 @@ Terms such as UKFP, DFT, group and scheme are explained in the [regional differe
 | [competitors_medicine.csv](data/competitors_medicine.csv), [competitors_dentistry.csv](data/competitors_dentistry.csv) | 40, 32 | Existing tools |
 | [atlas_code_portability.csv](data/atlas_code_portability.csv) | 47 | Which parts of the current code could be reused |
 | [verification_log.csv](data/verification_log.csv) | 213 | Claims checked against primary sources |
+| [milestone_reverification_2026-12-25.csv](data/milestone_reverification_2026-12-25.csv) | 96 | Every 2027 date, read again on the official page on 25 December 2026 |
+| [distribution_channels.csv](data/distribution_channels.csv) | 142 | Organisations that could reach applicants, with promotion rules. No email addresses |
+| [cost_of_living_datasets.csv](data/cost_of_living_datasets.csv) | 33 | Open sources on rent, council tax, tax, loans and housing rules, with a use or do-not-use verdict |
+| [rent_by_school_town.csv](data/rent_by_school_town.csv), [rent_by_school_summary.csv](data/rent_by_school_summary.csv), [rent_by_dental_region.csv](data/rent_by_dental_region.csv) | 263, 18, 12 | Average private rent for the area of each town a foundation school lists, and for dental regions. Explained in the [cost of living document](22-cost-of-living.md) |
 
 ### Medicine: foundation programme
 

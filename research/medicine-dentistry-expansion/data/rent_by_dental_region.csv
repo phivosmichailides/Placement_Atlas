@@ -1,0 +1,13 @@
+dental_region,schemes_in_preview,match,rent_area_code,rent_area,period,rent_all,rent_one_bed,rent_two_bed,annual_change_pct,source
+East Midlands,5,region or country of the same name,E12000004,East Midlands,2026-11,928,653,832,3.0,"ONS Price Index of Private Rents, published 16 December 2026"
+East of England,8,region or country of the same name,E12000006,East of England,2026-11,1305,905,1160,3.5,"ONS Price Index of Private Rents, published 16 December 2026"
+"Kent, Surrey and Sussex",6,not matched: this dental region is part of a larger ONS region,,,,,,,,
+London,11,region or country of the same name,E12000007,London,2026-11,2351,1774,2253,3.5,"ONS Price Index of Private Rents, published 16 December 2026"
+North East,7,region or country of the same name,E12000001,North East,2026-11,797,560,705,5.1,"ONS Price Index of Private Rents, published 16 December 2026"
+North West,5,region or country of the same name,E12000002,North West,2026-11,982,710,894,5.2,"ONS Price Index of Private Rents, published 16 December 2026"
+Northern Ireland,1,region or country of the same name,N92000002,Northern Ireland,2026-09,874,622,766,0.4,"ONS Price Index of Private Rents, published 16 December 2026"
+South West,16,region or country of the same name,E12000009,South West,2026-11,1256,836,1075,2.9,"ONS Price Index of Private Rents, published 16 December 2026"
+Thames Valley and Wessex,8,not matched: this dental region is part of a larger ONS region,,,,,,,,
+Wales,7,region or country of the same name,W92000004,Wales,2026-11,849,636,783,3.6,"ONS Price Index of Private Rents, published 16 December 2026"
+West Midlands,7,region or country of the same name,E12000005,West Midlands,2026-11,990,717,893,3.7,"ONS Price Index of Private Rents, published 16 December 2026"
+Yorkshire and the Humber,5,region or country of the same name,E12000003,Yorkshire and The Humber,2026-11,880,624,783,5.1,"ONS Price Index of Private Rents, published 16 December 2026"

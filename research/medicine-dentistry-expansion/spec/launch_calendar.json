@@ -1,0 +1,196 @@
+{
+ "schemaVersion": 1,
+ "generated": "2026-12-25",
+ "derivedFrom": [
+  "17-effort-estimate.md#calendar-working-back-from-official-dates"
+ ],
+ "note": "Lifted from the research documents named in derivedFrom. If the two disagree, the document is right and this file needs rebuilding.",
+ "time_zone_note": "GMT applies until 28 March 2027, and BST after.",
+ "year": 2027,
+ "rows": [
+  {
+   "date_text": "By Tue 5 Jan",
+   "official_event": "",
+   "must_be_ready": "Permission requests sent. Interviews booked. Competitor tests started",
+   "source_urls": [],
+   "is_official_deadline": false,
+   "is_gate": false
+  },
+  {
+   "date_text": "5 to 22 Jan",
+   "official_event": "",
+   "must_be_ready": "Medicine interviews from 11 Jan. Agent builds M0 to M3 and an import prototype on invented files. M0 is released first",
+   "source_urls": [],
+   "is_official_deadline": false,
+   "is_gate": false
+  },
+  {
+   "date_text": "Fri 22 Jan",
+   "official_event": "",
+   "must_be_ready": "Gate 1. Do students want this beyond what they already use?",
+   "source_urls": [],
+   "is_official_deadline": false,
+   "is_gate": true
+  },
+  {
+   "date_text": "Mon 25 Jan",
+   "official_event": "",
+   "must_be_ready": "Dates, how allocation works and the school guide live",
+   "source_urls": [],
+   "is_official_deadline": false,
+   "is_gate": false
+  },
+  {
+   "date_text": "Fri 29 Jan",
+   "official_event": "",
+   "must_be_ready": "Choose the full plan or the fallback",
+   "source_urls": [],
+   "is_official_deadline": false,
+   "is_gate": false
+  },
+  {
+   "date_text": "Mon 1 Feb",
+   "official_event": "",
+   "must_be_ready": "Dental dates page live. Last useful day for the school guide: if it is not ready, leave it out this year",
+   "source_urls": [],
+   "is_official_deadline": false,
+   "is_gate": false
+  },
+  {
+   "date_text": "Tue 2 Feb",
+   "official_event": "WERO and Welsh academic DFT applications open, closing 26 Feb",
+   "must_be_ready": "20 working days since 5 Jan end about now. Dental interviews run this month",
+   "source_urls": [
+    "https://emedia1.nhs.wales/HEIW2/cache/file/15E6218D-DCEA-4431-A1E56BF3D9EF3924.png",
+    "https://emedia1.nhs.wales/HEIW2/cache/file/15F026F7-2E51-42B2-8280F7C8C1EAC639.png"
+   ],
+   "is_official_deadline": true,
+   "is_gate": false
+  },
+  {
+   "date_text": "Wed 10 Feb, 12:00 GMT",
+   "official_event": "School ranking closes, UK",
+   "must_be_ready": "",
+   "source_urls": [],
+   "is_official_deadline": true,
+   "is_gate": false
+  },
+  {
+   "date_text": "Fri 12 Feb",
+   "official_event": "",
+   "must_be_ready": "Gate 2. Import, table and ranking pass on invented files and phones. Student tests start",
+   "source_urls": [],
+   "is_official_deadline": false,
+   "is_gate": true
+  },
+  {
+   "date_text": "Thu 25 Feb",
+   "official_event": "School results, no time published. At 12:00 GMT group ranking opens in England, Scotland and Wales, and programme ranking opens in Northern Ireland",
+   "must_be_ready": "Group helper live, and import live as a trial, the day before. First chance to test a real 2027 file, with a volunteer in Northern Ireland",
+   "source_urls": [],
+   "is_official_deadline": true,
+   "is_gate": false
+  },
+  {
+   "date_text": "25 Feb to 9 Mar",
+   "official_event": "",
+   "must_be_ready": "Fix what the real file shows. Second round of student tests",
+   "source_urls": [],
+   "is_official_deadline": false,
+   "is_gate": false
+  },
+  {
+   "date_text": "Wed 10 Mar, 12:00 GMT",
+   "official_event": "Group ranking closes",
+   "must_be_ready": "",
+   "source_urls": [],
+   "is_official_deadline": true,
+   "is_gate": false
+  },
+  {
+   "date_text": "Thu 11 Mar",
+   "official_event": "",
+   "must_be_ready": "Gate 3. Stop adding features. Only fixes after this",
+   "source_urls": [],
+   "is_official_deadline": false,
+   "is_gate": true
+  },
+  {
+   "date_text": "Thu 18 Mar, 15:00 GMT",
+   "official_event": "Group results. Programme ranking and export open in England, Scotland and Wales",
+   "must_be_ready": "Owner and agent free from 15:00 to the end of Saturday 20 March. Test files from public lists",
+   "source_urls": [],
+   "is_official_deadline": true,
+   "is_gate": false
+  },
+  {
+   "date_text": "Wed 31 Mar, 12:00 BST",
+   "official_event": "Programme ranking closes, all four nations",
+   "must_be_ready": "No risky changes after 24 March. Easter falls inside the window (26 to 29 March). Remind users to save a backup",
+   "source_urls": [],
+   "is_official_deadline": true,
+   "is_gate": false
+  },
+  {
+   "date_text": "Thu 1 Apr",
+   "official_event": "",
+   "must_be_ready": "Dentistry ready for final checks, apart from the Scottish visit planner",
+   "source_urls": [],
+   "is_official_deadline": false,
+   "is_gate": false
+  },
+  {
+   "date_text": "Wed 7 Apr",
+   "official_event": "DFT scheme ranking opens (provisional, no time published)",
+   "must_be_ready": "Dentistry live, apart from the Scottish visit planner. Add the 2027 scheme list if published",
+   "source_urls": [],
+   "is_official_deadline": true,
+   "is_gate": false
+  },
+  {
+   "date_text": "Wed 14 Apr",
+   "official_event": "UKFP programme results",
+   "must_be_ready": "Short survey of users",
+   "source_urls": [],
+   "is_official_deadline": true,
+   "is_gate": false
+  },
+  {
+   "date_text": "Thu 6 May, 10:00 BST",
+   "official_event": "DFT scheme ranking closes (provisional)",
+   "must_be_ready": "Scotland visit planner live by 7 May",
+   "source_urls": [],
+   "is_official_deadline": true,
+   "is_gate": false
+  },
+  {
+   "date_text": "Tue 18 May",
+   "official_event": "DFT first offers (provisional)",
+   "must_be_ready": "Offer reminders",
+   "source_urls": [],
+   "is_official_deadline": true,
+   "is_gate": false
+  },
+  {
+   "date_text": "Fri 21 May, 10:00 BST",
+   "official_event": "Scottish rural practice visits open (provisional)",
+   "must_be_ready": "",
+   "source_urls": [
+    "https://www.nes.scot.nhs.uk/our-work/dental-vocational-foundation-training/"
+   ],
+   "is_official_deadline": true,
+   "is_gate": false
+  },
+  {
+   "date_text": "Thu 3 Jun",
+   "official_event": "DFT upgrade deadline. Official pages say 14:00 and 16:00",
+   "must_be_ready": "Show both and treat 14:00 BST as safe",
+   "source_urls": [
+    "https://dental.hee.nhs.uk/dental-trainee-recruitment/dental-foundation-training/applicant-guide/ranking-offers-and-post-offers",
+    "https://dental.hee.nhs.uk/dental-trainee-recruitment/dental-foundation-training/applicant-guide/recruitment-timeline"
+   ],
+   "is_official_deadline": true,
+   "is_gate": false
+  }
+ ]
+}

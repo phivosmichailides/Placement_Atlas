@@ -1,0 +1,279 @@
+{
+ "schemaVersion": 1,
+ "generated": "2026-12-25",
+ "derivedFrom": [
+  "03-dentistry-pathway.md#the-map",
+  "03-dentistry-pathway.md#route-1-dft-in-england-wales-and-northern-ireland",
+  "03-dentistry-pathway.md#route-2-wero-in-rural-wales",
+  "03-dentistry-pathway.md#route-3-scotland-a-two-way-match"
+ ],
+ "note": "Lifted from the research documents named in derivedFrom. If the two disagree, the document is right and this file needs rebuilding.",
+ "profession": "dentistry",
+ "cycle": "2027",
+ "timeline_ids_refer_to": "pathways/data/dentistry.json > timeline[].id",
+ "routes": [
+  {
+   "id": "dft",
+   "name": "Dental Foundation Training",
+   "nations": [
+    "England",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "steps": [
+    {
+     "id": "dft-apply",
+     "title": "Application",
+     "when_text": "23 July to 26 August 2026 (closed)",
+     "date_status": "confirmed",
+     "timeline_ids": [
+      "den:dft:2027:date:applications"
+     ],
+     "applicant_decides": [],
+     "notes": []
+    },
+    {
+     "id": "dft-sjt",
+     "title": "Situational Judgement Test",
+     "when_text": "4 to 12 November 2026 (done)",
+     "date_status": "confirmed",
+     "timeline_ids": [
+      "den:dft:2027:date:sjt"
+     ],
+     "applicant_decides": [],
+     "notes": [
+      "The test is 100% of the national rank."
+     ]
+    },
+    {
+     "id": "dft-rank",
+     "title": "Rank schemes",
+     "when_text": "7 April 2027 (no opening time published) to 6 May 2027, 10:00 BST",
+     "date_status": "subject-to-change",
+     "timeline_ids": [
+      "den:dft:2027:date:preferencing"
+     ],
+     "applicant_decides": [
+      "Which schemes go under \"Preference\" and which under \"Not Wanted\"",
+      "The order of the schemes under \"Preference\"",
+      "How many schemes to list"
+     ],
+     "notes": [
+      "Applicants do not see their rank in this window.",
+      "A scheme under \"Not Wanted\" is not offered while it stays there.",
+      "Listing only a few schemes can leave an applicant with no offer. The official guide calls this \"preferencing yourself out\".",
+      "An applicant who saves no preferences is left out of the match.",
+      "The 2027 scheme list was not published when this was written.",
+      "Approved special circumstances give priority for a region, not a scheme. No way for couples to link applications was found."
+     ]
+    },
+    {
+     "id": "dft-offer",
+     "title": "First offers",
+     "when_text": "18 May 2027, no time of day given",
+     "date_status": "subject-to-change",
+     "timeline_ids": [
+      "den:dft:2027:date:offers"
+     ],
+     "applicant_decides": [
+      "Accept, accept with upgrades, or reject, within 48 hours"
+     ],
+     "notes": [
+      "Score and rank are revealed on offers day.",
+      "There is no option to hold. Silence counts as rejection, and rejection ends DFT offers for the round.",
+      "Someone without an offer stays on the reserve list, and declined places are re-offered in rank order."
+     ]
+    },
+    {
+     "id": "dft-upgrade",
+     "title": "Upgrades",
+     "when_text": "Until 3 June 2027. Official pages disagree on the time: 14:00 and 16:00. Act on 14:00 BST",
+     "date_status": "subject-to-change",
+     "timeline_ids": [
+      "den:dft:2027:date:upgrades"
+     ],
+     "applicant_decides": [
+      "Whether to stay in for upgrades or opt out",
+      "Which schemes to keep ranked above the offer"
+     ],
+     "notes": [
+      "Upgrades are automatic and cannot be undone. The old scheme is lost at once.",
+      "Swaps between applicants are not allowed."
+     ]
+    },
+    {
+     "id": "dft-practice",
+     "title": "Practice allocated by the region",
+     "when_text": "After details go to regions on 9 June 2027",
+     "date_status": "confirmed",
+     "timeline_ids": [
+      "den:dft:2027:date:regions"
+     ],
+     "applicant_decides": [
+      "An order of practices, where the region asks for one"
+     ],
+     "notes": [
+      "National recruitment allocates a scheme, not a practice.",
+      "The local process differs by region and the documents describing it may change for 2027.",
+      "Many practice lists go only to trainees already allocated to the scheme."
+     ]
+    },
+    {
+     "id": "dft-start",
+     "title": "Training starts",
+     "when_text": "1 September 2027",
+     "date_status": "confirmed",
+     "timeline_ids": [
+      "den:dft:2027:date:start"
+     ],
+     "applicant_decides": [],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "wero",
+   "name": "Welsh Enhanced Recruitment Offer, rural Wales",
+   "nations": [
+    "Wales"
+   ],
+   "optional": true,
+   "steps": [
+    {
+     "id": "wero-apply",
+     "title": "Application",
+     "when_text": "2 to 26 February 2027",
+     "date_status": "confirmed",
+     "timeline_ids": [],
+     "applicant_decides": [
+      "Whether to apply for a rural Welsh post, or a Welsh academic post in the same window"
+     ],
+     "notes": []
+    },
+    {
+     "id": "wero-rank",
+     "title": "Rank posts",
+     "when_text": "9 to 12 March 2027",
+     "date_status": "confirmed",
+     "timeline_ids": [],
+     "applicant_decides": [
+      "An order of posts"
+     ],
+     "notes": []
+    },
+    {
+     "id": "wero-interview",
+     "title": "Online interview",
+     "when_text": "16 to 18 March 2027",
+     "date_status": "confirmed",
+     "timeline_ids": [],
+     "applicant_decides": [],
+     "notes": []
+    },
+    {
+     "id": "wero-offer",
+     "title": "Offers",
+     "when_text": "23 to 31 March 2027",
+     "date_status": "confirmed",
+     "timeline_ids": [],
+     "applicant_decides": [
+      "Answer within 48 hours"
+     ],
+     "notes": [
+      "An applicant with no Welsh local place carries on to DFT scheme ranking."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dvt",
+   "name": "Scotland Dental Vocational Training",
+   "nations": [
+    "Scotland"
+   ],
+   "all_dates_subject_to_change": true,
+   "steps": [
+    {
+     "id": "dvt-apply",
+     "title": "Application",
+     "when_text": "16 September to 9 October 2026 (closed)",
+     "date_status": "subject-to-change",
+     "timeline_ids": [
+      "den:dvt:2027:date:sc-applications"
+     ],
+     "applicant_decides": [],
+     "notes": []
+    },
+    {
+     "id": "dvt-visits",
+     "title": "Visits and trainer interviews",
+     "when_text": "Rural practices from 21 May 2027, 10:00. All practices from 24 May, 10:00, to 7 June, 14:00 BST",
+     "date_status": "subject-to-change",
+     "timeline_ids": [
+      "den:dvt:2027:date:sc-rural",
+      "den:dvt:2027:date:sc-visits"
+     ],
+     "applicant_decides": [
+      "Which practices to visit, and when",
+      "Whether to accept a direct appointment if a trainer offers one"
+     ],
+     "notes": [
+      "Accepting a direct appointment means the ranked list no longer counts."
+     ]
+    },
+    {
+     "id": "dvt-rank",
+     "title": "Both sides rank",
+     "when_text": "28 May 2027, 10:00, to 7 June, 14:00 BST",
+     "date_status": "subject-to-change",
+     "timeline_ids": [
+      "den:dvt:2027:date:sc-preferences"
+     ],
+     "applicant_decides": [
+      "Up to seven trainers, in order"
+     ],
+     "notes": [
+      "Listing fewer than seven lowers the chance of a match.",
+      "If there is a tie, the trainer's order decides."
+     ]
+    },
+    {
+     "id": "dvt-result",
+     "title": "Match result",
+     "when_text": "9 June 2027, 14:00 BST",
+     "date_status": "subject-to-change",
+     "timeline_ids": [
+      "den:dvt:2027:date:sc-results"
+     ],
+     "applicant_decides": [
+      "Answer within 48 hours"
+     ],
+     "notes": [
+      "Rejecting, or not answering, withdraws the application."
+     ]
+    },
+    {
+     "id": "dvt-clearing",
+     "title": "Clearing",
+     "when_text": "Opens 14 June 2027, 16:00",
+     "date_status": "subject-to-change",
+     "timeline_ids": [
+      "den:dvt:2027:date:sc-clearing"
+     ],
+     "applicant_decides": [],
+     "notes": []
+    }
+   ]
+  }
+ ],
+ "cross_route_rules": [
+  {
+   "id": "dft-accept-withdraws-dvt",
+   "text": "Accepting a DFT offer withdraws the Scottish application. DFT first offers (18 May) come before Scottish visits open (21 and 24 May)."
+  }
+ ],
+ "rules_that_must_not_be_shared_with_medicine": [
+  "A scheme under \"Not Wanted\" is not offered while it stays there. This is the opposite of medicine, where an unranked programme can still be given at random."
+ ],
+ "rule_ids_refer_to": "pathways/data/dentistry.json > rules[].id"
+}

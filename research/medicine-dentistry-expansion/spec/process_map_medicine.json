@@ -1,0 +1,183 @@
+{
+ "schemaVersion": 1,
+ "generated": "2026-12-25",
+ "derivedFrom": [
+  "02-medicine-pathway.md#stage-by-stage",
+  "02-medicine-pathway.md#the-route-on-one-page"
+ ],
+ "note": "Lifted from the research documents named in derivedFrom. If the two disagree, the document is right and this file needs rebuilding.",
+ "profession": "medicine",
+ "pathway": "ukfp",
+ "cycle": "2027",
+ "timeline_ids_refer_to": "pathways/data/medicine.json > timeline[].id",
+ "stages": [
+  {
+   "order": 1,
+   "id": "med-stage-01",
+   "title": "Eligibility",
+   "dates_text": "1 to 22 July 2026 for the Eligibility route (closed)",
+   "timeline_ids": [],
+   "applicant_decides": "Whether to apply, and by which route",
+   "outcome_decided_by": "Medical school nominates its students. UKFPO checks everyone else",
+   "applicant_knows": "Own qualification dates and registration status",
+   "ranking_stage_in_2027": false,
+   "source_urls": []
+  },
+  {
+   "order": 2,
+   "id": "med-stage-02",
+   "title": "Application",
+   "dates_text": "23 September to 7 October 2026, 12:00 BST (closed)",
+   "timeline_ids": [
+    "med:ukfp:2027:date:applications"
+   ],
+   "applicant_decides": "First order of all 18 schools; linking; pre-allocation request",
+   "outcome_decided_by": "UKFPO accepts complete forms only",
+   "applicant_knows": "School pages, past ratios, a few provisional 2027 lists",
+   "ranking_stage_in_2027": false,
+   "source_urls": []
+  },
+  {
+   "order": 3,
+   "id": "med-stage-03",
+   "title": "Pre-allocation",
+   "dates_text": "Results from week of 14 December 2026; withdraw by 27 January, 12:00 GMT",
+   "timeline_ids": [
+    "med:ukfp:2027:date:preallocation-outcomes",
+    "med:ukfp:2027:date:preallocation-withdraw"
+   ],
+   "applicant_decides": "Whether to ask, under one criterion; whether to withdraw",
+   "outcome_decided_by": "A national panel",
+   "applicant_knows": "Approved or not, and for which school",
+   "ranking_stage_in_2027": false,
+   "source_urls": [
+    "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/pre-allocation/national-review-of-applications/"
+   ]
+  },
+  {
+   "order": 4,
+   "id": "med-stage-04",
+   "title": "Early routes",
+   "dates_text": "SFP pathway 1 (England): withdraw by 15 January, 12:00 GMT. Local matching: withdraw by 27 January, 12:00 GMT",
+   "timeline_ids": [
+    "med:ukfp:2027:date:sfp1-withdraw",
+    "med:ukfp:2027:date:preallocation-withdraw"
+   ],
+   "applicant_decides": "Whether to take part or pull out",
+   "outcome_decided_by": "Medical school or nation",
+   "applicant_knows": "Told by the medical school or nation. Oriel does not show a local match",
+   "ranking_stage_in_2027": false,
+   "source_urls": [
+    "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/local-matching-schemes/"
+   ]
+  },
+  {
+   "order": 5,
+   "id": "med-stage-05",
+   "title": "School ranking",
+   "dates_text": "Change until 10 February, 12:00 GMT",
+   "timeline_ids": [
+    "med:ukfp:2027:date:school-preferences"
+   ],
+   "applicant_decides": "Final order of 18 schools",
+   "outcome_decided_by": "The applicant",
+   "applicant_knows": "Past ratios. No rank, no 2027 place totals, no live demand",
+   "ranking_stage_in_2027": true,
+   "source_urls": []
+  },
+  {
+   "order": 6,
+   "id": "med-stage-06",
+   "title": "School result",
+   "dates_text": "25 February (no time published)",
+   "timeline_ids": [
+    "med:ukfp:2027:date:school-allocation"
+   ],
+   "applicant_decides": "Nothing",
+   "outcome_decided_by": "Oriel, by rank and preference",
+   "applicant_knows": "School only",
+   "ranking_stage_in_2027": false,
+   "source_urls": []
+  },
+  {
+   "order": 7,
+   "id": "med-stage-07",
+   "title": "Group ranking",
+   "dates_text": "25 February to 10 March, 12:00 GMT. England, Scotland, Wales",
+   "timeline_ids": [
+    "med:ukfp:2027:date:group-preferences"
+   ],
+   "applicant_decides": "Order of groups",
+   "outcome_decided_by": "Oriel, using the same rank",
+   "applicant_knows": "Group names and whatever the school publishes",
+   "ranking_stage_in_2027": true,
+   "source_urls": []
+  },
+  {
+   "order": 8,
+   "id": "med-stage-08",
+   "title": "Programme ranking",
+   "dates_text": "18 March, 15:00 GMT to 31 March, 12:00 BST. Northern Ireland: 25 February, 12:00 GMT to 31 March, 12:00 BST",
+   "timeline_ids": [
+    "med:ukfp:2027:date:group-results",
+    "med:ukfp:2027:date:programme-preferences",
+    "med:ukfp:2027:date:ni-programme-preferences"
+   ],
+   "applicant_decides": "Order of programmes",
+   "outcome_decided_by": "Oriel, using the same rank",
+   "applicant_knows": "For the first time, the official export of programmes",
+   "ranking_stage_in_2027": true,
+   "source_urls": [
+    "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/application-process/group-and-programme-preferencing/"
+   ]
+  },
+  {
+   "order": 9,
+   "id": "med-stage-09",
+   "title": "Programme result",
+   "dates_text": "14 April",
+   "timeline_ids": [
+    "med:ukfp:2027:date:programme-results"
+   ],
+   "applicant_decides": "Nothing. Withdrawal is the only way out",
+   "outcome_decided_by": "Final",
+   "applicant_knows": "The programme, or a placeholder",
+   "ranking_stage_in_2027": false,
+   "source_urls": []
+  },
+  {
+   "order": 10,
+   "id": "med-stage-10",
+   "title": "Start",
+   "dates_text": "References by 29 April, 12:00 BST; shadowing 28 July to 3 August (varies by employer); start 4 August",
+   "timeline_ids": [
+    "med:ukfp:2027:date:references",
+    "med:ukfp:2027:date:shadowing",
+    "med:ukfp:2027:date:start"
+   ],
+   "applicant_decides": "Less-than-full-time request; housing",
+   "outcome_decided_by": "Employer and school",
+   "applicant_knows": "Contract and rota details from the employer",
+   "ranking_stage_in_2027": false,
+   "source_urls": []
+  }
+ ],
+ "branches": [
+  {
+   "id": "ni-no-groups",
+   "text": "Northern Ireland has no group stage. Programmes are ranked directly from 25 February to 31 March 2027."
+  },
+  {
+   "id": "settled-early",
+   "text": "Pre-allocation, Specialised Foundation Programme pathway 1 and local matching place an applicant in a school before the main match. A pre-allocated place for a non-priority applicant still depends on a vacancy."
+  },
+  {
+   "id": "reserve",
+   "text": "A non-priority applicant with no place available goes to a national reserve list. The 2027 process for it was not published when this was written."
+  }
+ ],
+ "rules_that_must_not_be_shared_with_dentistry": [
+  "An applicant who runs out of ranked programmes is given a vacant one at random. Leaving a programme unranked does not rule it out."
+ ],
+ "rule_ids_refer_to": "pathways/data/medicine.json > rules[].id"
+}

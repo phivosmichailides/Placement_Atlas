@@ -18,6 +18,7 @@ Nothing here replaces an earlier document. Where a part is marked "added", the n
 | C. How Placement Atlas could help dental applicants | [Dentistry pathway, last sections](03-dentistry-pathway.md#what-this-means-for-the-dentistry-companion), [first release](14-first-release.md#dentistry-dft-companion) | Done |
 | **D. Competitors**, applicant frustrations, gaps, pricing | [Existing tools](09-competitors.md), [student needs](10-student-needs.md), [competitors_medicine.csv](data/competitors_medicine.csv), [competitors_dentistry.csv](data/competitors_dentistry.csv), [student_needs_matrix.csv](data/student_needs_matrix.csv) | Done from public pages. No rival has been used behind its sign-in |
 | D. Distribution opportunities | [distribution_channels.csv](data/distribution_channels.csv), [21-distribution-and-launch.md](21-distribution-and-launch.md) | Added |
+| E. Cost-of-living comparisons | [Cost of living](22-cost-of-living.md), with the rent tables in [data/](data/) | Added: rent can be shown honestly; a single cost score cannot |
 | **E. Product design** for each profession | [Matching models](12-personalisation-models.md), [feature priorities](13-feature-priorities.md), [first release](14-first-release.md), now also [spec/features.json](spec/features.json) and [spec/owner_feature_list.json](spec/owner_feature_list.json) | Done; machine-readable copy added |
 | **F. Commercial opportunities** | The owner's private file. The rules that any commercial work must keep are public: [spec/principles.json](spec/principles.json) | Private by the owner's earlier decision |
 | **G. Distribution and partnerships**: societies, universities, publications, education companies | [distribution_channels.csv](data/distribution_channels.csv), [21-distribution-and-launch.md](21-distribution-and-launch.md). Outreach drafts are in the owner's private file | Added. Nothing has been sent |
@@ -29,14 +30,15 @@ Nothing here replaces an earlier document. Where a part is marked "added", the n
 2. **A re-check of every 2027 date** in the preview's two data files against the official pages.
 3. **A register of ways to reach applicants**, by organisation, with the public contact route and the rules each community sets on promotion.
 4. **A plan for reaching students**, tied to the official dates.
-5. **A handover file** at [docs/expansion/HANDOVER.md](../../docs/expansion/HANDOVER.md).
+5. **A cost-of-living assessment** with rent tables, added later on 25 December.
+6. **A handover file** at [docs/expansion/HANDOVER.md](../../docs/expansion/HANDOVER.md).
 
 ## What is still thin, in order
 
 1. **No student has been asked.** Every statement about what applicants want rests on surveys from 2011 to 2021 and on public posts. The interview guide is [ready](19-validation-questions.md).
 2. **No real 2027 Oriel export has been seen.** The import is tested on public spreadsheets and invented files only. The first real one can exist on 25 February 2027, in Northern Ireland.
 3. **No rival has been tried behind its sign-in.** The gap described in [existing tools](09-competitors.md) is a judgement from public pages.
-4. **Cost of living was assessed only inside relocation planning.** It has no model of its own, and rent data has gaps in Scotland and Northern Ireland.
+4. **Cost of living is now assessed in [document 22](22-cost-of-living.md),** with rent for 214 towns. Still missing: a figure for ten Northern Ireland towns and for the three schools whose town lists could not be read, and any evidence that applicants would use it.
 5. **The 2027 dental scheme list is not published.** The preview shows earlier schemes, labelled by year.
 6. **Reuse permission has not been requested.** The letter template is in [licensing](16-licensing.md).
 7. **Hospital and trust detail for medicine is school-level only.** Programme-level sites come from the applicant's own export, by design.

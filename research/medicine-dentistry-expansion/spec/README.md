@@ -18,6 +18,8 @@ python3 research/medicine-dentistry-expansion/spec/build_spec.py .
 | [launch_calendar.json](launch_calendar.json) | The build calendar, working back from official dates | [Document 17](../17-effort-estimate.md) |
 | [data_coverage.json](data_coverage.json) | What is known, partly known and unknown, by nation | [Document 11](../11-coverage-and-limitations.md) |
 
+[build_rent_tables.py](build_rent_tables.py) is a second script. It rebuilds the three rent tables in [data/](../data/) from the ONS rents workbook, and is described in the [cost of living document](../22-cost-of-living.md#how-the-table-was-made).
+
 ## How these join to the preview
 
 - `timeline_ids` in the two process maps are the `id` values in `pathways/data/medicine.json` and `pathways/data/dentistry.json`. Dates are not repeated here, so there is one place to correct them.

@@ -1,0 +1,19 @@
+school_key,school,nation,towns_listed,towns_with_rent,one_bed_lowest,one_bed_lowest_town,one_bed_highest,one_bed_highest_town,periods,source
+east-of-england,East of England,England,22,19,593,Great Yarmouth,1274,Watford,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+kent-surrey-and-sussex,"Kent, Surrey and Sussex",England,19,18,711,St. Leonards-on-Sea,1238,Erith,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+leicestershire-northamptonshire-and-rutland,"Leicestershire, Northamptonshire and Rutland",England,4,4,686,Kettering,757,Northampton,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+london,London,England,45,36,770,Harwich,2687,Chelsea,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+north-west-of-england,North West of England,England,30,26,469,Burnley,1015,Manchester,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+northern,Northern,England,17,13,411,Hartlepool,823,Newcastle,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+northern-ireland,Northern Ireland,Northern Ireland,11,1,844,Belfast,844,Belfast,2026-09,"ONS Price Index of Private Rents, published 16 December 2026"
+oxford-thames-valley,Thames Valley (Oxford),England,11,10,984,Milton Keynes,1351,Oxford,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+peninsula,Peninsula,England,5,5,592,Barnstaple,911,Exeter,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+scotland,Scotland,Scotland,31,26,422,Dumfries,1038,Haddington,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+severn,Severn,England,8,8,697,Taunton,1244,Bristol,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+trent,Trent,England,3,0,,,,,,
+wales,Wales,Wales,18,18,506,Port Talbot,908,Cardiff,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+wessex,Wessex,England,10,8,736,Dorchester,1033,Winchester,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+west-midlands-central,West Midlands Central,England,4,4,682,West Bromwich,865,Solihull,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"
+west-midlands-north,West Midlands North,England,3,0,,,,,,
+west-midlands-south,West Midlands South,England,3,0,,,,,,
+yorkshire-and-humber,Yorkshire and Humber,England,19,18,459,Grimsby,886,York,2026-11,"ONS Price Index of Private Rents, published 16 December 2026"

@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "generated": "2026-12-25",
+ "derivedFrom": [
+  "Owner brief of 25 December 2026",
+  "01-executive-report.md",
+  "13-feature-priorities.md",
+  "14-first-release.md",
+  "16-licensing.md"
+ ],
+ "note": "Lifted from the research documents named in derivedFrom. If the two disagree, the document is right and this file needs rebuilding.",
+ "independence": [
+  {
+   "id": "no-paid-ranking",
+   "rule": "Payment, sponsorship or partnership never changes a score, an order, a filter default or which items are shown.",
+   "origin": "Owner instruction, 25 December 2026"
+  },
+  {
+   "id": "label-paid",
+   "rule": "Anything paid for is labelled as paid, in words, next to the item, and sits outside the ranked results.",
+   "origin": "Owner instruction, 25 December 2026"
+  },
+  {
+   "id": "explain-scores",
+   "rule": "Every score shows the factors and points behind it, and those factors come only from the applicant's own answers and published facts.",
+   "origin": "12-personalisation-models.md"
+  },
+  {
+   "id": "free-core",
+   "rule": "Dates, rules, exploring, comparing and ranking stay free for applicants.",
+   "origin": "Owner instruction, 25 December 2026; 01-executive-report.md"
+  },
+  {
+   "id": "test-it",
+   "rule": "A test proves that the scoring code has no input for sponsor, partner or payment. Add one if a commercial feature is ever built.",
+   "origin": "Recommendation from this pass"
+  }
+ ],
+ "safety": [
+  {
+   "id": "separate-rules",
+   "rule": "Medicine and dentistry never share the code or wording for leaving an option out. Unranked in medicine can still be allocated at random. Not Wanted in dentistry is not offered.",
+   "origin": "01-executive-report.md; 14-first-release.md rule 6"
+  },
+  {
+   "id": "no-odds",
+   "rule": "No personal chance of allocation or of an offer. Past competition is shown as history with a warning.",
+   "origin": "13-feature-priorities.md"
+  },
+  {
+   "id": "no-ratings",
+   "rule": "No reviews or ratings of practices, and no trainer or supervisor profiles.",
+   "origin": "13-feature-priorities.md"
+  },
+  {
+   "id": "no-people",
+   "rule": "No named individuals or personal contact details in any published data file.",
+   "origin": "Pull request 114"
+  },
+  {
+   "id": "say-unknown",
+   "rule": "Where a site, a date or a list is not published, the product says \"not known yet\". It never fills the gap.",
+   "origin": "11-coverage-and-limitations.md"
+  },
+  {
+   "id": "official-first",
+   "rule": "Every date and rule links to the official page, and applicants are told to check it before acting.",
+   "origin": "01-executive-report.md"
+  }
+ ],
+ "privacy": [
+  {
+   "id": "on-device",
+   "rule": "An applicant's Oriel export is read on their own device and is never uploaded.",
+   "origin": "16-licensing.md; 15-technical-feasibility.md"
+  },
+  {
+   "id": "no-tracking",
+   "rule": "No advertising tags, session recording, user identifiers or content from files.",
+   "origin": "14-first-release.md, Measuring success"
+  },
+  {
+   "id": "aggregate-only",
+   "rule": "Any insight shared with an institution is aggregated, has a minimum group size, and is collected only with the applicant's opt-in. Nothing of this kind is built yet.",
+   "origin": "Owner instruction, 25 December 2026"
+  }
+ ],
+ "sources": [
+  {
+   "id": "open-by-hand",
+   "rule": "A site that asks AI agents not to fetch it is opened by a person only. Its programme data stays out of the tables.",
+   "origin": "README.md, How it was checked"
+  },
+  {
+   "id": "ask-first",
+   "rule": "A list is republished only after its owner has agreed in writing, unless its licence already allows it.",
+   "origin": "16-licensing.md"
+  },
+  {
+   "id": "nothing-sent",
+   "rule": "No letter, email or post goes out without the owner's approval.",
+   "origin": "Owner instruction, 25 December 2026"
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "schemaVersion": 1,
+ "generated": "2026-12-25",
+ "derivedFrom": [
+  "11-coverage-and-limitations.md"
+ ],
+ "note": "Lifted from the research documents named in derivedFrom. If the two disagree, the document is right and this file needs rebuilding.",
+ "ratings": {
+  "Known": "Read on an official page or file",
+  "Partly known": "Incomplete, provisional, old or contradictory",
+  "Unknown": "Not found, not published, or on a site that was not opened"
+ },
+ "medicine_foundation": [
+  {
+   "topic": "National dates",
+   "England": "Known",
+   "Scotland": "Known",
+   "Wales": "Known",
+   "Northern Ireland": "Known",
+   "source_urls": []
+  },
+  {
+   "topic": "School allocation rules",
+   "England": "Known",
+   "Scotland": "Known",
+   "Wales": "Known",
+   "Northern Ireland": "Known",
+   "source_urls": []
+  },
+  {
+   "topic": "2026 school places and ratios",
+   "England": "Known",
+   "Scotland": "Known",
+   "Wales": "Known",
+   "Northern Ireland": "Known",
+   "source_urls": []
+  },
+  {
+   "topic": "Group stage",
+   "England": "Partly: definitions vary, several not read",
+   "Scotland": "Partly: codes redefined each year",
+   "Wales": "Known: six health boards",
+   "Northern Ireland": "Known: no groups",
+   "source_urls": []
+  },
+  {
+   "topic": "2027 programme list",
+   "England": "Partly: 4 of 15 schools used here",
+   "Scotland": "Partly: group tables for two regions",
+   "Wales": "Known: 450 programmes",
+   "Northern Ireland": "Known: 363 programmes",
+   "source_urls": []
+  },
+  {
+   "topic": "Final list seen",
+   "England": "One school, dated December",
+   "Scotland": "No",
+   "Wales": "Not confirmed as final",
+   "Northern Ireland": "Not confirmed as final",
+   "source_urls": []
+  },
+  {
+   "topic": "Research posts (SFP)",
+   "England": "Partly: two routes. Fuller guidance is on a site that asks AI agents not to fetch it",
+   "Scotland": "Unknown: under review",
+   "Wales": "Known: in main vacancy",
+   "Northern Ireland": "Partly: process known, dates not",
+   "source_urls": [
+    "https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/specialised-foundation-programmes/"
+   ]
+  },
+  {
+   "topic": "Local matching scheme",
+   "England": "Unknown: rules \"available soon\"",
+   "Scotland": "Known: Scotland First",
+   "Wales": "Partly: 18 programmes, not marked in the list",
+   "Northern Ireland": "None found",
+   "source_urls": []
+  },
+  {
+   "topic": "Basic pay",
+   "England": "Known for 2026/27",
+   "Scotland": "Known for 2026/27",
+   "Wales": "Known for 2026/27",
+   "Northern Ireland": "Partly: 2025/26 only",
+   "source_urls": []
+  },
+  {
+   "topic": "Rota pay by programme",
+   "England": "Unknown",
+   "Scotland": "Unknown",
+   "Wales": "Unknown",
+   "Northern Ireland": "Unknown",
+   "source_urls": []
+  },
+  {
+   "topic": "Relocation and housing",
+   "England": "Partly",
+   "Scotland": "Partly",
+   "Wales": "Known, with site exceptions",
+   "Northern Ireland": "Partly",
+   "source_urls": []
+  }
+ ],
+ "medicine_later": [
+  {
+   "topic": "2027 specialty training rules and dates",
+   "rating": "Known",
+   "detail": "Mostly on the Medical hub",
+   "source_urls": [
+    "https://medical.hee.nhs.uk/medical-training-recruitment/medical-specialty-training/overview-of-specialty-training/recruitment-timelines"
+   ]
+  },
+  {
+   "topic": "Applications and posts, 2019 to 2026",
+   "rating": "Known",
+   "detail": "Applications, not people",
+   "source_urls": []
+  },
+  {
+   "topic": "Fill rates by region",
+   "rating": "Partly",
+   "detail": "2,958 values were not in the published tables",
+   "source_urls": []
+  },
+  {
+   "topic": "2027 post numbers",
+   "rating": "Partly",
+   "detail": "Provisional ranges only",
+   "source_urls": []
+  },
+  {
+   "topic": "Programme lists",
+   "rating": "Unknown",
+   "detail": "Shown to applicants inside Oriel",
+   "source_urls": []
+  },
+  {
+   "topic": "Effect of the 2026 priority law on future ratios",
+   "rating": "Unknown",
+   "detail": "Older ratios pre-date it",
+   "source_urls": [
+    "https://www.legislation.gov.uk/ukpga/2026/7"
+   ]
+  }
+ ],
+ "dentistry_foundation": [
+  {
+   "topic": "Rules",
+   "England": "Known",
+   "Wales": "Known",
+   "Northern Ireland": "Known",
+   "Scotland": "Known",
+   "source_urls": []
+  },
+  {
+   "topic": "Dates",
+   "England": "Known, some provisional; one conflict",
+   "Wales": "Known, including rural and academic posts",
+   "Northern Ireland": "Known, some provisional",
+   "Scotland": "Known, provisional",
+   "source_urls": []
+  },
+  {
+   "topic": "2027/28 schemes and places",
+   "England": "Unknown",
+   "Wales": "Unknown",
+   "Northern Ireland": "Unknown",
+   "Scotland": "Unknown",
+   "source_urls": []
+  },
+  {
+   "topic": "2026/27 schemes",
+   "England": "Known: 63",
+   "Wales": "Known: 7",
+   "Northern Ireland": "Known: 1, split locally into three",
+   "Scotland": "Partly: 15, our count",
+   "source_urls": []
+  },
+  {
+   "topic": "Places per scheme",
+   "England": "Partly: few official figures",
+   "Wales": "Partly",
+   "Northern Ireland": "Partly",
+   "Scotland": "Unknown for 2027",
+   "source_urls": []
+  },
+  {
+   "topic": "Historical scheme ranks",
+   "England": "Partly: some years only",
+   "Wales": "Partly",
+   "Northern Ireland": "Partly",
+   "Scotland": "Does not apply: no national rank",
+   "source_urls": []
+  },
+  {
+   "topic": "Practice list",
+   "England": "Partly: some regions",
+   "Wales": "Unknown to the public",
+   "Northern Ireland": "Unknown to the public",
+   "Scotland": "Opens to applicants in the visit window",
+   "source_urls": []
+  },
+  {
+   "topic": "How practices are chosen",
+   "England": "Known for most schemes",
+   "Wales": "Known",
+   "Northern Ireland": "Known",
+   "Scotland": "Known",
+   "source_urls": []
+  },
+  {
+   "topic": "Pay",
+   "England": "Known for 2026/27",
+   "Wales": "Known for 2026/27",
+   "Northern Ireland": "Partly: 2025/26 only",
+   "Scotland": "Known for 2026/27",
+   "source_urls": []
+  },
+  {
+   "topic": "Current contract",
+   "England": "Partly: newest template is 2022/23",
+   "Wales": "Partly",
+   "Northern Ireland": "Partly",
+   "Scotland": "Partly",
+   "source_urls": []
+  }
+ ],
+ "dentistry_later": [
+  {
+   "topic": "Dental core training dates for 2027",
+   "rating": "Known, provisional",
+   "detail": "Timeline: applications 7 to 28 January 2027",
+   "source_urls": [
+    "https://dental.hee.nhs.uk/dental-trainee-recruitment/dental-core-training-dct/dental-core-training-recruitment/dct-recruitment-timeline"
+   ]
+  },
+  {
+   "topic": "2026 core post list",
+   "rating": "Known",
+   "detail": "Public spreadsheet: 665 places",
+   "source_urls": []
+  },
+  {
+   "topic": "2027 core post list",
+   "rating": "Unknown",
+   "detail": "Not published",
+   "source_urls": []
+  },
+  {
+   "topic": "Core training competition",
+   "rating": "Partly",
+   "detail": "No official ratio. Published fill rates disagree",
+   "source_urls": []
+  },
+  {
+   "topic": "Dental specialty posts for 2027",
+   "rating": "Partly",
+   "detail": "Ranges for some specialties. The rest are to be confirmed",
+   "source_urls": []
+  }
+ ],
+ "row_level_registers": {
+  "every dataset found": "data/dataset_inventory.csv",
+  "who allows republishing": "data/licensing_matrix.csv",
+  "every source, with access notes": "data/source_register.csv"
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "schemaVersion": 1,
+ "generated": "2026-12-25",
+ "derivedFrom": [
+  "Owner brief of 25 December 2026",
+  "spec/features.json"
+ ],
+ "note": "Lifted from the research documents named in derivedFrom. If the two disagree, the document is right and this file needs rebuilding.",
+ "what_this_is": "The functions named in the owner brief of 25 December 2026, each tied to the idea that assesses it in features.json. Where the two professions differ, both are given. \"none\" means the research did not assess it as its own idea.",
+ "functions": [
+  {
+   "function": "Interactive maps",
+   "medicine": [
+    "med-idea-02",
+    "med-idea-04"
+   ],
+   "dentistry": [
+    "den-idea-06"
+   ],
+   "note": "Medicine: school areas now, placement sites once names are checked. Dentistry: a region map marked \"area, not your practice\"."
+  },
+  {
+   "function": "Region comparisons",
+   "medicine": [
+    "med-idea-02",
+    "med-idea-10"
+   ],
+   "dentistry": [
+    "den-idea-06",
+    "den-idea-10"
+   ],
+   "note": "Pay is shown as a dated fact and is not ranked across nations."
+  },
+  {
+   "function": "Programme exploration",
+   "medicine": [
+    "med-idea-12",
+    "med-idea-03"
+   ],
+   "dentistry": [
+    "den-idea-06"
+   ],
+   "note": "Medicine depends on the applicant's own export. Dentistry explores schemes, not practices."
+  },
+  {
+   "function": "Rotation comparisons",
+   "medicine": [
+    "med-idea-03",
+    "med-idea-05"
+   ],
+   "dentistry": [
+    "den-idea-03"
+   ],
+   "note": "Does not apply to dentistry beyond one line in the scheme guide."
+  },
+  {
+   "function": "Specialty exposure",
+   "medicine": [
+    "med-idea-05"
+   ],
+   "dentistry": [
+    "den-idea-05"
+   ],
+   "note": "Medicine: months counted. Dentistry: do not build; offer questions to ask."
+  },
+  {
+   "function": "Commuting intelligence",
+   "medicine": [
+    "med-idea-04"
+   ],
+   "dentistry": [
+    "den-idea-04"
+   ],
+   "note": "Next for medicine, later for dentistry. Wrong travel times are worse than none."
+  },
+  {
+   "function": "Cost-of-living comparisons",
+   "medicine": [
+    "med-idea-20"
+   ],
+   "dentistry": [
+    "den-idea-20"
+   ],
+   "note": "Assessed only as part of relocation planning. Rent data covers broad areas, with gaps in Scotland and Northern Ireland. Not assessed on its own: a gap."
+  },
+  {
+   "function": "Preference quizzes",
+   "medicine": [
+    "med-idea-01",
+    "med-idea-15"
+   ],
+   "dentistry": [
+    "den-idea-01",
+    "den-idea-15"
+   ],
+   "note": "A short set of questions that sets weights is \"next\". A career questionnaire is \"do not build\"."
+  },
+  {
+   "function": "Explainable recommendations",
+   "medicine": [
+    "med-idea-01"
+   ],
+   "dentistry": [
+    "den-idea-01"
+   ],
+   "note": "Model and wording are in 12-personalisation-models.md."
+  },
+  {
+   "function": "Personalised shortlists",
+   "medicine": [
+    "med-idea-12",
+    "med-idea-13"
+   ],
+   "dentistry": [
+    "den-idea-13"
+   ],
+   "note": "Part of the ranking screens in the first release."
+  },
+  {
+   "function": "Ranking workspaces",
+   "medicine": [
+    "med-idea-13",
+    "med-idea-16"
+   ],
+   "dentistry": [
+    "den-idea-13",
+    "den-idea-16"
+   ],
+   "note": "Dentistry needs two columns, Preference and Not Wanted."
+  },
+  {
+   "function": "Deadline tracking",
+   "medicine": [
+    "med-idea-14"
+   ],
+   "dentistry": [
+    "den-idea-14"
+   ],
+   "note": "Calendar files first. Email reminders need a server."
+  },
+  {
+   "function": "Exportable preferences",
+   "medicine": [
+    "med-idea-13"
+   ],
+   "dentistry": [
+    "den-idea-13"
+   ],
+   "note": "A numbered list to type and tick off. No control of Oriel."
+  },
+  {
+   "function": "Relocation planning",
+   "medicine": [
+    "med-idea-20"
+   ],
+   "dentistry": [
+    "den-idea-20"
+   ],
+   "note": "Later. Link to official relocation rules now."
+  }
+ ]
+}

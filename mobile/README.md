@@ -9,7 +9,7 @@ One app for iPhone and Android, built from the website's own files with [Capacit
 | Downloads and printing | The phone's share sheet |
 | Other websites and reading pages | Open over the app |
 | LinkedIn adverts, crash reporting, donation links | Left out |
-| Account deletion by email | A button in Preferences. Needs `supabase/pending/delete_my_account.sql`, which is **not applied yet** |
+| Account deletion by email | A button in Preferences. It removes the photo, then calls `atlas_delete_my_account`, switched on in the live database on 25 December 2026 |
 | – | Deadline reminders in Preferences, stored only on the phone |
 
 Programmes are part of the app, so they work offline, and a catalogue change needs a new app release.
@@ -37,9 +37,8 @@ Then, for each new version, run [Send to TestFlight](https://github.com/phivosmi
 ## Before the stores
 
 1. Merge, so that `app-check.html` is on the website. Sign-in in the app needs it.
-2. Match the code to the live database, then apply the account deletion SQL.
-3. Test on a real iPhone: sign in, reminders, file sharing, account deletion.
-4. Fill in the stores' privacy questions to match section 11 of `privacy.html`. Google Play also asks for a web link about account deletion: `https://placementatlas.co.uk/privacy.html#delete-account`.
-5. Register `uk.co.placementatlas.app` in both stores. It can't be changed after release.
+2. Test on a real iPhone: sign in, reminders, file sharing, account deletion.
+3. Fill in the stores' privacy questions to match section 11 of `privacy.html`. Google Play also asks for a web link about account deletion: `https://placementatlas.co.uk/privacy.html#delete-account`.
+4. Register `uk.co.placementatlas.app` in both stores. It can't be changed after release.
 
 Signing keys never belong in this repository, which is public.

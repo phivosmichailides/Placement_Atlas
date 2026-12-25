@@ -28,7 +28,7 @@ People can also load their own Oriel spreadsheet (Excel or CSV). It is read on t
 | --- | --- | --- |
 | Foundation schools | 18 of 18 | Confirmed for 2027 |
 | First choices against places, 2024 to 2026 | 18 of 18 | Confirmed. 2026 shows the main allocation, without the reserve list, so it can be set beside earlier years |
-| Towns each school lists | 263 listed, 228 mapped | 35 are counties or could not be matched, so they are listed but not mapped |
+| Towns each school lists | 263 listed, 225 mapped | 38 are areas, could mean two places, or are not in the gazetteer, so they are listed but not mapped |
 | Medicine dates | 14 | Confirmed for 2027 |
 | Foundation programmes | Severn only: 409 programmes, 2,460 placements | **Held.** Not published |
 | Dental schemes | 86 since 2023, 70 of them in 2025 | The 2027 list is due by April 2027 |

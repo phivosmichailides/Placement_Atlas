@@ -1,7 +1,7 @@
-import { html } from '../core/html.js?v=20261225002408-e9f0e63330';
-import * as D from '../professions/dentistry.js?v=20261225002408-e9f0e63330';
-import { miles, roundMiles } from '../core/geo.js?v=20261225002408-e9f0e63330';
-import { badge, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225002408-e9f0e63330';
+import { html } from '../core/html.js?v=20261225003256-b3e1b1cb50';
+import * as D from '../professions/dentistry.js?v=20261225003256-b3e1b1cb50';
+import { miles, roundMiles } from '../core/geo.js?v=20261225003256-b3e1b1cb50';
+import { badge, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225003256-b3e1b1cb50';
 
 export const steps = active => html`<ol class="two-step" aria-label="How a DFT place is decided"><li class="${active === 'scheme' ? 'on' : ''}"><b>1. Scheme</b><span>National. Decided by SJT rank and your order.</span></li><li class="${active === 'practice' ? 'on' : ''}"><b>2. Practice</b><span>Regional, afterwards. Decided by the region that runs the scheme.</span></li></ol>`;
 const newest = s => { const y = Object.keys(s.history).sort().at(-1); return y ? { year: y, ...s.history[y] } : null; };
@@ -54,7 +54,7 @@ export function practice(item, app) {
     <section class="panel"><h2>Equipment and interests</h2><ul class="have">${have(D.FACILITIES, item.facilities)}${have(D.TOPICS, item.topics)}</ul><p class="small">Found by reading the practice's own description for these words. “Not mentioned” means the page does not say. It does not mean no.</p>${source(cat, item)}</section>
     <section class="panel"><h2>How it fits you</h2>${match(result, { full: true })}${reasons(result)}</section>
     <section class="panel"><h2>Where</h2>${item.lat && !item.fictional ? html`<div class="map" data-map></div>` : ''}<p>${item.postcode || 'No address'}${m != null ? ` · ${roundMiles(m)} miles from ${view.home.label} in a straight line` : ''}</p>${item.postcode && html`<p>${out(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.postcode)}`, 'Directions')}</p>`}</section>
-    <section class="panel"><h2>Ask when you visit</h2><ul class="ticks"><li>Who supervises me, and on which days?</li><li>How long are my appointments at the start?</li><li>What is the mix of NHS and private work?</li><li>Which day is the study day, and how far is it?</li><li>Can the surgery suit a left-handed dentist, or other needs I have?</li></ul>${open && html`<button class="btn" data-act="visit-add" data-id="${item.id}">Plan a visit</button>`}</section>
+    <section class="panel"><h2>Ask when you visit</h2><ul class="ticks"><li>Who supervises me, and on which days?</li><li>How long are my appointments at the start?</li><li>What is the mix of NHS and private work?</li><li>Which day is the study day, and how far is it?</li><li>Can the surgery suit a left-handed dentist, or other needs I have?</li></ul>${open && !item.fictional && html`<button class="btn" data-act="visit-add" data-id="${item.id}">Plan a visit</button>`}</section>
   </div>
   <section class="panel"><h2>What we do not know</h2><p>Supervisors, study days, patient numbers and pay are not recorded here, because the sources we hold do not give them in a way we can check. The source page may say more.</p></section>`;
 }

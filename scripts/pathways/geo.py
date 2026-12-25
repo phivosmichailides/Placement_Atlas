@@ -30,7 +30,7 @@ ALIASES = {"Brighton": "Brighton and Hove", "Hull": "Kingston upon Hull", "Sutto
            "Livingstone": "Livingston", "St Helen’s": "St Helens", "St. Helen’s": "St Helens", "Newcastle": "Newcastle upon Tyne",
            "Barrow": "Barrow-in-Furness", "Southend": "Southend-on-Sea", "Kingston": "Kingston upon Thames", "Richmond": "Richmond upon Thames"}
 # Not in the gazetteer under a name we can match, so these use the middle of their postcode district.
-DISTRICTS = {"Sutton": "SM1", "St. Leonards-on-Sea": "TN38"}
+DISTRICTS = {"Belvedere": "DA17", "Cwmbran": "NP44", "Tooting": "SW17", "Sutton": "SM1", "St. Leonards-on-Sea": "TN38"}
 # The official page says which one it means: "Llandough (near Penarth)", "Ynysmaerdy (near Pontyclun)".
 NEAR = {"Llandough": "Penarth", "Ynysmaerdy": "Pontyclun"}
 # Areas that share a name with a small place somewhere else.
@@ -41,9 +41,10 @@ REGIONS = {"east-of-england": ["Eastern"], "kent-surrey-and-sussex": ["South Eas
            "oxford-thames-valley": ["South East"], "peninsula": ["South West"], "scotland": ["Scotland"], "severn": ["South West"], "trent": ["East Midlands"],
            "wales": ["Wales"], "wessex": ["South West", "South East"], "west-midlands-central": ["West Midlands"], "west-midlands-north": ["West Midlands"],
            "west-midlands-south": ["West Midlands"], "yorkshire-and-humber": ["Yorkshire and the Humber"]}
-# The gazetteer covers Great Britain only. Northern Ireland towns use the middle of their postcode district.
-NI_DISTRICTS = {"Antrim": "BT41", "Belfast": "BT1", "Coleraine": "BT52", "Craigavon": "BT65", "Downpatrick": "BT30", "Dundonald": "BT16",
-                "Enniskillen": "BT74", "Lisburn": "BT28", "Londonderry": "BT48", "Newry": "BT35", "Omagh": "BT78"}
+# The gazetteer covers Great Britain only. Northern Ireland towns use the middle of their postcode
+# district, or a central postcode where the district is large: the town hall in Newry, and central buildings in the others.
+NI_DISTRICTS = {"Antrim": "BT41 4DN", "Belfast": "BT1", "Coleraine": "BT52", "Craigavon": "BT65", "Downpatrick": "BT30", "Dundonald": "BT16",
+                "Enniskillen": "BT74", "Lisburn": "BT27 4RL", "Londonderry": "BT48", "Newry": "BT35 6HR", "Omagh": "BT78 1BL"}
 _plain = lambda name: unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower().replace("'", "").replace(".", "")
 
 
@@ -60,7 +61,7 @@ def districts(names, table):
     for name in names:
         code = table.get(name)
         if code and code not in _cache["postcodes"]:
-            hit = _get(f"{API}/outcodes/{code}")
+            hit = _get(f"{API}/{'postcodes' if ' ' in code else 'outcodes'}/{urllib.parse.quote(code)}")
             _cache["postcodes"][code] = {"lat": round(hit["latitude"], 4), "lng": round(hit["longitude"], 4)}
         if code:
             out[name] = _cache["postcodes"][code]
@@ -73,7 +74,8 @@ def _km(a, b):
 
 
 def pick(name, found, regions, near=None):
-    """The one place this name can mean in the regions the school covers, or None. Never a guess between two."""
+    """The one place this name can mean in the regions the school covers, or None.
+    Regions are tried in order, and the first with a match is used. Within it, two places far apart give None."""
     for region in regions:
         here = [h for h in found if h["region"] == region]
         if not here:
@@ -128,7 +130,7 @@ def main():
     dump(DATA / "review.json", review)
 
 
-NOT_MAPPED = "Named on the official page as an area, or could mean more than one place. Listed but not drawn on the map."
+NOT_MAPPED = "This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map."
 
 if __name__ == "__main__":
     sys.exit(main())

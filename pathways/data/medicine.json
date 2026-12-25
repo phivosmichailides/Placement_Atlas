@@ -815,7 +815,9 @@
      "lng": -0.056
     },
     {
-     "name": "Belvedere"
+     "name": "Belvedere",
+     "lat": 51.4865,
+     "lng": 0.1488
     },
     {
      "name": "Bexleyheath",
@@ -979,7 +981,9 @@
      "lng": -0.1928
     },
     {
-     "name": "Tooting"
+     "name": "Tooting",
+     "lat": 51.4311,
+     "lng": -0.1653
     },
     {
      "name": "Uxbridge",
@@ -1366,8 +1370,8 @@
    "towns": [
     {
      "name": "Antrim",
-     "lat": 54.7321,
-     "lng": -6.256
+     "lat": 54.7155,
+     "lng": -6.2199
     },
     {
      "name": "Belfast",
@@ -1401,8 +1405,8 @@
     },
     {
      "name": "Lisburn",
-     "lat": 54.5229,
-     "lng": -6.0866
+     "lat": 54.5117,
+     "lng": -6.035
     },
     {
      "name": "Londonderry",
@@ -1411,13 +1415,13 @@
     },
     {
      "name": "Newry",
-     "lat": 54.162,
-     "lng": -6.4412
+     "lat": 54.1774,
+     "lng": -6.3377
     },
     {
      "name": "Omagh",
-     "lat": 54.5703,
-     "lng": -7.3759
+     "lat": 54.6007,
+     "lng": -7.3033
     }
    ],
    "medicalSchools": [
@@ -1995,7 +1999,9 @@
      "lng": -4.3057
     },
     {
-     "name": "Cwmbran"
+     "name": "Cwmbran",
+     "lat": 51.6514,
+     "lng": -3.0279
     },
     {
      "name": "Haverfordwest",

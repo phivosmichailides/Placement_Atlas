@@ -8,7 +8,7 @@ Run on 24 and 25 December 2026.
 | Import pipeline: `python3 -m unittest discover -s tests/pathways` | 13 of 13 pass |
 | Release files: `python3 scripts/pathways/validate.py` | 4 of 4 pass, and the 2 held releases |
 | Database: `bash supabase/expansion/test.sh` | 32 checks pass, or 34 with the held releases |
-| Browser: `node tests/pathways/browser-smoke.cjs` | 89 checks pass |
+| Browser: `node tests/pathways/browser-smoke.cjs` | 103 checks pass |
 | Accessibility (axe, WCAG 2.2 AA rules) | 16 screens, light and dark, phone and desktop: no violations |
 | Scoring 10,000 programmes | Under 1.5 seconds (limit in the test) |
 
@@ -24,7 +24,7 @@ The three failures are not new. Two are in `visa-map-regression.test.cjs` and on
 
 The change to the pharmacy offline worker was also tried as an update over the current live version: saved data was kept, the old copy was cleared, and pharmacy still opened offline.
 
-**Found and fixed before the invite link opened:** 18 of the towns that foundation schools list had been matched to a same-named place elsewhere, or could mean two places. For example, Newcastle was placed in Fife. That made distances and maps wrong. A town is now placed only if one place fits in the regions the school covers, and the rest are listed without a position. The positions of the worst cases are now a test.
+**Found and fixed before the invite link opened:** 18 of the towns that foundation schools list had been matched to a same-named place elsewhere, or could mean two places. For example, Newcastle was placed in Fife. That made distances and maps wrong. A town is now placed only if one place fits in the regions the school covers, and the rest are listed without a position. The positions of the worst cases are now a test. A second check then found that a made-up programme opened after a reload could be added to the real ranking, and that the keyboard could change the wrong visit. Both are fixed and tested.
 
 **Not tested:** real phones, Safari, Firefox, screen readers with real users, a real Oriel medicine file, and the live Supabase project. Automated accessibility checks find only some problems.
 

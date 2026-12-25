@@ -1,23 +1,23 @@
 /* Router, state and events. Views are pure functions that return escaped HTML; every change goes through the store. */
-import { html } from '../core/html.js?v=20261225002408-e9f0e63330';
-import { createStore, PROFESSIONS } from '../core/store.js?v=20261225002408-e9f0e63330';
-import { flagsFor } from '../core/flags.js?v=20261225002408-e9f0e63330';
-import { join, load } from '../core/catalogue.js?v=20261225002408-e9f0e63330';
-import { scoreItem } from '../core/score.js?v=20261225002408-e9f0e63330';
-import * as rank from '../core/ranking.js?v=20261225002408-e9f0e63330';
-import { findPostcode } from '../core/geo.js?v=20261225002408-e9f0e63330';
-import { parseCSV, toCSV } from '../core/csv.js?v=20261225002408-e9f0e63330';
-import { readXLSX } from '../core/xlsx.js?v=20261225002408-e9f0e63330';
-import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225002408-e9f0e63330';
-import { calendar } from '../core/dates.js?v=20261225002408-e9f0e63330';
-import * as idb from '../core/idb.js?v=20261225002408-e9f0e63330';
-import * as M from '../professions/medicine.js?v=20261225002408-e9f0e63330';
-import * as D from '../professions/dentistry.js?v=20261225002408-e9f0e63330';
-import * as mv from './medicine.js?v=20261225002408-e9f0e63330';
-import * as dv from './dentistry.js?v=20261225002408-e9f0e63330';
-import * as pages from './pages.js?v=20261225002408-e9f0e63330';
-import { calendarFile } from './parts.js?v=20261225002408-e9f0e63330';
-import { drawMap } from './map.js?v=20261225002408-e9f0e63330';
+import { html } from '../core/html.js?v=20261225003256-b3e1b1cb50';
+import { createStore, PROFESSIONS } from '../core/store.js?v=20261225003256-b3e1b1cb50';
+import { flagsFor } from '../core/flags.js?v=20261225003256-b3e1b1cb50';
+import { join, load } from '../core/catalogue.js?v=20261225003256-b3e1b1cb50';
+import { scoreItem } from '../core/score.js?v=20261225003256-b3e1b1cb50';
+import * as rank from '../core/ranking.js?v=20261225003256-b3e1b1cb50';
+import { findPostcode } from '../core/geo.js?v=20261225003256-b3e1b1cb50';
+import { parseCSV, toCSV } from '../core/csv.js?v=20261225003256-b3e1b1cb50';
+import { readXLSX } from '../core/xlsx.js?v=20261225003256-b3e1b1cb50';
+import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225003256-b3e1b1cb50';
+import { calendar } from '../core/dates.js?v=20261225003256-b3e1b1cb50';
+import * as idb from '../core/idb.js?v=20261225003256-b3e1b1cb50';
+import * as M from '../professions/medicine.js?v=20261225003256-b3e1b1cb50';
+import * as D from '../professions/dentistry.js?v=20261225003256-b3e1b1cb50';
+import * as mv from './medicine.js?v=20261225003256-b3e1b1cb50';
+import * as dv from './dentistry.js?v=20261225003256-b3e1b1cb50';
+import * as pages from './pages.js?v=20261225003256-b3e1b1cb50';
+import { calendarFile } from './parts.js?v=20261225003256-b3e1b1cb50';
+import { drawMap } from './map.js?v=20261225003256-b3e1b1cb50';
 
 // If the browser blocks storage, saving fails and the page says so. A full store can still be read and cleared.
 const storage = (() => { try { window.localStorage.getItem('x'); return window.localStorage; } catch { return { getItem: () => null, setItem() { throw new Error('storage is blocked'); }, removeItem() {} }; } })();
@@ -29,14 +29,18 @@ const cats = {}, imports = [];
 
 export const app = {
   flags, profession: null, page: '', args: [], query: new URLSearchParams(), now: () => new Date(),
-  sample: false, limit: 30, filters: {}, pending: null, undo: null, mapOn: false, trial: { rank: 40, prefs: ['A', 'B', 'C', 'D'] },
+  sample: false, limit: 30, filters: {}, pending: null, undo: null, toast: null, waiting: null, mapOn: false, trial: { rank: 40, prefs: ['A', 'B', 'C', 'D'] },
   get mod() { return PRO[this.profession].mod; }, get views() { return PRO[this.profession].views; }, get store() { return stores[this.profession]; },
   get state() { return this.store.get(); }, get cat() { return cats[this.profession]; }, imports,
   /** What the lists should show. Sample mode swaps in the made-up school or scheme and touches nothing saved for real ones. */
   get view() { return this.sample ? { ...this.state, stage: 'exploring', schoolId: this.profession === 'medicine' ? 'med:sample:school' : 'den:sample:scheme', groupId: null } : this.state; },
+  /** Items being compared. Sample ones are kept apart, and only until the page closes. */
+  sampleCompare: [],
+  get compared() { return this.sample ? this.sampleCompare : this.state.compare.filter(id => !this.cat.byId.get(id)?.fictional); },
+  criteria(kind) { return pages.criteriaFor(this, kind); },
   prefs(kind) { return this.state.prefs[kind] || { weights: {}, answers: {}, hard: [] }; },
   ctx() { return { cat: this.cat, home: this.state.home }; },
-  score(kind, item, prefs = this.prefs(kind)) { return scoreItem(item, this.mod.CRITERIA[kind] || [], prefs, this.ctx()); },
+  score(kind, item, prefs = this.prefs(kind)) { return scoreItem(item, this.criteria(kind), prefs, this.ctx()); },
   items(kind) {
     const all = this.mod.eligible(kind, this.view, this.cat);
     return kind === 'schools' || kind === 'schemes' ? all : all.filter(i => !!i.fictional === this.sample);
@@ -46,11 +50,11 @@ export const app = {
   /** Oriel lists some programmes with no places left. They can be read about, not ranked. */
   canRank(kind, item) { return kind === 'practices' ? D.canRankPractice(item, this.cat) : item.places !== 0; },
   actions(kind, item) {
-    const ranked = this.list(kind).order.includes(item.id), compared = this.state.compare.includes(item.id), hidden = this.state.hidden[item.id];
+    const ranked = this.list(kind).order.includes(item.id), compared = this.compared.includes(item.id), hidden = this.state.hidden[item.id];
     return html`<div class="actions">
-      ${ranked || this.canRank(kind, item) ? html`<button class="btn ${ranked ? 'on' : 'primary'}" data-act="rank" data-kind="${kind}" data-id="${item.id}" aria-pressed="${ranked}">${ranked ? 'In my ranking' : 'Add to ranking'}</button>` : ''}
-      <button class="btn ${compared ? 'on' : ''}" data-act="compare" data-id="${item.id}" aria-pressed="${compared}">${compared ? 'Comparing' : 'Compare'}</button>
-      <button class="btn quiet" data-act="hide" data-id="${item.id}" aria-pressed="${!!hidden}">${hidden ? 'Show again' : 'Hide'}</button></div>`;
+      ${ranked || this.canRank(kind, item) ? html`<button class="btn ${ranked ? 'on' : 'primary'}" data-act="rank" data-kind="${kind}" data-key="rank-${item.id}" data-id="${item.id}" aria-pressed="${ranked}">${ranked ? 'In my ranking' : 'Add to ranking'}</button>` : ''}
+      <button class="btn ${compared ? 'on' : ''}" data-act="compare" data-key="compare-${item.id}" data-id="${item.id}" aria-pressed="${compared}">${compared ? 'Comparing' : 'Compare'}</button>
+      <button class="btn quiet" data-act="hide" data-key="hide-${item.id}" data-id="${item.id}" aria-pressed="${!!hidden}">${hidden ? 'Show again' : 'Hide'}</button></div>`;
   }
 };
 
@@ -74,7 +78,7 @@ async function ensure(profession) {
 }
 const rebuild = () => { cats.medicine = Object.assign(join([...cats.medicine.base, ...imports.map(o => structuredClone(o.release))], 'medicine'), { base: cats.medicine.base }); };
 
-let lastPath = null, filtersFor = null;
+let lastPath = null, filtersFor = null, drawn = null, opener = null, back = null;
 async function render({ focus = false } = {}) {
   route();
   const path = location.hash.split('?')[0], fresh = path !== lastPath, active = document.activeElement, key = active?.dataset?.key || (active?.name && active.closest('main') ? `name:${active.name}` : null), caret = active?.selectionStart;
@@ -85,6 +89,8 @@ async function render({ focus = false } = {}) {
   else {
     try { await ensure(app.profession); } catch (error) { console.error(error); root.innerHTML = String(pages.shell(app, pages.failed())); return; }
     if (app.sample && pages.showsRealData(app)) { app.sample = false; app.filters = {}; }
+    // A made-up item opened from a bookmark, a reload or the Back button brings the sample banner with it.
+    else if (!app.sample && app.cat.byId.get(app.args[0])?.fictional) { app.sample = true; app.filters = {}; }
     // Filters belong to one list. Coming back to the same list keeps them.
     if (app.page === 'explore') { const place = `${app.profession}:${pages.kindOf(app)}:${app.sample}`; if (place !== filtersFor) { app.filters = {}; app.mapOn = false; filtersFor = place; } }
     try { body = !app.state.stage && app.page !== 'data' ? pages.start(app) : page(); }
@@ -97,7 +103,8 @@ async function render({ focus = false } = {}) {
   if (mapNode) drawMap(mapNode, pages.points(app), { home: app.state.home, label: `Map: ${root.querySelector('h1')?.textContent}` });
   if (fresh || focus) { if (lastPath !== null) { scrollTo(0, 0); root.querySelector('h1')?.focus({ preventScroll: true }); } }
   else if (key) { const el = key.startsWith('name:') ? root.querySelector(`main [name="${CSS.escape(key.slice(5))}"]`) : root.querySelector(`[data-key="${CSS.escape(key)}"]`); el?.focus({ preventScroll: true }); if (el && caret != null && el.setSelectionRange) try { el.setSelectionRange(caret, caret); } catch { /* not a text field */ } }
-  lastPath = path;
+  if (back) { (root.querySelector(`[data-key="${CSS.escape(back)}"]`) || root.querySelector('h1'))?.focus({ preventScroll: true }); back = null; }
+  lastPath = path; drawn = location.hash;
 }
 
 function page() {
@@ -120,17 +127,18 @@ const ACTS = {
   stage(el) { app.sample = false; const needs = app.mod.STAGES.find(s => s.id === el.dataset.id)?.needs; app.store.update(s => ({ stage: el.dataset.id, ...(!needs && { schoolId: null, groupId: null }) })); location.hash = `#/${app.profession}/overview`; },
   restage() { app.store.update({ stage: null }); },
   sample() { app.sample = true; app.filters = {}; say('Showing sample data. None of it is real.'); const kind = app.profession === 'medicine' ? 'programmes' : 'practices'; location.hash = `#/${app.profession}/explore?kind=${kind}`; },
-  real() { app.sample = false; app.filters = {}; say('Back to real data.'); },
-  rank(el) { const { kind, id } = el.dataset, has = app.list(kind).order.includes(id); setList(kind, l => has ? rank.remove(l, id) : rank.add(l, id), has ? `${nameOf(id)} removed from your ranking.` : `${nameOf(id)} added to your ranking.`); },
+  real() { app.sample = false; app.filters = {}; say('Back to real data.'); if (app.cat.byId.get(app.args[0])?.fictional) location.hash = `#/${app.profession}/explore?kind=${app.profession === 'medicine' ? 'programmes' : 'practices'}`; },
+  rank(el) { const { kind, id } = el.dataset; if (!app.sample && app.cat.byId.get(id)?.fictional && !app.list(kind).order.includes(id)) return; const has = app.list(kind).order.includes(id); setList(kind, l => has ? rank.remove(l, id) : rank.add(l, id), has ? `${nameOf(id)} removed from your ranking.` : `${nameOf(id)} added to your ranking.`); },
   compare(el) {
-    const id = el.dataset.id, has = app.state.compare.includes(id), table = i => ['schools', 'groups', 'programmes', 'schemes', 'practices'].find(t => app.cat[t].includes(app.cat.byId.get(i)));
-    if (has) { app.store.update(s => ({ compare: s.compare.filter(x => x !== id) })); return; }
-    const same = app.state.compare.filter(x => table(x) === table(id));
+    const id = el.dataset.id, has = app.compared.includes(id), keep = list => { if (app.sample) app.sampleCompare = list; else app.store.update({ compare: list }); }, table = i => ['schools', 'groups', 'programmes', 'schemes', 'practices'].find(t => app.cat[t].includes(app.cat.byId.get(i)));
+    if (has) { keep(app.compared.filter(x => x !== id)); return; }
+    const same = app.compared.filter(x => table(x) === table(id));
     if (same.length >= 4) { say('You can compare four at a time. Remove one first.'); app.toast = 'You can compare four at a time. Remove one first.'; return; }
-    app.store.update({ compare: [...same, id] }); say(`${nameOf(id)} added to compare.`);
+    keep([...same, id]); say(`${nameOf(id)} added to compare.`);
   },
   hide(el) { app.store.update(s => { const hidden = { ...s.hidden }; if (hidden[el.dataset.id]) delete hidden[el.dataset.id]; else hidden[el.dataset.id] = true; return { hidden }; }); say('Updated.'); },
-  shut() { /* drawing the page again removes the message */ },
+  /** Drawing the page again removes the message. Focus goes back to the button that led to it. */
+  shut() { back = opener || 'none'; },
   more() { app.limit += 30; },
   map() { app.mapOn = !app.mapOn; },
   clear() { app.filters = {}; app.limit = 30; },
@@ -168,14 +176,15 @@ const ACTS = {
     const at = imports.findIndex(i => i.id === id), changes = at >= 0 ? compareImports(imports[at].release, release) : null, short = list => list.slice(0, 200).map(x => x.code);
     const record = { id, name: p.name, rows: p.table.programmes.length, issues: p.table.issues.slice(0, 500), loadedAt: now, release, ...(changes && { changes: { added: short(changes.added), removed: short(changes.removed), changed: short(changes.changed) } }) };
     if (at >= 0) imports[at] = record; else imports.push(record); app.sample = false; rebuild(); app.pending = null;
-    idb.saveImport(record).catch(() => { app.toast = 'The file is loaded, but this browser would not keep it. You will need to load it again next time.'; render(); });
+    // The page is changing at the same time. If it has not been drawn yet, the message waits for it.
+    idb.saveImport(record).catch(() => setTimeout(() => { const text = 'The file is loaded, but this browser would not keep it. You will need to load it again next time.'; if (drawn !== location.hash) app.waiting = text; else { app.toast = text; render(); } }));
     say(`${record.rows} programmes loaded.`); app.filters = {}; location.hash = changes ? '#/medicine/import' : '#/medicine/explore?kind=programmes'; if (changes) scrollTo(0, 0);
   },
   cancelimport() { app.pending = null; },
   async dropimport(el) { const id = el.dataset.id; if (!confirm('Remove this file from this device? Your ranking keeps its order, but the programme details will go.')) return; await idb.deleteImport(id).catch(() => {}); imports.splice(imports.findIndex(i => i.id === id), 1); rebuild(); say('File removed.'); },
   'visit-add'(el) { app.store.update(s => ({ visits: { ...s.visits, [el.dataset.id]: s.visits[el.dataset.id] || { when: '', state: '', note: '' } } })); say('Added to your visits.'); location.hash = '#/dentistry/visits'; },
   'visit-drop'(el) { app.store.update(s => { const visits = { ...s.visits }; delete visits[el.dataset.id]; return { visits }; }); },
-  'visit-calendar'() { const events = Object.entries(app.state.visits).filter(([, v]) => v.when).map(([id, v]) => ({ id: `visit-${id}`, title: `Visit ${nameOf(id)}`, when: v.when, minutes: 60, note: v.note })); if (!events.length) { say('Add a date to a visit first.'); return; } download(`practice-visits-${today()}.ics`, calendar(events), 'text/calendar;charset=utf-8'); },
+  'visit-calendar'() { const events = pages.realVisits(app).filter(([, v]) => v.when).map(([id, v]) => ({ id: `visit-${id}`, title: `Visit ${nameOf(id)}`, when: v.when, minutes: 60, note: v.note })); if (!events.length) { say('Add a date to a visit first.'); return; } download(`practice-visits-${today()}.ics`, calendar(events), 'text/calendar;charset=utf-8'); },
   'trainer-drop'(el) { const id = el.dataset.id; app.store.update(s => { const visits = { ...s.visits }; delete visits[id]; const lists = { ...s.lists }, k = 'dvt:2027:trainers'; if (lists[k]) lists[k] = rank.remove(lists[k], id); return { trainers: s.trainers.filter(t => t.id !== id), visits, lists }; }); },
   'trainer-rank'(el) { const id = el.dataset.id, l = app.list('trainers'); if (!l.order.includes(id) && l.order.length >= D.TRAINER_LIMIT) { app.toast = 'Oriel takes up to seven trainers. Remove one first.'; say(app.toast); return; } setList('trainers', x => x.order.includes(id) ? rank.remove(x, id) : rank.add(x, id)); },
   backup() { download(`placement-atlas-${app.profession}-${today()}.json`, JSON.stringify(app.store.backup(), null, 1), 'application/json'); say('Backup downloaded.'); },
@@ -194,6 +203,7 @@ const setPrefs = (kind, change) => app.store.update(s => ({ prefs: { ...s.prefs,
 document.addEventListener('click', async event => {
   const el = event.target.closest('[data-act]'); if (!el || !ACTS[el.dataset.act]) return;
   if (app.profession && app.store.sync()) { await changedElsewhere(app.profession); return; }
+  if (el.dataset.act !== 'shut') opener = el.dataset.key || null;
   const before = location.hash; await ACTS[el.dataset.act](el); if (location.hash === before) render();
 });
 document.addEventListener('click', event => { const a = event.target.closest('a[href="#prefs"]'); if (a) { event.preventDefault(); location.hash = `#/${app.profession}/preferences`; } });
@@ -210,10 +220,10 @@ document.addEventListener('change', async event => {
   if (what === 'filter') { app.filters[el.name] = el.type === 'checkbox' ? el.checked : el.value; app.limit = 30; }
   else if (what === 'match') app.store.update({ [el.name]: el.value || null, ...(el.name === 'schoolId' && { groupId: null }) });
   else if (what === 'position') setList(el.dataset.kind, l => rank.moveTo(l, el.dataset.id, el.value), `${nameOf(el.dataset.id)} moved to ${el.value}.`);
-  else if (what === 'note') { app.store.update(s => { const k = app.listKey(el.dataset.kind); return { lists: { ...s.lists, [k]: rank.note(s.lists[k], el.dataset.id, el.value) } }; }); say('Note saved.'); return; }
+  else if (what === 'note') { const kept = app.store.update(s => { const k = app.listKey(el.dataset.kind); return { lists: { ...s.lists, [k]: rank.note(s.lists[k], el.dataset.id, el.value) } }; }); if (kept) { say('Note saved.'); return; } }
   else if (what === 'hard') { const [id, value] = el.value.split('|'); if (id) setPrefs(el.dataset.kind, p => ({ ...p, hard: [...p.hard.filter(h => !(h.id === id && h.value === value)), { id, value }] })); }
   else if (what === 'trial-pref') { const i = Number(el.name.slice(5)), p = [...app.trial.prefs], j = p.indexOf(el.value); [p[i], p[j]] = [p[j], p[i]]; app.trial.prefs = p; }
-  else if (what === 'visit') { app.store.update(s => ({ visits: { ...s.visits, [el.dataset.id]: { ...s.visits[el.dataset.id], [el.name]: el.value } } })); if (el.name === 'note') return; }
+  else if (what === 'visit') { const kept = app.store.update(s => ({ visits: { ...s.visits, [el.dataset.id]: { ...s.visits[el.dataset.id], [el.name]: el.value } } })); if (kept && el.name === 'note') return; }
   else if (what === 'file') { await openFile(el.files[0]); }
   else if (what === 'sheet') { app.pending.sheet = Number(el.value); reread(); }
   else if (what === 'column') { const { fields } = app.pending.columns; if (el.value === '') delete fields[el.name]; else fields[el.name] = Number(el.value); reread(true); }
@@ -268,7 +278,7 @@ document.addEventListener('dragover', e => { if (dragged && e.target.closest('[d
 document.addEventListener('dragend', () => { dragged = null; root.querySelector('.dragging')?.classList.remove('dragging'); });
 document.addEventListener('drop', e => { const li = e.target.closest('[data-drag]'); if (!dragged || !li) return; e.preventDefault(); const id = dragged; dragged = null; setList(li.dataset.kind, l => rank.moveTo(l, id, l.order.indexOf(li.dataset.drag) + 1), `${nameOf(id)} moved.`); render(); });
 
-addEventListener('hashchange', () => { app.limit = 30; app.toast = null; app.undo = null; render(); });
+addEventListener('hashchange', () => { app.limit = 30; app.toast = app.waiting; app.waiting = null; app.undo = null; render(); });
 async function changedElsewhere(profession) {
   if (profession === 'medicine' && cats.medicine) { try { imports.splice(0, imports.length, ...await idb.allImports()); } catch { /* keep what is on the page */ } rebuild(); }
   if (profession === app.profession) { app.undo = null; app.toast = 'Your choices changed in another tab. This page now shows them.'; render(); }

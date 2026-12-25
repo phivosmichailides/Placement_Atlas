@@ -1,7 +1,7 @@
-import { html } from '../core/html.js?v=20261225002408-e9f0e63330';
-import * as M from '../professions/medicine.js?v=20261225002408-e9f0e63330';
-import { miles, roundMiles } from '../core/geo.js?v=20261225002408-e9f0e63330';
-import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225002408-e9f0e63330';
+import { html } from '../core/html.js?v=20261225003256-b3e1b1cb50';
+import * as M from '../professions/medicine.js?v=20261225003256-b3e1b1cb50';
+import { miles, roundMiles } from '../core/geo.js?v=20261225003256-b3e1b1cb50';
+import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225003256-b3e1b1cb50';
 
 const YES = { yes: 'Yes', no: 'No', varies: 'Depends on the programme', 'see-page': 'See the school page', unknown: 'See the school page' };
 const LINKS = { programme: 'Kept to programme', group: 'Kept to group', school: 'Kept to school only', none: 'Not kept past the school stage', unknown: 'See the school page' };
@@ -60,7 +60,7 @@ export const programmeMap = (item, app) => {
 export function school(item, app) {
   const { cat, view } = app, all = Object.entries(item.firstPreferences || {}), years = all.map(([y, d]) => [y, main(d)]), result = app.score('schools', item), max = Math.max(1.2, ...years.map(([, y]) => y.ratio || 0));
   const near = item.towns.map(t => ({ ...t, m: miles(view.home, t) }));
-  const groups = cat.groups.filter(g => g.schoolId === item.id);
+  const groups = cat.groups.filter(g => g.schoolId === item.id), mapped = schoolMap(item).length;
   return html`<nav class="crumbs" aria-label="Breadcrumb"><a href="#/medicine/explore?kind=schools">Foundation schools</a> / ${item.name}</nav>
   <header class="page-head"><div>${eyebrow(item.nation)}<h1 tabindex="-1">${item.name}</h1><p>${badge(item.dataStatus)}</p></div>${app.actions('schools', item)}</header>
   <div class="flow">
@@ -77,7 +77,7 @@ export function school(item, app) {
       <p>First choices for each place. The line marks one each. ${years.length > 0 && `In ${years.at(-1)[0]}, ${years.at(-1)[1].ratio > 1 ? 'more people put it first than it had places' : years.at(-1)[1].ratio === 1 ? 'it had about as many first choices as places' : 'it had more places than first choices'}.`}</p>
       <p class="small">This describes past years. It is not your chance of getting in, which depends on a random rank and on what others choose. For 2026 this counts the main allocation only. People on the reserve list are in the figures below.</p>
       <details><summary>Figures</summary><table><thead><tr><th scope="col">Year</th><th scope="col">Places</th><th scope="col">First choices</th><th scope="col">Per place</th></tr></thead><tbody>${all.flatMap(([y, d]) => d.primary ? [[`${y}, main allocation`, main(d)], [`${y}, with reserve list`, d]] : [[y, d]]).map(([y, d]) => html`<tr><th scope="row">${y}</th><td>${d.programmes?.toLocaleString('en-GB')}</td><td>${d.firstChoices?.toLocaleString('en-GB')}</td><td>${d.ratio?.toFixed(2)}</td></tr>`)}</tbody></table></details></section>
-    <section class="panel"><h2>Where it covers</h2><div class="map" data-map></div><ul class="chips">${near.map(t => html`<li>${chip(t.m != null ? `${t.name}, ${roundMiles(t.m)} mi` : t.name)}</li>`)}</ul><p class="small">Places the school lists. The school says the list is not complete. Points are town centres, not hospitals.</p></section>
+    <section class="panel"><h2>Where it covers</h2>${mapped > 0 && html`<div class="map" data-map></div>`}<ul class="chips">${near.map(t => html`<li>${chip(t.m != null ? `${t.name}, ${roundMiles(t.m)} mi` : t.name)}</li>`)}</ul><p class="small">Places the school lists. The school says the list is not complete. ${mapped ? 'Points are towns, not hospitals.' : 'It names areas, not towns, so there is no map.'}${mapped > 0 && mapped < near.length && ' Places that are areas, or that we could not place for certain, are not on the map.'}</p></section>
     <section class="panel"><h2>How it fits you</h2>${match(result, { full: true })}${reasons(result)}</section>
   </div>
   <section class="panel"><h2>Groups and programmes</h2>${groups.length ? html`<ul class="plain">${groups.map(g => html`<li><a href="#/medicine/explore?kind=programmes&group=${encodeURIComponent(g.id)}">${g.name}</a> · ${plural(g.programmeCount, 'programme')}</li>`)}</ul>` : html`<p>We do not hold this school's list. It opens in Oriel to people allocated there. If you have the spreadsheet, <a href="#/medicine/import">load it here</a>. The ${out(item.url, 'school page')} links to its own site.</p>`}</section>`;

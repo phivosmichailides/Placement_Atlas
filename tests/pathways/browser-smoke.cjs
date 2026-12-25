@@ -1,13 +1,16 @@
 /* Whole-journey checks in a real browser, using only the data that is in the repository.
  *   node tests/pathways/browser-smoke.cjs            (AXE=/path/to/axe.min.js adds accessibility checks)
- * Each group runs in its own browser profile, side by side. */
+ * Each group runs in its own browser profile, side by side.
+ * To rehearse GitHub's run: it is slower than a developer's computer, and it installs the Playwright version named in .github/workflows/pathways.yml,
+ * whose browser may be older than yours and behave differently. Use that version, with SLOW=250 to make every data file answer 250 ms late. */
 const { chromium } = require('playwright');
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const ROOT = path.resolve(__dirname, '../..'), FIXTURE = path.join(__dirname, 'fixtures/fictional-oriel-style.xlsx');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
 /* `release` can hand out the same files as if they were another version, or refuse some of them, to rehearse an update.
  * `release.staging` is a made-up staging folder: { 'index.json': { ... } }. Text is sent as it is, to rehearse a damaged file. */
-const serve = (release = {}) => http.createServer((q, r) => {
+const SLOW = Number(process.env.SLOW) || 0, slowly = answer => SLOW ? (q, r) => setTimeout(answer, /\.json/.test(q.url) ? SLOW : SLOW / 10, q, r) : answer; // other files are a tenth as late
+const serve = (release = {}) => http.createServer(slowly((q, r) => {
   if (release.down || release.refuse?.(q.url)) { q.socket.destroy(); return; }
   let file = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (file.endsWith('/')) file += 'index.html';
   const made = release.staging && /^\/pathways\/staging\/(.+)$/.exec(file)?.[1]; if (made) { const body = release.staging[made]; r.writeHead(body === undefined ? 404 : 200, { 'content-type': 'application/json' }); r.end(typeof body === 'string' ? body : JSON.stringify(body)); return; }
@@ -15,7 +18,7 @@ const serve = (release = {}) => http.createServer((q, r) => {
   if (!full.startsWith(ROOT + path.sep) || file.includes('/held/') || !fs.existsSync(full) || !fs.statSync(full).isFile()) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { 'content-type': TYPES[path.extname(full)] || 'text/plain', 'cache-control': `max-age=${/[?&]v=/.test(q.url) ? 31536000 : /\.(js|css)$/.test(file) ? 14400 : 600}` }); // as on the live site 
   if (release.version && file.startsWith('/pathways/') && /\.(html|js)$/.test(file) && !release.old?.(q.url)) r.end(fs.readFileSync(full, 'utf8').replaceAll(VERSION, release.version)); else fs.createReadStream(full).pipe(r);
-}), listen = s => new Promise(done => s.listen(0, '127.0.0.1', () => done(`http://127.0.0.1:${s.address().port}`)));
+})), listen = s => new Promise(done => s.listen(0, '127.0.0.1', () => done(`http://127.0.0.1:${s.address().port}`)));
 /* What an invited tester sees. Written down from the pages as they were on 25 December 2026, before the platform sprint. Change it only when a page is meant to change for them. */
 const BETA = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/beta-screens.json'), 'utf8'));
 const server = serve(), VERSION = /const VERSION = '([^']+)'/.exec(fs.readFileSync(path.join(ROOT, 'pathways/sw.js'), 'utf8'))[1];
@@ -31,6 +34,8 @@ async function group(name, { browserCache, staging = false, ...options }, work) 
   if (!browserCache) await context.route(/tile\.openstreetmap\.org/, r => r.abort());
   if (!browserCache) await context.route(/api\.postcodes\.io/, r => /BS2/.test(r.request().url()) ? r.fulfill({ json: { status: 200, result: { postcode: 'BS2 8AE', outcode: 'BS2', latitude: 51.458, longitude: -2.596 } }, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, json: { status: 404, error: 'Postcode not found' }, headers: { 'access-control-allow-origin': '*' } }));
   const t = { page, context, base, release, offline: async on => { release.down = on; if (on) own.closeAllConnections(); await context.setOffline(on); }, go: async (hash, wait = 'h1') => { await page.goto(`${base}/pathways/${hash}`); await page.waitForSelector(wait); },
+    /** The errors so far, and a way to expect one: it takes out exactly one with these words, and any other still fails the group. */
+    errors: () => [...errors], expectError: words => { const at = errors.findIndex(e => e.includes(words)); assert.ok(at >= 0, `${name}: no error says "${words}"`); errors.splice(at, 1); },
     ok: (value, text) => { assert.ok(value, `${name}: ${text}`); passed.push(`${name}: ${text}`); } };
   try { await work(t); assert.deepEqual(errors, [], `${name}: page errors`); } catch (e) { e.message = `[${name}] ${e.message}`; await page.screenshot({ path: path.join(require('node:os').tmpdir(), `pathways-${name.replace(/\W+/g, '-')}.png`) }).catch(() => {}); throw e; } finally { await context.close(); own.closeAllConnections(); own.close(); }
 }
@@ -308,6 +313,42 @@ groups['moving on while a page loads'] = [{}, async t => {
   const p = t.page; let answer; await t.context.route(/\/data\/medicine\.json/, async r => { await new Promise(f => { answer = f; }); await r.continue(); }); await p.goto(`${t.base}/pathways/#/medicine/overview`); for (let i = 0; i < 100 && !answer; i++) await p.waitForTimeout(20);
   let later; await t.context.route(/\/data\/dentistry\.json/, async r => { await new Promise(f => { later = f; }); await r.continue(); }); await p.evaluate(() => { location.hash = '#/dentistry/overview'; }); for (let i = 0; i < 100 && !later; i++) await p.waitForTimeout(20); answer(); await p.waitForTimeout(200); later(); await p.waitForFunction(() => document.querySelector('.stages')?.textContent.includes('DFT')); t.ok(true, 'the page that is wanted now is the one that opens');
 }];
+/* Leaving a page stops its requests. When the page hears of it differs from browser to browser, and some never say, so the events are sent by hand here and the test decides when a request fails. */
+const holding = async (t, file) => {
+  const asked = []; await t.context.route(file, r => new Promise(done => { const end = f => () => f().catch(() => { /* the page has gone */ }).then(done); asked.push({ fail: end(() => r.abort()), pass: end(() => r.continue()) }); }));
+  const nth = async n => { for (let i = 0; i < 400 && asked.length < n; i++) await t.page.waitForTimeout(20); assert.ok(asked.length >= n, `asked ${asked.length} times, not ${n}`); return asked[n - 1]; };
+  return { nth, count: () => asked.length, clear: () => { asked.length = 0; } };
+};
+/** Remembers whether the page ever said these words, however briefly. */
+const watchFor = (page, words) => page.addInitScript(words => { window.said = false; new MutationObserver(() => { if (document.body?.textContent.includes(words)) window.said = true; }).observe(document, { childList: true, subtree: true }); }, words);
+const NOT_LOADED = 'The data did not load', tell = (page, ...events) => page.evaluate(events => { for (const e of events) dispatchEvent(new Event(e)); }, events);
+groups['a page that is being left'] = [{}, async t => {
+  const p = t.page, data = await holding(t, /\/data\/medicine\.json/), quiet = async () => !await p.evaluate(() => window.said) && t.errors().length === 0; await watchFor(p, NOT_LOADED);
+  const open = async name => { data.clear(); await p.goto(`${t.base}/pathways/?${name}#/medicine/overview`); await data.nth(1); };
+  await open('gone'); await tell(p, 'pagehide'); await (await data.nth(1)).fail(); await p.waitForTimeout(1500); t.ok(await quiet() && data.count() === 1, 'a load that is stopped once the page has gone is not a failure, and is not tried again');
+  await tell(p, 'pageshow'); await (await data.nth(2)).pass(); await p.locator('.stages').waitFor(); t.ok(await quiet(), 'and if the page comes back, it is loaded and drawn');
+  await open('going'); await tell(p, 'beforeunload'); for (const n of [1, 2, 3]) { await (await data.nth(n)).fail(); await p.waitForTimeout(100); assert.ok(await quiet(), `failure ${n} while leaving`); }
+  const last = await data.nth(4); await tell(p, 'pagehide'); await last.fail(); await p.waitForTimeout(1500); t.ok(await quiet() && data.count() === 4, 'nor is one that is stopped, again and again, while the next page is awaited');
+  await open('stays'); await tell(p, 'beforeunload'); await (await data.nth(1)).fail(); const second = await data.nth(2); t.ok(await quiet(), 'a page that said it was going and is still here asks again'); await second.pass(); await p.locator('.stages').waitFor(); t.ok(await quiet(), 'and is drawn, with nothing reported');
+}];
+groups['a page that stays and has no data'] = [{}, async t => {
+  const p = t.page, data = await holding(t, /\/data\/medicine\.json/), says = () => p.getByText(NOT_LOADED).waitFor(); let failing = true; await watchFor(p, NOT_LOADED);
+  const failAll = async () => { for (let n = 1; failing; n++) await (await data.nth(n)).fail(); }, open = async name => { data.clear(); await p.goto(`${t.base}/pathways/?${name}#/medicine/overview`); await data.nth(1); };
+  await open('stays'); await tell(p, 'beforeunload'); const all = failAll().catch(() => { /* no more are asked for */ }); await p.waitForTimeout(2500); assert.ok(!await p.evaluate(() => window.said) && !t.errors().length, 'too soon'); await says(); failing = false; t.expectError('Failed to fetch'); t.ok(t.errors().length === 0, 'it said it was going, stayed, and really has no data: it says so, once'); await all;
+  await open('plain'); await (await data.nth(1)).fail(); const from = Date.now(); await (await data.nth(2)).fail(); await says(); t.expectError('Failed to fetch'); t.ok(Date.now() - from < 3000 && data.count() === 2, 'with no sign of leaving, it says so after one more try');
+  await open('once'); await (await data.nth(1)).fail(); await (await data.nth(2)).pass(); await p.locator('.stages').waitFor(); t.ok(!await p.evaluate(() => window.said), 'a request that fails once is not a failure');
+  await p.goto(`${t.base}/pathways/?away#/`); await p.waitForSelector('h1'); await tell(p, 'pagehide'); data.clear(); await p.evaluate(() => { location.hash = '#/medicine/overview'; }); await (await data.nth(1)).fail(); await (await data.nth(2)).fail(); await says(); t.expectError('Failed to fetch'); t.ok(true, 'an app that was put away and carries on still reports what it asks for afterwards');
+}];
+groups['leaving by a link on an iPhone'] = [{}, async t => {
+  // An iPhone does not send beforeunload, so the page is not to hear of it here either.
+  const p = t.page; await p.addInitScript(() => addEventListener('beforeunload', e => e.stopImmediatePropagation(), true)); await watchFor(p, NOT_LOADED); await t.go('#/'); const data = await holding(t, /\/data\/medicine\.json/);
+  await p.evaluate(() => { document.addEventListener('click', e => { if (e.target.closest('a[href="/"]')) e.preventDefault(); }); location.hash = '#/medicine/overview'; }); await data.nth(1); await p.getByRole('link', { name: 'Pharmacy', exact: true }).first().click();
+  for (const n of [1, 2, 3]) await (await data.nth(n)).fail(); await tell(p, 'pagehide'); await p.waitForTimeout(1300); t.ok(!await p.evaluate(() => window.said) && !t.errors().length, 'following a link out of the page counts as leaving');
+}];
+groups['leaving during a postcode lookup'] = [{}, async t => {
+  const p = t.page; await stage(t, 'medicine', 'applied'); await t.go('#/medicine/preferences?kind=schools'); const lookup = await holding(t, /api\.postcodes\.io/); await p.fill('[name=postcode]', 'BS2 8AE'); await p.click('[data-form=home] button'); const first = await lookup.nth(1);
+  await tell(p, 'beforeunload'); await first.fail(); await p.waitForTimeout(1500); t.ok(await p.locator('#home-error').count() === 0, 'a lookup stopped by leaving is not blamed on the connection'); await p.locator('#home-error').waitFor(); t.ok(await p.inputValue('[name=postcode]') === 'BS2 8AE', 'and if the page stays, it says so and keeps what was typed');
+}];
 groups['no figure is not a small figure'] = [{}, async t => {
   const p = t.page; await t.context.route(/\/data\/medicine\.json/, async r => { const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'pathways/data/medicine.json'), 'utf8')), s = d.schools.find(x => x.key === 'severn'), y = Object.keys(s.firstPreferences).sort().at(-1); s.firstPreferences[y] = { programmes: 100 }; await r.fulfill({ json: d }); });
   await stage(t, 'medicine', 'applied'); await t.go(`#/medicine/school/${encodeURIComponent('med:ukfp:2027:severn')}`); const text = await p.textContent('main'); t.ok(/The figure for 20\d\d is not published/.test(text) && !/more places than first choices/.test(text), 'a school with no figure is not called unpopular');
@@ -345,6 +386,10 @@ groups['staging data'] = [{ staging: true }, async t => {
   // A row that gets past the checks and still breaks a page.
   t.release.staging = { 'index.json': { releases: [{ file: 'bad.json', profession: 'medicine' }] }, 'bad.json': { release: { id: 'med-bad', profession: 'medicine', title: 'Bad', dataStatus: 'provisional' }, sources: {}, schools: [{ id: 'med:bad', name: 'Bad', stages: ['group'], medicalSchools: [], towns: [], firstPreferences: { 2026: null } }] } };
   await stage(t, 'medicine', 'applied'); await t.go('#/medicine/explore?kind=schools'); await p.locator('.card').first().waitFor(); t.ok(await p.locator('.card').count() === 18 && /left out/.test(await bar.textContent()), 'staging data that breaks a page is dropped, and the page is drawn without it');
+}];
+groups['leaving while the staging data loads'] = [{ staging: true }, async t => {
+  const p = t.page; t.release.staging = { 'index.json': { releases: [] } }; const data = await holding(t, /\/staging\/index\.json/); await watchFor(p, 'left out'); await p.goto(`${t.base}/pathways/#/medicine/overview`); const first = await data.nth(1); await tell(p, 'beforeunload'); await first.fail(); const second = await data.nth(2);
+  t.ok(await p.locator('.stages').count() === 0, 'staging data that is stopped by leaving is not called missing'); await second.pass(); await p.locator('.stages').waitFor(); t.ok(!await p.evaluate(() => window.said), 'and it is loaded if the page stays');
 }];
 groups['staging preferences'] = [{ staging: true }, async t => {
   const p = t.page, saved = key => p.evaluate(k => JSON.parse(localStorage.getItem(k)), key), main = 'atlas-pathways-v1:medicine', x1 = 'atlas-pathways-x1:medicine', kept = { weights: { want: 5, distance: 3 }, answers: { want: ['cardiology'], distance: '25' }, hard: [{ id: 'distance', value: '50' }] };

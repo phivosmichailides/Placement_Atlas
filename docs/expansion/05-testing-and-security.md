@@ -11,7 +11,7 @@ All run on 25 December 2026, after the platform sprint. The counts at each earli
 | Staging files match the research tables: `python3 scripts/pathways/ingest/research_csv.py --check` | Pass |
 | Version: `python3 scripts/pathways/stamp.py --check` | Up to date |
 | Database: `bash supabase/expansion/test.sh` | 395 checks pass |
-| Browser: `node tests/pathways/browser-smoke.cjs` | 432 checks pass |
+| Browser: `node tests/pathways/browser-smoke.cjs` | 446 checks pass |
 | Accessibility (axe, WCAG 2.2 AA rules), part of the browser test | 16 screens without staging, 41 with it, and 23 with real unpublished files and every part open: no violations |
 | Scoring and explaining 10,000 programmes | 0.23 seconds in Node on the build machine. The limit in the test is 1.5 |
 
@@ -20,6 +20,14 @@ The accessibility part needs axe, and runs only when it is given:
 ```bash
 AXE=/path/to/axe.min.js node tests/pathways/browser-smoke.cjs
 ```
+
+**Rehearsing GitHub's run.** GitHub installs the Playwright version named in `.github/workflows/pathways.yml`, now 1.56.1 with Chromium 141. A developer's computer may have a newer one, and a check can pass there and fail on GitHub. GitHub's computers are also slower. To rehearse both, install that version in a folder outside the repository, and make every data file answer late:
+
+```bash
+NODE_PATH=/that/folder/node_modules SLOW=250 node tests/pathways/browser-smoke.cjs
+```
+
+`SLOW` is in milliseconds. It brings back the fault that turned GitHub's check red on 25 December, every time: a page that was left while its data was loading reported that the data did not load. The older browser tells the page that its request was stopped, and the newer one does not. The page now waits and asks again before it believes a failure. The [sprint log](12-sprint-log.md#checkpoint-5-the-red-check) has the details.
 
 **What an invited tester sees has not changed.** The tabs, headings and controls of 35 pages were written down before the sprint, and a test compares them each time. A second test takes away everything marked as staging and checks that nothing else is new. Faults in the older pages were fixed for everyone.
 
@@ -44,7 +52,7 @@ The change to the pharmacy offline worker, made before this sprint, was also tri
 
 **Found and fixed before the invite link opened:** 18 of the towns that foundation schools list had been matched to a same-named place elsewhere, or could mean two places. For example, Newcastle was placed in Fife. That made distances and maps wrong. A town is now placed only if one place fits in the regions the school covers, and the rest are listed without a position. The positions of the worst cases are now a test. A second check then found that a made-up programme opened after a reload could be added to the real ranking, and that the keyboard could change the wrong visit. Both are fixed and tested. A third found that a visit date typed on a keyboard could be saved wrongly, and that Undo could delete a note. Both are fixed and tested too. A fourth found that choosing a dental scheme stopped the Overview page opening, and that notes could be lost if the page closed while someone was typing. Notes are now saved as they are typed, and every dentistry page is opened in a test with a scheme chosen.
 
-**Not tested:** real phones, Safari, Firefox, real screen readers, a real Oriel medicine file, and either SQL file on Supabase itself. Automated accessibility checks find only some problems.
+**Not tested:** real phones, Safari and Firefox (only leaving a page while it loads was tried in Firefox and in a Linux build of Safari's engine), real screen readers, a real Oriel medicine file, and either SQL file on Supabase itself. Automated accessibility checks find only some problems.
 
 ## Security
 

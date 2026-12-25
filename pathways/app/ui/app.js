@@ -1,34 +1,34 @@
 /* Router, state and events. Views are pure functions that return escaped HTML; every change goes through the store. */
-import { html } from '../core/html.js?v=20261225134852-00a8442b34';
-import { createStore, PROFESSIONS } from '../core/store.js?v=20261225134852-00a8442b34';
-import { flagsFor } from '../core/flags.js?v=20261225134852-00a8442b34';
-import { join, load, loadStaging } from '../core/catalogue.js?v=20261225134852-00a8442b34';
-import { createExtras, restoreWords } from '../core/extras.js?v=20261225134852-00a8442b34';
-import { bringBack, canOpenMap, canRemind, canShareId, cancelDeadline, openMap, pendingDeadlines, scheduleDeadline, pageLink, persist, share, storageFor } from '../core/platform.js?v=20261225134852-00a8442b34';
-import { carryOver, recommend, scoreWith, settled } from '../core/recommend.js?v=20261225134852-00a8442b34';
-import { amountAnswer, setMark } from '../core/criteria.js?v=20261225134852-00a8442b34';
-import { scoreItem } from '../core/score.js?v=20261225134852-00a8442b34';
-import * as rank from '../core/ranking.js?v=20261225134852-00a8442b34';
-import { findPostcode } from '../core/geo.js?v=20261225134852-00a8442b34';
-import { parseCSV, toCSV } from '../core/csv.js?v=20261225134852-00a8442b34';
-import { readXLSX } from '../core/xlsx.js?v=20261225134852-00a8442b34';
-import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225134852-00a8442b34';
-import { calendar, noticesFor, show, staleNotices } from '../core/dates.js?v=20261225134852-00a8442b34';
-import { SAVED_LIMIT, byKind, save as keepItem, savedTable, setNote, unsave } from '../core/shortlist.js?v=20261225134852-00a8442b34';
-import { addSearch, anyIn, isSample, readQuery, removeSearch, renameSearch, sharedPairs, tidyQuery, toggle, writeQuery } from '../core/searches.js?v=20261225134852-00a8442b34';
-import { KEYS, askAgain, decide as decideOn, follow, keyFor, lastStep, progress, swipe, undone } from '../core/review.js?v=20261225134852-00a8442b34';
-import { addMust } from '../core/setup.js?v=20261225134852-00a8442b34';
-import * as idb from '../core/idb.js?v=20261225134852-00a8442b34';
-import * as M from '../professions/medicine.js?v=20261225134852-00a8442b34';
-import * as D from '../professions/dentistry.js?v=20261225134852-00a8442b34';
-import * as mv from './medicine.js?v=20261225134852-00a8442b34';
-import * as dv from './dentistry.js?v=20261225134852-00a8442b34';
-import * as pages from './pages.js?v=20261225134852-00a8442b34';
-import { savedPage } from './saved.js?v=20261225134852-00a8442b34';
-import { reviewPage } from './review.js?v=20261225134852-00a8442b34';
-import { setupPage } from './setup.js?v=20261225134852-00a8442b34';
-import { calendarFile } from './parts.js?v=20261225134852-00a8442b34';
-import { drawMap } from './map.js?v=20261225134852-00a8442b34';
+import { html } from '../core/html.js?v=20261225143515-81b1cda715';
+import { createStore, PROFESSIONS } from '../core/store.js?v=20261225143515-81b1cda715';
+import { flagsFor } from '../core/flags.js?v=20261225143515-81b1cda715';
+import { join, load, loadStaging } from '../core/catalogue.js?v=20261225143515-81b1cda715';
+import { createExtras, restoreWords } from '../core/extras.js?v=20261225143515-81b1cda715';
+import { bringBack, canOpenMap, canRemind, canShareId, cancelDeadline, openMap, pendingDeadlines, scheduleDeadline, pageLink, persist, share, storageFor } from '../core/platform.js?v=20261225143515-81b1cda715';
+import { carryOver, recommend, scoreWith, settled } from '../core/recommend.js?v=20261225143515-81b1cda715';
+import { amountAnswer, setMark } from '../core/criteria.js?v=20261225143515-81b1cda715';
+import { scoreItem } from '../core/score.js?v=20261225143515-81b1cda715';
+import * as rank from '../core/ranking.js?v=20261225143515-81b1cda715';
+import { findPostcode } from '../core/geo.js?v=20261225143515-81b1cda715';
+import { parseCSV, toCSV } from '../core/csv.js?v=20261225143515-81b1cda715';
+import { readXLSX } from '../core/xlsx.js?v=20261225143515-81b1cda715';
+import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225143515-81b1cda715';
+import { calendar, noticesFor, show, staleNotices } from '../core/dates.js?v=20261225143515-81b1cda715';
+import { SAVED_LIMIT, byKind, save as keepItem, savedTable, setNote, unsave } from '../core/shortlist.js?v=20261225143515-81b1cda715';
+import { addSearch, anyIn, isSample, readQuery, removeSearch, renameSearch, sharedPairs, tidyQuery, toggle, writeQuery } from '../core/searches.js?v=20261225143515-81b1cda715';
+import { KEYS, askAgain, decide as decideOn, follow, keyFor, lastStep, progress, swipe, undone } from '../core/review.js?v=20261225143515-81b1cda715';
+import { addMust } from '../core/setup.js?v=20261225143515-81b1cda715';
+import * as idb from '../core/idb.js?v=20261225143515-81b1cda715';
+import * as M from '../professions/medicine.js?v=20261225143515-81b1cda715';
+import * as D from '../professions/dentistry.js?v=20261225143515-81b1cda715';
+import * as mv from './medicine.js?v=20261225143515-81b1cda715';
+import * as dv from './dentistry.js?v=20261225143515-81b1cda715';
+import * as pages from './pages.js?v=20261225143515-81b1cda715';
+import { savedPage } from './saved.js?v=20261225143515-81b1cda715';
+import { reviewPage } from './review.js?v=20261225143515-81b1cda715';
+import { setupPage } from './setup.js?v=20261225143515-81b1cda715';
+import { calendarFile } from './parts.js?v=20261225143515-81b1cda715';
+import { drawMap } from './map.js?v=20261225143515-81b1cda715';
 
 // If the browser blocks storage, saving fails and the page says so. A full store can still be read and cleared.
 // `copy` is the phone app's own second copy, and null in every browser.
@@ -130,10 +130,40 @@ function route() {
 async function ensure(profession) {
   if (cats[profession]) return;
   const [releases, staged] = await Promise.all([load(profession, { held: flags.held }), flags.staging ? loadStaging(profession) : { releases: [], problems: [] }]);
+  if (going && staged.problems.length) throw new Error(staged.problems[0]); // stopped, not damaged: arrived() asks again if the page stays
   stagingProblems[profession] = staged.problems; staged.problems.forEach(p => console.warn(`Staging data left out. ${p}`));
   // Only medicine loads files. Opening dentistry must leave its list alone.
   if (profession === 'medicine') { let own = []; try { own = await idb.allImports(); } catch { /* no IndexedDB: loading a file still works until the page closes */ } imports.splice(0, imports.length, ...own); }
   build(profession, [...releases, ...staged.releases]);
+}
+/* A page that is being left. The browser stops its open requests, so its data seems to have failed when nothing did. Browsers tell the page in a different order:
+ * Safari and Firefox say it is going, stop the request, and only then does the page go. An older Chrome stops the request once the page has gone. An iPhone does not say that a page is going. */
+/** How long to believe that a page is going. The next one has to answer first, and Safari refuses every request until it does. If this page stays after all and its data really fails, it says so this much later. */
+const GOING = 5000;
+/** The wait before asking again. Long enough for most reloads on an iPhone, and short enough for someone who is offline. */
+const MOMENT = 1000;
+const pause = wait => new Promise(done => setTimeout(done, wait));
+let going = null, away = 0, dropped = false; // `away` counts, so that a page put away and still running can ask again and be believed
+const leaving = () => { const wait = going = pause(GOING).then(() => { if (going === wait) going = null; }); };
+addEventListener('beforeunload', leaving);
+addEventListener('pagehide', () => { away++; });
+// Any link out of this page, for the iPhone. In Safari an email link stops the open requests too, and the page stays.
+addEventListener('click', event => { const link = event.target.closest?.('a[href]'); if (link && link.href.split('#')[0] !== location.href.split('#')[0]) leaving(); }, true);
+/** The page is here, or here again. What was dropped while it was away is drawn now. A precaution, for the phone app and for pages kept for the Back button: no browser tried has needed it. */
+const here = () => { going = null; away = 0; if (dropped) { dropped = false; render(); } };
+addEventListener('pageshow', here); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') here(); });
+/** Load what a page needs. False if there is no page to draw any more. A failure is believed the second time, and not while the page may be going. */
+async function arrived(profession) {
+  const before = away;
+  for (let again = false; ; again = true) {
+    try { await ensure(profession); return true; }
+    catch (error) {
+      if (away <= before && (going || !again)) await pause(MOMENT);
+      else if (away <= before) throw error;
+      if (away > before) { dropped = true; return false; }
+      if (app.profession !== profession) return false;
+    }
+  }
 }
 let builds = 0;
 /** `made` is a new number for each copy, so that nothing worked out from an older one is used again. */
@@ -184,7 +214,7 @@ async function render({ focus = false } = {}) {
   if (!app.profession) body = pages.chooser(app, stores);
   else if (!flags[app.profession]) body = pages.closed(app, stores[app.profession].saved() || extras[app.profession].saved());
   else {
-    const wanted = app.profession; let error = null; try { await ensure(wanted); } catch (e) { error = e; }
+    const wanted = app.profession; let error = null; try { if (!await arrived(wanted)) return; } catch (e) { error = e; }
     if (app.profession !== wanted) return; // they have moved on while it loaded, and that page is drawing itself
     if (error) { console.error(error); root.innerHTML = String(pages.shell(app, pages.failed())); return; }
     if (app.staging && HOLDS_SAMPLE.includes(app.page) && isSample(app.query)) app.sample = true;
@@ -540,7 +570,7 @@ async function submitted(form) {
     const button = form.querySelector('button.primary'); button.disabled = true; button.textContent = 'Looking up…';
     const store = app.store, deletions = store.deletions(), text = form.postcode.value, mine = ++lookup, stale = () => mine !== lookup || (store.sync(), deletions !== store.deletions());
     try { const home = await findPostcode(text); if (stale()) return; app.homeError = null; app.homeTried = ''; emptied('postcode'); store.update({ home }); say(`Home set to ${home.label}.`); }
-    catch (error) { if (stale()) return; app.homeError = error.message; app.homeTried = text; say(error.message); }
+    catch (error) { await going; /* a page being left stops this request too */ if (stale()) return; app.homeError = error.message; app.homeTried = text; say(error.message); }
     await render(); if (document.activeElement === document.body) root.querySelector('[data-key=home-save]')?.focus({ preventScroll: true });
   }
   if (form.dataset.form === 'savesearch') {

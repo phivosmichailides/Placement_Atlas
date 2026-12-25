@@ -8,7 +8,7 @@
  *
  * What it never does: use how popular something was, or who the person is; estimate what they will be allocated; or
  * reorder the list because of its own warnings. */
-import { activeCriteria, display, explain, scoreAll, scoreItem } from './score.js?v=20261225134852-00a8442b34';
+import { activeCriteria, display, explain, scoreAll, scoreItem } from './score.js?v=20261225143515-81b1cda715';
 
 export const DIMENSIONS = [
   { id: 'geography', label: 'Geography', text: 'Which part of the UK it is in, and how far that area is from home.' },

@@ -8,8 +8,8 @@
  *     decisions: { id: 'yes' | 'maybe' | 'no' },
  *     emphasis: { kind: { dimension: 0 | 0.5 | 1 | 1.5 | 2 } }, checklist: { eventId: true }, setup: { kind: true },
  *     keysOff?: true } */
-import { PROFESSIONS, createRecord } from './store.js?v=20261225134852-00a8442b34';
-import { EMPHASIS } from './recommend.js?v=20261225134852-00a8442b34';
+import { PROFESSIONS, createRecord } from './store.js?v=20261225143515-81b1cda715';
+import { EMPHASIS } from './recommend.js?v=20261225143515-81b1cda715';
 
 export const extrasKeyFor = profession => `atlas-pathways-x1:${profession}`;
 export const LIMITS = { saved: 5000, searches: 30, decisions: 5000, emphasis: 10, checklist: 500, setup: 10, id: 300, name: 60, query: 1000, itemName: 200, note: 2000 };

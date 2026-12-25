@@ -165,3 +165,33 @@ One list, from every report of the sprint. Nothing here stops an invited tester 
 - On a phone, the rent credit line shows a very long web address broken over several lines. It is the wording the licence asks for, and nothing is cut off.
 - The database cannot stop someone changing their own workspace row without saying which copy they had. The website must use the function that checks.
 - A new style name can reach invited testers without a test noticing. One did, and was fixed by hand.
+
+## Checkpoint 5: the red check
+
+After checkpoint 4, GitHub's check on the pull request failed. The same checks passed here.
+
+- **What failed:** the check that staging adds only what is marked. It leaves pages while they load. The page being left reported that its data did not load, although nothing was wrong.
+- **Why it passed here:** GitHub uses Chromium 141 and this computer had Chromium 159. The newer one never tells a page that its request was stopped.
+- **It was a real fault.** In Firefox and Safari's engine, someone who reloaded or followed a link while the data loaded was shown "The data did not load" until the next page arrived.
+
+| Browser | What a page sees when it is left while loading |
+| --- | --- |
+| Chromium 141 | It goes, and then the request fails |
+| Chromium 159 | It goes. The failure is never reported |
+| Firefox 155 | It is told that it is going, the request fails, and it goes when the next page answers |
+| WebKit 26.6 for Linux, Safari's engine | The same as Firefox. Every new request also fails until the next page answers. An email link stops open requests too, and the page stays |
+
+**What the pages do now**
+
+- After a failure the page waits one second and asks again. If that fails too, it says that the data did not load.
+- If the page was told that it is going, or a link out of it was followed, it keeps asking for up to five seconds before it says so.
+- Once the page has gone, it says nothing. If it comes back, it loads what is missing.
+- The postcode lookup and the staging bar wait in the same way.
+
+14 browser checks were added, which makes 446. They pass with both versions of Chromium, and with GitHub's version when every data file is 250 or 600 milliseconds late.
+
+**Still not known**
+
+- No iPhone was tried. Published browser tables say that an iPhone does not tell a page that it is going, so links are watched instead. A reload cannot be seen: if the next page takes more than about a second to answer, the old one may still say for a moment that the data did not load.
+- In Safari, a next page that takes more than five seconds to answer can bring the message back, because every request is refused until then.
+- No browser tried kept a page for the Back button, so coming back to one is checked only with made-up events.

@@ -1,8 +1,8 @@
 /* Guided set-up: one question on each screen, then must-haves, then how much each thing matters. The steps are in core/setup.js. */
-import { html } from '../core/html.js?v=20261225134852-00a8442b34';
-import { MUSTS, WEIGHTS, answered, stepAt, stepsFor, toWeigh } from '../core/setup.js?v=20261225134852-00a8442b34';
-import { asking, criteriaFor, emphasis, h1, homeForm, mustList, mustOptions, question, weightOf } from './pages.js?v=20261225134852-00a8442b34';
-import { field } from './parts.js?v=20261225134852-00a8442b34';
+import { html } from '../core/html.js?v=20261225143515-81b1cda715';
+import { MUSTS, WEIGHTS, answered, stepAt, stepsFor, toWeigh } from '../core/setup.js?v=20261225143515-81b1cda715';
+import { asking, criteriaFor, emphasis, h1, homeForm, mustList, mustOptions, question, weightOf } from './pages.js?v=20261225143515-81b1cda715';
+import { field } from './parts.js?v=20261225143515-81b1cda715';
 
 export function setupPage(app) {
   const kind = asking(app), p = app.prefs(kind), criteria = criteriaFor(app, kind), words = app.mod.KINDS[kind], { step, number, of, back, next } = stepAt(stepsFor(criteria), app.query.get('step')), c = step.criterion;

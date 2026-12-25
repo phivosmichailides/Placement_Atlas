@@ -1,11 +1,11 @@
 /* Saved: things kept for later, and saved searches. Every profession gets this page; its own words come from its module. */
-import { html } from '../core/html.js?v=20261225134852-00a8442b34';
-import { SEARCH_LIMIT, activeOf, isSample, readQuery, sharedPairs } from '../core/searches.js?v=20261225134852-00a8442b34';
-import { NOTE_LIMIT, byKind } from '../core/shortlist.js?v=20261225134852-00a8442b34';
-import { pageLink } from '../core/platform.js?v=20261225134852-00a8442b34';
-import { filtered, h1, kindsFor } from './pages.js?v=20261225134852-00a8442b34';
-import { caveats, whyHere } from './explain.js?v=20261225134852-00a8442b34';
-import { badge, chip, empty, eyebrow, field, match, plural, stagingMark } from './parts.js?v=20261225134852-00a8442b34';
+import { html } from '../core/html.js?v=20261225143515-81b1cda715';
+import { SEARCH_LIMIT, activeOf, isSample, readQuery, sharedPairs } from '../core/searches.js?v=20261225143515-81b1cda715';
+import { NOTE_LIMIT, byKind } from '../core/shortlist.js?v=20261225143515-81b1cda715';
+import { pageLink } from '../core/platform.js?v=20261225143515-81b1cda715';
+import { filtered, h1, kindsFor } from './pages.js?v=20261225143515-81b1cda715';
+import { caveats, whyHere } from './explain.js?v=20261225143515-81b1cda715';
+import { badge, chip, empty, eyebrow, field, match, plural, stagingMark } from './parts.js?v=20261225143515-81b1cda715';
 
 export function savedPage(app) {
   const p = app.profession, x = app.extras.get(), kinds = app.mod.KINDS, own = { kinds, cat: app.cat };

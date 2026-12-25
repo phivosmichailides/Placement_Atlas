@@ -4,8 +4,8 @@
  *   saved: { id: { at, kind, name, note } }
  * The kind and the name are kept so that something that later leaves the catalogue can still be shown for what it was. The
  * name of something from a loaded file is not kept: the contents of that file stay out of this store (core/idb.js). */
-import { LIMITS } from './extras.js?v=20261225134852-00a8442b34';
-import { canShareId } from './platform.js?v=20261225134852-00a8442b34';
+import { LIMITS } from './extras.js?v=20261225143515-81b1cda715';
+import { canShareId } from './platform.js?v=20261225143515-81b1cda715';
 
 export const SAVED_LIMIT = LIMITS.saved, NOTE_LIMIT = LIMITS.note;
 

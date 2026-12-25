@@ -1,5 +1,5 @@
 /* A Leaflet map with a text list beside it, so nothing is only on the map. */
-import { escape } from '../core/html.js?v=20261225134852-00a8442b34';
+import { escape } from '../core/html.js?v=20261225143515-81b1cda715';
 let current = null;
 /** One point with half a position would stop the whole map, so it is left off. */
 const placed = p => Number.isFinite(p?.lat) && Number.isFinite(p?.lng);

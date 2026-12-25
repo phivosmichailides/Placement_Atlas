@@ -1,10 +1,10 @@
 /* One at a time: the current Explore list, one option on each screen. The rules are in core/review.js. */
-import { html } from '../core/html.js?v=20261225134852-00a8442b34';
-import { activeOf } from '../core/searches.js?v=20261225134852-00a8442b34';
-import { KEYS, lastStep, progress, walkOf } from '../core/review.js?v=20261225134852-00a8442b34';
-import { NOT_PLACED, cardTop, h1, kindOf, results } from './pages.js?v=20261225134852-00a8442b34';
-import { caveats, whyHere } from './explain.js?v=20261225134852-00a8442b34';
-import { chip, empty, match, reasons } from './parts.js?v=20261225134852-00a8442b34';
+import { html } from '../core/html.js?v=20261225143515-81b1cda715';
+import { activeOf } from '../core/searches.js?v=20261225143515-81b1cda715';
+import { KEYS, lastStep, progress, walkOf } from '../core/review.js?v=20261225143515-81b1cda715';
+import { NOT_PLACED, cardTop, h1, kindOf, results } from './pages.js?v=20261225143515-81b1cda715';
+import { caveats, whyHere } from './explain.js?v=20261225143515-81b1cda715';
+import { chip, empty, match, reasons } from './parts.js?v=20261225143515-81b1cda715';
 
 const DID = { yes: 'saved', maybe: 'left for later', no: 'hidden' };
 const button = (value, label, tone, item, app, extra = '') => html`<button class="btn ${tone}" data-act="decide" data-kind="${extra.kind}" data-id="${item.id}" data-value="${value}" data-key="decide-${value}" ${!app.extras.get().keysOff && html`aria-keyshortcuts="${KEYS.find(k => k[1] === value)[0]}"`} ${extra.about && html`aria-describedby="${extra.about}"`}>${label}<span class="sr"> ${app.mod.title(item)}</span></button>`;

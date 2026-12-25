@@ -370,8 +370,11 @@
       document.body.append(invite);
     };
     if(!done&&!skipped&&!returning&&!new URLSearchParams(location.search).has('study'))setTimeout(showInvite,350);
+    // "Find my matches" was tapped before any of this had loaded.
+    if(window.AtlasEarlyTaps?.forget()){if(state?.prefs?.onboarding)switchTab('foryou');else openSetup(true);}
     return true;
   };
 
-  let tries=0;const timer=setInterval(()=>{tries++;if(install()||tries>120)clearInterval(timer)},100);
+  // Until it is done: on a slow connection the programmes can take longer than any limit set here.
+  const timer=setInterval(()=>{if(install()||window.__onboardingInstalled)clearInterval(timer)},100);
 })();

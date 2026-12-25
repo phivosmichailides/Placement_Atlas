@@ -566,7 +566,7 @@
     }
     const relocate=()=>{
       if(!float)return;
-      const mobile=window.matchMedia('(max-width:690px) and (pointer:coarse)').matches;
+      const mobile=window.matchMedia('(max-width:690px) and (pointer:coarse), (orientation:landscape) and (pointer:coarse)').matches;
       const target=mobile?controls:document.body;
       if(float.parentElement!==target)target.append(float);
     };
@@ -978,7 +978,7 @@
   let attempts=0;
   const boot=()=>{
     if(!getData().length||!document.querySelector('nav.tabs [data-tab="simulator"]')){
-      if(++attempts<90)setTimeout(boot,180);
+      if(!window.__atlasCatalogueAnswered||++attempts<90)setTimeout(boot,180);
       return;
     }
     mount();

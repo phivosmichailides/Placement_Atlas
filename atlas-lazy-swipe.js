@@ -2,7 +2,7 @@
    The first-paint tab stays clickable; the selected page opens after mount. */
 (()=>{
  'use strict';
- const src='tinder-mode.js?v=20261225mobile6';
+ const src='tinder-mode.js?v=20261225mobile10';
  const tab=()=>document.querySelector('nav.tabs [data-tab="tinderMode"]');
  let loading=false,loaded=false,pendingOpen=false,waitCount=0;
  const showWhenReady=()=>{
@@ -12,7 +12,7 @@
    if(page&&button&&!button.disabled){
      pendingOpen=false;waitCount=0;
      button.click();
-   }else if(++waitCount<150){
+   }else if(!window.__atlasCatalogueAnswered||++waitCount<150){
      setTimeout(showWhenReady,100);
    }else{
      pendingOpen=false;

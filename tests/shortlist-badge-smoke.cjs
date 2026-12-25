@@ -235,15 +235,13 @@ const waitForCount=(page,count)=>page.waitForFunction(value=>{
   const mobileItem=mobile.locator('#uxDrawerItems .uxDrawerItem').first();
   await mobileItem.waitFor({state:'visible',timeout:15000});
   const mobileRemove=mobileItem.locator('[data-atlas-remove-shortlist]');
-  assert.equal(await mobileRemove.evaluate(el=>getComputedStyle(el).opacity),'0','Phone drawer X should stay hidden before a swipe');
-  await mobile.evaluate(()=>{const item=document.querySelector('#uxDrawerItems .uxDrawerItem');const start=new Event('touchstart',{bubbles:true});Object.defineProperty(start,'touches',{value:[{clientX:320,clientY:240}]});item.dispatchEvent(start);const end=new Event('touchend',{bubbles:true});Object.defineProperty(end,'changedTouches',{value:[{clientX:205,clientY:243}]});item.dispatchEvent(end);});
-  assert(await mobileItem.evaluate(el=>el.classList.contains('atlasSwipeOpen')),'Swiping left did not reveal the shortlist X');
-  await mobile.waitForFunction(()=>getComputedStyle(document.querySelector('#uxDrawerItems .uxDrawerItem [data-atlas-remove-shortlist]')).opacity==='1',null,{timeout:2500});
-  assert.equal(await mobileRemove.evaluate(el=>getComputedStyle(el).opacity),'1','Phone drawer X did not appear after swiping left');
+  assert.equal(await mobileRemove.evaluate(el=>getComputedStyle(el).opacity),'1','Phone drawer X must be visible without a swipe');
+  const removeBox=await mobileRemove.boundingBox();
+  assert(removeBox.width>=44&&removeBox.height>=44,'Phone drawer X must be big enough for a thumb: '+JSON.stringify(removeBox));
   await mobileRemove.click();
   await mobile.waitForFunction(()=>document.querySelector('#uxDrawerLauncher [data-ux-shortlist-count]')?.textContent==='(0)',null,{timeout:15000});
   assert(!errors.some(error=>/shortlist|updateCounts|mark is not defined/i.test(error)),
     'Shortlist logic raised a browser runtime error: '+errors.join('; '));
-  console.log('PASS: shortlist count, compact layout, title cleanup, PDF print view, desktop removal, and mobile swipe-to-reveal removal');
+  console.log('PASS: shortlist count, compact layout, title cleanup, PDF print view, desktop removal, and a remove button on phones that always shows');
   await browser.close();server.close();
 })().catch(error=>{console.error(error);server.close();process.exit(1);});

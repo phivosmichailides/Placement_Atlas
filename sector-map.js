@@ -312,12 +312,12 @@
         if(dialog.hidden)return;
         const centre=placementMap.getCenter(),zoom=placementMap.getZoom();
         placeholder.parentNode?.insertBefore(mapContainer,placeholder.nextSibling);
-        dialog.hidden=true;document.body.classList.remove('atlasMapFocusOpen');
+        dialog.hidden=true;document.body.classList.remove('atlasMapFocusOpen');window.OrielMapOneFinger?.(false);
         requestAnimationFrame(()=>{preserveCamera(centre,zoom);expand.focus();});
       };
       const openFocus=()=>{
         const centre=placementMap.getCenter(),zoom=placementMap.getZoom();
-        dialog.hidden=false;document.body.classList.add('atlasMapFocusOpen');stage.append(mapContainer);updateFocusCount();
+        dialog.hidden=false;document.body.classList.add('atlasMapFocusOpen');window.OrielMapOneFinger?.(true);stage.append(mapContainer);updateFocusCount();
         requestAnimationFrame(()=>{
           preserveCamera(centre,zoom);
           closeButton.focus();
@@ -620,9 +620,6 @@
     return true;
   };
 
-  let tries=0;
-  const timer=setInterval(()=>{
-    tries++;
-    if(install()||tries>100)clearInterval(timer);
-  },100);
+  // Until it is done: on a slow connection the programmes can take longer than any limit set here.
+  const timer=setInterval(()=>{if(install()||window.__sectorPinsInstalled)clearInterval(timer)},100);
 })();

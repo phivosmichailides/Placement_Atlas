@@ -201,7 +201,7 @@
  if(!document.querySelector('nav.tabs [data-tab="outcome"]'))return;
  markup();load();
  let n=0;const poll=setInterval(()=>{
-   const items=data();n++;
+   const items=data();if(window.__atlasCatalogueAnswered)n++;
    if(items.length&&!started){
      indexData();bind();render();started=true;clearInterval(poll);
    }else if(n>260){clearInterval(poll);msg('No programme data loaded yet; refresh to try again.')}

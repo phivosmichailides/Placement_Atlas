@@ -241,12 +241,76 @@
    }
  });
  window.OrielRefreshMapScope=redrawMapScope;
+ // A decision or Compare draws the whole list again. The cards that were open stay open, on the same tab, and the card that
+ // was touched stays where it was on the screen while the cards around it take their final size.
+ let acting=null;
+ for(const type of ['click','change'])document.addEventListener(type,event=>{
+   const card=event.target?.closest?.('#results > .placement[data-id]');
+   if(!card||!event.target.closest('[data-action]'))return;
+   const cards=[...results.children],control=event.target.closest('[data-action]');
+   const mine=acting={cards:cards.slice(cards.indexOf(card)).filter(x=>x.dataset?.id).map(x=>({id:x.dataset.id,top:x.getBoundingClientRect().top})),
+     focus:control.matches('[data-action="status-choice"]')?'.decisionPicker > summary':'[data-action="'+control.dataset.action+'"]'};
+   setTimeout(()=>{if(acting===mine)acting=null},0);
+ },true);
+ const openCards=()=>{
+   const before=window.AtlasOpenCards,open=new Map();
+   for(const card of results.querySelectorAll(':scope > .placement.uxExpanded')){
+     const id=card.dataset.id,tab=card.querySelector('.atlasCardTabActive')?.dataset.atlasCardTab||before?.get(id)?.tab||'overview';
+     // How far the row of tabs was slid along, on a phone.
+     const slid=card.querySelector('.atlasCardTabs')?.scrollLeft??before?.get(id)?.slid??0;
+     open.set(id,{tab,slid,more:card.classList.contains('open')});
+   }
+   return open;
+ };
+ const reopenCards=open=>{
+   for(const card of results.children){
+     const kept=open.get(card.dataset?.id);if(!kept)continue;
+     card.classList.add('uxExpanded');
+     if(kept.more){card.classList.add('open');const more=card.querySelector('[data-action="more"]');if(more)more.textContent='Show less';}
+   }
+ };
+ let releasePlace=null;
+ const holdPlace=({cards,focus})=>{
+   releasePlace?.();
+   const find=id=>[...results.children].find(card=>card.dataset?.id===id);
+   // If the decision took the card off the list, the next one that is still there takes its place.
+   const kept=cards.find(x=>find(x.id));if(!kept)return;
+   const hold=()=>{
+     const card=find(kept.id);if(!card)return;
+     const by=card.getBoundingClientRect().top-kept.top;
+     if(Math.abs(by)>1)window.scrollBy({top:by,behavior:'instant'});
+     if(kept===cards[0]&&(!document.activeElement||document.activeElement===document.body))card.querySelector(focus)?.focus({preventScroll:true});
+   };
+   // Whoever moves the page themselves is left alone.
+   const types=['touchstart','wheel','keydown','pointerdown'];
+   const sizes=new ResizeObserver(hold);
+   const release=()=>{for(const type of types)window.removeEventListener(type,release,true);sizes.disconnect();releasePlace=null;window.AtlasHoldPlace=null;root.style.overflowAnchor=''};
+   for(const type of types)window.addEventListener(type,release,{capture:true,passive:true});
+   document.addEventListener('desk:before-navigation',release,{once:true});
+   // The browser's own way of keeping the place would move the page a second time.
+   root.style.overflowAnchor='none';
+   // The scripts that finish the cards call this at the end of each step, so the page is never left in the wrong place between two.
+   releasePlace=release;window.AtlasHoldPlace=hold;hold();
+   // Told of every change of size after the layout and before it is shown: the cards are finished in several steps, and
+   // the map above says how many places it shows a moment later, on one line or two.
+   sizes.observe($('explore'));sizes.observe(results);
+   // Held until the cards have been finished for a while. On a slow phone that takes several seconds.
+   let turns=0;
+   const later=()=>setTimeout(()=>{
+     if(releasePlace!==release)return;
+     const working=[...results.children].some(card=>card.dataset?.id&&card.dataset.atlasDetailTabs!=='1');
+     if(working&&++turns<20)later();else setTimeout(()=>{if(releasePlace===release)release()},1000);
+   },500);
+   later();
+ };
  function renderExplore(){
    if(!results||typeof sorted!=='function'||typeof matches!=='function')return;
    let options=[];
    try{options=sorted(getData().filter(matches))}catch{return}
    const newKey=JSON.stringify({s:$('search')?.value,sect:$('sector')?.value,reg:$('region')?.value,hrs:$('hours')?.value,sal:$('salary')?.value,sort:$('sort')?.value,dec:$('decision')?.value,visa:$('visa')?.value,hideAvoid:$('hideAvoid')?.checked,hideExcluded:excludedFilter?.checked,hideOuterLondon:$('hideOuterLondon')?.checked,hideShortlisted:filter?.checked,hideJustice:$('hideJustice')?.checked,hideMental:$('hideMental')?.checked,hideOtherSpecialist:$('hideOtherSpecialist')?.checked,specialistView:$('specialistView')?.value,
     qs:typeof quick!=='undefined'?[...quick]:[]});
+   const sameList=newKey===lastFilterKey&&renderedCatalogue===getData(),drawnPage=results.dataset.atlasPage;
+   const place=sameList?acting:null;acting=null;
    if(newKey!==lastFilterKey){
      if(!skipResetOnce)page=1;
      lastFilterKey=newKey;
@@ -259,10 +323,14 @@
    page=Math.min(Math.max(1,page),pages);
    const shown=options.slice((page-1)*size,page*size);
    $('count').textContent=catalogueTotal.toLocaleString('en-GB')+' total programmes · '+total.toLocaleString('en-GB')+' shown';
+   const open=sameList&&drawnPage===String(page)?openCards():new Map();window.AtlasOpenCards=open;
+   results.dataset.atlasPage=String(page);
    cleanupMiniMaps();
    results.innerHTML=shown.length?shown.map(p=>card(p)).join(''):'<div class="card empty uxEmptyState">No placements match those filters. Try broadening your criteria.</div>';
    pager(shown.length,total);
+   reopenCards(open);
    enhanceCards(results);
+   if(place)holdPlace(place);
    renderedCatalogue=getData();
    clearTimeout(mapPending);
    const mapItems=mapScopeAll?options:shown;
@@ -870,7 +938,8 @@
      else mountLocation();
    }
    const more=document.createElement('button');more.type='button';more.className='btn uxDetailButton';more.setAttribute('data-ux-expand','');
-   more.setAttribute('aria-expanded','false');more.textContent='See full details, location & pay';
+   const opened=article.classList.contains('uxExpanded');
+   more.setAttribute('aria-expanded',String(opened));more.textContent=opened?'Collapse details':'See full details, location & pay';
    article.append(more);
  }
  const selectProgramme=(id,pan=false)=>{

@@ -24,6 +24,16 @@ cd mobile && npm ci && npm test
 
 `npm run sync` rebuilds and updates both phone projects. Open `ios/App/App.xcodeproj` in Xcode 26 or later, or `android/` in Android Studio. The "Phone app" workflow builds both on GitHub, tests them and keeps iPhone pictures and an Android test app for 14 days. After a logo change, run `node artwork.cjs`.
 
+## Try it on an iPhone with TestFlight
+
+Once, with the paid Apple Developer Program:
+
+1. Register the app ID `uk.co.placementatlas.app` at [Identifiers](https://developer.apple.com/account/resources/identifiers/list), then add a new app with it in [App Store Connect](https://appstoreconnect.apple.com/apps).
+2. In App Store Connect, open Users and Access, Integrations, Team Keys, and create a key with **Admin** access. A less powerful key may not be allowed to sign the app.
+3. Save four [repository secrets](https://github.com/phivosmichailides/Placement_Atlas/settings/secrets/actions): `APPLE_TEAM_ID`, `APP_STORE_KEY_ID`, `APP_STORE_ISSUER_ID`, and `APP_STORE_KEY`, which is the whole text of the `.p8` file.
+
+Then, for each new version, run [Send to TestFlight](https://github.com/phivosmichailides/Placement_Atlas/actions/workflows/testflight.yml) from `main`. The build number goes up by itself. The version comes from `mobile/package.json`.
+
 ## Before the stores
 
 1. Merge, so that `app-check.html` is on the website. Sign-in in the app needs it.

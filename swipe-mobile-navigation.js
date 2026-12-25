@@ -36,7 +36,7 @@ const infoSheet=()=>{
   sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','tdInfoTitle');
   sheet.innerHTML='<h2 id="tdInfoTitle">How Swipe Mode works</h2>'+
     '<ul><li>Swipe left or tap ✕ for Like No.</li><li>Swipe right or tap ♥ to shortlist.</li>'+
-    '<li>Swipe up or tap ★ for Super Like.</li><li>Undo brings back your last swipe. Your choices are saved to the same Shortlist as Explore.</li></ul>'+
+    '<li>Swipe up or tap ★ for Love it.</li><li>Undo brings back your last swipe. Your choices are saved to the same Shortlist as Explore.</li></ul>'+
     '<p id="tdInfoNotes"></p><button type="button" id="tdInfoClose">Close</button>';
   document.body.append(shade,sheet);
   sheet.querySelector('#tdInfoClose').addEventListener('click',()=>closeInfo());

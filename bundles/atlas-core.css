@@ -239,7 +239,7 @@ html[data-theme="dark"] .recoWarn{border-color:#6f6448}
 .shortlistViewHint{margin:-5px 0 12px}
 html[data-theme="dark"] .shortlistViewOrder select{background:#15221b;color:var(--ink);border-color:#486352}
 @media(max-width:720px){.shortlistViewOrder{margin-left:0;flex-wrap:wrap}.shortlistViewOrder select{max-width:100%}}
-/* workspace-themes.css?v=20261108tube1 */
+/* workspace-themes.css?v=20261225mobile6 */
 :root{
 --ux-accent:#526954;--ux-accent-ink:#35523d;--ux-accent-soft:#e7ebe5;
 --ux-accent-border:#ccd6cb;--ux-cream:#f3f0e9;
@@ -591,14 +591,14 @@ html[data-layout="grid"] #reco .reco p{font-size:11px}
 @media(max-width:850px){html[data-layout="grid"] #reco{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:610px){html[data-layout="grid"] #reco{grid-template-columns:1fr}}
 .oriel-tube-marker{background:transparent;border:0}
-.oriel-tube-roundel{position:relative;display:block;width:19px;height:19px;box-sizing:border-box;border:3px solid #d7193f;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(20,25,30,.42)}
-.oriel-tube-roundel:after{content:"";position:absolute;left:-3px;right:-3px;top:4px;height:6px;background:#003b70;border-top:1px solid #fff;border-bottom:1px solid #fff;box-sizing:border-box}
-.oriel-tube-mini-marker .oriel-tube-roundel{width:15px;height:15px;border-width:2.5px}
-.oriel-tube-mini-marker .oriel-tube-roundel:after{left:-2.5px;right:-2.5px;top:3px;height:5px}
-.oriel-tube-marker:focus-visible .oriel-tube-roundel{outline:3px solid #e8c783;outline-offset:2px}
+.oriel-tube-dot{display:block;width:19px;height:19px;box-sizing:border-box;border:2px solid #fff;border-radius:6px;background:#3f4a5a;box-shadow:0 1px 5px rgba(20,25,30,.42);position:relative}
+.oriel-tube-dot:after{content:"";position:absolute;inset:4px;border-radius:2px;background:#fff}
+.oriel-tube-mini-marker .oriel-tube-dot{width:15px;height:15px;border-radius:5px}
+.oriel-tube-mini-marker .oriel-tube-dot:after{inset:3px}
+.oriel-tube-marker:focus-visible .oriel-tube-dot{outline:3px solid #e8c783;outline-offset:2px}
 .oriel-tube-legend{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
-.oriel-tube-legend-mark{position:relative;display:inline-block;width:15px;height:15px;box-sizing:border-box;border:2.5px solid #d7193f;border-radius:50%;background:#fff}
-.oriel-tube-legend-mark:after{content:"";position:absolute;left:-2px;right:-2px;top:3px;height:5px;background:#003b70;border-top:1px solid #fff;border-bottom:1px solid #fff}
+.oriel-tube-legend-mark{position:relative;display:inline-block;width:15px;height:15px;border-radius:5px;background:#3f4a5a}
+.oriel-tube-legend-mark:after{content:"";position:absolute;inset:4px;border-radius:2px;background:#fff}
 .oriel-tube-attribution{font-size:10px;color:var(--mut)}
 .oriel-tube-popup-content{min-width:150px;line-height:1.45}
 .oriel-tube-popup-content b{display:block;font-size:13px;margin-bottom:3px}

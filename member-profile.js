@@ -30,9 +30,9 @@
  };
  const acceptableOtherUniversity=value=>{
   const v=String(value||'').trim();
-  return v.length>=3&&v.length<=120&&/^[\\p{L}\\p{M}\\p{N} .,&'’()\\-]+$/u.test(v)&&
-    /[\\p{L}]{3,}/u.test(v)&&!/(https?:|www\\.|@|\\b(?:test|asdf|qwerty|fake|joke|poop|idiot|stupid|fuck|shit|bitch)\\b)/i.test(v)&&
-    !/(.)\\1{5,}/iu.test(v);
+  return v.length>=3&&v.length<=120&&/^[\p{L}\p{M}\p{N} .,&'’()\-]+$/u.test(v)&&
+    /\p{L}{3,}/u.test(v)&&!/(https?:|www\.|@|\b(?:test|asdf|qwerty|fake|joke|poop|idiot|stupid|fuck|shit|bitch)\b)/i.test(v)&&
+    !/(.)\1{5,}/iu.test(v);
  };
  const normaliseUsername=value=>String(value||'').normalize('NFC').trim().toLowerCase();
  const validUsername=value=>/^[a-zà-öø-ÿā-ɏḁ-ỿ][a-zà-öø-ÿā-ɏḁ-ỿ0-9_]{4,14}$/u.test(value);

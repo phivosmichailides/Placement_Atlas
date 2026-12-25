@@ -28,6 +28,7 @@
       '<button type="button" data-auth-mode="signin" aria-pressed="true">Sign in</button>',
       '<button type="button" data-auth-mode="signup" aria-pressed="false">Create account</button>',
       '</div>',
+      '<p class="cloudError" id="cloudAuthError" role="status" aria-live="polite"></p>',
       '<div id="cloudGoogleRegion"><button type="button" class="btn cloudGoogleButton" id="cloudGoogleSignIn"><span aria-hidden="true">G</span> Continue with Google</button></div>',
       '<div class="cloudOr" id="cloudAuthDivider"><span>or with email</span></div>',
       '<form id="cloudPasswordForm" novalidate>',
@@ -76,7 +77,6 @@
       '<button class="cloudTextAction cloudBack" type="button" id="cloudBackButton" hidden>Back to sign in</button>',
       '<p class="cloudFine" id="cloudAuthFine">Don’t have an account? Choose Create account above.</p>',
       '<p class="cloudPrivacy">Your workspace is private to your account. <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>',
-      '<p class="cloudError" id="cloudAuthError" role="status" aria-live="polite"></p>',
       '</section>'
     ].join('');
     document.body.appendChild(overlay);

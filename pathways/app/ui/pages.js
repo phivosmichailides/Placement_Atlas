@@ -1,14 +1,14 @@
 /* Pages shared by medicine and dentistry. Anything that differs comes from the profession module. */
-import { html } from '../core/html.js?v=20261225003256-b3e1b1cb50';
-import { compareScenarios } from '../core/score.js?v=20261225003256-b3e1b1cb50';
-import { runPIA, runRankOrder } from '../core/allocation.js?v=20261225003256-b3e1b1cb50';
-import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261225003256-b3e1b1cb50';
-import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261225003256-b3e1b1cb50';
-import * as M from '../professions/medicine.js?v=20261225003256-b3e1b1cb50';
-import * as D from '../professions/dentistry.js?v=20261225003256-b3e1b1cb50';
-import * as mv from './medicine.js?v=20261225003256-b3e1b1cb50';
-import * as dv from './dentistry.js?v=20261225003256-b3e1b1cb50';
-import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261225003256-b3e1b1cb50';
+import { html } from '../core/html.js?v=20261225004145-195e3174b1';
+import { compareScenarios } from '../core/score.js?v=20261225004145-195e3174b1';
+import { runPIA, runRankOrder } from '../core/allocation.js?v=20261225004145-195e3174b1';
+import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261225004145-195e3174b1';
+import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261225004145-195e3174b1';
+import * as M from '../professions/medicine.js?v=20261225004145-195e3174b1';
+import * as D from '../professions/dentistry.js?v=20261225004145-195e3174b1';
+import * as mv from './medicine.js?v=20261225004145-195e3174b1';
+import * as dv from './dentistry.js?v=20261225004145-195e3174b1';
+import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261225004145-195e3174b1';
 
 const NAMES = { medicine: 'Medicine', dentistry: 'Dentistry' };
 const h1 = (over, text, sub = '') => html`<header class="page-head"><div>${over && eyebrow(over)}<h1 tabindex="-1">${text}</h1>${sub && html`<p>${sub}</p>`}</div></header>`;
@@ -22,7 +22,7 @@ export function shell(app, body) {
   <main id="main" class="wrap" tabindex="-1">
     ${app.sample && html`<div class="sample-bar" role="note"><b>Sample data.</b> <span>These hospitals, practices and programmes are made up. Nothing here can be applied for.</span> <button class="btn" data-act="real">Back to real data</button></div>`}
     ${(p ? app.flags.testing[p] : Object.values(app.flags.testing).some(Boolean)) && html`<p class="test-bar" role="note"><b>Test version.</b> Something may be wrong, so check before you rely on it. <a href="mailto:placementatlas@hotmail.com?subject=Medicine%20and%20dentistry%20test">Tell us what you find</a></p>`}
-    ${problem && html`<p class="notice" role="alert">${problem}</p>`}${body}</main>
+    ${problem && html`<p class="notice" role="alert" data-problem>${problem}</p>`}${body}</main>
   ${toast && html`<div class="toast"><p role="alert">${toast}</p><button class="btn" data-act="shut">Close</button></div>`}
   <footer class="wrap foot"><p><b>Preview.</b> Placement Atlas is independent. It is not run by the NHS, UKFPO, Oriel or any foundation school, and it never sends anything to Oriel. Always check dates and rules at the official source.</p><p><a href="/privacy.html#medicine-dentistry">Privacy</a></p></footer>`;
 }
@@ -70,11 +70,14 @@ const matchPicker = app => {
 };
 
 export function overview(app) {
-  const s = app.state, now = app.now(), dates = myDates(app), soonest = next(dates, now), upcoming = keyDate(app, dates, now) || soonest, stage = app.mod.STAGES.find(x => x.id === s.stage), p = app.profession, path = stagePath(app);
+  const s = app.state, now = app.now(), dates = myDates(app);
+  // Until a school is chosen, the big date is the one for England, Scotland and Wales. Northern Ireland's is in the list.
+  const main = s.schoolId ? dates : dates.filter(d => d.appliesTo?.join() !== 'Northern Ireland'), soonest = next(main, now), upcoming = keyDate(app, main, now) || soonest, stage = app.mod.STAGES.find(x => x.id === s.stage), p = app.profession, path = stagePath(app);
   const at = s.stage === 'exploring' ? -1 : path.findIndex(([id]) => id === (s.stage === 'school' && !path.some(([x]) => x === 'school') ? 'group' : s.stage)), kind = focusOf(app), days = upcoming && daysUntil(status(upcoming, now) === 'open' || !upcoming.start ? upcoming.end || upcoming.start : upcoming.start, now);
   const rankKind = kind === 'scotland' ? 'trainers' : kind, ranked = app.list(rankKind).order.length;
+  const asks = kind === 'groups' ? 'programmes' : kind; // there is nothing to ask about groups
   const todo = kind === 'scotland' ? [['scotland', 'Plan your visits and trainers', `${s.trainers.length} added`]] : [
-    ['preferences', Object.keys(app.prefs(kind).weights).length ? 'Adjust what matters to you' : 'Say what matters to you', !criteriaFor(app, kind).some(c => c.needsHome) ? 'Answer what you like and skip the rest' : s.home ? `Home: ${s.home.label}` : 'Add your postcode to compare distance'],
+    [`preferences?kind=${asks}`, Object.keys(app.prefs(asks).weights).length ? 'Adjust what matters to you' : 'Say what matters to you', !criteriaFor(app, asks).some(c => c.needsHome) ? 'Answer what you like and skip the rest' : s.home ? `Home: ${s.home.label}` : 'Add your postcode to compare distance'],
     [`explore?kind=${kind}`, `Explore ${app.mod.KINDS[kind].many.toLowerCase()}`, stage.needs && s.schoolId ? `Only those in ${app.cat.byId.get(s.groupId)?.name || app.cat.byId.get(s.schoolId)?.name}` : 'Everything we hold'],
     ['ranking', 'Build your order', ranked ? `${ranked} in your list` : 'Nothing in your list yet']];
   return html`${h1(app.mod.strap, stage.label, stage.hint)}
@@ -163,7 +166,7 @@ export function explore(app) {
       ${filterFields(app, kind)}<label class="check"><input type="checkbox" name="hidden" data-change="filter" ${f.hidden ? 'checked' : ''}> Show ones I have hidden</label>
       ${used && html`<a class="btn quiet" href="#/${p}/explore?kind=${kind}" data-act="clear">Clear filters</a>`}</form>
     <section aria-label="Results"><div class="split found"><p aria-live="polite"><b>${plural(found.length, app.mod.KINDS[kind].one)}</b>${group ? ` in ${app.cat.byId.get(group)?.name}` : stage?.needs && app.view.schoolId ? ` in ${app.cat.byId.get(app.view.groupId || app.view.schoolId)?.name}` : ''}</p>
-        <div class="row">${canMap && html`<button class="btn" data-act="map" aria-pressed="${app.mapOn}">${app.mapOn ? 'Hide map' : 'Show map'}</button>`}${field('Sort', select('sort', f.sort || 'match', sorts))}</div></div>
+        <div class="row">${canMap && html`<button class="btn" data-act="map" data-key="map" aria-pressed="${app.mapOn}">${app.mapOn ? 'Hide map' : 'Show map'}</button>`}${field('Sort', select('sort', f.sort || 'match', sorts))}</div></div>
       ${canMap && app.mapOn && html`<div class="map tall" data-map></div>`}
       ${!personal && app.mod.CRITERIA[kind]?.length > 0 && html`<p class="notice"><a href="#prefs">Say what matters to you</a> to see how each one fits, and why.</p>`}
       ${shown.length ? html`<ul class="cards">${shown.map(({ item, result }) => cardView(kind, item, result, app))}</ul>` : empty('Nothing matches', 'Try fewer filters.', html`<button class="btn" data-act="clear">Clear filters</button>`)}
@@ -211,17 +214,17 @@ export function ranking(app) {
   const text = { schools: html`Put all ${app.items('schools').length} in order. Oriel ${out('https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/how-to-apply-on-oriel/preferences/', 'asks for every school')}, by midday on 10 February 2027. Leaving one out here does not stop you being placed there.`, groups: 'Rank every group in your school.', programmes: 'Rank as many as you can. If none of your choices has room, you are placed at random in what is left.', schemes: 'Rank only schemes you would accept. Leave out any you would turn down.', practices: 'Your region will send its own form and dates. Use this list to get ready.' }[kind];
   return html`${h1('', `Rank your ${k.many.toLowerCase()}`, text)}<nav class="segments" aria-label="Which list">${kinds.map(x => html`<a href="#/${p}/ranking?kind=${x}" ${x === kind ? html`aria-current="true"` : ''}>${app.mod.KINDS[x].many} <span class="count">${app.list(x).order.length}</span></a>`)}</nav>
   ${from > 0 && html`<p class="notice">${plural(from, 'choice')} from your earlier list ${from === 1 ? 'is' : 'are'} here too. <button class="link" data-act="bring" data-kind="${kind}" data-from="${wide}">Bring ${from === 1 ? 'it' : 'them'} over</button></p>`}
-  ${rows.length ? html`<div class="row tools">${app.mod.CRITERIA[kind]?.length > 0 && html`<button class="btn" data-act="suggest" data-kind="${kind}">Suggest an order</button>`}<button class="btn" data-act="undo" ${app.undo?.key === key ? '' : 'disabled'}>Undo</button><button class="btn primary" data-act="exportlist" data-kind="${kind}">Download spreadsheet</button><button class="btn" data-act="print">Print</button></div>
+  ${rows.length ? html`<div class="row tools">${app.mod.CRITERIA[kind]?.length > 0 && html`<button class="btn" data-act="suggest" data-kind="${kind}" data-key="suggest">Suggest an order</button>`}<button class="btn" data-act="undo" data-key="undo" ${app.undo?.key === key ? '' : 'disabled'}>Undo</button><button class="btn primary" data-act="exportlist" data-kind="${kind}">Download spreadsheet</button><button class="btn" data-act="print">Print</button></div>
     <p class="small">Placement Atlas does not send this to Oriel. You need to enter it there yourself, and press Save.</p>
     <ol class="ranked">${rows.map(({ id, item }, i) => { const r = item && app.score(kind, item), name = item ? app.mod.title(item) : 'No longer in the list';
       return html`<li data-drag="${id}" data-kind="${kind}" draggable="true" class="${item && eligible.has(id) ? '' : 'gone'}"><span class="grip" aria-hidden="true">⠿</span><input class="pos" type="number" inputmode="numeric" min="1" max="${rows.length}" value="${i + 1}" data-change="position" data-kind="${kind}" data-id="${id}" data-key="pos-${id}" aria-label="Position of ${name}">
         <div class="what"><b>${item ? html`<a href="${app.views.card(kind, item, r, app).href}">${name}</a>` : name}</b> ${item?.fictional ? badge('fictional') : ''}<span class="small">${!item ? id : !eligible.has(id) ? 'Outside your current school, group or scheme' : kind === 'programmes' ? item.posts.map(x => x.specialty ? M.specialtyName(x.specialty) : x.title || '?').join(' · ') : item.region || item.nation || item.area || item.postcode || ''}</span>
           <input class="note" data-change="note" data-kind="${kind}" data-id="${id}" value="${l.notes[id] || ''}" placeholder="Add a note" aria-label="Note about ${name}" maxlength="2000"></div>
         <div class="side">${r?.state === 'scored' && html`<span class="small">${r.band}</span>`}${l.manual[id] && html`<button class="link" data-act="unfix" data-kind="${kind}" data-id="${id}">Placed by you<span class="sr">. Let suggestions move ${name}</span></button>`}
-          <span class="arrows"><button data-act="up" data-kind="${kind}" data-id="${id}" data-key="up-${id}" aria-label="Move ${name} up" ${i ? '' : 'disabled'}>↑</button><button data-act="down" data-kind="${kind}" data-id="${id}" data-key="down-${id}" aria-label="Move ${name} down" ${i < rows.length - 1 ? '' : 'disabled'}>↓</button><button data-act="rank" data-kind="${kind}" data-id="${id}" aria-label="Remove ${name}">×</button></span></div></li>`; })}</ol>`
+          <span class="arrows"><button data-act="up" data-kind="${kind}" data-id="${id}" data-key="up-${id}" aria-label="Move ${name} up" ${i ? '' : 'disabled'}>↑</button><button data-act="down" data-kind="${kind}" data-id="${id}" data-key="down-${id}" aria-label="Move ${name} down" ${i < rows.length - 1 ? '' : 'disabled'}>↓</button><button data-act="rank" data-kind="${kind}" data-id="${id}" data-key="drop-${id}" aria-label="Remove ${name}">×</button></span></div></li>`; })}</ol>`
     : empty('Your list is empty', `Add ${k.many.toLowerCase()} from Explore, then put them in order here.`, html`<p class="row"><a class="btn primary" href="#/${p}/explore?kind=${kind}">Explore ${k.many.toLowerCase()}</a></p>`)}
   ${(() => { const n = app.items(kind).filter(i => app.state.hidden[i.id] && !l.order.includes(i.id)).length; return n > 0 && app.profession === 'medicine' && html`<p class="notice">${plural(n, 'one', 'ones')} you hid ${n === 1 ? 'is' : 'are'} not in this list. Hiding only affects Placement Atlas. ${kind === 'schools' ? 'Oriel still needs every school in your order.' : 'In Oriel, if none of your choices has room, you can be placed at random in one you left out.'}</p>`; })()}
-  ${eligible.size > rows.length && html`<p class="more"><button class="btn" data-act="addall" data-kind="${kind}">Add all ${eligible.size} to the end</button> <span class="small">${kind === 'schools' && rows.length ? `You have ranked ${rows.length} of ${eligible.size}. ` : ''}Leaves out any you have hidden. ${kind === 'schemes' ? 'Only do this if you would accept every one.' : ''}</span></p>`}`;
+  ${eligible.size > rows.length && html`<p class="more"><button class="btn" data-act="addall" data-kind="${kind}" data-key="addall">Add all ${eligible.size} to the end</button> <span class="small">${kind === 'schools' && rows.length ? `You have ranked ${rows.length} of ${eligible.size}. ` : ''}Leaves out any you have hidden. ${kind === 'schemes' ? 'Only do this if you would accept every one.' : ''}</span></p>`}`;
 }
 
 /* Preferences --------------------------------------------------------------------------------------------------- */
@@ -233,6 +236,7 @@ export function preferences(app) {
   const saved = app.state.scenarios.filter(s => s.kind === kind), musts = criteria.filter(c => c.must);
   return html`${h1('', 'What matters to you', 'Answer what you like and skip the rest. Anything you skip is left out.')}
   <nav class="segments" aria-label="Preferences for">${kinds.map(k => html`<a href="#/${app.profession}/preferences?kind=${k}" ${k === kind ? html`aria-current="true"` : ''}>${app.mod.KINDS[k].many}</a>`)}</nav>
+  ${app.sample && html`<p class="notice">These are your own answers. Changes here stay when you leave the sample data.</p>`}
   ${criteria.some(c => c.needsHome) && homeForm(app)}
   ${criteria.map(c => { const options = c.options === 'regions' ? D.regions(app.cat) : c.options, a = p.answers[c.id], on = v => Array.isArray(a) ? a.includes(v) : a === v, answered = Array.isArray(a) ? a.length : a, w = p.weights[c.id] ?? 0;
     return html`<fieldset class="panel question"><legend>${c.question}</legend><div class="picks">${options.map(([v, label]) => html`<button type="button" class="pick" data-act="pick" data-kind="${kind}" data-id="${c.id}" data-value="${v}" data-key="pick-${c.id}-${v}" aria-pressed="${!!on(v)}">${label}</button>`)}</div>
@@ -304,7 +308,7 @@ export function scotland(app) {
   <section class="panel"><div class="split"><h2>The steps</h2><span class="small">${out(app.cat.sources['scot-dvt']?.url, 'Official page')}</span></div>${timeline(dates, app.cat, { now })}</section>
   <section class="panel"><h2>The rules</h2><ul class="ticks">${rules.map(x => html`<li>${x.text}</li>`)}</ul><p class="small">${out(app.cat.sources['scot-dvt-handbook']?.url, 'Applicant handbook')}</p></section>
   <form class="panel" data-form="trainer"><h2>Your trainers</h2><p>The list of trainers is only open to applicants, so add the ones you are interested in as you find them.</p><div class="row">${field('Trainer or practice', html`<input name="trainer" maxlength="120" autocomplete="off">`)}${field('Town, or postcode for distance', html`<input name="place" maxlength="120" autocomplete="off">`)}<label class="check"><input type="checkbox" name="rural"> Rural practice</label><button class="btn primary">Add</button></div><p class="small">Rural practices open for visits on 21 May 2027, three days before the rest, and can appoint directly.</p></form>
-  ${s.trainers.some(t => s.visits[t.id]?.when) && html`<div class="row"><button class="btn" data-act="visit-calendar">Add visits to my calendar</button></div>`}
+  ${s.trainers.length > 0 && html`<div class="row"><button class="btn" data-act="visit-calendar">Add visits to my calendar</button></div>`}
   ${s.trainers.length > 0 && html`<ul class="visits">${s.trainers.map(t => visitRow(app, t.id, s.visits[t.id] || { when: '', state: '', note: '' }, t, html`<div><button class="btn ${l.order.includes(t.id) ? 'on' : ''}" data-act="trainer-rank" data-key="seven-${t.id}" data-id="${t.id}" aria-pressed="${l.order.includes(t.id)}">${l.order.includes(t.id) ? 'In my seven' : 'Add to my seven'}<span class="sr">: ${t.name}</span></button></div>`))}</ul>
     <section class="panel"><div class="split"><h2>My seven <span class="count">${l.order.length} of 7</span></h2><button class="btn" data-act="exportlist" data-kind="trainers" ${l.order.length ? '' : 'disabled'}>Download</button></div>
       ${l.order.length ? html`<ol class="ranked">${l.order.map((id, i) => { const t = s.trainers.find(x => x.id === id); return html`<li data-drag="${id}" data-kind="trainers" draggable="true"><span class="grip" aria-hidden="true">⠿</span><b class="posn">${i + 1}</b><div class="what"><b>${t?.name}</b><span class="small">${t?.place}</span></div><span class="arrows"><button data-act="up" data-kind="trainers" data-id="${id}" data-key="up-${id}" aria-label="Move ${t?.name} up" ${i ? '' : 'disabled'}>↑</button><button data-act="down" data-kind="trainers" data-id="${id}" data-key="down-${id}" aria-label="Move ${t?.name} down" ${i < l.order.length - 1 ? '' : 'disabled'}>↓</button></span></li>`; })}</ol>` : html`<p>Nothing ranked yet.</p>`}</section>`}`;

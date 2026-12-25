@@ -1,7 +1,7 @@
 /* Medicine: UK Foundation Programme. Words, stages, filters and criteria that only make sense here. */
-import { fact, unknown } from '../core/score.js?v=20261225003256-b3e1b1cb50';
-import { miles, roundMiles } from '../core/geo.js?v=20261225003256-b3e1b1cb50';
-import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225003256-b3e1b1cb50';
+import { fact, unknown } from '../core/score.js?v=20261225004145-195e3174b1';
+import { miles, roundMiles } from '../core/geo.js?v=20261225004145-195e3174b1';
+import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225004145-195e3174b1';
 
 export const id = 'medicine';
 export const name = 'Medicine';
@@ -10,7 +10,7 @@ export const strap = 'UK Foundation Programme, starting August 2027';
 /* Where the applicant is decides what is worth looking at. */
 export const STAGES = [
   { id: 'exploring', label: 'Just looking', hint: 'You have not applied yet, or you are planning ahead.', focus: 'schools' },
-  { id: 'applied', label: 'Applied, waiting for a school', hint: 'You can still change your foundation school order in Oriel until midday on 10 February 2027.', focus: 'schools' },
+  { id: 'applied', label: 'Applied, waiting for a school', hint: 'Your foundation school order in Oriel closes at midday on 10 February 2027.', focus: 'schools' },
   { id: 'school', label: 'I have my foundation school', hint: 'Next, you rank groups. In Northern Ireland you go straight to programmes.', focus: 'groups', needs: 'school' },
   { id: 'group', label: 'I have my group', hint: 'Now you rank the programmes in it.', focus: 'programmes', needs: 'group' },
   { id: 'programme', label: 'I have my programme', hint: 'Look at your rotations and plan the move.', focus: 'programmes', needs: 'group' }
@@ -110,7 +110,7 @@ const schoolCriteria = [
     id: 'distance', label: 'Distance from home', question: 'How far from home is comfortable?', type: 'one', options: DISTANCES, needsHome: true,
     evaluate(s, answer, ctx) {
       if (!ctx.home) return unknown('Add your postcode to compare distance');
-      const pts = schoolPoints(s, ctx.home); if (!pts.length) return unknown('This school lists counties, not towns, so distance is not known');
+      const pts = schoolPoints(s, ctx.home); if (!pts.length) return unknown('We could not place the areas this school lists, so distance is not known');
       const wanted = Number(answer);
       return fact(pts.reduce((sum, p) => sum + near(p.m, wanted), 0) / pts.length, `listed towns are ${roundMiles(pts[0].m)} to ${roundMiles(pts.at(-1).m)} miles away`, pts.length / s.towns.length);
     }

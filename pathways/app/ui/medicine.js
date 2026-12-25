@@ -1,7 +1,7 @@
-import { html } from '../core/html.js?v=20261225003256-b3e1b1cb50';
-import * as M from '../professions/medicine.js?v=20261225003256-b3e1b1cb50';
-import { miles, roundMiles } from '../core/geo.js?v=20261225003256-b3e1b1cb50';
-import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225003256-b3e1b1cb50';
+import { html } from '../core/html.js?v=20261225004145-195e3174b1';
+import * as M from '../professions/medicine.js?v=20261225004145-195e3174b1';
+import { miles, roundMiles } from '../core/geo.js?v=20261225004145-195e3174b1';
+import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225004145-195e3174b1';
 
 const YES = { yes: 'Yes', no: 'No', varies: 'Depends on the programme', 'see-page': 'See the school page', unknown: 'See the school page' };
 const LINKS = { programme: 'Kept to programme', group: 'Kept to group', school: 'Kept to school only', none: 'Not kept past the school stage', unknown: 'See the school page' };
@@ -77,7 +77,7 @@ export function school(item, app) {
       <p>First choices for each place. The line marks one each. ${years.length > 0 && `In ${years.at(-1)[0]}, ${years.at(-1)[1].ratio > 1 ? 'more people put it first than it had places' : years.at(-1)[1].ratio === 1 ? 'it had about as many first choices as places' : 'it had more places than first choices'}.`}</p>
       <p class="small">This describes past years. It is not your chance of getting in, which depends on a random rank and on what others choose. For 2026 this counts the main allocation only. People on the reserve list are in the figures below.</p>
       <details><summary>Figures</summary><table><thead><tr><th scope="col">Year</th><th scope="col">Places</th><th scope="col">First choices</th><th scope="col">Per place</th></tr></thead><tbody>${all.flatMap(([y, d]) => d.primary ? [[`${y}, main allocation`, main(d)], [`${y}, with reserve list`, d]] : [[y, d]]).map(([y, d]) => html`<tr><th scope="row">${y}</th><td>${d.programmes?.toLocaleString('en-GB')}</td><td>${d.firstChoices?.toLocaleString('en-GB')}</td><td>${d.ratio?.toFixed(2)}</td></tr>`)}</tbody></table></details></section>
-    <section class="panel"><h2>Where it covers</h2>${mapped > 0 && html`<div class="map" data-map></div>`}<ul class="chips">${near.map(t => html`<li>${chip(t.m != null ? `${t.name}, ${roundMiles(t.m)} mi` : t.name)}</li>`)}</ul><p class="small">Places the school lists. The school says the list is not complete. ${mapped ? 'Points are towns, not hospitals.' : 'It names areas, not towns, so there is no map.'}${mapped > 0 && mapped < near.length && ' Places that are areas, or that we could not place for certain, are not on the map.'}</p></section>
+    <section class="panel"><h2>Where it covers</h2>${mapped > 0 && html`<div class="map" data-map></div>`}<ul class="chips">${near.map(t => html`<li>${chip(t.m != null ? `${t.name}, ${roundMiles(t.m)} mi` : t.name)}</li>`)}</ul><p class="small">Places the school lists. The school says the list is not complete. ${mapped ? 'Points are towns, not hospitals.' : 'We could not place these on a map, because they are areas or cover more than one town.'}${mapped > 0 && mapped < near.length && ' Places that are areas, or that we could not place for certain, are not on the map.'}</p></section>
     <section class="panel"><h2>How it fits you</h2>${match(result, { full: true })}${reasons(result)}</section>
   </div>
   <section class="panel"><h2>Groups and programmes</h2>${groups.length ? html`<ul class="plain">${groups.map(g => html`<li><a href="#/medicine/explore?kind=programmes&group=${encodeURIComponent(g.id)}">${g.name}</a> · ${plural(g.programmeCount, 'programme')}</li>`)}</ul>` : html`<p>We do not hold this school's list. It opens in Oriel to people allocated there. If you have the spreadsheet, <a href="#/medicine/import">load it here</a>. The ${out(item.url, 'school page')} links to its own site.</p>`}</section>`;
@@ -99,7 +99,7 @@ export const exportRow = (kind, i, app) => kind === 'programmes'
   ? { School: app.cat.byId.get(i.schoolId)?.name, Group: app.cat.byId.get(i.groupId)?.name, Code: i.code, Title: i.name || '', ...Object.fromEntries([1, 2].flatMap(y => [1, 2, 3].map(o => { const p = i.posts.find(x => x.year === y && x.order === o); return [`F${y} placement ${o}`, p?.title || 'Not published']; }))) }
   : { Name: i.name, ...(kind === 'schools' ? { Nation: i.nation } : { School: app.cat.byId.get(i.schoolId)?.name }) };
 const DEMO = 'You can practise with a made-up set now, or load a spreadsheet you already have.';
-export const nothingYet = (kind, app) => empty(kind === 'groups' ? 'Groups are not open yet' : 'Programme lists are not open yet',
+export const nothingYet = (kind, app) => empty(kind === 'groups' ? 'We do not hold any groups yet' : 'We do not hold any programmes yet',
   kind === 'groups' ? `Oriel shows groups once you have a foundation school. You rank them from midday on 25 February to midday on 10 March 2027. Northern Ireland has no groups. ${DEMO}`
     : M.usesGroups(app.cat.byId.get(app.view.schoolId)) ? `Oriel shows programmes once you are matched to a group. In England, Scotland and Wales that is 18 March 2027. In Northern Ireland you rank them from 25 February. ${DEMO}`
       : `In Northern Ireland you rank programmes from midday on 25 February to midday on 31 March 2027. There is no group step. ${DEMO}`,

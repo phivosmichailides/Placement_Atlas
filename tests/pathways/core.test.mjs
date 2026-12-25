@@ -122,3 +122,8 @@ test('a window gives two calendar entries, so its close never reads as the time 
 });
 
 test('a button that is not pressed says so', () => { assert.equal(String(html`<b aria-pressed="${false}">${false}</b>`), '<b aria-pressed="false"></b>'); });
+
+test('undoing a move keeps notes written since, and undoing a removal brings the note back', () => {
+  const before = { order: ['a', 'b'], manual: {}, notes: { a: 'old', b: 'gone' } }, moved = rank.note(rank.note(rank.step(before, 'b', -1), 'a', 'new'), 'b', '');
+  assert.deepEqual(rank.undo(before, moved), { order: ['a', 'b'], manual: {}, notes: { a: 'new' } }); assert.deepEqual(rank.undo(before, rank.remove(before, 'a')).notes, { a: 'old', b: 'gone' });
+});

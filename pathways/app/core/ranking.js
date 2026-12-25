@@ -38,6 +38,13 @@ export function note(list, id, text) {
 
 export function release(list, id) { const next = copy(list); delete next.manual[id]; return next; }
 
+/** Go back to an earlier order. Notes are not part of the move, so what is written now stays. */
+export function undo(before, now) {
+  const next = copy(before);
+  for (const id of next.order) if (now.order.includes(id)) { if (now.notes[id]) next.notes[id] = now.notes[id]; else delete next.notes[id]; }
+  return next;
+}
+
 /** Reorder only the items the applicant has not placed by hand. `suggested` is a list of ids, best first. */
 export function applySuggestion(list, suggested) {
   const position = new Map(suggested.map((id, i) => [id, i]));

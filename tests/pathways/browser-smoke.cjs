@@ -321,33 +321,48 @@ const holding = async (t, file) => {
 };
 /** Remembers whether the page ever said these words, however briefly. */
 const watchFor = (page, words) => page.addInitScript(words => { window.said = false; new MutationObserver(() => { if (document.body?.textContent.includes(words)) window.said = true; }).observe(document, { childList: true, subtree: true }); }, words);
+/** Safari's engine refuses everything while the next page is awaited, even a picture that needs no connection. Chromium does not, so `window.refusing` makes the pictures fail here as they do there. */
+const asSafari = page => page.addInitScript(() => { window.refusing ??= false; const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'); Object.defineProperty(HTMLImageElement.prototype, 'src', { ...src, set(v) { if (window.refusing) setTimeout(() => this.dispatchEvent(new Event('error'))); else src.set.call(this, v); } }); });
+const refusing = (page, on) => page.evaluate(on => { window.refusing = on; }, on);
 const NOT_LOADED = 'The data did not load', tell = (page, ...events) => page.evaluate(events => { for (const e of events) dispatchEvent(new Event(e)); }, events);
 groups['a page that is being left'] = [{}, async t => {
   const p = t.page, data = await holding(t, /\/data\/medicine\.json/), quiet = async () => !await p.evaluate(() => window.said) && t.errors().length === 0; await watchFor(p, NOT_LOADED);
   const open = async name => { data.clear(); await p.goto(`${t.base}/pathways/?${name}#/medicine/overview`); await data.nth(1); };
   await open('gone'); await tell(p, 'pagehide'); await (await data.nth(1)).fail(); await p.waitForTimeout(1500); t.ok(await quiet() && data.count() === 1, 'a load that is stopped once the page has gone is not a failure, and is not tried again');
   await tell(p, 'pageshow'); await (await data.nth(2)).pass(); await p.locator('.stages').waitFor(); t.ok(await quiet(), 'and if the page comes back, it is loaded and drawn');
-  await open('going'); await tell(p, 'beforeunload'); for (const n of [1, 2, 3]) { await (await data.nth(n)).fail(); await p.waitForTimeout(100); assert.ok(await quiet(), `failure ${n} while leaving`); }
-  const last = await data.nth(4); await tell(p, 'pagehide'); await last.fail(); await p.waitForTimeout(1500); t.ok(await quiet() && data.count() === 4, 'nor is one that is stopped, again and again, while the next page is awaited');
+  await open('going'); for (const n of [1, 2, 3]) { const one = await data.nth(n); await tell(p, 'beforeunload'); await one.fail(); await p.waitForTimeout(100); assert.ok(await quiet(), `failure ${n} while leaving`); }
+  const last = await data.nth(4); await tell(p, 'pagehide'); await last.fail(); await p.waitForTimeout(1500); t.ok(await quiet() && data.count() === 4, 'nor is one that is stopped because the page is told, again and again, that it is going');
   await open('stays'); await tell(p, 'beforeunload'); await (await data.nth(1)).fail(); const second = await data.nth(2); t.ok(await quiet(), 'a page that said it was going and is still here asks again'); await second.pass(); await p.locator('.stages').waitFor(); t.ok(await quiet(), 'and is drawn, with nothing reported');
 }];
+groups['leaving in Safari and on an iPhone'] = [{}, async t => {
+  // An iPhone does not send beforeunload, so nothing here tells the page that it is going. It has to see that everything is refused.
+  const p = t.page, data = await holding(t, /\/data\/medicine\.json/), quiet = async () => !await p.evaluate(() => window.said) && t.errors().length === 0; await watchFor(p, NOT_LOADED); await asSafari(p);
+  const open = async name => { data.clear(); await p.goto(`${t.base}/pathways/?${name}#/medicine/overview`); await data.nth(1); };
+  await open('slow'); await refusing(p, true); await (await data.nth(1)).fail(); await p.waitForTimeout(7000); t.ok(await quiet() && data.count() === 1, 'however long the next page takes, nothing is reported and nothing is asked for');
+  await tell(p, 'pagehide'); await p.waitForTimeout(1300); t.ok(await quiet() && data.count() === 1, 'nor once the page has gone');
+  await open('stopped'); await refusing(p, true); await (await data.nth(1)).fail(); await p.waitForTimeout(1500); await refusing(p, false); await (await data.nth(2)).pass(); await p.locator('.stages').waitFor(); t.ok(await quiet(), 'and if the page stays after all, it is loaded and drawn');
+  await p.addInitScript(() => { window.refusing = true; }); await open('pictures'); await (await data.nth(1)).fail(); await (await data.nth(2)).fail(); await p.getByText(NOT_LOADED).waitFor(); t.expectError('Failed to fetch'); t.ok(true, 'someone who has pictures turned off is still told when there is no data');
+}];
 groups['a page that stays and has no data'] = [{}, async t => {
-  const p = t.page, data = await holding(t, /\/data\/medicine\.json/), says = () => p.getByText(NOT_LOADED).waitFor(); let failing = true; await watchFor(p, NOT_LOADED);
-  const failAll = async () => { for (let n = 1; failing; n++) await (await data.nth(n)).fail(); }, open = async name => { data.clear(); await p.goto(`${t.base}/pathways/?${name}#/medicine/overview`); await data.nth(1); };
-  await open('stays'); await tell(p, 'beforeunload'); const all = failAll().catch(() => { /* no more are asked for */ }); await p.waitForTimeout(2500); assert.ok(!await p.evaluate(() => window.said) && !t.errors().length, 'too soon'); await says(); failing = false; t.expectError('Failed to fetch'); t.ok(t.errors().length === 0, 'it said it was going, stayed, and really has no data: it says so, once'); await all;
+  const p = t.page, data = await holding(t, /\/data\/medicine\.json/), says = () => p.getByText(NOT_LOADED).waitFor(); await watchFor(p, NOT_LOADED);
+  const open = async name => { data.clear(); await p.goto(`${t.base}/pathways/?${name}#/medicine/overview`); await data.nth(1); };
+  await open('stays'); await tell(p, 'beforeunload'); for (const n of [1, 2]) await (await data.nth(n)).fail(); const third = await data.nth(3); assert.ok(!await p.evaluate(() => window.said) && !t.errors().length, 'too soon'); await third.fail(); await says(); t.expectError('Failed to fetch'); t.ok(t.errors().length === 0 && data.count() === 3, 'it said it was going, stayed, and really has no data: it says so, once');
   await open('plain'); await (await data.nth(1)).fail(); const from = Date.now(); await (await data.nth(2)).fail(); await says(); t.expectError('Failed to fetch'); t.ok(Date.now() - from < 3000 && data.count() === 2, 'with no sign of leaving, it says so after one more try');
   await open('once'); await (await data.nth(1)).fail(); await (await data.nth(2)).pass(); await p.locator('.stages').waitFor(); t.ok(!await p.evaluate(() => window.said), 'a request that fails once is not a failure');
+  await p.goto(`${t.base}/pathways/?click#/`); data.clear(); await p.locator('main a[href^="#/medicine"]').first().click(); await (await data.nth(1)).fail(); const since = Date.now(); await (await data.nth(2)).fail(); await says(); t.expectError('Failed to fetch'); t.ok(Date.now() - since < 3000 && data.count() === 2, 'a link inside the app does not count as leaving');
   await p.goto(`${t.base}/pathways/?away#/`); await p.waitForSelector('h1'); await tell(p, 'pagehide'); data.clear(); await p.evaluate(() => { location.hash = '#/medicine/overview'; }); await (await data.nth(1)).fail(); await (await data.nth(2)).fail(); await says(); t.expectError('Failed to fetch'); t.ok(true, 'an app that was put away and carries on still reports what it asks for afterwards');
 }];
-groups['leaving by a link on an iPhone'] = [{}, async t => {
-  // An iPhone does not send beforeunload, so the page is not to hear of it here either.
-  const p = t.page; await p.addInitScript(() => addEventListener('beforeunload', e => e.stopImmediatePropagation(), true)); await watchFor(p, NOT_LOADED); await t.go('#/'); const data = await holding(t, /\/data\/medicine\.json/);
-  await p.evaluate(() => { document.addEventListener('click', e => { if (e.target.closest('a[href="/"]')) e.preventDefault(); }); location.hash = '#/medicine/overview'; }); await data.nth(1); await p.getByRole('link', { name: 'Pharmacy', exact: true }).first().click();
-  for (const n of [1, 2, 3]) await (await data.nth(n)).fail(); await tell(p, 'pagehide'); await p.waitForTimeout(1300); t.ok(!await p.evaluate(() => window.said) && !t.errors().length, 'following a link out of the page counts as leaving');
-}];
 groups['leaving during a postcode lookup'] = [{}, async t => {
-  const p = t.page; await stage(t, 'medicine', 'applied'); await t.go('#/medicine/preferences?kind=schools'); const lookup = await holding(t, /api\.postcodes\.io/); await p.fill('[name=postcode]', 'BS2 8AE'); await p.click('[data-form=home] button'); const first = await lookup.nth(1);
-  await tell(p, 'beforeunload'); await first.fail(); await p.waitForTimeout(1500); t.ok(await p.locator('#home-error').count() === 0, 'a lookup stopped by leaving is not blamed on the connection'); await p.locator('#home-error').waitFor(); t.ok(await p.inputValue('[name=postcode]') === 'BS2 8AE', 'and if the page stays, it says so and keeps what was typed');
+  const p = t.page; await asSafari(p); await stage(t, 'medicine', 'applied'); await t.go('#/medicine/preferences?kind=schools'); const lookup = await holding(t, /api\.postcodes\.io\/postcodes\/BS2/), error = p.locator('#home-error'), look = async code => { lookup.clear(); await p.fill('[name=postcode]', code); await p.click('[data-form=home] button'); };
+  await look('BS2 8AE'); const first = await lookup.nth(1); await refusing(p, true); await first.fail(); await p.waitForTimeout(2500); t.ok(await error.count() === 0 && lookup.count() === 1, 'a lookup stopped by leaving is not blamed on the connection');
+  await refusing(p, false); await (await lookup.nth(2)).fail(); await (await lookup.nth(3)).fail(); await error.waitFor(); t.ok(/could not be reached/.test(await error.textContent()) && await p.inputValue('[name=postcode]') === 'BS2 8AE', 'if the page stays and there is no connection, it says so and keeps what was typed');
+  // These leave the page where it is, so a typing mistake is explained as soon as ever.
+  for (const [how, attributes] of [['a download', { download: 'x.csv' }], ['a link that opens another tab', { target: '_blank', rel: 'noopener' }]]) {
+    await t.go(`?${how.length}#/medicine/preferences?kind=schools`); const other = attributes.target && t.context.waitForEvent('page');
+    await p.evaluate(attributes => { const a = document.createElement('a'); a.href = attributes.download ? URL.createObjectURL(new Blob(['x'])) : '/placement-atlas-globe.svg'; for (const [k, v] of Object.entries(attributes)) a.setAttribute(k, v); document.body.append(a); a.click(); a.remove(); }, attributes); await (await other)?.close();
+    const from = Date.now(); await look('ZZ1 1ZZ'); await error.waitFor(); t.ok(Date.now() - from < 900 && /was not found/.test(await error.textContent()), `a wrong postcode is explained at once after ${how}`);
+  }
+  await look('BS2 8AE'); await (await lookup.nth(1)).fail(); await (await lookup.nth(2)).pass(); await p.getByText('Home set to BS2').first().waitFor({ state: 'attached' }); t.ok(await error.count() === 0, 'and a lookup that is stopped once is asked for again');
 }];
 groups['no figure is not a small figure'] = [{}, async t => {
   const p = t.page; await t.context.route(/\/data\/medicine\.json/, async r => { const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'pathways/data/medicine.json'), 'utf8')), s = d.schools.find(x => x.key === 'severn'), y = Object.keys(s.firstPreferences).sort().at(-1); s.firstPreferences[y] = { programmes: 100 }; await r.fulfill({ json: d }); });
@@ -390,6 +405,7 @@ groups['staging data'] = [{ staging: true }, async t => {
 groups['leaving while the staging data loads'] = [{ staging: true }, async t => {
   const p = t.page; t.release.staging = { 'index.json': { releases: [] } }; const data = await holding(t, /\/staging\/index\.json/); await watchFor(p, 'left out'); await p.goto(`${t.base}/pathways/#/medicine/overview`); const first = await data.nth(1); await tell(p, 'beforeunload'); await first.fail(); const second = await data.nth(2);
   t.ok(await p.locator('.stages').count() === 0, 'staging data that is stopped by leaving is not called missing'); await second.pass(); await p.locator('.stages').waitFor(); t.ok(!await p.evaluate(() => window.said), 'and it is loaded if the page stays');
+  await asSafari(p); data.clear(); await p.goto(`${t.base}/pathways/?iphone#/medicine/overview`); const third = await data.nth(1); await refusing(p, true); await third.fail(); await p.waitForTimeout(1500); t.ok(await p.locator('.stages').count() === 0 && data.count() === 1 && !await p.evaluate(() => window.said), 'nor on an iPhone, where only the refusing shows that the page is going');
 }];
 groups['staging preferences'] = [{ staging: true }, async t => {
   const p = t.page, saved = key => p.evaluate(k => JSON.parse(localStorage.getItem(k)), key), main = 'atlas-pathways-v1:medicine', x1 = 'atlas-pathways-x1:medicine', kept = { weights: { want: 5, distance: 3 }, answers: { want: ['cardiology'], distance: '25' }, hard: [{ id: 'distance', value: '50' }] };

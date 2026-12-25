@@ -1,9 +1,9 @@
-import { html } from '../core/html.js?v=20261225143515-81b1cda715';
-import * as D from '../professions/dentistry.js?v=20261225143515-81b1cda715';
-import { miles, roundMiles } from '../core/geo.js?v=20261225143515-81b1cda715';
-import { caveats, whyHere } from './explain.js?v=20261225143515-81b1cda715';
-import { mapsLink, packFacts } from './facts.js?v=20261225143515-81b1cda715';
-import { badge, chip, empty, eyebrow, match, onlyStaging, out, plural, reasons, source, stagingMark } from './parts.js?v=20261225143515-81b1cda715';
+import { html } from '../core/html.js?v=20261225165446-6390424edc';
+import * as D from '../professions/dentistry.js?v=20261225165446-6390424edc';
+import { miles, roundMiles } from '../core/geo.js?v=20261225165446-6390424edc';
+import { caveats, whyHere } from './explain.js?v=20261225165446-6390424edc';
+import { mapsLink, packFacts } from './facts.js?v=20261225165446-6390424edc';
+import { badge, chip, empty, eyebrow, match, onlyStaging, out, plural, reasons, source, stagingMark } from './parts.js?v=20261225165446-6390424edc';
 
 export const steps = active => html`<ol class="two-step" aria-label="How a DFT place is decided"><li class="${active === 'scheme' ? 'on' : ''}"><b>1. Scheme</b><span>National. Decided by SJT rank and your order.</span></li><li class="${active === 'practice' ? 'on' : ''}"><b>2. Practice</b><span>Regional, afterwards. Decided by the region that runs the scheme.</span></li></ol>`;
 const newest = s => { const y = Object.keys(s.history).sort().at(-1); return y ? { year: y, ...s.history[y] } : null; };

@@ -1,7 +1,7 @@
 /* Small pieces used by both professions. */
-import { html, link } from '../core/html.js?v=20261225143515-81b1cda715';
-import { display, explain } from '../core/score.js?v=20261225143515-81b1cda715';
-import { calendar, daysUntil, inWords, noticesFor, range, show, status } from '../core/dates.js?v=20261225143515-81b1cda715';
+import { html, link } from '../core/html.js?v=20261225165446-6390424edc';
+import { display, explain } from '../core/score.js?v=20261225165446-6390424edc';
+import { calendar, daysUntil, inWords, noticesFor, range, show, status } from '../core/dates.js?v=20261225165446-6390424edc';
 
 const STATUS = { confirmed: ['Confirmed', 'ok'], 'subject-to-change': ['May change', 'warn'], provisional: ['May change', 'warn'], historical: ['Past list', 'warn'], fictional: ['Sample, not real', 'sample'], yours: ['Your file', 'info'], staging: ['Staging', 'warn'] };
 export const badge = key => { const [text, tone] = STATUS[key] || [key, 'info']; return html`<span class="badge ${tone}">${text}</span>`; };

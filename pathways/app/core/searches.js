@@ -13,7 +13,7 @@
  * a list, and `passes` takes both.
  *
  * A saved search is a name and an address query. Its results are worked out each time and never stored. */
-import { LIMITS } from './extras.js?v=20261225143515-81b1cda715';
+import { LIMITS } from './extras.js?v=20261225165446-6390424edc';
 
 export const SORTS = ['name', 'distance', 'filled'];
 /** Names in the address that mean something else already. */

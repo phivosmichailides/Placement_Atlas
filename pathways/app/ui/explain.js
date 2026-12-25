@@ -1,9 +1,9 @@
 /* "Why it is here", the marks on the list, and the two parts of the preferences page about the match as a whole.
  * Staging only. The words come from core/explain.js and the reasons from core/recommend.js; this only lays them out. */
-import { html } from '../core/html.js?v=20261225143515-81b1cda715';
-import { CAVEATS, areas, emphasisOf, flag, sensitivity } from '../core/recommend.js?v=20261225143515-81b1cda715';
-import { TURNED, areaWords, explanation, markWords, topChoice } from '../core/explain.js?v=20261225143515-81b1cda715';
-import { out } from './parts.js?v=20261225143515-81b1cda715';
+import { html } from '../core/html.js?v=20261225165446-6390424edc';
+import { CAVEATS, areas, emphasisOf, flag, sensitivity } from '../core/recommend.js?v=20261225165446-6390424edc';
+import { TURNED, areaWords, explanation, markWords, topChoice } from '../core/explain.js?v=20261225165446-6390424edc';
+import { out } from './parts.js?v=20261225165446-6390424edc';
 
 /** The fixed statements. On the page wherever a result is, and never folded away. */
 export const caveats = app => app.staging && html`<p class="small caveats" data-staging>${Object.values(CAVEATS).join(' ')}</p>`;

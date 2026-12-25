@@ -1,8 +1,8 @@
 /* Medicine: UK Foundation Programme. Words, stages, filters and criteria that only make sense here. */
-import { fact, unknown } from '../core/score.js?v=20261225143515-81b1cda715';
-import { breadth, journey, spread, tags } from '../core/criteria.js?v=20261225143515-81b1cda715';
-import { miles, roundMiles } from '../core/geo.js?v=20261225143515-81b1cda715';
-import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225143515-81b1cda715';
+import { fact, unknown } from '../core/score.js?v=20261225165446-6390424edc';
+import { breadth, journey, spread, tags } from '../core/criteria.js?v=20261225165446-6390424edc';
+import { miles, roundMiles } from '../core/geo.js?v=20261225165446-6390424edc';
+import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225165446-6390424edc';
 
 export const id = 'medicine';
 export const name = 'Medicine';

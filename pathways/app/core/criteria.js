@@ -6,8 +6,8 @@
  *
  * Each factory takes { id, label, question, dimension, ... } and returns a complete criterion. `stage` marks one that
  * only the staging level shows. `src(item, answer, ctx)` may name the source of the fact, for the explanation. */
-import { fact, unknown } from './score.js?v=20261225143515-81b1cda715';
-import { miles, roundMiles } from './geo.js?v=20261225143515-81b1cda715';
+import { fact, unknown } from './score.js?v=20261225165446-6390424edc';
+import { miles, roundMiles } from './geo.js?v=20261225165446-6390424edc';
 
 const list = names => names.length < 2 ? names[0] || '' : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 const number = value => typeof value === 'number' ? value : typeof value === 'string' && value.trim() ? Number(value.replace(/[£,\s]/g, '')) : NaN;

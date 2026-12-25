@@ -171,27 +171,30 @@ One list, from every report of the sprint. Nothing here stops an invited tester 
 After checkpoint 4, GitHub's check on the pull request failed. The same checks passed here.
 
 - **What failed:** the check that staging adds only what is marked. It leaves pages while they load. The page being left reported that its data did not load, although nothing was wrong.
-- **Why it passed here:** GitHub uses Chromium 141 and this computer had Chromium 159. The newer one never tells a page that its request was stopped.
+- **Why it passed here:** GitHub uses Chromium 141 and this computer had Chromium 159. The newer one has the same fault, but its message is lost as the page goes, so the test never heard of it.
 - **It was a real fault.** In Firefox and Safari's engine, someone who reloaded or followed a link while the data loaded was shown "The data did not load" until the next page arrived.
 
 | Browser | What a page sees when it is left while loading |
 | --- | --- |
-| Chromium 141 | It goes, and then the request fails |
-| Chromium 159 | It goes. The failure is never reported |
-| Firefox 155 | It is told that it is going, the request fails, and it goes when the next page answers |
-| WebKit 26.6 for Linux, Safari's engine | The same as Firefox. Every new request also fails until the next page answers. An email link stops open requests too, and the page stays |
+| Chromium 141 and 159 | It is told that it is going. When the next page answers it goes, and then the request fails |
+| Firefox 155 | It is told that it is going and the request fails. New requests are answered. It goes when the next page answers |
+| WebKit 26.6 for Linux, Safari's engine | The same as Firefox, but everything it asks for is refused until the next page answers, even a picture that needs no connection. An email link stops open requests too, but the page stays and new ones are answered |
 
 **What the pages do now**
 
 - After a failure the page waits one second and asks again. If that fails too, it says that the data did not load.
-- If the page was told that it is going, or a link out of it was followed, it keeps asking for up to five seconds before it says so.
+- After a failure it also tries to load a tiny picture that is part of its own code. That works without a connection. If the browser refuses even that, the page is being left: it says nothing and asks for nothing, however long the next page takes. This needs no sign from the browser, so it covers a reload on an iPhone too.
+- A failure that comes just after the page was told that it is going does not count as one of the two.
 - Once the page has gone, it says nothing. If it comes back, it loads what is missing.
-- The postcode lookup and the staging bar wait in the same way.
+- The postcode lookup and the staging data follow the same rules. A wrong postcode is explained at once, as before.
+- A page that stays and has no data says so about one second later than it used to. If it was told that it is going and stayed, it is about two seconds.
 
-14 browser checks were added, which makes 446. They pass with both versions of Chromium, and with GitHub's version when every data file is 250 or 600 milliseconds late.
+The first version of this watched for links out of the page and waited up to five seconds. That was taken out. It held back other messages after a download or a link that opens a new tab, and a next page slower than five seconds brought the false message back.
+
+22 browser checks were added, which makes 454. Leaving a page was also tried by hand in the four browsers above, with a next page up to eight seconds late: none showed the message.
 
 **Still not known**
 
-- No iPhone was tried. Published browser tables say that an iPhone does not tell a page that it is going, so links are watched instead. A reload cannot be seen: if the next page takes more than about a second to answer, the old one may still say for a moment that the data did not load.
-- In Safari, a next page that takes more than five seconds to answer can bring the message back, because every request is refused until then.
+- No iPhone was tried, and no Safari on a Mac. Published browser tables say that an iPhone does not tell a page that it is going. That it refuses everything, as Safari's engine does on Linux, is expected but not seen. If it does not, a reload that takes more than about a second can still show the message for a moment.
+- Someone who has pictures turned off gets only the second try and the browser's own signs.
 - No browser tried kept a page for the Back button, so coming back to one is checked only with made-up events.

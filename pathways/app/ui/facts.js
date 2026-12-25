@@ -1,9 +1,9 @@
 /* Facts to read, from unpublished releases: last year's scheme packs, and rent. Staging only. Each block names its year,
  * its source and how the source may be reused, and none of them is part of the match. */
-import { html } from '../core/html.js?v=20261225143515-81b1cda715';
-import { RENT_IS, money, regionRents, rentRange, townRents } from '../core/facts.js?v=20261225143515-81b1cda715';
-import { mapLink } from '../core/platform.js?v=20261225143515-81b1cda715';
-import { badge, out } from './parts.js?v=20261225143515-81b1cda715';
+import { html } from '../core/html.js?v=20261225165446-6390424edc';
+import { RENT_IS, money, regionRents, rentRange, townRents } from '../core/facts.js?v=20261225165446-6390424edc';
+import { mapLink } from '../core/platform.js?v=20261225165446-6390424edc';
+import { badge, out } from './parts.js?v=20261225165446-6390424edc';
 
 /** The credit line exactly as the release gives it. Without one, only what the release does say. */
 const credit = (cat, id) => { const s = cat.sources[id]; if (!s) return ''; return html`<p class="source">${s.attribution || `Source: ${s.title}, ${s.publisher}. The licence for reusing this page has not been confirmed.`} ${s.url && out(s.url, 'Open the source')}</p>`; };

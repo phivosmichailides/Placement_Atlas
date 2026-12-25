@@ -40,5 +40,5 @@ Nothing here replaces an earlier document. Where a part is marked "added", the n
 3. **No rival has been tried behind its sign-in.** The gap described in [existing tools](09-competitors.md) is a judgement from public pages. A [45-minute checklist](23-rival-tools-checklist.md) says what to look for. One rival, FYRanker, was offline when tried on 25 December.
 4. **Cost of living is now assessed in [document 22](22-cost-of-living.md),** with rent for 214 towns. Still missing: a figure for ten Northern Ireland towns and for the three schools whose town lists could not be read, and any evidence that applicants would use it.
 5. **The 2027 dental scheme list is not published.** The preview shows earlier schemes, labelled by year.
-6. **Reuse permission has not been requested.** Seven requests are written and waiting, unsent, with the owner. The routes are in [licensing](16-licensing.md#where-each-request-goes).
+6. **Reuse permission has been requested but not answered.** Seven requests went out on 25 December 2026. Replies are due about 27 January 2027. The routes are in [licensing](16-licensing.md#where-each-request-goes).
 7. **Hospital and trust detail for medicine is school-level only.** Programme-level sites come from the applicant's own export, by design.

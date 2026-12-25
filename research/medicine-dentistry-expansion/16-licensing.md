@@ -172,7 +172,7 @@ A freedom of information reply gives access, not automatic permission to publish
 
 ### Where each request goes
 
-Checked on 25 December 2026. Each body's own page gives the address; the addresses are not repeated here. Seven requests have been written from the template above and are waiting, unsent, with the project owner.
+Checked on 25 December 2026. Each body's own page gives the address; the addresses are not repeated here. Seven requests, written from the template above, were sent by the project owner on 25 December 2026, a public holiday. Counting 20 working days from Tuesday 29 December gives about 27 January 2027 for a reply (our count, using England's bank holidays). One body replied automatically that its office reopens on 29 December.
 
 | Body | Route the body publishes | Where it is published |
 |---|---|---|

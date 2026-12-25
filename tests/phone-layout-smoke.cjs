@@ -56,6 +56,8 @@ async function layout([name,width,height]){
   }
   assert.deepEqual(errors,[]);await context.close();
 }
+// As if on a slower phone. Only Chromium can.
+const slowly=async(page,rate)=>{if(!process.env.ENGINE||process.env.ENGINE==='chromium')await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate',{rate})};
 async function decisions(){
   const {page,context,errors}=await open(393,852);
   const id=await page.evaluate(()=>document.querySelectorAll('#results > .placement')[2].dataset.id),card=page.locator('#results > .placement[data-id="'+id+'"]');
@@ -66,7 +68,7 @@ async function decisions(){
     const button=await act();await page.waitForTimeout(500);const before=await state();
     // Watched as each frame is shown: the card may not jump away and come back.
     await page.evaluate(id=>{window.tops=[];const look=()=>{const c=[...document.querySelectorAll('#results > .placement')].find(x=>x.dataset.id===id);window.tops.push(c?c.getBoundingClientRect().top:null);if(window.tops.length<70)next()},next=()=>requestAnimationFrame(()=>setTimeout(look,0));next()},id);
-    await button.tap();await settled();const after=await state(),worst=await page.evaluate(top=>Math.max(...window.tops.map(t=>t===null?9999:Math.abs(t-top))),before.top);
+    await slowly(page,4);await button.tap();await settled();await slowly(page,1);const after=await state(),worst=await page.evaluate(top=>Math.max(...window.tops.map(t=>t===null?9999:Math.abs(t-top))),before.top);
     ok(after.open&&after.tab==='assessment'&&after.slid>0&&Math.abs(after.slid-before.slid)<=2&&Math.abs(after.top-before.top)<=2&&worst<=2,name+' leaves the card open, on its tab, where it was: '+JSON.stringify([before,after,worst]));
   }
   ok(await page.evaluate(id=>mark(placements.find(p=>p.id===id)).status==='love'&&state.compare[0]===id,id),'and both are saved');await shot(page,'after a decision');

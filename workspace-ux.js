@@ -284,16 +284,24 @@
    // Whoever moves the page themselves is left alone.
    const types=['touchstart','wheel','keydown','pointerdown'];
    const sizes=new ResizeObserver(hold);
-   const release=()=>{for(const type of types)window.removeEventListener(type,release,true);sizes.disconnect();releasePlace=null;root.style.overflowAnchor=''};
+   const release=()=>{for(const type of types)window.removeEventListener(type,release,true);sizes.disconnect();releasePlace=null;window.AtlasHoldPlace=null;root.style.overflowAnchor=''};
    for(const type of types)window.addEventListener(type,release,{capture:true,passive:true});
    document.addEventListener('desk:before-navigation',release,{once:true});
    // The browser's own way of keeping the place would move the page a second time.
    root.style.overflowAnchor='none';
-   releasePlace=release;hold();
+   // The scripts that finish the cards call this at the end of each step, so the page is never left in the wrong place between two.
+   releasePlace=release;window.AtlasHoldPlace=hold;hold();
    // Told of every change of size after the layout and before it is shown: the cards are finished in several steps, and
    // the map above says how many places it shows a moment later, on one line or two.
    sizes.observe($('explore'));sizes.observe(results);
-   setTimeout(()=>{if(releasePlace===release)release()},1500);
+   // Held until the cards have been finished for a while. On a slow phone that takes several seconds.
+   let turns=0;
+   const later=()=>setTimeout(()=>{
+     if(releasePlace!==release)return;
+     const working=[...results.children].some(card=>card.dataset?.id&&card.dataset.atlasDetailTabs!=='1');
+     if(working&&++turns<20)later();else setTimeout(()=>{if(releasePlace===release)release()},1000);
+   },500);
+   later();
  };
  function renderExplore(){
    if(!results||typeof sorted!=='function'||typeof matches!=='function')return;

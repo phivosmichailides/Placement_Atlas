@@ -242,6 +242,7 @@
       if(primary)primary.classList.add('atlasPrimarySave');
       card.classList.add('atlasDiscoveryCard');
     }
+    window.AtlasHoldPlace?.();// workspace-ux.js
   };
 
   const organiseFilters=()=>{

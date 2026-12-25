@@ -327,6 +327,7 @@
         if(p)assembleCard(card,p);
         if(performance.now()>=until)break;
       }
+      window.AtlasHoldPlace?.();// workspace-ux.js
       if(i<cards.length){setTimeout(run,0);return;}
       // At the start, the list can be drawn again before premium-discovery-preview.js has prepared the cards. They are
       // skipped above, so look again until they are ready. Without this they stayed in the old design for the whole visit.

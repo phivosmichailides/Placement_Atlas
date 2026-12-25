@@ -129,6 +129,11 @@ async function journeys(){
   await row.getByRole('button',{name:'View programme'}).tap();await page.waitForTimeout(2200);let top=await topOf(page,id);ok(top!==null&&top>=0&&top<300,'View programme goes to the programme, '+Math.round(top));await shot(page,'after view programme');
   // From For You.
   await go(page,'foryou');const button=page.locator('#reco [data-open]').first(),wanted=await button.getAttribute('data-open');await button.scrollIntoViewIfNeeded();await button.tap();await page.waitForTimeout(2200);top=await topOf(page,wanted);ok(top!==null&&top>=0&&top<300,'so does Open in Explore, '+Math.round(top));
+  // Taking one off the panel by its cross.
+  const count=()=>page.evaluate(()=>placements.filter(p=>SHORT.has(mark(p).status)).length),kept=await count();
+  await page.locator('#uxDrawerLauncher').tap();await page.waitForTimeout(500);const cross=page.locator('.uxDrawerItem .atlasRemoveShortlist').first(),box=await cross.boundingBox();
+  ok(box.width>=44&&box.height>=44&&await cross.evaluate(e=>getComputedStyle(e).opacity)==='1','the cross in the shortlist panel can be seen, and is big enough for a thumb');await shot(page,'panel crosses');
+  await cross.tap();await page.waitForTimeout(500);ok(await count()===kept-1,'and it takes that programme off the shortlist');
   assert.deepEqual(errors,[]);await context.close();
 }
 async function details(){

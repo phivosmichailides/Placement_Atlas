@@ -883,7 +883,7 @@ html body .atlasStickyHeader .atlasHeaderUtilities.paSignedIn .paHeaderIdentity 
 width:87px!important;max-width:87px!important;
 }
 }
-/* atlas-phone.css?v=20261225mobile9 */
+/* atlas-phone.css?v=20261225mobile10 */
 @media(max-width:760px){
 html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > .brand h1{
 overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap!important;font-size:17px!important;letter-spacing:-.03em!important;
@@ -926,6 +926,12 @@ html body[data-atlas-view="shortlist"] #uxDrawerLauncher{display:none!important}
 html body #uxDrawerLauncher{opacity:1!important;min-height:44px!important;bottom:max(15px,env(safe-area-inset-bottom,0px))!important;right:max(14px,env(safe-area-inset-right,0px))!important}
 }
 @media(orientation:landscape) and (max-height:500px){html body #uxDrawerLauncher{left:max(14px,env(safe-area-inset-left,0px))!important;right:auto!important}}
+@media(hover:none),(pointer:coarse){
+html.atlasPremiumPreview body .uxDrawerItem>.atlasRemoveShortlist{
+opacity:1!important;pointer-events:auto!important;transform:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+}
+html.atlasPremiumPreview body .uxDrawerItem{padding-right:60px!important}
+}
 #placementMap:has(.leaflet-popup) :is(.atlasMapZoom,.atlasMapExpand){visibility:hidden}
 html .cloudPasswordDialog .cloudError:empty{margin:0}
 html .cloudPasswordDialog .cloudError:not(:empty){margin:0 0 12px;font-size:13px}

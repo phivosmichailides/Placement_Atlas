@@ -152,9 +152,9 @@ test('Tinder Mode preloads a visible three-card stack and keeps it isolated', ()
   const js=read('tinder-mode.js'),css=read('tinder-mode.css');
   const html=read('index.html'),sw=read('sw.js');
   assertAssetSynced(html,sw,'atlas-lazy-swipe.js');
-  assert.ok(read('atlas-lazy-swipe.js').includes('tinder-mode.js?v=20261225mobile9'));
+  assert.ok(read('atlas-lazy-swipe.js').includes('tinder-mode.js?v=20261225mobile10'));
   assert.ok(html.includes('tinder-mode.css?v=20261209swipe2'));
-  assert.ok(sw.includes('tinder-mode.js?v=20261225mobile9'));
+  assert.ok(sw.includes('tinder-mode.js?v=20261225mobile10'));
   assert.ok(sw.includes('tinder-mode.css?v=20261209swipe2'));
   assert.ok(js.includes('const build=(p,underlay=false,depth=1)=>'));
   assert.ok(js.includes('cardSlot.append(thirdCard)'));
@@ -174,7 +174,7 @@ test('Tinder Mode preloads a visible three-card stack and keeps it isolated', ()
 test('Tinder Mode-only directional shines, instruction hints and decision drawers remain scoped', () => {
   const html=read('index.html'),sw=read('sw.js'),js=read('tinder-mode.js'),css=read('tinder-mode.css');
   assertAssetSynced(html,sw,'atlas-lazy-swipe.js');
-   assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\.js\?v=20261225mobile9/);
+   assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\.js\?v=20261225mobile10/);
   assert.match(html,/tinder-mode\.css\?v=20261209swipe2/);
   assert.match(sw,/tinder-mode\.js\?v=[0-9a-z_-]+/);
   assert.match(sw,/tinder-mode\.css\?v=20261209swipe2/);
@@ -231,8 +231,8 @@ test('premium palette is fixed in Settings, onboarding and cloud hydration; ligh
   for(const source of [html,workspace,quiz,cloud])assert.match(source,/setAttribute\('data-palette','forest'\)/);
   assertAssetSynced(html,read('sw.js'),'atlas-premium.css');
   for(const name of ['app.js','supabase-cloud.js','workspace-ux.js','theme-outcome.js','placement-profile.js'])assertAssetSynced(html,read('sw.js'),name);
-  assert.match(app,/onboarding\.js\?v=20261225mobile9/);
-  assert.match(read('sw.js'),/onboarding\.js\?v=20261225mobile9/);
+  assert.match(app,/onboarding\.js\?v=20261225mobile10/);
+  assert.match(read('sw.js'),/onboarding\.js\?v=20261225mobile10/);
   const css=read('atlas-premium.css');
   assert.match(css,/--bg:#f5f5f2; --panel:#fff/);
   assert.match(css,/--bg:#17191b; --panel:#222427/);

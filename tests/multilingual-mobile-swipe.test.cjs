@@ -93,10 +93,10 @@ test('updated assets load in the website and offline application',()=>{
     "atlas-i18n-parity.js?v=20261225mobile7",
     "atlas-i18n-quiz.js?v=20261121quiz1",
     "atlas-i18n.css?v=20261121el7",
-    "swipe-mobile-viewport.css?v=20261225mobile9",
-    "swipe-mobile-workspace.css?v=20261225mobile9",
-    "swipe-mobile-navigation.js?v=20261225mobile9",
-    "atlas-lazy-swipe.js?v=20261225mobile9"
+    "swipe-mobile-viewport.css?v=20261225mobile10",
+    "swipe-mobile-workspace.css?v=20261225mobile10",
+    "swipe-mobile-navigation.js?v=20261225mobile10",
+    "atlas-lazy-swipe.js?v=20261225mobile10"
 ]) {
     assert.ok(html.includes(asset),'homepage is missing '+asset);
     assert.ok(sw.includes(asset),'offline cache is missing '+asset);

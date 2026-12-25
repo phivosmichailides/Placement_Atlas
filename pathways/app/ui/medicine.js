@@ -1,7 +1,7 @@
-import { html } from '../core/html.js?v=20261225005224-5d7399897f';
-import * as M from '../professions/medicine.js?v=20261225005224-5d7399897f';
-import { miles, roundMiles } from '../core/geo.js?v=20261225005224-5d7399897f';
-import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225005224-5d7399897f';
+import { html } from '../core/html.js?v=20261225010022-1b400cf9bc';
+import * as M from '../professions/medicine.js?v=20261225010022-1b400cf9bc';
+import { miles, roundMiles } from '../core/geo.js?v=20261225010022-1b400cf9bc';
+import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225010022-1b400cf9bc';
 
 const YES = { yes: 'Yes', no: 'No', varies: 'Depends on the programme', 'see-page': 'See the school page', unknown: 'See the school page' };
 const LINKS = { programme: 'Kept to programme', group: 'Kept to group', school: 'Kept to school only', none: 'Not kept past the school stage', unknown: 'See the school page' };
@@ -98,8 +98,10 @@ export function compareRows(kind, items, app) {
 export const exportRow = (kind, i, app) => kind === 'programmes'
   ? { School: app.cat.byId.get(i.schoolId)?.name, Group: app.cat.byId.get(i.groupId)?.name, Code: i.code, Title: i.name || '', ...Object.fromEntries([1, 2].flatMap(y => [1, 2, 3].map(o => { const p = i.posts.find(x => x.year === y && x.order === o); return [`F${y} placement ${o}`, p?.title || 'Not published']; }))) }
   : { Name: i.name, ...(kind === 'schools' ? { Nation: i.nation } : { School: app.cat.byId.get(i.schoolId)?.name }) };
+/** A file loaded before the school was chosen, and not marked with one, belongs to no school we know. */
+const loose = app => app.view.schoolId && app.cat.programmes.some(x => x.src === 'import' && app.cat.byId.get(x.schoolId)?.src === 'import');
 const DEMO = 'You can practise with a made-up set now, or load a spreadsheet you already have.';
-export const nothingYet = (kind, app) => empty(kind === 'groups' ? 'We do not hold any groups yet' : 'We do not hold any programmes yet',
+export const nothingYet = (kind, app) => loose(app) ? empty('Your file is not linked to this school', 'You loaded a file without saying which foundation school it is for. Load it again and choose the school.', html`<p><a class="btn primary" href="#/medicine/import">Load a file</a></p>`) : empty(kind === 'groups' ? 'We do not hold any groups yet' : 'We do not hold any programmes yet',
   kind === 'groups' ? `Oriel shows groups once you have a foundation school. You rank them from midday on 25 February to midday on 10 March 2027. Northern Ireland has no groups. ${DEMO}`
     : M.usesGroups(app.cat.byId.get(app.view.schoolId)) ? `Oriel shows programmes once you are matched to a group. In England, Scotland and Wales that is 18 March 2027. In Northern Ireland you rank them from 25 February. ${DEMO}`
       : `In Northern Ireland you rank programmes from midday on 25 February to midday on 31 March 2027. There is no group step. ${DEMO}`,

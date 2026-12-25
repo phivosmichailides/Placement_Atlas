@@ -2,7 +2,7 @@
  * home page when offline, so this narrower one takes over for these pages. Network first, so an update shows at once.
  * It only ever touches its own cache. */
 /* Written by scripts/pathways/stamp.py, here and in every link between these files. Each version has its own cache. */
-const VERSION = '20261225005224-5d7399897f';
+const VERSION = '20261225010022-1b400cf9bc';
 const CACHE = `atlas-pathways-${VERSION}`;
 const versioned = file => /^(app|data)\/|^styles\.css$/.test(file) ? `${file}?v=${VERSION}` : file;
 /* Everything a first visit needs to work offline afterwards. A test checks that no app file is missing. */

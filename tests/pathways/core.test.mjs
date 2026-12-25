@@ -127,3 +127,5 @@ test('undoing a move keeps notes written since, and undoing a removal brings the
   const before = { order: ['a', 'b'], manual: {}, notes: { a: 'old', b: 'gone' } }, moved = rank.note(rank.note(rank.step(before, 'b', -1), 'a', 'new'), 'b', '');
   assert.deepEqual(rank.undo(before, moved), { order: ['a', 'b'], manual: {}, notes: { a: 'new' } }); assert.deepEqual(rank.undo(before, rank.remove(before, 'a')).notes, { a: 'old', b: 'gone' });
 });
+
+test('choices brought over keep their notes and hand-placed marks', () => { const from = { order: ['a', 'b', 'c'], manual: { b: true }, notes: { a: 'from', b: 'x' } }, to = { order: ['a'], manual: {}, notes: { a: 'mine' } }; assert.deepEqual(rank.bring(to, from, ['a', 'b']), { order: ['a', 'b'], manual: { b: true }, notes: { a: 'mine', b: 'x' } }); });

@@ -1,23 +1,23 @@
 /* Router, state and events. Views are pure functions that return escaped HTML; every change goes through the store. */
-import { html } from '../core/html.js?v=20261225005224-5d7399897f';
-import { createStore, PROFESSIONS } from '../core/store.js?v=20261225005224-5d7399897f';
-import { flagsFor } from '../core/flags.js?v=20261225005224-5d7399897f';
-import { join, load } from '../core/catalogue.js?v=20261225005224-5d7399897f';
-import { scoreItem } from '../core/score.js?v=20261225005224-5d7399897f';
-import * as rank from '../core/ranking.js?v=20261225005224-5d7399897f';
-import { findPostcode } from '../core/geo.js?v=20261225005224-5d7399897f';
-import { parseCSV, toCSV } from '../core/csv.js?v=20261225005224-5d7399897f';
-import { readXLSX } from '../core/xlsx.js?v=20261225005224-5d7399897f';
-import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225005224-5d7399897f';
-import { calendar } from '../core/dates.js?v=20261225005224-5d7399897f';
-import * as idb from '../core/idb.js?v=20261225005224-5d7399897f';
-import * as M from '../professions/medicine.js?v=20261225005224-5d7399897f';
-import * as D from '../professions/dentistry.js?v=20261225005224-5d7399897f';
-import * as mv from './medicine.js?v=20261225005224-5d7399897f';
-import * as dv from './dentistry.js?v=20261225005224-5d7399897f';
-import * as pages from './pages.js?v=20261225005224-5d7399897f';
-import { calendarFile } from './parts.js?v=20261225005224-5d7399897f';
-import { drawMap } from './map.js?v=20261225005224-5d7399897f';
+import { html } from '../core/html.js?v=20261225010022-1b400cf9bc';
+import { createStore, PROFESSIONS } from '../core/store.js?v=20261225010022-1b400cf9bc';
+import { flagsFor } from '../core/flags.js?v=20261225010022-1b400cf9bc';
+import { join, load } from '../core/catalogue.js?v=20261225010022-1b400cf9bc';
+import { scoreItem } from '../core/score.js?v=20261225010022-1b400cf9bc';
+import * as rank from '../core/ranking.js?v=20261225010022-1b400cf9bc';
+import { findPostcode } from '../core/geo.js?v=20261225010022-1b400cf9bc';
+import { parseCSV, toCSV } from '../core/csv.js?v=20261225010022-1b400cf9bc';
+import { readXLSX } from '../core/xlsx.js?v=20261225010022-1b400cf9bc';
+import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225010022-1b400cf9bc';
+import { calendar } from '../core/dates.js?v=20261225010022-1b400cf9bc';
+import * as idb from '../core/idb.js?v=20261225010022-1b400cf9bc';
+import * as M from '../professions/medicine.js?v=20261225010022-1b400cf9bc';
+import * as D from '../professions/dentistry.js?v=20261225010022-1b400cf9bc';
+import * as mv from './medicine.js?v=20261225010022-1b400cf9bc';
+import * as dv from './dentistry.js?v=20261225010022-1b400cf9bc';
+import * as pages from './pages.js?v=20261225010022-1b400cf9bc';
+import { calendarFile } from './parts.js?v=20261225010022-1b400cf9bc';
+import { drawMap } from './map.js?v=20261225010022-1b400cf9bc';
 
 // If the browser blocks storage, saving fails and the page says so. A full store can still be read and cleared.
 const storage = (() => { try { window.localStorage.getItem('x'); return window.localStorage; } catch { return { getItem: () => null, setItem() { throw new Error('storage is blocked'); }, removeItem() {} }; } })();
@@ -166,7 +166,7 @@ const ACTS = {
     setList(kind, l => rank.applySuggestion(l, results.map(x => x.id)), 'Order updated from your preferences. Anything you placed by hand stayed put.');
   },
   addall(el) { const kind = el.dataset.kind, ids = app.items(kind).filter(i => !app.state.hidden[i.id] && app.canRank(kind, i)).map(i => i.id); setList(kind, l => ids.reduce((x, id) => x.order.includes(id) ? x : { ...x, order: [...x.order, id] }, l), `${ids.length} in your ranking.`); },
-  bring(el) { const from = app.state.lists[el.dataset.from], ok = new Set(app.items(el.dataset.kind).map(i => i.id)); setList(el.dataset.kind, l => from.order.filter(id => ok.has(id)).reduce(rank.add, l), 'Brought over.'); },
+  bring(el) { const from = app.state.lists[el.dataset.from], ok = new Set(app.items(el.dataset.kind).map(i => i.id)); setList(el.dataset.kind, l => rank.bring(l, from, from.order.filter(id => ok.has(id))), 'Brought over.'); },
   undo() { const u = app.undo; if (!u) return; app.store.update(s => ({ lists: { ...s.lists, [u.key]: rank.undo(u.before, s.lists[u.key] || rank.emptyList()) } })); app.undo = null; say('Undone.'); },
   exportlist(el) {
     const kind = el.dataset.kind, l = app.list(kind), rows = l.order.map((id, i) => { const item = app.cat.byId.get(id) || app.state.trainers.find(t => t.id === id); return { Rank: i + 1, ...(item ? app.views.exportRow(kind, item, app) : { Name: `No longer listed: ${id}` }), Notes: l.notes[id] || '' }; });
@@ -182,7 +182,7 @@ const ACTS = {
     setPrefs(kind, p => { const old = p.answers[id], next = many ? (old || []).includes(value) ? old.filter(v => v !== value) : [...(old || []), value] : old === value ? '' : value; return { ...p, answers: { ...p.answers, [id]: next }, weights: { ...p.weights, [id]: p.weights[id] ?? 3 } }; });
   },
   unhard(el) { setPrefs(el.dataset.kind, p => ({ ...p, hard: p.hard.filter((_, i) => i !== Number(el.dataset.index)) })); },
-  homeclear() { app.store.update({ home: null }); },
+  homeclear() { lookup++; /* ignore a lookup that is still running */ app.store.update({ home: null }); },
   savescenario(el) { const kind = el.dataset.kind, input = root.querySelector('[name=scenario]'), name = input.value.trim(); if (!name) { input.focus(); say('Give it a name first.'); return; } if (app.state.scenarios.filter(s => s.kind === kind).length >= 12) { app.toast = 'You can keep 12 versions. Delete one first.'; return; } input.value = ''; app.store.update(s => ({ scenarios: [...s.scenarios, { id: `s${Date.now()}`, kind, name, prefs: structuredClone(app.prefs(kind)) }] })); say(`Saved as ${name}.`); },
   usescenario(el) { const s = app.state.scenarios.find(x => x.id === el.dataset.id); setPrefs(s.kind, () => structuredClone(s.prefs)); say(`Using ${s.name}.`); },
   dropscenario(el) { app.store.update(s => ({ scenarios: s.scenarios.filter(x => x.id !== el.dataset.id) })); },

@@ -77,7 +77,8 @@ jobs:
           mkdir -p shots; xcrun simctl launch "$id" uk.co.placementatlas.app; sleep 6; xcrun simctl io "$id" screenshot shots/early.png
           sleep 25; xcrun simctl io "$id" screenshot shots/home.png
           xcrun simctl ui "$id" appearance dark; sleep 4; xcrun simctl io "$id" screenshot shots/phone-dark.png
-          xcrun simctl spawn "$id" launchctl list | grep -q uk.co.placementatlas.app || { echo "The app closed by itself"; exit 1; }
+          running=$(xcrun simctl spawn "$id" launchctl list)   # not piped into grep -q, which can stop the list early and look like a failure
+          grep -q uk.co.placementatlas.app <<<"$running" || { echo "The app closed by itself"; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: iphone-pictures, path: shots, retention-days: 14 }

@@ -35,7 +35,7 @@ Re-check with `git fetch origin main && git log --oneline -5 origin/main` and th
 | --- | --- | --- |
 | `main` | | Pull request 126 (this handover, the specifications and the channel register) was merged on 25 December 2026. Deploys to the live site on every merge |
 | `claude/intelligent-cori-civxg0` | This session | Restarted from `main` after pull request 126. Now holds the cost-of-living assessment. Research files only, no code |
-| `claude/inspiring-hopper-6mkijb` | Architecture session | Pull request 125 open: a fix to the phone app check |
+| `claude/inspiring-hopper-6mkijb` | Architecture session | Pull request 125, a fix to the phone app check, was merged on 25 December 2026 |
 | `claude/fervent-wright-5scjih` | Earlier research session | Merged. Nothing open |
 
 Seventeen older pull requests (numbers 18 to 86) are also open. They are pharmacy work from November and are not part of this expansion. Leave them alone.

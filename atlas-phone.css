@@ -1,0 +1,60 @@
+/* Phones and touch screens. Loaded last, so that one file has the final say on what fits a small screen. */
+
+/* Header: the name stays whole, all six tabs can be seen, and only the tabs stay on screen while scrolling. */
+@media(max-width:760px){
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > .brand h1{
+    overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap!important;font-size:17px!important;letter-spacing:-.03em!important;
+  }
+  html.atlasPremiumPreview body:not([data-atlas-view="tinderMode"]) .shell > header.top.atlasStickyHeader > nav.tabs{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:44px!important;
+    gap:4px!important;padding:2px!important;overflow:visible!important;max-height:none!important;min-height:0!important;
+  }
+  html.atlasPremiumPreview body:not([data-atlas-view="tinderMode"]) .shell > header.top.atlasStickyHeader > nav.tabs > :is(.tab,.paMobileNavTab){
+    width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;
+    padding:4px 3px!important;gap:5px!important;font-size:12px!important;white-space:normal!important;line-height:1.15!important;text-align:center!important;
+  }
+  html.atlasPremiumPreview body:not([data-atlas-view="tinderMode"]) .shell > header.top.atlasStickyHeader{
+    top:calc(env(safe-area-inset-top,0px) - 54px)!important;
+  }
+  /* The profile button was 87px wide and 72px tall round a 28px picture, so the name ran under it. */
+  html.atlasPremiumPreview body .atlasStickyHeader .atlasHeaderUtilities:not(.paSignedIn){height:44px!important;min-height:0!important}
+  html.atlasPremiumPreview body .atlasStickyHeader .paHeaderIdentity.paGuestIdentity{width:44px!important;min-width:44px!important;height:44px!important}
+  html.atlasPremiumPreview body .atlasStickyHeader .paGuestIdentity .paHeaderProfile{width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;justify-content:center!important}
+  html.atlasPremiumPreview body .atlasStickyHeader .paHeaderIdentity.paGuestIdentity .paHeaderSessionAction{display:none!important}
+  /* Someone signed in sees their own name there, so ours takes two lines to make room. */
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader:has(.atlasHeaderUtilities.paSignedIn) > .brand h1{white-space:normal!important}
+  /* "Explore programmes" went to two lines and stood taller than the button beside it. */
+  html.atlasPremiumPreview body .productIntro .btn{white-space:nowrap!important;padding-inline:8px!important;font-size:13px!important}
+}
+@media(max-width:359px){
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > .brand h1{font-size:14px!important}
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > .brand .logo{display:none!important}
+  html.atlasPremiumPreview body:not([data-atlas-view="tinderMode"]) .atlasStickyHeader > nav.tabs > .tab svg{display:none!important}
+}
+/* A phone on its side has little height, so the header scrolls away, and nothing sits under the notch. */
+@media(orientation:landscape) and (max-height:500px){
+  html.atlasPremiumPreview body .shell{
+    padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important;
+  }
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader{position:relative!important;top:auto!important}
+}
+
+/* Preferences: Safari's engine makes a menu as wide as its longest choice, which pushed the page sideways. */
+html body #prefs .field{min-width:0}
+html body #prefs .field :is(select,input){width:100%;max-width:100%;min-width:0}
+
+/* The shortlist button says what it is, is not in the way on the Shortlist itself, and is not see-through on a touch screen. */
+html body #uxDrawerLauncher svg{width:18px;height:18px;flex:none;margin-right:4px}
+html body[data-atlas-view="shortlist"] #uxDrawerLauncher{display:none!important}
+@media(hover:none),(pointer:coarse){
+  html body #uxDrawerLauncher{opacity:1!important;min-height:44px!important;bottom:max(15px,env(safe-area-inset-bottom,0px))!important;right:max(14px,env(safe-area-inset-right,0px))!important}
+}
+@media(orientation:landscape) and (max-height:500px){html body #uxDrawerLauncher{left:max(14px,env(safe-area-inset-left,0px))!important;right:auto!important}}
+
+/* The map's own buttons covered the Open button of a programme's popup. */
+#placementMap:has(.leaflet-popup) :is(.atlasMapZoom,.atlasMapExpand){visibility:hidden}
+
+/* Sign-in: the message sits under the heading, and can be read in the dark. */
+html .cloudPasswordDialog .cloudError:empty{margin:0}
+html .cloudPasswordDialog .cloudError:not(:empty){margin:0 0 12px;font-size:13px}
+html[data-theme="dark"] .cloudPasswordDialog .cloudError:not(:empty):not([data-tone="success"]){color:#f4b4b4}

@@ -116,6 +116,22 @@
      window.scrollTo({top:restore,behavior:'instant'});
    }));
  });
+ // Someone who asked for one programme is taken to it, not to where they last were in Explore.
+ window.OrielRevealProgramme=id=>{
+   scrollByTab.delete('explore');pendingNavigation=null;
+   let moved=false;const stop=()=>{moved=true};
+   for(const type of ['touchstart','wheel','keydown'])window.addEventListener(type,stop,{once:true,passive:true});
+   const go=()=>{
+     const found=!moved&&[...document.querySelectorAll('#results > .placement[data-id]')].find(card=>card.dataset.id===String(id));
+     if(!found)return;
+     const header=document.querySelector('.atlasStickyHeader'),covered=header&&getComputedStyle(header).position==='sticky'?Math.max(0,header.getBoundingClientRect().bottom):0;
+     const by=found.getBoundingClientRect().top-covered-12;
+     if(Math.abs(by)>4)window.scrollBy({top:by,behavior:'instant'});
+   };
+   // Again as the card and the map above it take their final size.
+   for(const wait of [60,350,900,1600])setTimeout(go,wait);
+   setTimeout(()=>{for(const type of ['touchstart','wheel','keydown'])window.removeEventListener(type,stop)},1700);
+ };
  const snapshotFilters=()=>{
    let quickValues=[];
    try{quickValues=[...quick]}catch{}
@@ -153,7 +169,7 @@
  // Start with 36 results even if an older browser saved the previous 'All' default.
  // New manual selections are saved under v2 and remain persistent.
  let pageSize=read(PAGE_SIZE_KEY,'36');
- if(!['36','72','100','200','500','all'].includes(pageSize))pageSize='36';
+ if(!['36','72','100','200','500'].includes(pageSize))pageSize='36';
  const pageLimit=total=>pageSize==='all'?Math.max(1,total):Number(pageSize);
  let mapScopeAll=false;
  window.uxGetExplorePage=()=>page;
@@ -174,7 +190,8 @@
      const option=document.createElement('option');option.value=value;option.textContent=label;option.selected=pageSize===value;select.append(option);
    }
    select.addEventListener('change',()=>{
-     pageSize=select.value;write(PAGE_SIZE_KEY,pageSize);page=1;
+     // "All" is for this visit only: drawing every programme at the next start takes a phone more than a minute.
+     pageSize=select.value;write(PAGE_SIZE_KEY,pageSize==='all'?'36':pageSize);page=1;
      if(typeof explore==='function')explore();
    });
    sizeLabel.append(select);pagination.append(info,sizeLabel);
@@ -290,7 +307,7 @@
        $('sector').value='';$('region').value='';$('hours').value='';$('salary').value='';
        quick=new Set();document.querySelectorAll('.chip[data-q]').forEach(x=>x.classList.remove('on'));
        page=1;explore();
-       $('uxExploreToolbar')?.scrollIntoView({behavior:'smooth'});
+       window.OrielRevealProgramme(p.id);
      });
      box.append(btn);frag.append(box);
    });

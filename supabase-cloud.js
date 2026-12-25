@@ -109,6 +109,9 @@
   const status=(message,tone)=>{
     const node=$('orielCloudStatus');
     if(node){node.textContent=message||'';node.dataset.tone=tone||'neutral'}
+    // The line above is hidden in the header, so a failure is also said where people can see it, for long enough to read.
+    const note=$('toast');
+    if(tone==='error'&&message&&note){note.textContent=message;note.classList.add('show');clearTimeout(note._t);note._t=setTimeout(()=>note.classList.remove('show'),7000)}
   };
   const element=(tag,className,label)=>{
     const node=document.createElement(tag);

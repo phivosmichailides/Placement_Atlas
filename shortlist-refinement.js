@@ -155,7 +155,7 @@
         ['Hours',programme.hours?programme.hours+' hours/week':'Not stated'],
         ['Training places',programme.places?String(programme.places):'Not stated'],
         ['Sponsorship',programme.visa===true?'Offered':programme.visa===false?'Not offered':'Not stated'],
-        ['Start date',programme.start||'Not stated'],
+        ['Start date',(window.AtlasProgrammeDate?.(programme.start)||programme.start)||'Not stated'],
         ['Decision',statusLabel(decision.status)]
       ];
       const salary=Number(programme.salary)>0

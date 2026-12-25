@@ -1,0 +1,33 @@
+name: Pack for Google Play
+# Only runs when someone presses "Run workflow", and only from main. Leaves a signed file to upload in Play Console.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: google-play
+jobs:
+  pack:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Check the upload key
+        run: mobile/android/play.sh check
+        env:
+          UPLOAD_KEY: ${{ secrets.ANDROID_UPLOAD_KEY }}
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci && npm test && npm run sync android
+        working-directory: mobile
+      - name: Number this build
+        run: echo "BUILD_NUMBER=$((GITHUB_RUN_NUMBER * 100 + GITHUB_RUN_ATTEMPT))" >> "$GITHUB_ENV"   # Google Play needs a higher whole number every time
+      - name: Pack and sign the app
+        run: mobile/android/play.sh bundle
+        env:
+          UPLOAD_KEY: ${{ secrets.ANDROID_UPLOAD_KEY }}
+      - uses: actions/upload-artifact@v4
+        with: { name: google-play, path: mobile/android/app/build/play/*.aab, if-no-files-found: error, retention-days: 14 }

@@ -34,6 +34,21 @@ Once, with the paid Apple Developer Program:
 
 Then, for each new version, run [Send to TestFlight](https://github.com/phivosmichailides/Placement_Atlas/actions/workflows/testflight.yml) from `main`. The build number goes up by itself. The version comes from `mobile/package.json`.
 
+## Try it on Android with Google Play
+
+Once, with a [Google Play developer account](https://play.google.com/console/signup):
+
+1. In Play Console, create the app with the package name `uk.co.placementatlas.app`.
+2. Make the upload key on a Mac, in Terminal. It is saved in Documents and copied. Running this again copies the same key.
+
+```bash
+(umask 077; cd ~/Documents && f=placement-atlas-upload-key.pem && { [ -e $f ] || openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 10000 -subj "/CN=Placement Atlas" -keyout $f -out $f 2>/dev/null; } && grep -q "END PRIVATE KEY" $f && grep -q "END CERTIFICATE" $f && pbcopy < $f && echo "COPIED") || echo "DID NOT WORK"
+```
+
+3. Save it as the [repository secret](https://github.com/phivosmichailides/Placement_Atlas/settings/secrets/actions) `ANDROID_UPLOAD_KEY`.
+
+Then, for each new version, run [Pack for Google Play](https://github.com/phivosmichailides/Placement_Atlas/actions/workflows/play.yml) from `main`, download `google-play` from the finished run, unzip it, and upload the `.aab` file in Play Console as an internal test. Internal testing works straight away for up to 100 testers. A personal account must also run a [closed test](https://support.google.com/googleplay/android-developer/answer/14151465) with at least 12 testers for 14 days in a row before the app can go public.
+
 ## Before the stores
 
 1. Merge, so that `app-check.html` is on the website. Sign-in in the app needs it.

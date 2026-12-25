@@ -1,6 +1,6 @@
 # 21. Reaching applicants, and the launch plan by date
 
-Written 25 December 2026. Proposals here are recommendations. Nobody has been contacted, and nothing should be sent without the owner's approval.
+Written 25 December 2026. Proposals here are recommendations. Nothing should be sent without the owner's approval. **Update, later the same day:** the owner sent the first request, for testers and conversations, to nine medical societies: Southampton, Leeds, Aberdeen, Exeter, Glasgow, Warwick, UEA, Keele and Ulster. That is earlier than the 4 to 8 January planned below, so expect replies after the holidays. Allow one follow-up to each, not before about 11 January.
 
 ## The answer
 
@@ -113,7 +113,7 @@ No number of users has been verified, so none should be quoted. No NHS body, uni
 
 ## Limits
 
-- Nobody was contacted, so every "why" above is a judgement from public pages.
+- Nobody had been contacted when this was written, so every "why" above is a judgement from public pages.
 - Ten medical school societies could not be verified and were left out, and several rows rest on search results because the page refused automated reading. The `evidence_level` column says which.
 - No public figure for final-year reach exists for most societies.
 - The people who run this year's near-peer sessions, and this year's closed applicant groups, are not known.

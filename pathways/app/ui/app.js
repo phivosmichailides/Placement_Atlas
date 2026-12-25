@@ -1,23 +1,23 @@
 /* Router, state and events. Views are pure functions that return escaped HTML; every change goes through the store. */
-import { html } from '../core/html.js?v=20261225004145-195e3174b1';
-import { createStore, PROFESSIONS } from '../core/store.js?v=20261225004145-195e3174b1';
-import { flagsFor } from '../core/flags.js?v=20261225004145-195e3174b1';
-import { join, load } from '../core/catalogue.js?v=20261225004145-195e3174b1';
-import { scoreItem } from '../core/score.js?v=20261225004145-195e3174b1';
-import * as rank from '../core/ranking.js?v=20261225004145-195e3174b1';
-import { findPostcode } from '../core/geo.js?v=20261225004145-195e3174b1';
-import { parseCSV, toCSV } from '../core/csv.js?v=20261225004145-195e3174b1';
-import { readXLSX } from '../core/xlsx.js?v=20261225004145-195e3174b1';
-import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225004145-195e3174b1';
-import { calendar } from '../core/dates.js?v=20261225004145-195e3174b1';
-import * as idb from '../core/idb.js?v=20261225004145-195e3174b1';
-import * as M from '../professions/medicine.js?v=20261225004145-195e3174b1';
-import * as D from '../professions/dentistry.js?v=20261225004145-195e3174b1';
-import * as mv from './medicine.js?v=20261225004145-195e3174b1';
-import * as dv from './dentistry.js?v=20261225004145-195e3174b1';
-import * as pages from './pages.js?v=20261225004145-195e3174b1';
-import { calendarFile } from './parts.js?v=20261225004145-195e3174b1';
-import { drawMap } from './map.js?v=20261225004145-195e3174b1';
+import { html } from '../core/html.js?v=20261225005224-5d7399897f';
+import { createStore, PROFESSIONS } from '../core/store.js?v=20261225005224-5d7399897f';
+import { flagsFor } from '../core/flags.js?v=20261225005224-5d7399897f';
+import { join, load } from '../core/catalogue.js?v=20261225005224-5d7399897f';
+import { scoreItem } from '../core/score.js?v=20261225005224-5d7399897f';
+import * as rank from '../core/ranking.js?v=20261225005224-5d7399897f';
+import { findPostcode } from '../core/geo.js?v=20261225005224-5d7399897f';
+import { parseCSV, toCSV } from '../core/csv.js?v=20261225005224-5d7399897f';
+import { readXLSX } from '../core/xlsx.js?v=20261225005224-5d7399897f';
+import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225005224-5d7399897f';
+import { calendar } from '../core/dates.js?v=20261225005224-5d7399897f';
+import * as idb from '../core/idb.js?v=20261225005224-5d7399897f';
+import * as M from '../professions/medicine.js?v=20261225005224-5d7399897f';
+import * as D from '../professions/dentistry.js?v=20261225005224-5d7399897f';
+import * as mv from './medicine.js?v=20261225005224-5d7399897f';
+import * as dv from './dentistry.js?v=20261225005224-5d7399897f';
+import * as pages from './pages.js?v=20261225005224-5d7399897f';
+import { calendarFile } from './parts.js?v=20261225005224-5d7399897f';
+import { drawMap } from './map.js?v=20261225005224-5d7399897f';
 
 // If the browser blocks storage, saving fails and the page says so. A full store can still be read and cleared.
 const storage = (() => { try { window.localStorage.getItem('x'); return window.localStorage; } catch { return { getItem: () => null, setItem() { throw new Error('storage is blocked'); }, removeItem() {} }; } })();
@@ -80,15 +80,19 @@ const rebuild = () => { cats.medicine = Object.assign(join([...cats.medicine.bas
 
 const DRAFTS = ['trainer', 'place', 'rural', 'postcode', 'scenario'];
 const emptied = (...names) => { for (const n of names) { const el = root.querySelector(`main [name=${n}]`); if (el) { el.value = ''; el.checked = false; } } };
-let lastPath = null, filtersFor = null, drawn = null, opener = null, back = null;
-/** The next best place for the keyboard when the button that was used has gone, or can no longer be used. */
-function nearby(key, within, at, act) {
-  const other = key.startsWith('up-') ? key.replace('up-', 'down-') : key.startsWith('down-') ? key.replace('down-', 'up-') : null, rows = within ? root.querySelectorAll(`main .${within} > li`) : [];
-  return (other && root.querySelector(`[data-key="${CSS.escape(other)}"]:not(:disabled)`)) || (rows.length && rows[Math.min(at, rows.length - 1)].querySelector(`[data-act="${act}"]:not(:disabled)`)) || root.querySelector('h1');
+let lastPath = null, filtersFor = null, drawn = null, drawing = false, opener = null, back = null;
+/** A name for a button that is the same after the page is drawn again. */
+const NAMED = ['act', 'id', 'kind', 'value', 'index'], signature = el => NAMED.map(k => el.dataset[k] ?? '').join('|');
+const keyOf = el => el?.dataset?.key || (el?.dataset?.act ? `act:${signature(el)}` : null);
+const byKey = key => key.startsWith('act:') ? [...root.querySelectorAll('[data-act]:not(:disabled)')].find(el => `act:${signature(el)}` === key) : root.querySelector(`[data-key="${CSS.escape(key)}"]:not(:disabled)`);
+/** Where the keyboard goes when the button that was used has gone, or can no longer be used. Never to a button that would change something if Enter is pressed again. */
+function nearby(key, within, at) {
+  const moved = /^(?:up|down)-(.*)$/.exec(key)?.[1], rows = within ? root.querySelectorAll(`main .${within} > li`) : [];
+  return (moved && byKey(`pos-${moved}`)) || (rows.length && rows[Math.min(at, rows.length - 1)].querySelector('input, select, a')) || root.querySelector('h1');
 }
 async function render({ focus = false } = {}) {
   route();
-  const path = location.hash.split('?')[0], fresh = path !== lastPath, active = document.activeElement, key = active?.dataset?.key || (active?.name && active.closest('main') ? `name:${active.name}` : null), caret = active?.selectionStart;
+  const path = location.hash.split('?')[0], fresh = path !== lastPath, active = document.activeElement, key = keyOf(active) || (active?.name && active.closest('main') ? `name:${active.name}` : null), caret = active?.selectionStart;
   if (app.profession) document.documentElement.dataset.profession = app.profession; else delete document.documentElement.dataset.profession;
   let body;
   if (!app.profession) body = pages.chooser(app, stores);
@@ -105,16 +109,16 @@ async function render({ focus = false } = {}) {
   }
   // Text typed into a form but not sent yet stays when the same page is drawn again.
   const typed = drawn === location.hash ? DRAFTS.flatMap(n => { const el = root.querySelector(`main [name=${n}]`); return el ? [[n, el.value, el.checked]] : []; }) : [];
-  const li = active?.closest?.('main li'), at = li ? [...li.parentElement.children].indexOf(li) : -1, act = active?.dataset?.act, within = li?.parentElement.classList[0];
-  root.innerHTML = String(pages.shell(app, body));
+  const li = active?.closest?.('main li'), at = li ? [...li.parentElement.children].indexOf(li) : -1, within = li?.parentElement.classList[0];
+  drawing = true; try { root.innerHTML = String(pages.shell(app, body)); } finally { drawing = false; } // a box that is removed while in use reports a change; it is saved already
   for (const [n, value, checked] of typed) { const el = root.querySelector(`main [name=${n}]`); if (el) { el.value = value; el.checked = checked; } }
   document.title = `${root.querySelector('h1')?.textContent || 'Preview'} · Placement Atlas`;
   const tab = root.querySelector('.tabs [aria-current]'); if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - (tab.parentElement.clientWidth - tab.offsetWidth) / 2;
   const mapNode = root.querySelector('[data-map]');
   if (mapNode) drawMap(mapNode, pages.points(app), { home: app.state.home, label: `Map: ${root.querySelector('h1')?.textContent}` });
   if (fresh || focus) { if (lastPath !== null) { scrollTo(0, 0); root.querySelector('h1')?.focus({ preventScroll: true }); } }
-  else if (key) { const el = key.startsWith('name:') ? root.querySelector(`main [name="${CSS.escape(key.slice(5))}"]`) : root.querySelector(`[data-key="${CSS.escape(key)}"]:not(:disabled)`) || nearby(key, within, at, act); el?.focus({ preventScroll: true }); if (el && caret != null && el.setSelectionRange) try { el.setSelectionRange(caret, caret); } catch { /* not a text field */ } }
-  if (back) { (root.querySelector(`[data-key="${CSS.escape(back)}"]`) || root.querySelector('h1'))?.focus({ preventScroll: true }); back = null; }
+  else if (key) { const el = key.startsWith('name:') ? root.querySelector(`main [name="${CSS.escape(key.slice(5))}"]`) : byKey(key) || nearby(key, within, at); el?.focus({ preventScroll: true }); if (el && caret != null && el.setSelectionRange) try { el.setSelectionRange(caret, caret); } catch { /* not a text field */ } }
+  if (back) { (byKey(back) || root.querySelector('h1'))?.focus({ preventScroll: true }); back = null; }
   lastPath = path; drawn = location.hash;
 }
 
@@ -151,7 +155,7 @@ const ACTS = {
   hide(el) { app.store.update(s => { const hidden = { ...s.hidden }; if (hidden[el.dataset.id]) delete hidden[el.dataset.id]; else hidden[el.dataset.id] = true; return { hidden }; }); say('Updated.'); },
   /** Drawing the page again removes the message. Focus goes back to the button that led to it. */
   shut() { back = opener || 'none'; },
-  more() { app.limit += 30; },
+  async more() { const next = root.querySelectorAll('.cards > li').length; app.limit += 30; await render(); root.querySelectorAll('.cards > li')[next]?.querySelector('a')?.focus({ preventScroll: true }); return true; },
   map() { app.mapOn = !app.mapOn; },
   clear() { app.filters = {}; app.limit = 30; },
   up(el) { setList(el.dataset.kind, l => rank.step(l, el.dataset.id, -1), `${nameOf(el.dataset.id)} moved up.`); },
@@ -179,7 +183,7 @@ const ACTS = {
   },
   unhard(el) { setPrefs(el.dataset.kind, p => ({ ...p, hard: p.hard.filter((_, i) => i !== Number(el.dataset.index)) })); },
   homeclear() { app.store.update({ home: null }); },
-  savescenario(el) { const kind = el.dataset.kind, input = root.querySelector('[name=scenario]'), name = input.value.trim(); if (!name) { input.focus(); say('Give it a name first.'); return; } if (app.state.scenarios.length >= 12) { app.toast = 'You can keep 12 versions. Delete one first.'; return; } input.value = ''; app.store.update(s => ({ scenarios: [...s.scenarios, { id: `s${Date.now()}`, kind, name, prefs: structuredClone(app.prefs(kind)) }] })); say(`Saved as ${name}.`); },
+  savescenario(el) { const kind = el.dataset.kind, input = root.querySelector('[name=scenario]'), name = input.value.trim(); if (!name) { input.focus(); say('Give it a name first.'); return; } if (app.state.scenarios.filter(s => s.kind === kind).length >= 12) { app.toast = 'You can keep 12 versions. Delete one first.'; return; } input.value = ''; app.store.update(s => ({ scenarios: [...s.scenarios, { id: `s${Date.now()}`, kind, name, prefs: structuredClone(app.prefs(kind)) }] })); say(`Saved as ${name}.`); },
   usescenario(el) { const s = app.state.scenarios.find(x => x.id === el.dataset.id); setPrefs(s.kind, () => structuredClone(s.prefs)); say(`Using ${s.name}.`); },
   dropscenario(el) { app.store.update(s => ({ scenarios: s.scenarios.filter(x => x.id !== el.dataset.id) })); },
   confirmimport() {
@@ -205,41 +209,58 @@ const ACTS = {
     app.sample = false; app.pending = null; let kept = false;
     // Only medicine loads files. They go first, so that another open tab finds them gone when it hears about the rest.
     if (app.profession === 'medicine') { try { await idb.clearImports(); imports.splice(0); if (cats.medicine) rebuild(); } catch { kept = 'indexedDB' in window; } }
-    app.store.clear();
+    app.store.clear(); forgetPostcode();
     if (kept) { app.toast = 'Your choices are deleted, but this browser would not remove loaded files. If you loaded any, clear this site\u2019s data in your browser settings to remove them.'; return; }
     say('Deleted.'); location.hash = `#/${app.profession}/overview`;
   }
 };
+/** A postcode that was typed but not found is kept so it can be corrected. It goes when everything is deleted, and any lookup still running is ignored. */
+const forgetPostcode = () => { app.homeTried = ''; app.homeError = null; lookup++; };
 const setPrefs = (kind, change) => app.store.update(s => ({ prefs: { ...s.prefs, [kind]: change({ weights: {}, answers: {}, hard: [], ...s.prefs[kind] }) } }));
 
+// Holding Enter must not press a button again and again, and a double click must not also remove the item that moves up into the gap.
+document.addEventListener('keydown', event => { if (event.repeat && event.key === 'Enter' && event.target.closest?.('[data-act], main a')) event.preventDefault(); });
+const REMOVES = ['trainer-drop', 'visit-drop', 'dropscenario', 'dropimport', 'unhard', 'hide'];
+let removed = -Infinity;
 document.addEventListener('click', async event => {
   const el = event.target.closest('[data-act]'); if (!el || !ACTS[el.dataset.act]) return;
+  if (REMOVES.includes(el.dataset.act) || el.dataset.key?.startsWith('drop-')) { if (event.timeStamp - removed < 400) return; removed = event.timeStamp; }
   if (app.profession && app.store.sync()) { await changedElsewhere(app.profession); return; }
-  if (el.dataset.act !== 'shut') opener = el.dataset.key || null;
-  const before = location.hash; await ACTS[el.dataset.act](el); if (location.hash === before) render();
+  if (el.dataset.act !== 'shut') opener = keyOf(el);
+  const before = location.hash; const done = await ACTS[el.dataset.act](el); if (location.hash === before && !done) render();
 });
 document.addEventListener('click', event => { const a = event.target.closest('a[href="#prefs"]'); if (a) { event.preventDefault(); location.hash = `#/${app.profession}/preferences`; } });
 
+/** Save a note, or a visit, without drawing the page again: that would move the cursor. It goes to the list or visit it was typed under, whatever page is opening next. */
+function keep(el) {
+  const store = stores[el.dataset.owner], { id, list } = el.dataset;
+  const kept = store.update(s => {
+    if (list) return s.lists[list] ? { lists: { ...s.lists, [list]: rank.note(s.lists[list], id, el.value) } } : {};
+    return s.visits[id] || s.trainers.some(t => t.id === id) ? { visits: { ...s.visits, [id]: { when: '', state: '', note: '', ...s.visits[id], [el.name]: el.value } } } : {};
+  });
+  // Undoing "add all" would take the item, and its new note, away.
+  if (list && app.undo && !app.undo.before.order.includes(id)) { app.undo = null; const button = root.querySelector('[data-act=undo]'); if (button) button.disabled = true; }
+  // If it could not be saved, the page says so once they leave the box.
+  if (!kept && !root.querySelector('[data-problem]') && !el.dataset.warn) { el.dataset.warn = '1'; el.addEventListener('blur', () => setTimeout(render), { once: true }); }
+  return kept;
+}
 let typing = 0;
 document.addEventListener('input', event => {
-  const el = event.target;
+  const el = event.target; if (drawing) return;
+  if (el.dataset.change === 'note' || el.dataset.change === 'visit') keep(el);
   if (el.dataset.change === 'filter' && el.type === 'search') { clearTimeout(typing); typing = setTimeout(() => { app.filters[el.name] = el.value; app.limit = 30; render(); }, 140); }
   if (el.dataset.change === 'trial-rank') { app.trial.rank = Number(el.value); render(); }
 });
 document.addEventListener('change', async event => {
   const el = event.target, what = el.dataset.change;
-  if (!what || (what === 'filter' && el.type === 'search') || what === 'trial-rank') return;
+  if (drawing || !what || (what === 'filter' && el.type === 'search') || what === 'trial-rank') return;
   if (what === 'filter') { app.filters[el.name] = el.type === 'checkbox' ? el.checked : el.value; app.limit = 30; }
   else if (what === 'match') app.store.update({ [el.name]: el.value || null, ...(el.name === 'schoolId' && { groupId: null }) });
-  else if (what === 'position') setList(el.dataset.kind, l => rank.moveTo(l, el.dataset.id, el.value), `${nameOf(el.dataset.id)} moved to ${el.value}.`);
-  else if (what === 'note') { const kept = app.store.update(s => { const k = app.listKey(el.dataset.kind); return { lists: { ...s.lists, [k]: rank.note(s.lists[k], el.dataset.id, el.value) } }; }); if (app.undo && !app.undo.before.order.includes(el.dataset.id)) app.undo = null; /* undoing would take the item, and its new note, away */ if (kept) { say('Note saved.'); return; } }
+  else if (what === 'position') { if (Number(el.value) >= 1) setList(el.dataset.kind, l => rank.moveTo(l, el.dataset.id, el.value), `${nameOf(el.dataset.id)} moved to ${el.value}.`); }
+  else if (what === 'note') { if (keep(el)) say('Note saved.'); return; }
   else if (what === 'hard') { const [id, value] = el.value.split('|'); if (id) setPrefs(el.dataset.kind, p => ({ ...p, hard: [...p.hard.filter(h => !(h.id === id && h.value === value)), { id, value }] })); }
   else if (what === 'trial-pref') { const i = Number(el.name.slice(5)), p = [...app.trial.prefs], j = p.indexOf(el.value); [p[i], p[j]] = [p[j], p[i]]; app.trial.prefs = p; }
-  else if (what === 'visit') { const kept = app.store.update(s => ({ visits: { ...s.visits, [el.dataset.id]: { ...s.visits[el.dataset.id], [el.name]: el.value } } })); 
-    // Drawing the page again would move the cursor back to the day while a date is being typed. If it could not be saved, say so once they leave the box.
-    if (!kept && !root.querySelector('[data-problem]')) el.addEventListener('blur', () => setTimeout(render), { once: true });
-    return;
-  }
+  else if (what === 'visit') { keep(el); return; }
   else if (what === 'file') { await openFile(el.files[0]); }
   else if (what === 'sheet') { app.pending.sheet = Number(el.value); reread(); }
   else if (what === 'column') { const { fields } = app.pending.columns; if (el.value === '') delete fields[el.name]; else fields[el.name] = Number(el.value); reread(true); }
@@ -252,24 +273,24 @@ document.addEventListener('change', async event => {
   }
   render();
 });
-let adding = false;
+let lookup = 0;
 document.addEventListener('submit', async event => {
   event.preventDefault(); const form = event.target;
   if (form.dataset.form === 'home') {
-    const button = form.querySelector('button'); button.disabled = true; button.textContent = 'Looking up…';
-    const store = app.store, deletions = store.deletions();
-    try { const home = await findPostcode(form.postcode.value); store.sync(); if (deletions !== store.deletions()) return; app.homeError = null; app.homeTried = ''; emptied('postcode'); store.update({ home }); say(`Home set to ${home.label}.`); }
-    catch (error) { app.homeError = error.message; app.homeTried = form.postcode.value; say(error.message); }
-    render();
+    const button = form.querySelector('button.primary'); button.disabled = true; button.textContent = 'Looking up…';
+    const store = app.store, deletions = store.deletions(), text = form.postcode.value, mine = ++lookup, stale = () => mine !== lookup || (store.sync(), deletions !== store.deletions());
+    try { const home = await findPostcode(text); if (stale()) return; app.homeError = null; app.homeTried = ''; emptied('postcode'); store.update({ home }); say(`Home set to ${home.label}.`); }
+    catch (error) { if (stale()) return; app.homeError = error.message; app.homeTried = text; say(error.message); }
+    await render(); if (document.activeElement === document.body) root.querySelector('[data-key=home-save]')?.focus({ preventScroll: true });
   }
   if (form.dataset.form === 'trainer') {
     const name = form.trainer.value.trim(); if (!name) { form.trainer.focus(); return; }
-    if (adding) return; adding = true; // a second Enter while the postcode is looked up
-    const place = form.place.value.trim(), rural = form.rural.checked, store = app.store, deletions = store.deletions(); let at = {};
-    try { const p = await findPostcode(place); at = { lat: p.lat, lng: p.lng }; } catch { /* a town name is fine, it just has no distance */ } finally { adding = false; }
-    store.sync(); if (deletions !== store.deletions()) return; // everything was deleted while the postcode was looked up
-    const id = `trainer:${Date.now()}`;
-    store.update(s => ({ trainers: [...s.trainers, { id, name, place, rural, ...at }], visits: { ...s.visits, [id]: { when: '', state: '', note: '' } } })); say(`${name} added.`); emptied('trainer', 'place', 'rural'); await render(); root.querySelector('[name=trainer]')?.focus();
+    const place = form.place.value.trim(), rural = form.rural.checked, store = app.store, id = `trainer:${Date.now()}`;
+    store.update(s => ({ trainers: [...s.trainers, { id, name, place, rural }], visits: { ...s.visits, [id]: { when: '', state: '', note: '' } } })); say(`${name} added.`); emptied('trainer', 'place', 'rural'); await render(); root.querySelector('[name=trainer]')?.focus();
+    // The trainer is saved already. The distance follows if the postcode is found, and shows without disturbing anything being typed.
+    let at; try { at = await findPostcode(place); } catch { return; /* a town name is fine, it just has no distance */ }
+    store.sync(); if (!store.get().trainers.some(t => t.id === id)) return;
+    store.update(s => ({ trainers: s.trainers.map(t => t.id === id ? { ...t, lat: at.lat, lng: at.lng } : t) })); if (!document.activeElement?.closest('main input, main textarea, main select') || document.activeElement.name === 'trainer') render();
   }
 });
 
@@ -298,6 +319,7 @@ document.addEventListener('drop', e => { const li = e.target.closest('[data-drag
 
 addEventListener('hashchange', () => { app.limit = 30; app.toast = app.waiting; app.waiting = null; app.undo = null; render(); });
 async function changedElsewhere(profession) {
+  if (!stores[profession].saved()) forgetPostcode();
   if (profession === 'medicine' && cats.medicine) { try { const own = await idb.allImports(), mine = stores.medicine.saved() ? imports.filter(i => i.unkept && !own.some(o => o.id === i.id)) : []; imports.splice(0, imports.length, ...own, ...mine); } catch { /* keep what is on the page */ } rebuild(); }
   if (profession === app.profession) { app.undo = null; app.toast = 'Your choices changed in another tab. This page now shows them.'; render(); }
 }

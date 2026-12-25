@@ -19,7 +19,7 @@ export function remove(list, id) {
 /** Move to a 1-based rank; out-of-range values are clamped. The item is then treated as placed by hand. */
 export function moveTo(list, id, rank) {
   const from = list.order.indexOf(id);
-  if (from < 0) return list;
+  if (from < 0 || rank === '') return list;
   const next = copy(list);
   next.order.splice(from, 1);
   const wanted = Number.isFinite(Number(rank)) ? Math.trunc(Number(rank)) : from + 1;

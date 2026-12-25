@@ -1,7 +1,7 @@
-import { html } from '../core/html.js?v=20261225004145-195e3174b1';
-import * as D from '../professions/dentistry.js?v=20261225004145-195e3174b1';
-import { miles, roundMiles } from '../core/geo.js?v=20261225004145-195e3174b1';
-import { badge, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225004145-195e3174b1';
+import { html } from '../core/html.js?v=20261225005224-5d7399897f';
+import * as D from '../professions/dentistry.js?v=20261225005224-5d7399897f';
+import { miles, roundMiles } from '../core/geo.js?v=20261225005224-5d7399897f';
+import { badge, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225005224-5d7399897f';
 
 export const steps = active => html`<ol class="two-step" aria-label="How a DFT place is decided"><li class="${active === 'scheme' ? 'on' : ''}"><b>1. Scheme</b><span>National. Decided by SJT rank and your order.</span></li><li class="${active === 'practice' ? 'on' : ''}"><b>2. Practice</b><span>Regional, afterwards. Decided by the region that runs the scheme.</span></li></ol>`;
 const newest = s => { const y = Object.keys(s.history).sort().at(-1); return y ? { year: y, ...s.history[y] } : null; };

@@ -2,7 +2,7 @@
  *
  * The keys are not in the pharmacy app's cloud-sync list on purpose: that sync removes tracked keys it does not
  * recognise, and it must never touch these. Signing in from here is a later step (docs/expansion/03-database.md). */
-import { emptyList } from './ranking.js?v=20261225004145-195e3174b1';
+import { emptyList } from './ranking.js?v=20261225005224-5d7399897f';
 
 const BASE = 'atlas-pathways-v1';
 export const keyFor = profession => `${BASE}:${profession}`;
@@ -21,7 +21,7 @@ export function clean(input) {
   for (const key of ['stage', 'schoolId', 'groupId', 'pathway', 'updated']) if (typeof input[key] === 'string') out[key] = input[key].slice(0, 200);
   if (isObject(input.home) && Number.isFinite(input.home.lat) && Number.isFinite(input.home.lng)) out.home = { label: String(input.home.label || 'Home').slice(0, 40), lat: input.home.lat, lng: input.home.lng };
   for (const [kind, p] of Object.entries(isObject(input.prefs) ? input.prefs : {}).slice(0, 10)) if (isObject(p)) out.prefs[kind] = cleanPrefs(p);
-  if (Array.isArray(input.scenarios)) out.scenarios = input.scenarios.filter(isObject).slice(0, 12).map(s => ({ id: String(s.id).slice(0, 60), kind: String(s.kind).slice(0, 40), name: String(s.name).slice(0, 60), prefs: cleanPrefs(s.prefs || {}) }));
+  if (Array.isArray(input.scenarios)) out.scenarios = input.scenarios.filter(isObject).slice(0, 60).map(s => ({ id: String(s.id).slice(0, 60), kind: String(s.kind).slice(0, 40), name: String(s.name).slice(0, 60), prefs: cleanPrefs(s.prefs || {}) }));
   for (const [key, l] of Object.entries(isObject(input.lists) ? input.lists : {}).slice(0, 60)) {
     if (!isObject(l) || !Array.isArray(l.order)) continue;
     const order = [...new Set(l.order.filter(x => typeof x === 'string'))].slice(0, 5000), known = new Set(order);
@@ -39,7 +39,7 @@ const cleanPrefs = p => ({
   answers: Object.fromEntries(Object.entries(isObject(p.answers) ? p.answers : {}).filter(([, a]) => typeof a === 'string' || typeof a === 'number' || (Array.isArray(a) && a.every(x => typeof x === 'string'))).map(([k, a]) => [k, a])),
   hard: (Array.isArray(p.hard) ? p.hard : []).filter(h => isObject(h) && typeof h.id === 'string').slice(0, 20).map(h => ({ id: h.id, value: h.value }))
 });
-const visit = v => ({ when: typeof v.when === 'string' ? v.when.slice(0, 16) : '', state: ['', 'asked', 'booked', 'done'].includes(v.state) ? v.state : '', note: String(v.note || '').slice(0, 2000) });
+const visit = v => ({ when: /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v.when) ? v.when.slice(0, 16) : '', state: ['', 'asked', 'booked', 'done'].includes(v.state) ? v.state : '', note: String(v.note || '').slice(0, 2000) });
 
 export function createStore(storage, profession, now = () => new Date()) {
   if (!PROFESSIONS.includes(profession)) throw new Error(`Unknown profession ${profession}`);

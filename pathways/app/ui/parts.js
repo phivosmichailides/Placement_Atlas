@@ -1,7 +1,7 @@
 /* Small pieces used by both professions. */
-import { html, link } from '../core/html.js?v=20261225004145-195e3174b1';
-import { display, explain } from '../core/score.js?v=20261225004145-195e3174b1';
-import { calendar, daysUntil, inWords, range, show, status } from '../core/dates.js?v=20261225004145-195e3174b1';
+import { html, link } from '../core/html.js?v=20261225005224-5d7399897f';
+import { display, explain } from '../core/score.js?v=20261225005224-5d7399897f';
+import { calendar, daysUntil, inWords, range, show, status } from '../core/dates.js?v=20261225005224-5d7399897f';
 
 const STATUS = { confirmed: ['Confirmed', 'ok'], 'subject-to-change': ['May change', 'warn'], provisional: ['May change', 'warn'], historical: ['Past list', 'warn'], fictional: ['Sample, not real', 'sample'], yours: ['Your file', 'info'] };
 export const badge = key => { const [text, tone] = STATUS[key] || [key, 'info']; return html`<span class="badge ${tone}">${text}</span>`; };
@@ -37,15 +37,17 @@ export function reasons(result) {
   </ul>`;
 }
 
+/** Scottish vocational training dates, in a list that also has the dates for everyone else. */
+const mixed = items => items.some(i => i.pathway === 'dvt') && items.some(i => i.pathway === 'dft');
 export function timeline(items, cat, { now, limit = 99 }) {
   const rows = [...items].sort((a, b) => String(a.start || a.end).localeCompare(String(b.start || b.end))).filter(i => limit === 99 || status(i, now) !== 'past').slice(0, limit);
   return html`<ol class="timeline">${rows.map(i => { const s = status(i, now), day = i.start && s === 'upcoming' ? i.start : i.end || i.start, days = daysUntil(day, now);
-    return html`<li class="${s}"><div><b>${i.title}</b><span>${range(i)}</span>${i.appliesTo && i.appliesTo.length < 3 && i.pathway !== 'dvt' && html`<span class="small">${i.appliesTo.join(' and ')} only</span>`}${i.note && html`<span class="small">${i.note}</span>`}</div>
+    return html`<li class="${s}"><div><b>${i.title}</b><span>${range(i)}</span>${i.appliesTo && i.appliesTo.length < 3 && (i.pathway !== 'dvt' || mixed(items)) && html`<span class="small">${i.appliesTo.join(' and ')} only</span>`}${i.note && html`<span class="small">${i.note}</span>`}</div>
       <div class="when">${i.status !== 'confirmed' && badge(i.status)}<span>${s === 'past' ? 'Done' : s === 'open' ? `Open now, ends ${inWords(days)}` : `${!i.start ? 'Due' : i.end ? 'Opens' : ''} ${inWords(days)}`.trim().replace(/^./, c => c.toUpperCase())}</span></div></li>`; })}</ol>`;
 }
 /** One entry for each moment that matters. A window gets two, so its closing time never reads as the time to start. */
 export const calendarFile = (items, now = new Date()) => calendar(items.filter(i => status(i, now) !== 'past').flatMap(i => {
-  const title = i.title.replace(/^Visits open, /, 'Visits, '), rank = title.startsWith('Rank'), note = `${i.start && i.end ? `${range(i)}, UK time. ` : ''}${i.note ? `${i.note} ` : ''}Check the official timeline before relying on this date.`;
+  const plain = i.title.replace(/^Visits open, /, 'Visits, '), title = i.pathway === 'dvt' && mixed(items) ? `Scotland, ${plain[0].toLowerCase()}${plain.slice(1)}` : plain, rank = i.title.startsWith('Rank'), note = `${i.start && i.end ? `${range(i)}, UK time. ` : ''}${i.note ? `${i.note} ` : ''}Check the official timeline before relying on this date.`;
   if (!i.start) return [{ id: i.id, title: `Deadline: ${title}`, when: i.end, note }];
   if (!i.end) return [{ id: i.id, title, when: i.start, note }];
   return [{ id: `${i.id}:start`, title: `${rank ? 'Opens' : 'Starts'}: ${title}`, when: i.start, note }, { id: `${i.id}:end`, title: `${rank ? 'Deadline' : 'Ends'}: ${title}`, when: i.end, note }];

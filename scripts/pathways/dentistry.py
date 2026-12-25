@@ -112,7 +112,7 @@ def national():
     return {
         "schemaVersion": 1,
         "release": {"id": "den-2027-schemes", "profession": "dentistry", "pathway": "dft", "cycle": CYCLE, "title": "Dental schemes, pathways and dates",
-                    "dataStatus": "provisional", "scope": "Every scheme that took trainees in 2025, and the dates published for 2027. The 2027 scheme list is due by April 2027.", "schemesFrom": "2025"},
+                    "dataStatus": "provisional", "scope": "Every scheme that took trainees in 2025, and the dates published for 2027. The 2027 scheme list was not out when we last checked, on 24 December 2026.", "schemesFrom": "2025"},
         "sources": source_entries(sources), "timeline": timeline, "rules": rules, "pathways": PATHWAYS, "schemes": schemes, "practices": [], "schemePractices": [],
     }, review.items
 

@@ -1,14 +1,14 @@
 /* Pages shared by medicine and dentistry. Anything that differs comes from the profession module. */
-import { html } from '../core/html.js?v=20261225004145-195e3174b1';
-import { compareScenarios } from '../core/score.js?v=20261225004145-195e3174b1';
-import { runPIA, runRankOrder } from '../core/allocation.js?v=20261225004145-195e3174b1';
-import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261225004145-195e3174b1';
-import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261225004145-195e3174b1';
-import * as M from '../professions/medicine.js?v=20261225004145-195e3174b1';
-import * as D from '../professions/dentistry.js?v=20261225004145-195e3174b1';
-import * as mv from './medicine.js?v=20261225004145-195e3174b1';
-import * as dv from './dentistry.js?v=20261225004145-195e3174b1';
-import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261225004145-195e3174b1';
+import { html } from '../core/html.js?v=20261225005224-5d7399897f';
+import { compareScenarios } from '../core/score.js?v=20261225005224-5d7399897f';
+import { runPIA, runRankOrder } from '../core/allocation.js?v=20261225005224-5d7399897f';
+import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261225005224-5d7399897f';
+import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261225005224-5d7399897f';
+import * as M from '../professions/medicine.js?v=20261225005224-5d7399897f';
+import * as D from '../professions/dentistry.js?v=20261225005224-5d7399897f';
+import * as mv from './medicine.js?v=20261225005224-5d7399897f';
+import * as dv from './dentistry.js?v=20261225005224-5d7399897f';
+import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261225005224-5d7399897f';
 
 const NAMES = { medicine: 'Medicine', dentistry: 'Dentistry' };
 const h1 = (over, text, sub = '') => html`<header class="page-head"><div>${over && eyebrow(over)}<h1 tabindex="-1">${text}</h1>${sub && html`<p>${sub}</p>`}</div></header>`;
@@ -27,7 +27,7 @@ export function shell(app, body) {
   <footer class="wrap foot"><p><b>Preview.</b> Placement Atlas is independent. It is not run by the NHS, UKFPO, Oriel or any foundation school, and it never sends anything to Oriel. Always check dates and rules at the official source.</p><p><a href="/privacy.html#medicine-dentistry">Privacy</a></p></footer>`;
 }
 export const failed = () => empty('The data did not load', 'Check your connection and reload the page. Your saved choices are safe on this device.');
-export const broken = () => empty('This page did not open', 'Something went wrong on our side. Your saved choices are safe on this device. Try another tab, or reload.');
+export const broken = () => empty('This page did not open', 'Something went wrong on our side. Your saved choices are safe on this device. Try another tab, or reload.', html`<button class="btn" data-act="restage">Change my stage</button>`);
 export const missing = app => empty('We cannot find that', 'It may have left the list, or it may be from a file that has been removed.', html`<a class="btn" href="#/${app.profession}/explore">Back to Explore</a>`);
 export const closed = (app, saved) => html`${h1('', `${NAMES[app.profession]} is not open yet`, 'We are still building and checking it. The pharmacy planner is open to everyone.')}<p><a class="btn primary" href="/">Go to pharmacy</a></p>${app.flags.invites[app.profession] && html`<p class="small">Were you invited to test it? Open your invite link again in this browser.</p>`}
   ${saved && html`<section class="panel"><h2>Your saved choices</h2><p>Your choices from before are still on this device.</p><p class="row"><button class="btn" data-act="backup">Download a copy</button><button class="btn danger" data-act="wipe">Delete everything</button></p></section>`}`;
@@ -55,7 +55,7 @@ export function myDates(app) {
 
 /** The deadline that matters most at this stage. Smaller dates that come first are named under it. */
 function keyDate(app, dates, now) {
-  const s = app.state, ni = s.schoolId && !M.usesGroups(app.cat.byId.get(s.schoolId));
+  const s = app.state, ni = app.profession === 'medicine' && s.schoolId && !M.usesGroups(app.cat.byId.get(s.schoolId));
   const want = app.profession === 'medicine' ? { applied: ['school-preferences', 'school-allocation'], school: ni ? ['ni-programme-preferences', 'programme-results'] : ['group-preferences', 'group-results'], group: [ni ? 'ni-programme-preferences' : 'programme-preferences', 'programme-results'], programme: ['shadowing', 'start'] } : { applied: ['preferencing', 'offers', 'upgrades'], scheme: ['regions', 'start'], practice: ['start'], scotland: ['sc-visits', 'sc-preferences', 'sc-results', 'sc-clearing', 'sc-start'] };
   return (want[s.stage] || []).map(k => dates.find(d => d.id.endsWith(`:date:${k}`))).find(d => d && status(d, now) !== 'past') || null;
 }
@@ -70,9 +70,9 @@ const matchPicker = app => {
 };
 
 export function overview(app) {
-  const s = app.state, now = app.now(), dates = myDates(app);
-  // Until a school is chosen, the big date is the one for England, Scotland and Wales. Northern Ireland's is in the list.
-  const main = s.schoolId ? dates : dates.filter(d => d.appliesTo?.join() !== 'Northern Ireland'), soonest = next(main, now), upcoming = keyDate(app, main, now) || soonest, stage = app.mod.STAGES.find(x => x.id === s.stage), p = app.profession, path = stagePath(app);
+  const s = app.state, p = app.profession, now = app.now(), dates = myDates(app);
+  // Until a school is chosen, the big date is the one for England, Scotland and Wales. Northern Ireland's is in the list, as Scotland's are for dentists who are just looking.
+  const main = p === 'dentistry' ? dates.filter(d => s.stage !== 'exploring' || d.pathway !== 'dvt') : s.schoolId ? dates : dates.filter(d => d.appliesTo?.join() !== 'Northern Ireland'), soonest = next(main, now), upcoming = keyDate(app, main, now) || soonest, stage = app.mod.STAGES.find(x => x.id === s.stage), path = stagePath(app);
   const at = s.stage === 'exploring' ? -1 : path.findIndex(([id]) => id === (s.stage === 'school' && !path.some(([x]) => x === 'school') ? 'group' : s.stage)), kind = focusOf(app), days = upcoming && daysUntil(status(upcoming, now) === 'open' || !upcoming.start ? upcoming.end || upcoming.start : upcoming.start, now);
   const rankKind = kind === 'scotland' ? 'trainers' : kind, ranked = app.list(rankKind).order.length;
   const asks = kind === 'groups' ? 'programmes' : kind; // there is nothing to ask about groups
@@ -88,7 +88,7 @@ export function overview(app) {
     <section class="panel"><h2>What to do now</h2><ul class="todo">${todo.map(([to, text, sub]) => html`<li><a href="#/${p}/${to}"><b>${text}</b><span>${sub}</span></a></li>`)}</ul></section>
   </div>
   <section class="panel"><div class="split"><h2>Your dates</h2><button class="btn" data-act="calendar">Add to my calendar</button></div>${timeline(dates, app.cat, { now })}
-    ${p === 'dentistry' && !['scotland', 'practice'].includes(s.stage) && html`<p class="notice">Interested in Wales? It has also run its own offer for rural practices, with separate dates. We could not confirm the 2027 dates, so check ${out('https://heiw.nhs.wales/education-and-training/dental/training-programmes/dental-foundation-training/dft-national-recruitment', 'Health Education and Improvement Wales')} early in the new year.</p>`}
+    ${p === 'dentistry' && !['scotland', 'practice'].includes(s.stage) && html`<p class="notice">Interested in Wales? It has also run its own offer for rural practices, with separate dates. We could not confirm the 2027 dates, so check ${out('https://heiw.nhs.wales/education-and-training/dental/training-programmes/dental-foundation-training/dft-national-recruitment', 'Health Education and Improvement Wales')}.</p>`}
     <p class="small">UK time. ${p === 'medicine' ? html`From the ${out(app.cat.sources['ukfp-timeline']?.url, 'UKFPO timeline')}, which is still being added to.` : html`From the ${out(app.cat.sources['dft-timeline']?.url, 'DFT timeline')} and ${out(app.cat.sources['scot-dvt']?.url, 'NHS Education for Scotland')}.`} Checked ${show(Object.values(app.cat.sources).map(x => x.retrieved).filter(Boolean).sort()[0])}.</p></section>`;
 }
 
@@ -155,7 +155,7 @@ function filterFields(app, kind) {
 export function explore(app) {
   const kind = kindOf(app), p = app.profession, all = app.items(kind), stage = app.mod.STAGES.find(s => s.id === app.view.stage), kinds = kindsFor(app).map(k => [k, app.mod.KINDS[k]]), f = app.filters;
   const tabs = html`<nav class="segments" aria-label="What to explore">${kinds.map(([k, d]) => html`<a href="#/${p}/explore?kind=${k}" ${k === kind ? html`aria-current="true"` : ''}>${d.many}</a>`)}</nav>`;
-  const head = h1('', app.mod.KINDS[kind].many, kind === 'practices' ? 'A scheme offer does not come with a practice. These lists show where a scheme has trained people before.' : kind === 'schemes' ? 'Schemes that took trainees in 2025. The 2027 list is due by April 2027.' : '');
+  const head = h1('', app.mod.KINDS[kind].many, kind === 'practices' ? 'A scheme offer does not come with a practice. These lists show where a scheme has trained people before.' : kind === 'schemes' ? 'Schemes that took trainees in 2025. The 2027 list was not out when we last checked, on 24 December 2026.' : '');
   if (!all.length) return html`${head}${tabs}${kind === 'practices' ? dv.noPractices(app) : mv.nothingYet(kind, app)}`;
   const found = results(app, kind), shown = found.slice(0, app.limit), group = app.query.get('group'), personal = found.some(r => r.result.state !== 'not-personalised'), used = Object.entries(f).some(([k, v]) => v && k !== 'sort') || group;
   const sorts = [...(app.mod.CRITERIA[kind]?.length ? [['match', personal ? 'Best match first' : 'Standard order']] : [['match', 'Standard order']]), ['name', 'A to Z'], ...(app.state.home && kind !== 'groups' && kind !== 'schemes' ? [['distance', 'Nearest first']] : []), ...(kind === 'schemes' ? [['filled', 'Filled earliest in 2025']] : [])];
@@ -219,7 +219,7 @@ export function ranking(app) {
     <ol class="ranked">${rows.map(({ id, item }, i) => { const r = item && app.score(kind, item), name = item ? app.mod.title(item) : 'No longer in the list';
       return html`<li data-drag="${id}" data-kind="${kind}" draggable="true" class="${item && eligible.has(id) ? '' : 'gone'}"><span class="grip" aria-hidden="true">⠿</span><input class="pos" type="number" inputmode="numeric" min="1" max="${rows.length}" value="${i + 1}" data-change="position" data-kind="${kind}" data-id="${id}" data-key="pos-${id}" aria-label="Position of ${name}">
         <div class="what"><b>${item ? html`<a href="${app.views.card(kind, item, r, app).href}">${name}</a>` : name}</b> ${item?.fictional ? badge('fictional') : ''}<span class="small">${!item ? id : !eligible.has(id) ? 'Outside your current school, group or scheme' : kind === 'programmes' ? item.posts.map(x => x.specialty ? M.specialtyName(x.specialty) : x.title || '?').join(' · ') : item.region || item.nation || item.area || item.postcode || ''}</span>
-          <input class="note" data-change="note" data-kind="${kind}" data-id="${id}" value="${l.notes[id] || ''}" placeholder="Add a note" aria-label="Note about ${name}" maxlength="2000"></div>
+          <input class="note" data-change="note" data-owner="${p}" data-list="${key}" data-kind="${kind}" data-id="${id}" value="${l.notes[id] || ''}" placeholder="Add a note" aria-label="Note about ${name}" maxlength="2000"></div>
         <div class="side">${r?.state === 'scored' && html`<span class="small">${r.band}</span>`}${l.manual[id] && html`<button class="link" data-act="unfix" data-kind="${kind}" data-id="${id}">Placed by you<span class="sr">. Let suggestions move ${name}</span></button>`}
           <span class="arrows"><button data-act="up" data-kind="${kind}" data-id="${id}" data-key="up-${id}" aria-label="Move ${name} up" ${i ? '' : 'disabled'}>↑</button><button data-act="down" data-kind="${kind}" data-id="${id}" data-key="down-${id}" aria-label="Move ${name} down" ${i < rows.length - 1 ? '' : 'disabled'}>↓</button><button data-act="rank" data-kind="${kind}" data-id="${id}" data-key="drop-${id}" aria-label="Remove ${name}">×</button></span></div></li>`; })}</ol>`
     : empty('Your list is empty', `Add ${k.many.toLowerCase()} from Explore, then put them in order here.`, html`<p class="row"><a class="btn primary" href="#/${p}/explore?kind=${kind}">Explore ${k.many.toLowerCase()}</a></p>`)}
@@ -229,7 +229,7 @@ export function ranking(app) {
 
 /* Preferences --------------------------------------------------------------------------------------------------- */
 const homeForm = app => html`<form class="panel" data-form="home"><h2>Where is home?</h2>${app.state.home ? html`<p>Distances start from <b>${app.state.home.label}</b>. <button type="button" class="link" data-act="homeclear">Remove</button></p>` : ''}
-  <div class="row">${field('Postcode', html`<input name="postcode" autocomplete="postal-code" value="${app.homeTried || ''}" ${app.homeError ? html`aria-invalid="true" aria-describedby="home-error"` : ''}>`)}<button class="btn primary">${app.state.home ? 'Change' : 'Save'}</button></div>${app.homeError && html`<p id="home-error" class="error">${app.homeError}</p>`}
+  <div class="row">${field('Postcode', html`<input name="postcode" autocomplete="postal-code" value="${app.homeTried || ''}" ${app.homeError ? html`aria-invalid="true" aria-describedby="home-error"` : ''}>`)}<button class="btn primary" data-key="home-save">${app.state.home ? 'Change' : 'Save'}</button></div>${app.homeError && html`<p id="home-error" class="error">${app.homeError}</p>`}
   <p class="small">We send only the postcode to postcodes.io, an open UK postcode service, and keep a rough location on this device.</p></form>`;
 export function preferences(app) {
   const kinds = kindsFor(app).filter(k => app.mod.CRITERIA[k].length), kind = kinds.includes(app.query.get('kind')) ? app.query.get('kind') : kinds.includes(kindOf(app)) ? kindOf(app) : kinds[0], p = app.prefs(kind), criteria = criteriaFor(app, kind);
@@ -295,8 +295,8 @@ export function importPage(app) {
 /** Someone may have planned a visit to a made-up practice before that was stopped. */
 export const realVisits = app => Object.entries(app.state.visits).filter(([id]) => !app.cat.byId.get(id)?.fictional);
 const visitRow = (app, id, v, place, extra) => html`<li class="panel visit"><div class="split">${app.page === 'visits' ? html`<h2>${place?.name || 'No longer listed'}</h2>` : html`<h3>${place?.name || 'No longer listed'}</h3>`}<button class="link" data-act="${id.startsWith('trainer:') ? 'trainer-drop' : 'visit-drop'}" data-id="${id}">Remove<span class="sr"> ${place?.name}</span></button></div><p class="small">${place?.postcode || place?.place || ''}${place?.rural ? ' · Rural' : ''}${miles(app.state.home, place) != null ? ` · ${roundMiles(miles(app.state.home, place))} miles in a straight line` : ''}</p>
-  <div class="row">${field('When', html`<input type="datetime-local" name="when" value="${v.when}" data-key="when-${id}" data-change="visit" data-id="${id}">`)}${field('Where are you up to?', html`<select name="state" data-key="state-${id}" data-change="visit" data-id="${id}">${[['', 'Not contacted'], ['asked', 'Asked'], ['booked', 'Booked'], ['done', 'Visited']].map(([k, l]) => html`<option value="${k}" ${v.state === k ? 'selected' : ''}>${l}</option>`)}</select>`)}</div>
-  ${field('Notes', html`<textarea name="note" data-key="visit-note-${id}" data-change="visit" data-id="${id}" rows="3" maxlength="2000">${v.note}</textarea>`)}${extra}</li>`;
+  <div class="row">${field('When', html`<input type="datetime-local" name="when" max="2099-12-31T23:59" value="${v.when}" data-key="when-${id}" data-change="visit" data-owner="dentistry" data-id="${id}">`)}${field('Where are you up to?', html`<select name="state" data-key="state-${id}" data-change="visit" data-owner="dentistry" data-id="${id}">${[['', 'Not contacted'], ['asked', 'Asked'], ['booked', 'Booked'], ['done', 'Visited']].map(([k, l]) => html`<option value="${k}" ${v.state === k ? 'selected' : ''}>${l}</option>`)}</select>`)}</div>
+  ${field('Notes', html`<textarea name="note" data-key="visit-note-${id}" data-change="visit" data-owner="dentistry" data-id="${id}" rows="3" maxlength="2000">${v.note}</textarea>`)}${extra}</li>`;
 export function visits(app) {
   const rows = realVisits(app).map(([id, v]) => ({ id, v, place: app.cat.byId.get(id) || app.state.trainers.find(t => t.id === id) })), order = visitOrder(app.state.home || rows.find(r => r.place?.lat)?.place, rows.map(r => ({ ...r, lat: r.place?.lat, lng: r.place?.lng })));
   return html`${h1('', 'Practice visits', 'Keep dates, notes and questions together. For DFT, check first that your region is happy for you to contact practices.')}

@@ -1,7 +1,7 @@
 /* Medicine: UK Foundation Programme. Words, stages, filters and criteria that only make sense here. */
-import { fact, unknown } from '../core/score.js?v=20261225004145-195e3174b1';
-import { miles, roundMiles } from '../core/geo.js?v=20261225004145-195e3174b1';
-import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225004145-195e3174b1';
+import { fact, unknown } from '../core/score.js?v=20261225005224-5d7399897f';
+import { miles, roundMiles } from '../core/geo.js?v=20261225005224-5d7399897f';
+import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225005224-5d7399897f';
 
 export const id = 'medicine';
 export const name = 'Medicine';
@@ -149,4 +149,4 @@ export function eligible(kind, state, cat) {
   if (kind === 'programmes') return cat.programmes.filter(p => (!matched || !state.schoolId || p.schoolId === state.schoolId) && (!grouped || !state.groupId || p.groupId === state.groupId));
   return cat.schools.filter(s => !s.fictional && s.firstPreferences && Object.keys(s.firstPreferences).length);
 }
-export const usesGroups = school => !school || school.stages.includes('group');
+export const usesGroups = school => !school?.stages || school.stages.includes('group');

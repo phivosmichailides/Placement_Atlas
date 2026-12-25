@@ -1,7 +1,7 @@
-import { html } from '../core/html.js?v=20261225004145-195e3174b1';
-import * as M from '../professions/medicine.js?v=20261225004145-195e3174b1';
-import { miles, roundMiles } from '../core/geo.js?v=20261225004145-195e3174b1';
-import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225004145-195e3174b1';
+import { html } from '../core/html.js?v=20261225005224-5d7399897f';
+import * as M from '../professions/medicine.js?v=20261225005224-5d7399897f';
+import { miles, roundMiles } from '../core/geo.js?v=20261225005224-5d7399897f';
+import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225005224-5d7399897f';
 
 const YES = { yes: 'Yes', no: 'No', varies: 'Depends on the programme', 'see-page': 'See the school page', unknown: 'See the school page' };
 const LINKS = { programme: 'Kept to programme', group: 'Kept to group', school: 'Kept to school only', none: 'Not kept past the school stage', unknown: 'See the school page' };

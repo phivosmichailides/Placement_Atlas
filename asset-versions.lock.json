@@ -61,7 +61,7 @@
  "learning-industry-guide.css?v=20261121industry2": "377b21b30cc459ccecb3260b1741444adf13c5e1809efdbf83e4009327b0d25c",
  "learning-library.js?v=20261210guidance1": "3c9d18e13ffe58165a2d4de986b8770be017aff1373823bf2fa9601873387e6f",
  "linkedin-consent.css?v=20261122compact1": "1cd26cc141f0606a28abd88791de49ff87e9024abf3fc79073d29a392ce43a67",
- "linkedin-consent.js?v=20261124qa1": "77c555470901e467b0ad3af839b53883961214dbcc748b0778b9c616faf13aa2",
+ "linkedin-consent.js?v=20261225app1": "514f1e71315d4add3e3f85a5934d070aac24a96eebe46c92c7d615ff872d6e0f",
  "location-blacklist.css?v=20261124qa1": "f976f4e92dacc8ba02cb2323c74f0d4b8cfdafbf557e88499fa1fee074660368",
  "location-blacklist.js?v=20261209titles1": "9d9805fe3bfe4cb0fac3ccf05883c278ffdd1e8afffa3c03063c2587ef10a543",
  "location-guides.js?v=20261214cdn1": "f9d37aebebab19b2507aea9ba7561d553f9c0590f24bb71a5f565de88467b2cf",
@@ -83,7 +83,7 @@
  "placement-makeover.css?v=20261111cards2": "73203b76b35c8fbd54846daddc7f3e648f87bddc776ff5b2f2e571496a74e698",
  "placement-mobile-navigation.js?v=20261214header2": "d13507c0ae4dadfc407bf6f433e1d75b191e22fd8bdae11e3bc5bfcee25036b8",
  "placement-profile.css?v=20261113security2": "0973013d82e7befd045cb83524599acf8281f167bcd9f76e7756c20c8d06b160",
- "placement-profile.js?v=20261210premium1": "4d4fd5758d79ab6686fb2f00bde9d1f292715e6f2ff8977e40cb4006afa40808",
+ "placement-profile.js?v=20261225webp1": "6802247b0c969a233840120a8a9f28f449eb912aa201f5e127910761dd115eae",
  "placement-refinements.css?v=20261214cdn1": "4f7bfdf3597e24f3644e3f413d6ecec71b10048019c689df2b68b9da723305cc",
  "placement-titles.js?v=20261209titles1": "c63cc88d79f69c660fdb12c2e3a4c879f97a62f594f61c6d36c8286f07befa26",
  "preferences-ui.css?v=20261111slider1": "9a7b813892267d248c5b1c8b5751a84842905d53747af49a68f796d4a9c3d058",
@@ -126,6 +126,7 @@
  "tube-stations.js?v=20261108tfl2": "dc51cb8ab6b1193e2e2e7ba95679874470002fd64aab8202062aadad703a5a06",
  "vendor/leaflet.css?v=1.9.4": "337bfca5cabd03b39815b2700febe2b3b7edf55921c59cd49f88ecb328212303",
  "vendor/leaflet.js?v=1.9.4": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+ "vendor/webp-encoder.js?v=20261225webp1": "db7d154679021737c58496f081a9939bce337740c5474495f1bbe115158fbfe0",
  "workspace-themes.css?v=20261108tube1": "b02a5b1e3caefda4a6df6d65f821a74a2dfbf57d7dd05b51aa62a1cc160147c6",
  "workspace-ux.js?v=20261211shortlistMap1": "23c581c308f1407c0ab43c8a57e90eb32682d9d4dd25d879f4577696b856859f"
 }

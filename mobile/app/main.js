@@ -40,6 +40,7 @@ document.addEventListener('click', event => {
   const link = event.target.closest?.('a[href]'); if (!link || link.download) return;
   const url = new URL(link.getAttribute('href'), location.href), local = url.origin === location.origin;
   if (local ? !/\.html$/.test(url.pathname) || url.pathname === '/index.html' : !/^https?:$/.test(url.protocol)) return;
+  if (local) url.searchParams.set('from', 'app');   // our pages then leave out the LinkedIn notice and tag
   event.preventDefault(); Browser.open({ url: local ? SITE + url.pathname + url.search + url.hash : url.href }).catch(() => say('The page could not be opened.'));
 }, true);
 

@@ -1,12 +1,12 @@
 'use strict';
-const CACHE_NAME='placement-atlas-shell-2026-12-24-v178-pathways-guard';
+const CACHE_NAME='placement-atlas-shell-2026-12-25-v179-app-review';
 const ROOT=new URL('./',self.registration.scope).href;
 const EXTRA_ASSETS=[
   'atlas-premium.css?v=20261210profile1','atlas-static-pages.css?v=20261210polish1','atlas-static-pages.js?v=20261211press1',
   'programme-title-format.js?v=20261209titles1',
   'swipe-mode-workspace.css?v=20261121swipe-layout4',
   'motion-effects.css?v=20261121nav-pill-fix1',
-  'linkedin-consent.js?v=20261124qa1','linkedin-consent.css?v=20261122compact1',
+  'linkedin-consent.js?v=20261225app1','linkedin-consent.css?v=20261122compact1',
   'member-profile.js?v=20261120latin1','member-profile.css?v=20261113experience1','atlas-experience.css?v=20261113navigationfix1','responsive-fit.css?v=20261113responsive1','atlas-grid-performance.css?v=20261120d','footer-viewport.js?v=20261113responsive1','offer-journey.js?v=20261122unified1','cloud-auth.css?v=20261112members1','cloud-password-auth.css?v=20261113turnstile1',
   'explore-clarity.css?v=20261121clarity1',
   'atlas-shortlist-compact.css?v=20261122gridfocus1',
@@ -18,7 +18,7 @@ const EXTRA_ASSETS=[
   'premium-editorial-palettes.css?v=20261111makeover5','premium-workspace.css?v=20261120for-you-cta1','premium-quiet-interface.css?v=20261111quiet5','premium-workspace.js?v=20261209titles1',
   'placement-refinements.css?v=20261214cdn1','placement-profile.css?v=20261113security2',
   'placement-makeover.css?v=20261111cards2','placement-fixes.css?v=20261122areas1','placement-fixes.js?v=20261111fix3','placement-mobile-navigation.js?v=20261214header2',
-  'placement-profile.js?v=20261210premium1','placement-titles.js?v=20261209titles1',
+  'placement-profile.js?v=20261225webp1','placement-titles.js?v=20261209titles1',
   'placement-atlas-globe.svg','favicon.svg','placement-atlas-compass-pin.webp?v=20261111logo2','manifest.webmanifest',
   'pwa.js?v=20261214calm1',
   'atlas-turnstile.js?v=20261113turnstile1','cloud-password-auth.js?v=20261113turnstile1','supabase-cloud.js?v=20261210premium1','google-identity.js?v=20261113turnstile1','supabase-config.js?v=20261112gsi2','app.js?v=20261224catalogue1','app-base.js?v=20261224catalogue1','app-product.js?v=20261224catalogue1','generic-public.js?v=20261124qa1',

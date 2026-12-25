@@ -152,9 +152,9 @@ test('Tinder Mode preloads a visible three-card stack and keeps it isolated', ()
   const js=read('tinder-mode.js'),css=read('tinder-mode.css');
   const html=read('index.html'),sw=read('sw.js');
   assertAssetSynced(html,sw,'atlas-lazy-swipe.js');
-  assert.ok(read('atlas-lazy-swipe.js').includes('tinder-mode.js?v=20261225mobile4'));
+  assert.ok(read('atlas-lazy-swipe.js').includes('tinder-mode.js?v=20261225mobile5'));
   assert.ok(html.includes('tinder-mode.css?v=20261209swipe2'));
-  assert.ok(sw.includes('tinder-mode.js?v=20261225mobile4'));
+  assert.ok(sw.includes('tinder-mode.js?v=20261225mobile5'));
   assert.ok(sw.includes('tinder-mode.css?v=20261209swipe2'));
   assert.ok(js.includes('const build=(p,underlay=false,depth=1)=>'));
   assert.ok(js.includes('cardSlot.append(thirdCard)'));
@@ -174,7 +174,7 @@ test('Tinder Mode preloads a visible three-card stack and keeps it isolated', ()
 test('Tinder Mode-only directional shines, instruction hints and decision drawers remain scoped', () => {
   const html=read('index.html'),sw=read('sw.js'),js=read('tinder-mode.js'),css=read('tinder-mode.css');
   assertAssetSynced(html,sw,'atlas-lazy-swipe.js');
-   assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\.js\?v=20261225mobile4/);
+   assert.match(read('atlas-lazy-swipe.js'),/tinder-mode\.js\?v=20261225mobile5/);
   assert.match(html,/tinder-mode\.css\?v=20261209swipe2/);
   assert.match(sw,/tinder-mode\.js\?v=[0-9a-z_-]+/);
   assert.match(sw,/tinder-mode\.css\?v=20261209swipe2/);
@@ -197,7 +197,7 @@ test('Tinder refines its own programme pool and keeps outgoing stars independent
   assert.match(game,/id="tinderFilterToggle"/);
   assert.match(game,/id="tinderFilterPanel"/);
   assert.match(game,/ff\.hideDecided/);
-  assert.match(mobile,/let collapsed=storage\.get\(L,COLLAPSE\)==='1'/);
+  assert.match(mobile,/collapsed=savedCollapse===null\?!!window\.matchMedia\?\.\('\(max-width:760px\)'\)\.matches:savedCollapse==='1'/);
   assert.doesNotMatch(mobile,/mobileFirst\?true:/);
   assert.match(read('atlas-navigation.css'),/max-width:720px/);
   assert.match(read('tinder-mode.css'),/tdExitStar/);

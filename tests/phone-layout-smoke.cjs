@@ -55,6 +55,8 @@ async function journeys(){
 async function details(){
   const {page,context,errors}=await open(393,852);
   const pill=page.locator('#uxDrawerLauncher');ok(await pill.locator('svg').isVisible()&&await pill.evaluate(e=>getComputedStyle(e).opacity)==='1','the shortlist button has its bookmark, and is not see-through');
+  const filters=page.locator('#uxFilterSidebar'),refine=page.getByRole('button',{name:'Refine filters'});ok(!await filters.isVisible(),'the filters start closed on a phone');
+  await refine.tap();ok(await filters.isVisible()&&await page.locator('#search').isVisible(),'one tap opens them, with the search');
   // Typing draws the list once, not once for each letter.
   await page.evaluate(()=>{window.draws=0;new MutationObserver(()=>window.draws++).observe(document.getElementById('results'),{childList:true})});
   await page.locator('#search').focus();await page.keyboard.type('royal free',{delay:30});await page.waitForTimeout(900);const draws=await page.evaluate(()=>window.draws);ok(draws>=1&&draws<=2,'a search is drawn when the typing stops, '+draws);

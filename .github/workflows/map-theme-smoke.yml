@@ -89,6 +89,21 @@ jobs:
         run: python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/placement-atlas-http.log 2>&1 &
       - name: Verify Swipe Mode survives reloads, #/swipe links and Back/Forward
         run: node tests/swipe-route-restore-smoke.cjs
+      - name: Check the phone layout and journeys
+        run: node --test tests/catalogue-parser.test.cjs tests/independence.test.cjs tests/location-guidance.test.cjs tests/research.test.js tests/shortlist.test.js tests/industry-foundation-learning-guide.test.cjs tests/map-navigation-stability.test.cjs
+      - name: Check JavaScript syntax for the app and browser tests
+        run: |
+          for file in app.js atlas-navigation.js workspace-ux.js placement-mobile-navigation.js member-profile.js premium-discovery-preview.js onboarding.js tinder-mode.js simulator.js placement-profile.js placement-fixes.js map-basemap.js programme-preview.js learning-library.js shortlist-refinement.js atlas-shortlist-onboarding.js atlas-static-pages.js tests/placement-atlas-ui-smoke.cjs tests/industry-learning-guide-browser-smoke.cjs tests/phone-layout-smoke.cjs atlas-lazy-swipe.js session-ui.js; do node --check "$file"; done
+      - name: Install browser testing dependency
+        run: npm install --no-save playwright@1.56.1
+      - name: Install test browser and dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Validate live shortlist count and undo/redo
+        run: node tests/shortlist-badge-smoke.cjs
+      - name: Serve current checkout for browser tests
+        run: python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/placement-atlas-http.log 2>&1 &
+      - name: Verify Swipe Mode survives reloads, #/swipe links and Back/Forward
+        run: node tests/phone-layout-smoke.cjs
       - name: Validate language picker and compact mobile Swipe Mode in Chromium
         run: node tests/multilingual-mobile-browser-smoke.cjs
         env:

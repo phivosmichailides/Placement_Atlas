@@ -101,7 +101,7 @@
    // signed-in user's address. Never send an unverified reset request.
    bridge().openSignIn?.('forgot');
  });
- wrap.querySelectorAll('[data-pa-join]').forEach(button=>button.addEventListener('click',()=>bridge().openSignIn?.()));
+ wrap.querySelectorAll('[data-pa-join]').forEach(button=>button.addEventListener('click',()=>bridge().openSignIn?.(button.dataset.paJoin==='create'?'signup':'signin')));
  photo.addEventListener('click',()=>{if(bridge().getUser?.()&&!busy)file.click()});
  const edit=$('paEditName'),input=$('paNameInput');
  editBtn.addEventListener('click',()=>{edit.classList.add('is-open');input.value=name.textContent;input.focus()});

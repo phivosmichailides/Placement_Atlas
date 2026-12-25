@@ -137,13 +137,15 @@ Travel has a limit that no tool can remove. For some general practice placements
 In order of importance:
 
 1. **Doctor Devify, free tier.** Does it include group ranking? Does postcode distance rank programmes, as the price card says, or only sort hospitals, as the FAQ describes?
-2. **FYRanker.** Which schools does it cover, and from which year? Can the ranking be exported?
+2. **FYRanker.** Which schools does it cover, and from which year? Can the ranking be exported? On 25 December 2026 every page returned the host's notice that the deployment was paused by its owner, so nothing could be tried.
 3. **MedRank upload.** How well does it match hospitals on a real foundation export?
 4. **Medibuddy.** Does the signed-in ranker hold 2027 programmes?
 5. **Magnolia and StrataHub paid parts.**
 6. **The three Oriel transfer tools**, which need an applicant's login.
 7. **The Scottish VT portal**, which only applicants and trainers can open.
 8. **A real UKFP 2027 Oriel export.** None is available before 25 February 2027 (Northern Ireland) or 18 March 2027 (England, Scotland and Wales).
+
+A checklist for trying these by hand is in [document 23](23-rival-tools-checklist.md).
 
 ## Limits
 

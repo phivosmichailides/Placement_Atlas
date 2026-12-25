@@ -149,6 +149,7 @@ If a thank-you voucher is offered, give everyone the same, whatever they say.
 
 ## Consent and privacy
 
+- **Updated 25 December 2026:** the conversations are run as product feedback, not research, so no ethics review is sought. What that rules out is set out in the [interview kit](interview-kit/README.md#product-feedback-not-research). The advice as first written follows.
 - **Ask your university first** whether this needs ethics approval. Ask on the first working day of term, and send the questions. It is more likely if you want to publish the results or recruit through a school. Do not start interviews until you have an answer. If the reply is late, use the time for hands-on tests of existing tools, and build only the dates and import.
 - **Do not ask for health, ethnicity, religion or sexual orientation** in this round. It has [extra protection in law](https://www.legislation.gov.uk/eur/2016/679/article/9). If someone mentions it, note only the need ("needs one site"), without the reason.
 - **Consent** covers taking part, notes, any recording as a separate choice, use of paraphrased points, and contact about testing as another choice.

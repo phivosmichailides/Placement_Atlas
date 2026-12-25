@@ -170,6 +170,21 @@ A freedom of information reply gives access, not automatic permission to publish
 | NES, and Public Services Delivery Scotland separately | The Scottish foundation programme and dental VT pages | Does "educational purposes" cover a public comparison website, and what counts as commercial gain? |
 | Land & Property Services | Map points for hospitals and dental surgeries in Northern Ireland | Is the 2011 licence current, and may points derived from BT postcodes be shown publicly? |
 
+### Where each request goes
+
+Checked on 25 December 2026. Each body's own page gives the address; the addresses are not repeated here. Seven requests have been written from the template above and are waiting, unsent, with the project owner.
+
+| Body | Route the body publishes | Where it is published |
+|---|---|---|
+| NHS England | Its freedom of information mailbox. No separate route for re-use requests was found | [UKFPO contact page](https://foundationprogramme.nhs.uk/contact-us/). NHS England's own contact page refused automated reading, so check it by hand |
+| UKFPO | The UK-wide helpdesk mailbox | [UKFPO contact page](https://foundationprogramme.nhs.uk/contact-us/) |
+| Severn and Peninsula foundation schools | A shared mailbox for each school. The South West site itself lists named staff only | [UKFPO list of foundation schools](https://foundationprogramme.nhs.uk/contact-us/foundation-schools/) |
+| HEIW | Its freedom of information mailbox. The terms of use require permission but name no address | [HEIW contact page](https://heiw.nhs.wales/about-us/contact-us/) |
+| NIMDTA | Its information request mailbox | [NIMDTA data protection and freedom of information page](https://www.nimdta.gov.uk/about-us/data-protection-and-freedom-of-information/) |
+| NES | Its freedom of information mailbox. The same page says re-use of NES documents is covered by the 2015 Regulations | [NES freedom of information page](https://www.nes.scot.nhs.uk/legal-and-site-information/freedom-of-information/) |
+| Public Services Delivery Scotland | Its own freedom of information mailbox. It was formed on 1 April 2026 from NES and NHS National Services Scotland | [PSD Scotland freedom of information page](https://publicservicesdelivery.scot/about/freedom-of-information/) |
+| Land & Property Services | Its copyright and licensing branch. The page says LPS-derived data may be published only under the appropriate charged licence | [LPS copyright, licensing and publishing](https://www.finance-ni.gov.uk/articles/lps-copyright-licensing-and-publishing) |
+
 NHS England's functions are planned to transfer by March 2027 under a [Bill introduced in May 2026](https://www.gov.uk/government/publications/vat-changes-following-the-abolition-of-nhs-england/changes-following-the-abolition-of-nhs-england). This is provisional: whether the Bill has passed was not checked. It is why the letter asks about successor bodies.
 
 ## Working rules for every new source

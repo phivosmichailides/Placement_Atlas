@@ -22,7 +22,7 @@ The questions are those in the [validation plan](../19-validation-questions.md#s
 >
 > **Your answers are anonymous.** I do not collect your name, email or IP address, and I do not ask about your health. Because I cannot tell which answers are yours, I cannot remove them once you press Send.
 >
-> Totals may be published. Individual answers are deleted by 31 August 2027.
+> This is informal feedback, not a university study. I may share totals, such as "12 of 40 said...". Individual answers are deleted by 31 August 2027.
 >
 > Questions or complaints: placementatlas@hotmail.com
 

@@ -7,6 +7,7 @@ import { parseCSV, toCSV, safeCell } from '../../pathways/app/core/csv.js';
 import { html } from '../../pathways/app/core/html.js';
 import { flagsFor, PRODUCTION } from '../../pathways/app/core/flags.js';
 import { ukTime, status, next, daysUntil, calendar } from '../../pathways/app/core/dates.js';
+import { calendarFile } from '../../pathways/app/ui/parts.js';
 import { createStore, clean, keyFor } from '../../pathways/app/core/store.js';
 import { miles, visitOrder } from '../../pathways/app/core/geo.js';
 
@@ -66,11 +67,16 @@ test('CSV round trip and formula protection', () => {
 });
 test('templates escape text from files', () => assert.equal(String(html`<b title="${'"><img onerror=x>'}">${'<script>'}</b>`), '<b title="&quot;&gt;&lt;img onerror=x&gt;">&lt;script&gt;</b>'));
 
-test('flags: nothing is open on the live site by default, whatever the link says', () => {
-  assert.deepEqual(PRODUCTION, { medicine: 'off', dentistry: 'off' });
-  for (const host of ['placementatlas.co.uk', 'www.placementatlas.co.uk']) { const f = flagsFor(host, '?beta=on', memory()); assert.equal(f.medicine, false); assert.equal(f.dentistry, false); assert.equal(f.held, false); }
-  const beta = { medicine: 'beta', dentistry: 'off' }, s = memory(); assert.equal(flagsFor('placementatlas.co.uk', '', s, beta).medicine, false);
-  assert.equal(flagsFor('placementatlas.co.uk', '?beta=on', s, beta).medicine, true); assert.equal(flagsFor('placementatlas.co.uk', '', s, beta).medicine, true); assert.equal(flagsFor('placementatlas.co.uk', '?beta=off', s, beta).medicine, false);
+test('flags: on the live site both are open by invite link only', () => {
+  assert.deepEqual(PRODUCTION, { medicine: 'beta', dentistry: 'beta' });
+  const both = f => [f.medicine, f.dentistry];
+  for (const host of ['placementatlas.co.uk', 'www.placementatlas.co.uk', 'someone.github.io']) {
+    const s = memory(); for (const search of ['', '?beta=', '?beta=1', '?beta=off', '?x=on']) assert.deepEqual(both(flagsFor(host, search, s)), [false, false], `${host}${search}`);
+    const f = flagsFor(host, '?beta=on', s); assert.deepEqual(both(f), [true, true]); assert.equal(f.held, false); assert.deepEqual(f.testing, { medicine: true, dentistry: true });
+    assert.deepEqual(both(flagsFor(host, '', s)), [true, true]); assert.deepEqual(both(flagsFor(host, '?beta=off', s)), [false, false]); assert.deepEqual(both(flagsFor(host, '', s)), [false, false]);
+  }
+  const off = { medicine: 'beta', dentistry: 'off' }, one = flagsFor('placementatlas.co.uk', '?beta=on', memory(), off); assert.deepEqual(both(one), [true, false]); assert.deepEqual(one.testing, { medicine: true, dentistry: false }); assert.deepEqual(one.invites, { medicine: true, dentistry: false });
+  const on = flagsFor('placementatlas.co.uk', '?beta=on', memory(), { medicine: 'on', dentistry: 'on' }); assert.deepEqual(both(on), [true, true]); assert.deepEqual(on.testing, { medicine: false, dentistry: false });
   assert.equal(flagsFor('evil.github.io', '', memory()).held, false); assert.equal(flagsFor('localhost', '', memory()).held, true);
 });
 
@@ -109,3 +115,17 @@ test('a deletion in one tab is not undone by another', () => {
   const before = b.deletions(); a.clear(); b.update({ stage: 'applied' }); assert.notEqual(b.deletions(), before); assert.ok(!s.getItem(keyFor('dentistry')).includes('"name":"A"'));
   a.update({ compare: ['x'] }); assert.equal(a.get().stage, 'applied');
 });
+
+test('a window gives two calendar entries, so its close never reads as the time to start', () => {
+  const now = new Date('2026-12-25T09:00Z'), item = { id: 'g', title: 'Rank your groups', start: '2027-02-25T12:00', end: '2027-03-10T12:00' }, ics = calendarFile([item, { id: 'old', title: 'Old', start: '2026-01-01' }, { id: 'd', title: 'Choices due', end: '2027-02-10T12:00' }], now).replace(/\r\n /g, '');
+  assert.match(ics, /DTSTART:20270225T120000Z[^]*?SUMMARY:Opens: Rank your groups[^]*?DTSTART:20270310T120000Z[^]*?SUMMARY:Deadline: Rank your groups/); assert.match(ics, /SUMMARY:Deadline: Choices due/); assert.match(ics, /25 February 2027\\, midday to 10 March 2027/); assert.ok(!ics.includes('Old')); assert.equal(ics.match(/BEGIN:VEVENT/g).length, 3);
+});
+
+test('a button that is not pressed says so', () => { assert.equal(String(html`<b aria-pressed="${false}">${false}</b>`), '<b aria-pressed="false"></b>'); });
+
+test('undoing a move keeps notes written since, and undoing a removal brings the note back', () => {
+  const before = { order: ['a', 'b'], manual: {}, notes: { a: 'old', b: 'gone' } }, moved = rank.note(rank.note(rank.step(before, 'b', -1), 'a', 'new'), 'b', '');
+  assert.deepEqual(rank.undo(before, moved), { order: ['a', 'b'], manual: {}, notes: { a: 'new' } }); assert.deepEqual(rank.undo(before, rank.remove(before, 'a')).notes, { a: 'old', b: 'gone' });
+});
+
+test('choices brought over keep their notes and hand-placed marks', () => { const from = { order: ['a', 'b', 'c'], manual: { b: true }, notes: { a: 'from', b: 'x' } }, to = { order: ['a'], manual: {}, notes: { a: 'mine' } }; assert.deepEqual(rank.bring(to, from, ['a', 'b']), { order: ['a', 'b'], manual: { b: true }, notes: { a: 'mine', b: 'x' } }); });

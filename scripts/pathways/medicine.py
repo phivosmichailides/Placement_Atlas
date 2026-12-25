@@ -90,10 +90,10 @@ def national():
         if key == "peninsula":
             towns = ["Barnstaple", "Exeter", "Plymouth", "Torquay", "Truro"]
         towns = [t for t in towns if len(t) < 32]
-        found = geo.northern_ireland(towns) if nation == "Northern Ireland" else geo.places(towns)
+        found = geo.for_school(key, towns)
         for town in towns:
             if town not in found:
-                review.add("not-mapped", f"{name}: {town}", "Named on the official page as an area, or not matched to one town. Listed but not drawn on the map.", source)
+                review.add("not-mapped", f"{name}: {town}", geo.NOT_MAPPED, source)
         medical = answer(lines, "Linked Medical Schools", 1)
         medical = [m.strip(" .") for m in re.split(r",(?! School of Medicine)", medical[0]) if m.strip(" .")] if medical else []
         years = history.get(key, {})

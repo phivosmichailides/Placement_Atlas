@@ -1,6 +1,6 @@
 /* Dentistry: Dental Foundation Training in England, Wales and Northern Ireland, and vocational training in Scotland. */
-import { fact, unknown } from '../core/score.js?v=20261224221010-daa90fc40b';
-import { miles, roundMiles } from '../core/geo.js?v=20261224221010-daa90fc40b';
+import { fact, unknown } from '../core/score.js?v=20261225010022-1b400cf9bc';
+import { miles, roundMiles } from '../core/geo.js?v=20261225010022-1b400cf9bc';
 
 export const id = 'dentistry';
 export const name = 'Dentistry';
@@ -8,7 +8,7 @@ export const strap = 'Dental foundation and vocational training, starting Septem
 
 export const STAGES = [
   { id: 'exploring', label: 'Just looking', hint: 'You have not applied yet, or you are planning ahead.', focus: 'schemes' },
-  { id: 'applied', label: 'Applied for DFT', hint: 'Scheme ranking opens in Oriel on 7 April 2027. The date may change.', focus: 'schemes' },
+  { id: 'applied', label: 'Applied for DFT', hint: 'You rank schemes in Oriel from 7 April to 10am on 6 May 2027. The dates may change.', focus: 'schemes' },
   { id: 'scheme', label: 'I have my scheme', hint: 'Your region runs practice allocation itself, with its own dates and rules.', focus: 'practices', needs: 'scheme' },
   { id: 'scotland', label: 'Scottish vocational training', hint: 'You visit practices, then rank up to seven trainers.', focus: 'scotland' },
   { id: 'practice', label: 'I have my practice', hint: 'Plan the move and your first weeks.', focus: 'practices' }

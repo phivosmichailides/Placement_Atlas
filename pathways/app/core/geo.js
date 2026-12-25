@@ -15,7 +15,7 @@ export async function findPostcode(text, fetcher = fetch) {
   const code = tidyPostcode(text);
   if (!code) throw new Error('That does not look like a full UK postcode. Try something like BS2 8AE.');
   let response;
-  try { response = await fetcher(`https://api.postcodes.io/postcodes/${encodeURIComponent(code)}`); }
+  try { response = await fetcher(`https://api.postcodes.io/postcodes/${encodeURIComponent(code)}`, { signal: globalThis.AbortSignal?.timeout?.(8000) }); }
   catch { throw new Error('The postcode service could not be reached. Check your connection and try again.'); }
   if (response.status === 404) throw new Error(`${code} was not found. Check it and try again.`);
   if (!response.ok) throw new Error('The postcode service is not answering. Try again in a minute.');

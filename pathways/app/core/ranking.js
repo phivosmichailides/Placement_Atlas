@@ -19,7 +19,7 @@ export function remove(list, id) {
 /** Move to a 1-based rank; out-of-range values are clamped. The item is then treated as placed by hand. */
 export function moveTo(list, id, rank) {
   const from = list.order.indexOf(id);
-  if (from < 0) return list;
+  if (from < 0 || rank === '') return list;
   const next = copy(list);
   next.order.splice(from, 1);
   const wanted = Number.isFinite(Number(rank)) ? Math.trunc(Number(rank)) : from + 1;
@@ -37,6 +37,20 @@ export function note(list, id, text) {
 }
 
 export function release(list, id) { const next = copy(list); delete next.manual[id]; return next; }
+
+/** Add choices from another list, with their notes and hand-placed marks. What is already here stays as it is. */
+export function bring(list, from, ids) {
+  const next = copy(list);
+  for (const id of ids) if (from.order.includes(id) && !next.order.includes(id)) { next.order.push(id); if (from.notes[id]) next.notes[id] = from.notes[id]; if (from.manual[id]) next.manual[id] = true; }
+  return next;
+}
+
+/** Go back to an earlier order. Notes are not part of the move, so what is written now stays. */
+export function undo(before, now) {
+  const next = copy(before);
+  for (const id of next.order) if (now.order.includes(id)) { if (now.notes[id]) next.notes[id] = now.notes[id]; else delete next.notes[id]; }
+  return next;
+}
 
 /** Reorder only the items the applicant has not placed by hand. `suggested` is a list of ids, best first. */
 export function applySuggestion(list, suggested) {

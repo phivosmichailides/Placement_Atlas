@@ -69,9 +69,9 @@ test('reset is complete and persisted, including specialist exclusions',()=>{
 });
 
 test('new-account script versions and PWA assets match to avoid stale logic',()=>{
-  const versions={'supabase-cloud.js':'20261225mobile7','app.js':'20261225mobile7',
-    'app-base.js':'20261225mobile7','app-product.js':'20261225mobile7',
-    'generic-public.js':'20261225mobile7','onboarding.js':'20261225mobile7'};
+  const versions={'supabase-cloud.js':'20261225mobile8','app.js':'20261225mobile8',
+    'app-base.js':'20261225mobile8','app-product.js':'20261225mobile8',
+    'generic-public.js':'20261225mobile8','onboarding.js':'20261225mobile8'};
   for(const [file,bundle] of Object.entries(versions)){
     if(file==='supabase-cloud.js'||file==='app.js')
       assert.ok(index.includes(file+'?v='+bundle),'index cache bust missing: '+file);
@@ -128,4 +128,14 @@ test('new documents start with a clean search while preserving saved account dat
   assert.equal(saved.marks.TEST.note,'keep');
   assert.deepEqual(saved.compare,['TEST']);
   assert.match(session,/if\(id==='search'\)continue;/);
+});
+
+test('signing out while the account is still loading clears this device, and a late answer cannot put the data back',()=>{
+  const cloud=require('node:fs').readFileSync(require('node:path').resolve(__dirname,'..','supabase-cloud.js'),'utf8');
+  const button=cloud.slice(cloud.indexOf("'Sign out')"),cloud.indexOf('main.append(identity,signout)'));
+  assert.match(button,/auth\.signOut\(\)[\s\S]*leaving=true[\s\S]*clearAccountCopy\(\);window\.location\.reload\(\)/,'the button clears by itself, because nothing listens yet');
+  assert.match(button,/!syncActive&&read\(LOCAL_CHANGE\)&&!window\.confirm\(/,'changes that were never sent are only deleted if the person agrees');
+  assert.match(cloud,/const applyWorkspace=\(workspace,userId,updatedAt\)=>\{\s*if\(leaving\)return;/);
+  assert.match(cloud,/await fetchWorkspace\(user\.id\);\s*if\(leaving\)return;/);
+  assert.match(cloud,/const writeWorkspace=async\(user,reason\)=>\{\s*if\(leaving\)throw/);
 });

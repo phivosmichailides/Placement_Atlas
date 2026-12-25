@@ -29,6 +29,7 @@ Placement Atlas is not operated or endorsed by the Oriel recruitment service, NH
 - [2026 Oriel programme snapshot](https://placementatlas.co.uk/programme-snapshot.html): Non-JavaScript regional data and labelled sponsorship examples.
 - [Privacy policy](https://placementatlas.co.uk/privacy.html): Data handling.
 - [Terms](https://placementatlas.co.uk/terms.html): Terms of use.
+- [Support](https://placementatlas.co.uk/support.html): Help, contact and account deletion.
 - [GitHub repository](https://github.com/phivosmichailides/Placement_Atlas): Technical implementation, data provenance and project documentation.
 
 ## Public contact

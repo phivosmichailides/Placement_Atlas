@@ -1,5 +1,4 @@
--- NOT APPLIED. Lets a signed-in person delete their own account from the phone app.
--- Apply only after the owner approves, and only once the live tables are confirmed to delete with auth.users.
+-- Lets a signed-in person delete their own account from the phone app.
 create or replace function public.atlas_delete_my_account()
 returns void
 language plpgsql

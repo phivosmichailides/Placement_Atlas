@@ -15,7 +15,7 @@ create table auth.users (id uuid primary key);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 insert into auth.users values ('00000000-0000-0000-0000-00000000000a'), ('00000000-0000-0000-0000-00000000000b');
 SQL
-PGOPTIONS='-c client_min_messages=warning' q -f supabase/migrations/20261106000000_create_oriel_user_workspaces.sql
+PGOPTIONS='-c client_min_messages=warning' q -f supabase/migrations/20261106050504_create_oriel_user_workspaces.sql
 q -c "insert into public.oriel_user_workspaces (user_id, workspace) values ('00000000-0000-0000-0000-00000000000b', '{\"version\":1,\"storage\":{\"phivos-desk-v2\":\"kept\"}}')"
 before=$(pg_dump -h "$DIR" -U postgres | grep -v '^\\')
 q -f supabase/expansion/001_multi_profession.sql

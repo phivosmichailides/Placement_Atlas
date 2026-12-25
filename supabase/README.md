@@ -19,7 +19,7 @@ The built-in programme catalogue and postcode-coordinate cache are not copied in
 ## Backend setup
 
 1. Create a Supabase project.
-2. Apply the SQL migration in supabase/migrations/20261106000000_create_oriel_user_workspaces.sql.
+2. Apply the SQL files in supabase/migrations in order. The first makes the saved workspaces, the others the profile photos, member profiles and usernames.
 3. In Authentication → URL Configuration, set the production Site URL to:
    https://placementatlas.co.uk/
 4. Add https://placementatlas.co.uk/ as an exact Redirect URL. Remove the retired https://phivosmichailides.github.io/Oriel-Placement-Explorer/ address after migration. Add a local development URL only if you actually use one. Google OAuth and email magic-link redirects must both return to the branded production URL.
@@ -28,6 +28,14 @@ The built-in programme catalogue and postcode-coordinate cache are not copied in
 7. Deploy the GitHub Pages site again.
 
 The browser client must use only the publishable/anon key. Never expose the Supabase service_role key or a database password.
+
+## Keeping GitHub and the live database in step
+
+supabase/migrations must hold one file for every change recorded on the live project, named `<version>_<name>.sql` with the version Supabase recorded. If one is missing, the "Supabase Preview" check fails with "Remote migration versions not found in local migrations directory".
+
+- After changing the live database from the dashboard or a tool, add the file here with the same version and the same SQL. To see what is recorded: `select version, name, statements from supabase_migrations.schema_migrations order by version;`
+- Never edit or rename a file that has been applied.
+- Supabase may run a file here that the live database has not recorded, so add one only when it is ready to go live. SQL that has not been approved stays in supabase/pending or supabase/expansion.
 
 ## Applicant data isolation
 

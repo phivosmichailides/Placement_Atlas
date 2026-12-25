@@ -16,7 +16,7 @@ create table auth.users (id uuid primary key);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 insert into auth.users values ('00000000-0000-0000-0000-00000000000a'), ('00000000-0000-0000-0000-00000000000b');
 SQL
-q -f supabase/migrations/20261106000000_create_oriel_user_workspaces.sql
+q -f supabase/migrations/20261106050504_create_oriel_user_workspaces.sql
 q -c "insert into public.oriel_user_workspaces (user_id) select id from auth.users"
 q -f supabase/pending/delete_my_account.sql
 is "$(q -c "set role anon" -c "select public.atlas_delete_my_account()" 2>&1 | grep -c 'permission denied')" 1 'signed out: refused'

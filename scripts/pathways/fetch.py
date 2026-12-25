@@ -10,6 +10,7 @@ the first day the content was seen, and one line for each earlier version of it.
 It asks once per page, politely, and follows each site's robots.txt, including rules for AI agents. If a site answers with a bot check, a login page or an error, that source is
 reported as unavailable and left alone: nothing here tries to get round an access control, and nothing logs in to Oriel.
 A source registered with an accessNote was read by a person because its site refuses tools, so it is never asked for.
+One registered with "from": "research" was read by the research session, whose own register holds its date and fingerprint, so it is not asked for again.
 """
 import concurrent.futures, datetime, functools, re, sys, urllib.error, urllib.request, urllib.robotparser
 from urllib.parse import urlsplit
@@ -68,6 +69,8 @@ def main(args):
     for source_id in [s for s in ids if by_hand(SOURCES[s])]:
         print(f"READ BY HAND {source_id}: last checked {SOURCES[source_id].get('verifiedOn')}")
         ids.remove(source_id)
+    kept = [s for s in ids if SOURCES[s].get("from") == "research"]
+    if kept: print(f"{len(kept)} sources come from the research register and were not asked for"); ids = [s for s in ids if s not in kept]
     lock, today, failed = load_lock(), datetime.date.today().isoformat(), []
     RAW.mkdir(parents=True, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(3) as pool:

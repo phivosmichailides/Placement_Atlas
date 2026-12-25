@@ -1,8 +1,8 @@
 /* Medicine: UK Foundation Programme. Words, stages, filters and criteria that only make sense here. */
-import { fact, unknown } from '../core/score.js?v=20261225111057-48d4af56d2';
-import { breadth, journey, spread, tags } from '../core/criteria.js?v=20261225111057-48d4af56d2';
-import { miles, roundMiles } from '../core/geo.js?v=20261225111057-48d4af56d2';
-import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225111057-48d4af56d2';
+import { fact, unknown } from '../core/score.js?v=20261225115636-738f008ccf';
+import { breadth, journey, spread, tags } from '../core/criteria.js?v=20261225115636-738f008ccf';
+import { miles, roundMiles } from '../core/geo.js?v=20261225115636-738f008ccf';
+import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225115636-738f008ccf';
 
 export const id = 'medicine';
 export const name = 'Medicine';
@@ -21,6 +21,18 @@ export const KINDS = {
   groups: { one: 'group', many: 'Groups', table: 'groups' },
   programmes: { one: 'programme', many: 'Programmes', table: 'programmes' }
 };
+/** What each list can be filtered by. core/searches.js says what each part means. */
+export const FILTERS = {
+  schools: [{ id: 'nation', label: 'Nation', read: s => s.nation, options: ['England', 'Scotland', 'Wales', 'Northern Ireland'].map(n => [n, n]) }],
+  groups: [],
+  programmes: [
+    { id: 'specialty', label: 'Includes', every: true, read: p => p.posts.flatMap(x => [x.specialty, ...(x.also || [])]), name: key => specialtyName(key) },
+    { id: 'site', label: 'At', read: p => p.posts.map(x => x.siteId), name: (id, cat) => cat.byId.get(id)?.name },
+    { id: 'group', label: 'Group', read: p => p.groupId, name: (id, cat) => cat.byId.get(id)?.name || 'Other' },
+    { id: 'kind', param: 'type', label: 'Type', read: p => p.kind }
+  ]
+};
+export const SAVED_NOTE = 'Saving is a note to yourself. It is not part of your ranking, it is not sent to Oriel, and it makes no difference to where you are placed.';
 export const TABS = [['overview', 'Overview'], ['explore', 'Explore'], ['compare', 'Compare'], ['ranking', 'My ranking'], ['preferences', 'Preferences'], ['allocation', 'How places are decided'], ['import', 'Load a file']];
 
 export const specialtyName = key => LABEL[key]?.label ?? 'Not recognised';
@@ -142,24 +154,27 @@ export const CRITERIA = { programmes: programmeCriteria, schools: schoolCriteria
 /* The research's own model for programmes, made from the shared parts. Staging only, so it is kept out of CRITERIA,
  * which the beta pages show in full. */
 const tagsOf = post => [...new Set([post.specialty, ...(post.also || [])].filter(k => LABEL[k]))];
-const JOURNEYS = [['5|15', 'Up to 5 miles is comfortable, 15 is too far'], ['10|30', 'Up to 10 miles is comfortable, 30 is too far'], ['25|60', 'Up to 25 miles is comfortable, 60 is too far'], ['50|120', 'Up to 50 miles is comfortable, 120 is too far']];
+/** Too far is three times what is comfortable: the rule the first distance question uses, so an answer to that one means the same here. */
+const pair = n => `${n}|${n * 3}`, JOURNEYS = [5, 10, 25, 50, 100].map(n => [pair(n), `Up to ${n} miles is comfortable, ${n * 3} is too far`]);
 const marksFor = year => tags({
-  id: `f${year}marks`, label: `F${year} placements`, dimension: 'specialty', stage: 'staging', src: own, prefix: `F${year}`, name: lower, options: specialtyOptions,
+  id: `f${year}marks`, replaces: ['want', 'avoid'], carry: a => [...(a.want || []).filter(k => !a.avoid?.includes(k)).map(k => `want:${k}`), ...(a.avoid || []).map(k => `not:${k}`)], label: `F${year} placements`, dimension: 'specialty', stage: 'staging', src: own, prefix: `F${year}`, name: lower, options: specialtyOptions,
   question: `How would you feel about each of these in F${year}? Anything you leave unmarked counts as fine.`, nothing: `The F${year} specialties are not published`,
   parts: p => p.posts.filter(x => x.year === year).map(x => ({ tags: tagsOf(x), length: x.weeks })),
   mustLabel: `F${year} must not include`, mustOptions: specialtyOptions
 });
 const stagedProgrammeCriteria = [
   journey({
-    id: 'journey', label: 'Journey to each placement', dimension: 'commute', stage: 'staging', src: own, needsHome: true, options: JOURNEYS,
+    id: 'journey', replaces: 'distance', rulesFrom: 'distance', carry: a => a.distance && pair(Number(a.distance)), label: 'Journey to each placement', dimension: 'commute', stage: 'staging', src: own, needsHome: true, options: JOURNEYS,
     question: 'What journey is comfortable, and what is too far?',
     // A general practice placement is often listed under its host hospital, so its real place is not known.
     parts: (p, ctx) => p.posts.map(x => ({ value: x.siteId && x.specialty !== 'general-practice' ? miles(ctx.home, ctx.cat.byId.get(x.siteId)) : null, length: x.weeks })),
     mustLabel: 'No placement further than', mustOptions: DISTANCES.map(([v, l]) => [v, l.replace('Within ', '')])
   }),
   marksFor(1), marksFor(2),
-  spread({ id: 'stay', label: 'Staying put', dimension: 'environment', stage: 'staging', src: own, question: 'One hospital, or a change?', options: [['one', 'One hospital, as far as possible'], ['variety', 'A change of hospital']], sites: p => p.posts.map(x => x.siteId ?? null) }),
-  breadth({ id: 'breadth', label: 'Breadth', dimension: 'specialty', stage: 'staging', src: own, question: 'Do you want a wide mix of specialties?', families: p => p.posts.map(x => LABEL[x.specialty]?.area ?? null) })
+  // "Must include" can only be a must-have: how much someone wants a specialty is in the marks. So it is never asked as a question.
+  { ...programmeCriteria[0], id: 'include', stage: 'staging', rulesFrom: 'want', ruleOnly: true, label: 'Specialties you must have' },
+  spread({ id: 'stay', replaces: 'settled', carry: a => a.settled, label: 'Staying put', dimension: 'environment', stage: 'staging', src: own, question: 'One hospital, or a change?', options: [['one', 'One hospital, as far as possible'], ['variety', 'A change of hospital']], sites: p => p.posts.map(x => x.siteId ?? null) }),
+  breadth({ id: 'breadth', replaces: 'mix', carry: a => a.mix, options: [['broad', 'Yes, a wide mix'], ['deep', 'No, more time in fewer areas']], label: 'Breadth', dimension: 'specialty', stage: 'staging', src: own, question: 'Do you want a wide mix of specialties?', families: p => p.posts.map(x => LABEL[x.specialty]?.area ?? null) })
 ];
 /** Everything there is to ask. Pass it through criteriaFor (core/recommend.js), which leaves out what this level must not show. */
 export const ALL_CRITERIA = { ...CRITERIA, programmes: [...programmeCriteria, ...stagedProgrammeCriteria] };

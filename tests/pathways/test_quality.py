@@ -168,7 +168,7 @@ class Files(unittest.TestCase):
         across = json.loads((provenance.REPORTS / "between-releases.json").read_text("utf-8")); day = across["generated"]
         stale_after = next(iter(json.loads(p.read_text("utf-8"))["sources"]["staleAfterDays"] for p in provenance.REPORTS.glob("*.quality.json")))
         made = quality.outputs(quality.everything(validate.release_files(common.DATA, common.STAGING), day, stale_after), day)
-        self.assertEqual({p.name for p in made}, {p.name for pattern in ("*.quality.json", "between-releases.json", "README.md") for p in provenance.REPORTS.glob(pattern)}, "a release without a report, or a report without a release")
+        self.assertEqual({p.name for p in made}, {p.name for pattern in ("*.quality.json", "between-releases.json", "research-checks.json", "README.md") for p in provenance.REPORTS.glob(pattern)}, "a release without a report, or a report without a release")
         for path, content in made.items():
             text = path.read_text("utf-8"); self.assertEqual(text if path.suffix == ".md" else json.loads(text), content if path.suffix == ".md" else json.loads(json.dumps(content)), path.name)
         self.assertIn(f"Generated on {day}", (provenance.REPORTS / "README.md").read_text("utf-8"))

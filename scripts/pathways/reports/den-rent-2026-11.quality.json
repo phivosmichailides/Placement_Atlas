@@ -1,0 +1,138 @@
+{
+ "report": 1,
+ "generated": "2026-12-25",
+ "release": {
+  "id": "den-rent-2026-11",
+  "profession": "dentistry",
+  "cycle": "2027",
+  "title": "Average private rent by dental region, November 2026",
+  "dataStatus": "confirmed"
+ },
+ "counts": {
+  "areaFacts": 12
+ },
+ "completeness": {
+  "areaFacts": {
+   "id": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "subject": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "key": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "town": {
+    "have": 0,
+    "missing": 12,
+    "share": 0.0
+   },
+   "areaName": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "match": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "matchKind": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "areaType": {
+    "have": 0,
+    "missing": 12,
+    "share": 0.0
+   },
+   "areaCode": {
+    "have": 10,
+    "missing": 2,
+    "share": 0.8333
+   },
+   "period": {
+    "have": 10,
+    "missing": 2,
+    "share": 0.8333
+   },
+   "rentAll": {
+    "have": 10,
+    "missing": 2,
+    "share": 0.8333
+   },
+   "rentOneBed": {
+    "have": 10,
+    "missing": 2,
+    "share": 0.8333
+   },
+   "rentTwoBed": {
+    "have": 10,
+    "missing": 2,
+    "share": 0.8333
+   },
+   "annualChangePct": {
+    "have": 10,
+    "missing": 2,
+    "share": 0.8333
+   },
+   "src": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   }
+  }
+ },
+ "duplicates": {
+  "duplicate.id": 0,
+  "duplicate.name-postcode": 0,
+  "duplicate.same-place": 0,
+  "duplicate.original-id": 0
+ },
+ "conflicts": {
+  "conflict.declared": 0,
+  "conflict.ratio": 0,
+  "conflict.date": 0,
+  "conflict.region": 0
+ },
+ "geography": {
+  "geography.outside-country": 0,
+  "geography.outside-nation": 0,
+  "geography.swapped": 0,
+  "geography.no-precision": 0
+ },
+ "sources": {
+  "staleAfterDays": 60,
+  "list": {
+   "ons-private-rents": {
+    "readBy": "the pipeline",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 12
+   }
+  }
+ },
+ "licence": {
+  "recordsByReuse": {
+   "publish": 12
+  },
+  "recordsByLicence": {
+   "ogl-3.0": 12
+  }
+ },
+ "review": {},
+ "severity": {
+  "error": 0,
+  "warning": 0,
+  "note": 0
+ },
+ "findings": []
+}

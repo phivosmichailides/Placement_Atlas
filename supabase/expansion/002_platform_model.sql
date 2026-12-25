@@ -1,9 +1,61 @@
 -- Placement Atlas: the shared platform model. NOT APPLIED. Kept out of supabase/migrations on purpose so that no tool
 -- runs it by accident. Needs 001_multi_profession.sql first. See docs/expansion/07-platform-design.md.
 --
--- Adds to 001 and removes nothing from it. The pharmacy workspace, the member tables and storage are not used here.
--- Of auth, only auth.users (id) and auth.uid() are used. Undo with 002_platform_model_down.sql.
+-- Adds to 001. Three of its rules change (who sees a cycle, who can change a workspace, which professions have one) and
+-- publish_release now says when it did nothing. The down file puts all four back. The pharmacy workspace, the member
+-- tables and storage are not used here. Of auth, only auth.users (id) and auth.uid() are used.
+-- Undo with 002_platform_model_down.sql.
 begin;
+
+-- Check first ------------------------------------------------------------------------------------------------------
+-- 001 accepts some rows that this file cannot. They are all named in one message before anything is changed.
+-- 'med-ukfp-2027-schools' in cycle 'ukfp:2027' fills 'ukfp:2027:schools'. An id with nothing after the year gets a slot of its own.
+create function atlas_private.default_slot(release_id text, cycle_id text) returns text language sql immutable set search_path = '' as $$
+  select cycle_id || ':' || coalesce(nullif(split_part(release_id, '-' || split_part(cycle_id, ':', 2) || '-', 2), ''), release_id)
+$$;
+-- UK clock text to a real time. A date alone means the start of that day, or for an end its last second. A time in the hour
+-- that the clocks skip, or in the hour that happens twice, is refused, because any choice would be a guess.
+create function atlas_private.uk_time(clock text, is_end boolean) returns timestamptz language plpgsql stable set search_path = '' as $$
+declare wall timestamp; t timestamptz;
+begin
+  if clock is null then return null; end if;
+  if clock !~ '^\d{4}-\d\d-\d\d(T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?)?$' then raise exception 'not a UK date or time: %', clock using errcode = '22007'; end if;
+  if length(clock) > 10 then
+    wall := replace(clock, 'T', ' ')::timestamp; t := wall at time zone 'Europe/London';
+    if t at time zone 'Europe/London' <> wall then raise exception 'not a UK time, because the clocks go forward past it: %', clock using errcode = '22008'; end if;
+    if wall in ((t - interval '1 hour') at time zone 'Europe/London', (t + interval '1 hour') at time zone 'Europe/London') then
+      raise exception 'not one UK time, because the clocks go back and it happens twice: %', clock using errcode = '22008';
+    end if;
+    return t;
+  end if;
+  if is_end then return ((clock::date + 1)::timestamp at time zone 'Europe/London') - interval '1 second'; end if;
+  return clock::date::timestamp at time zone 'Europe/London';
+end $$;
+
+-- The down file leaves a note of each slot that cannot be worked out from the release's id. Use it, so that a correction and
+-- the release it replaced still compete for one slot after an undo and a second apply.
+create temp table slots on commit drop as
+  select r.id, r.state, coalesce(q.subject, atlas_private.default_slot(r.id, r.cycle_id)) as slot, o.id as supersedes
+  from public.data_releases r left join atlas_private.review_queue q on q.kind = 'slot' and q.release_id = r.id and starts_with(q.subject, r.cycle_id || ':')
+    left join public.data_releases o on o.id = q.detail;
+do $$
+declare e record; found_rows text[] := '{}';
+begin
+  for e in select slot, string_agg(id, ', ' order by id) as ids from pg_temp.slots where state = 'published' group by slot having count(*) > 1 order by 1 loop
+    found_rows := found_rows || format('releases %s are both published as %s; withdraw all but one', e.ids, e.slot);
+  end loop;
+  for e in select release_id, id, starts, ends from public.timeline_events order by 1, 2 loop
+    begin perform atlas_private.uk_time(e.starts, false), atlas_private.uk_time(e.ends, true);
+    exception when others then found_rows := found_rows || format('release %s, date %s: %s', e.release_id, e.id, sqlerrm); end;
+  end loop;
+  for e in select release_id, id from public.dental_practices where (lat is null) <> (lng is null) or not lat between 49.8 and 61 or not lng between -8.7 and 1.9 order by 1, 2 loop
+    found_rows := found_rows || format('release %s, practice %s: half a position, or a place outside the UK', e.release_id, e.id);
+  end loop;
+  for e in select p.release_id, p.practice_id, p.src from public.scheme_practices p where not exists (select 1 from public.data_sources s where s.release_id = p.release_id and s.id = p.src) order by 1, 2 loop
+    found_rows := found_rows || format('release %s, scheme practice %s: %s is not one of its sources', e.release_id, e.practice_id, e.src);
+  end loop;
+  if found_rows <> '{}' then raise exception E'002 cannot be applied until these rows are put right. Nothing was changed.\n%', array_to_string(found_rows, E'\n'); end if;
+end $$;
 
 -- Shared lists -----------------------------------------------------------------------------------------------------
 -- 001 allowed three fixed ids. A new profession is now a new row.
@@ -15,7 +67,8 @@ comment on table public.countries is 'Countries whose recruitment is covered. Na
 insert into public.countries values ('GB', 'United Kingdom');
 
 -- The pathway itself, which outlives any release. What was published about it in one release is in pathway_details,
--- so loading a draft cannot change text that people can already read.
+-- so loading a draft cannot change text that people can already read. A new one is called by its id in capitals until a
+-- release that names it is published.
 create table public.training_pathways (
   profession text not null references public.professions, id text not null,
   name text not null,
@@ -40,22 +93,33 @@ begin
   return new;
 end $$;
 create trigger add_pathway before insert on public.recruitment_cycles for each row execute function atlas_private.add_pathway();
+-- While a release of a cycle is published, a gap in the cycle can be filled but nothing in it can be changed, except its status.
+create function atlas_private.guard_cycle() returns trigger language plpgsql set search_path = '' as $$
+begin
+  if ((new.id, new.profession, new.pathway, new.label) is distinct from (old.id, old.profession, old.pathway, old.label)
+      or (old.entry_year is not null and new.entry_year is distinct from old.entry_year) or (old.country is not null and new.country is distinct from old.country))
+    and exists (select 1 from public.data_releases where cycle_id = old.id and state = 'published') then
+    raise exception 'cycle % has a published release and cannot be changed', old.id;
+  end if;
+  return new;
+end $$;
+create trigger guard_cycle before update on public.recruitment_cycles for each row execute function atlas_private.guard_cycle();
 
 -- Releases: history and safe correction ----------------------------------------------------------------------------
 alter table public.data_releases
   add column slot text,                                              -- what this is a list of: 'ukfp:2027:schools'
-  add column supersedes text references public.data_releases;        -- the release this one corrects
+  add column supersedes text references public.data_releases,        -- the release this one corrects
+  -- What the file says about its cycle. The cycle takes it on publication, so an unread draft cannot fix a mistake in place.
+  add column entry_year smallint check (entry_year between 2000 and 2100), add column country text references public.countries;
 
--- 'med-ukfp-2027-schools' in cycle 'ukfp:2027' fills 'ukfp:2027:schools'. An id with nothing after the year gets a slot of its own.
-create function atlas_private.default_slot(release_id text, cycle_id text) returns text language sql immutable set search_path = '' as $$
-  select cycle_id || ':' || coalesce(nullif(split_part(release_id, '-' || split_part(cycle_id, ':', 2) || '-', 2), ''), release_id)
-$$;
-update public.data_releases set slot = atlas_private.default_slot(id, cycle_id);
+update public.data_releases r set slot = s.slot, supersedes = s.supersedes from pg_temp.slots s where s.id = r.id;
+delete from atlas_private.review_queue where kind = 'slot';
 alter table public.data_releases alter column slot set not null,
   add constraint data_releases_slot_cycle check (starts_with(slot, cycle_id || ':'));   -- two cycles can never compete for a slot
 create unique index data_releases_one_published on public.data_releases (slot) where state = 'published';
 create index data_releases_cycle on public.data_releases (cycle_id, profession);
 create index data_releases_supersedes on public.data_releases (supersedes);
+create index data_releases_country on public.data_releases (country);
 
 create table atlas_private.release_log (
   id bigint generated always as identity primary key, release_id text not null,   -- no link: the log outlives a replaced draft
@@ -80,16 +144,19 @@ end $$;
 -- Once published, a release is history. It can be withdrawn or published again, but not edited, turned back into a
 -- draft or deleted. This also stops 001's load_release, which deletes the old copy before it loads a new one.
 create function atlas_private.guard_release() returns trigger language plpgsql set search_path = '' as $$
-declare old_one public.data_releases;
+declare old_one public.data_releases; cyc public.recruitment_cycles; other text;
 begin
   if tg_op = 'DELETE' then
     if old.state <> 'draft' then raise exception 'release % is kept as history; load the correction under a new id', old.id; end if;
     return old;
   end if;
   if new.slot is null then new.slot := atlas_private.default_slot(new.id, new.cycle_id); end if;
+  if tg_op = 'INSERT' and new.state <> 'draft' then raise exception 'release % must be loaded as a draft first', new.id; end if;
+  if tg_op = 'UPDATE' and old.state = 'draft' and new.state = 'withdrawn' then raise exception 'release % was never published; delete the draft instead', old.id; end if;
   if tg_op = 'UPDATE' and old.state <> 'draft' then
     if new.state = 'draft' then raise exception 'release % is kept as history and cannot be a draft again', old.id; end if;
-    if (to_jsonb(new) - array['state', 'published_at']) is distinct from (to_jsonb(old) - array['state', 'published_at']) then
+    if (to_jsonb(new) - array['state', 'published_at']) is distinct from (to_jsonb(old) - array['state', 'published_at'])
+      or (new.state = old.state and new.published_at is distinct from old.published_at) then
       raise exception 'release % is kept as history and cannot be edited', old.id;
     end if;
   end if;
@@ -99,13 +166,23 @@ begin
     if old_one.state = 'draft' then raise exception 'release % replaces %, which was never published', new.id, new.supersedes; end if;
     if old_one.slot <> new.slot then raise exception 'release % replaces %, which is a list of something else (%)', new.id, new.supersedes, old_one.slot; end if;
   end if;
-  if new.state = 'published' then
-    if exists (select 1 from public.data_sources where release_id = new.id and reuse = 'hold') then
-      raise exception 'release % has a source on hold and cannot be published', new.id;
-    end if;
-    if exists (select 1 from public.data_releases where slot = new.slot and state = 'published' and id <> new.id) then
-      raise exception 'another release of % is published; use supersede_release', new.slot;   -- the unique index settles a race
-    end if;
+  -- One cycle has one entry year and one country. Only a release that replaces the one that set them can put them right.
+  select * into cyc from public.recruitment_cycles where id = new.cycle_id for no key update;
+  if new.state <> 'withdrawn' and (cyc.entry_year <> new.entry_year or cyc.country <> new.country) and not (old_one.id is not null
+    and (old_one.entry_year, old_one.country) is not distinct from (cyc.entry_year, cyc.country)
+    and not exists (select 1 from public.data_releases where cycle_id = cyc.id and state = 'published' and id not in (new.id, old_one.id))) then
+    raise exception 'release % disagrees with cycle % about its entry year or country: the cycle has % and %, the file says % and %', new.id, cyc.id, cyc.entry_year, cyc.country, new.entry_year, new.country;
+  end if;
+  if new.state = 'published' and (tg_op = 'INSERT' or old.state <> 'published') then
+    select string_agg(id, ', ' order by id) into other from public.data_sources where release_id = new.id and reuse = 'hold';
+    if other is not null then raise exception 'release % has a source on hold and cannot be published: %', new.id, other; end if;
+    -- No recorded answer means that nobody has checked, so it is treated like a source on hold.
+    select string_agg(id, ', ' order by id) into other from public.data_sources where release_id = new.id and reuse is null;
+    if other is not null then raise exception 'release % has a source with no reuse class and cannot be published: %', new.id, other; end if;
+    select id into other from public.data_releases where slot = new.slot and state = 'published' and id <> new.id;   -- the unique index settles a race
+    if found then raise exception 'another release of % is published (%); load this one with that id in supersedes, then use supersede_release', new.slot, other; end if;
+    update public.recruitment_cycles set entry_year = coalesce(new.entry_year, entry_year), country = coalesce(new.country, country) where id = cyc.id;
+    update public.training_pathways t set name = d.name from public.pathway_details d where d.release_id = new.id and t.profession = new.profession and t.id = d.id and t.name = upper(t.id);
   end if;
   return new;
 end $$;
@@ -139,7 +216,7 @@ alter table public.data_sources
 create function atlas_private.check_hand_read() returns trigger language plpgsql set search_path = '' as $$
 begin
   if exists (select 1 from public.data_sources s where s.release_id = new.release_id and s.id = new.id and (s.sha256 is null or s.retrieved is null)
-    and (s.verified_on is null or coalesce(btrim(s.access_note), '') = '')) then
+    and (s.verified_on is null or coalesce(s.access_note, '') !~ '\S')) then
     raise exception 'source % has no fingerprint or retrieval date, so it needs an access note and the date a person checked it', new.id using errcode = '23514';
   end if;
   return null;
@@ -179,15 +256,6 @@ create table public.quality_reports (
 comment on table public.quality_reports is 'The latest data quality report for a release. The one thing about a published release that may be written again.';
 
 -- Dates ------------------------------------------------------------------------------------------------------------
--- UK clock text to a real time. A date alone means the start of that day, or for an end its last second.
-create function atlas_private.uk_time(clock text, is_end boolean) returns timestamptz language plpgsql stable set search_path = '' as $$
-begin
-  if clock is null then return null; end if;
-  if clock !~ '^\d{4}-\d\d-\d\d(T\d\d:\d\d(:\d\d)?)?$' then raise exception 'not a UK date or time: %', clock using errcode = '22007'; end if;
-  if length(clock) > 10 then return replace(clock, 'T', ' ')::timestamp at time zone 'Europe/London'; end if;
-  if is_end then return ((clock::date + 1)::timestamp at time zone 'Europe/London') - interval '1 second'; end if;
-  return clock::date::timestamp at time zone 'Europe/London';
-end $$;
 alter table public.timeline_events add column starts_at timestamptz, add column ends_at timestamptz, add column is_deadline boolean;
 create function atlas_private.set_event_times() returns trigger language plpgsql set search_path = '' as $$
 begin
@@ -292,6 +360,27 @@ create table public.eligibility_rules (
 );
 comment on table public.eligibility_rules is 'What a source says about who can apply, for example sponsorship. A stated fact, never a verdict about a person.';
 
+-- Last year's published facts about a dental scheme. The scheme may be in another release, as a group's school may be.
+create table public.scheme_facts (
+  release_id text not null references public.data_releases on delete cascade, id text not null,
+  scheme_id text not null, year smallint not null check (year between 2000 and 2100), published_name text, kind text,
+  study_day text, stated_places int check (stated_places >= 0), allocation_method text, process_year text, src text not null,   -- empty means the source did not say
+  primary key (release_id, id), foreign key (release_id, src) references public.data_sources
+);
+comment on table public.scheme_facts is 'What was published about a dental scheme for one past year. History, never a promise about this year.';
+create table public.area_facts (
+  release_id text not null references public.data_releases on delete cascade, id text not null,
+  subject text not null check (subject in ('school', 'region')), key text not null, town text,   -- what the area is shown beside
+  area_name text not null, area_type text, area_code text,
+  match text not null, match_kind text check (match_kind in ('firm', 'approximate', 'not-matched', 'no-position')),   -- how the place was matched to the area
+  period text check (period ~ '^\d{4}-(0[1-9]|1[0-2])$'),
+  rent_all numeric(8, 2) check (rent_all > 0), rent_one_bed numeric(8, 2) check (rent_one_bed > 0), rent_two_bed numeric(8, 2) check (rent_two_bed > 0),   -- pounds a month
+  annual_change_pct numeric(5, 2), src text not null,
+  primary key (release_id, id), foreign key (release_id, src) references public.data_sources,
+  constraint area_facts_period check (period is not null or num_nonnulls(rent_all, rent_one_bed, rent_two_bed, annual_change_pct) = 0)   -- a figure always has its month
+);
+comment on table public.area_facts is 'Average private rent for an area, from the Office for National Statistics. Shown beside an option and never scored.';
+
 alter table public.sites add constraint sites_region foreign key (release_id, region_id) references public.regions (release_id, id),
   add constraint sites_employer foreign key (release_id, employer_id) references public.employers (release_id, id);
 
@@ -310,7 +399,7 @@ do $$
 declare t text;
 begin
   foreach t in array array['timeline_events', 'allocation_rules', 'sites', 'foundation_schools', 'programme_groups', 'programmes', 'dental_schemes', 'dental_practices', 'scheme_practices',
-    'pathway_details', 'allocation_stages', 'regions', 'employers', 'catalogue_items', 'compensation', 'working_hours', 'eligibility_rules'] loop
+    'pathway_details', 'allocation_stages', 'regions', 'employers', 'catalogue_items', 'compensation', 'working_hours', 'eligibility_rules', 'scheme_facts', 'area_facts'] loop
     execute format('create index %I on public.%I (release_id, src)', t || '_src', t);
   end loop;
 end $$;
@@ -327,6 +416,11 @@ create index compensation_item on public.compensation (release_id, item_id);
 create index eligibility_rules_item on public.eligibility_rules (release_id, item_id);
 
 -- People -----------------------------------------------------------------------------------------------------------
+-- 001 allowed a workspace for two fixed professions. Pharmacy keeps its own table; any other needs only its row.
+alter table public.profession_workspaces drop constraint profession_workspaces_profession_check;
+alter table public.profession_workspaces add constraint profession_workspaces_profession_check check (profession <> 'pharmacy'),
+  add constraint profession_workspaces_profession foreign key (profession) references public.professions;
+create index profession_workspaces_profession_idx on public.profession_workspaces (profession);
 -- cycle_id is text, not a link: a person can work on a cycle that is not in this database, or from a file on their device.
 create table public.user_preferences (
   user_id uuid not null references auth.users (id) on delete cascade, profession text not null references public.professions,
@@ -349,12 +443,13 @@ create table public.user_rankings (
   user_id uuid not null references auth.users (id) on delete cascade, profession text not null references public.professions,
   cycle_id text not null check (octet_length(cycle_id) between 1 and 100), list_key text not null check (octet_length(list_key) between 1 and 200),
   revision int not null default 1, updated_at timestamptz not null default now(),
+  saved_in xid8 not null default pg_current_xact_id(),   -- the transaction that last moved the revision; see check_ranking
   primary key (user_id, profession, cycle_id, list_key)
 );
 comment on table public.user_rankings is 'One ordered list of a person, for one cycle. Last year''s list stays.';
 create table public.user_ranking_items (
   user_id uuid not null, profession text not null, cycle_id text not null, list_key text not null,
-  position int not null check (position between 1 and 5000),
+  position int not null check (position > 0),
   item_ref text not null check (octet_length(item_ref) between 1 and 500),   -- text on purpose: it outlives a withdrawn release
   note text check (octet_length(note) <= 4000),
   primary key (user_id, profession, cycle_id, list_key, position),
@@ -362,20 +457,22 @@ create table public.user_ranking_items (
   foreign key (user_id, profession, cycle_id, list_key) references public.user_rankings on delete cascade
 );
 comment on table public.user_ranking_items is 'The options in a ranking, in order from 1, each with the person''s own note.';
--- Positions start at 1 and are unique, so a list has no gap when it has as many rows as its last position. It runs with the
--- owner's rights because the service that deletes an account has none on these tables. It only checks; it returns nothing.
+-- Positions start at 1 and are unique, so a list has no gap when it has as many rows as its last position. The options of a
+-- list can change only in the transaction that moves its revision on, which is what save_ranking does, so another device
+-- always notices. When the list itself is deleted there is nothing to check. It runs with the owner's rights because the
+-- service that deletes an account has none on these tables. It only checks; it returns nothing.
 create function atlas_private.check_ranking() returns trigger language plpgsql security definer set search_path = '' as $$
+declare longest int; gap boolean;
 begin
-  -- The lock makes two writes to one list take turns, so neither can miss the other's rows.
-  perform 1 from public.user_rankings r where (r.user_id, r.profession, r.cycle_id, r.list_key) in (select t.user_id, t.profession, t.cycle_id, t.list_key from touched t) for update;
-  if exists (select 1 from public.user_ranking_items i where (i.user_id, i.profession, i.cycle_id, i.list_key) in (select t.user_id, t.profession, t.cycle_id, t.list_key from touched t)
-    group by i.user_id, i.profession, i.cycle_id, i.list_key having count(*) <> max(i.position)) then
-    raise exception 'A ranking cannot have a gap.' using errcode = '23514';
+  select max(l.n), bool_or(l.n <> l.last) into longest, gap from (select count(*) as n, max(i.position) as last from public.user_ranking_items i
+    where (i.user_id, i.profession, i.cycle_id, i.list_key) in (select t.user_id, t.profession, t.cycle_id, t.list_key from touched t) group by i.user_id, i.profession, i.cycle_id, i.list_key) l;
+  if longest > tg_argv[0]::int then raise exception 'A ranking can hold % options at most.', to_char(tg_argv[0]::int, 'FM999,999') using errcode = '22023'; end if;
+  if gap then raise exception 'A ranking cannot have a gap.' using errcode = '23514'; end if;
+  if exists (select 1 from public.user_rankings r where r.saved_in <> pg_current_xact_id() and (r.user_id, r.profession, r.cycle_id, r.list_key) in (select t.user_id, t.profession, t.cycle_id, t.list_key from touched t)) then
+    raise exception 'A ranking is saved whole, with save_ranking, so that other devices notice.' using errcode = '42501';
   end if;
   return null;
 end $$;
-create trigger no_gap_insert after insert on public.user_ranking_items referencing new table as touched for each statement execute function atlas_private.check_ranking();
-create trigger no_gap_delete after delete on public.user_ranking_items referencing old table as touched for each statement execute function atlas_private.check_ranking();
 create table public.user_saved_searches (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade, profession text not null references public.professions,
@@ -396,17 +493,44 @@ begin
   elsif new.revision is distinct from old.revision + 1 then
     raise exception 'This was changed on another device. Load the newer copy before you save.' using errcode = 'PT409';
   end if;
-  new.updated_at := now(); return new;
+  new.updated_at := now();
+  if tg_table_name = 'user_rankings' then new.saved_in := pg_current_xact_id(); end if;
+  return new;
 end $$;
 create trigger step_revision before insert or update on public.user_preferences for each row execute function atlas_private.step_revision();
 create trigger step_revision before insert or update on public.user_rankings for each row execute function atlas_private.step_revision();
+
+-- How much one person can keep. It runs as the person, who can see only their own rows. A limit of 0 rows means no limit of its own.
+create function atlas_private.check_room() returns trigger language plpgsql set search_path = '' as $$
+declare who uuid; n bigint; bytes bigint;
+begin
+  for who in select distinct t.user_id from touched t order by 1 loop
+    perform pg_advisory_xact_lock(hashtextextended('atlas-room:' || who, 0));   -- two saves at once take turns, so neither can miss the other's rows
+    execute format('select count(*), sum(octet_length(t::text)) from public.%I t where t.user_id = $1', tg_table_name) into n, bytes using who;
+    if tg_argv[1]::int > 0 and n > tg_argv[1]::int then raise exception 'You can keep % % at most. Delete one first.', to_char(tg_argv[1]::int, 'FM999,999'), tg_argv[0] using errcode = '23514'; end if;
+    if bytes > tg_argv[2]::int then raise exception 'Your % take up more room than an account has. Shorten some notes or delete some first.', tg_argv[0] using errcode = '23514'; end if;
+  end loop;
+  return null;
+end $$;
+-- Every limit for one person is here. The room, in bytes for each table, keeps an export small enough to make in one go.
+do $$
+declare room constant int := 10000000; ranking_items constant int := 5000; x record;
+begin
+  for x in select * from (values ('user_rankings', 'rankings', 200), ('user_ranking_items', 'rankings', 0), ('user_shortlist_items', 'shortlist items', 5000), ('user_saved_searches', 'saved searches', 200), ('user_preferences', 'sets of preferences', 100)) v (tab, what, most) loop
+    execute format('create trigger check_room_insert after insert on public.%I referencing new table as touched for each statement execute function atlas_private.check_room(%L, %L, %L)', x.tab, x.what, x.most, room);
+    execute format('create trigger check_room_update after update on public.%I referencing new table as touched for each statement execute function atlas_private.check_room(%L, %L, %L)', x.tab, x.what, x.most, room);
+  end loop;
+  for x in select * from (values ('insert', 'new'), ('update', 'new'), ('delete', 'old')) v (act, side) loop
+    execute format('create trigger check_list_%s after %s on public.user_ranking_items referencing %s table as touched for each statement execute function atlas_private.check_ranking(%L)', x.act, x.act, x.side, ranking_items);
+  end loop;
+end $$;
 
 -- Who can see what -------------------------------------------------------------------------------------------------
 do $$
 declare t text;
 begin
   foreach t in array array['pathway_details', 'allocation_stages', 'regions', 'specialties', 'employers', 'catalogue_items', 'item_rotations', 'item_sites', 'compensation',
-    'working_hours', 'eligibility_rules', 'record_lineage', 'data_conflicts', 'quality_reports', 'countries', 'training_pathways'] loop
+    'working_hours', 'eligibility_rules', 'scheme_facts', 'area_facts', 'record_lineage', 'data_conflicts', 'quality_reports', 'countries', 'training_pathways'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from public, anon, authenticated', t);
     execute format('grant select on public.%I to anon, authenticated', t);
@@ -429,7 +553,11 @@ begin
   end loop;
 end $$;
 create policy "everyone" on public.countries for select to anon, authenticated using (true);
-create policy "open professions" on public.training_pathways for select to anon, authenticated using (atlas_private.can_see(profession));
+-- A cycle shows once one of its releases does, and a pathway once one of its cycles does, so loading a draft tells nobody anything.
+alter policy "open professions" on public.recruitment_cycles using (id in (select r.cycle_id from public.data_releases r));
+create policy "open cycles" on public.training_pathways for select to anon, authenticated using ((profession, id) in (select c.profession, c.pathway from public.recruitment_cycles c));
+-- 001 let a person go on changing a workspace after their access had ended.
+alter policy "change own" on public.profession_workspaces with check (user_id = (select auth.uid()) and atlas_private.can_see(profession));
 -- Nobody but the owner has rights to these. Row level security is a second lock.
 alter table atlas_private.review_queue enable row level security;
 alter table atlas_private.release_log enable row level security;
@@ -475,7 +603,6 @@ declare me uuid := (select auth.uid()); saved int;
 begin
   if me is null then raise exception 'Sign in to save.' using errcode = '42501'; end if;
   if jsonb_typeof(p_items) is distinct from 'array' then raise exception 'A ranking must be a list.' using errcode = '22023'; end if;
-  if jsonb_array_length(p_items) > 5000 then raise exception 'A ranking can hold 5,000 options at most.' using errcode = '22023'; end if;
   if (select count(*) <> count(distinct x ->> 'item') from jsonb_array_elements(p_items) x) then
     raise exception 'Every option in a ranking needs an id, and can appear only once.' using errcode = '22023';
   end if;
@@ -493,45 +620,57 @@ begin
 end $$;
 
 -- Everything these tables hold about the signed-in person. Each part is named after its table. The filter repeats what row
--- level security already does, so that a mistake in one is caught by the other.
-create function public.export_my_data() returns jsonb language plpgsql stable set search_path = '' as $$
+-- level security already does, so that a mistake in one is caught by the other. It is json, not jsonb, which needs several
+-- times the memory for a full account.
+create function public.export_my_data() returns json language plpgsql stable set search_path = '' as $$
 declare me uuid := (select auth.uid());
 begin
   if me is null then raise exception 'Sign in to export your data.' using errcode = '42501'; end if;
-  return jsonb_build_object('exported_at', now(), 'user_id', me,
-    'beta_access', (select coalesce(jsonb_agg(to_jsonb(t) - 'user_id' order by t.profession), '[]') from public.beta_access t where t.user_id = me),
-    'profession_workspaces', (select coalesce(jsonb_agg(to_jsonb(t) - 'user_id' order by t.profession), '[]') from public.profession_workspaces t where t.user_id = me),
-    'user_preferences', (select coalesce(jsonb_agg(to_jsonb(t) - 'user_id' order by t.profession, t.cycle_id, t.kind), '[]') from public.user_preferences t where t.user_id = me),
-    'user_shortlist_items', (select coalesce(jsonb_agg(to_jsonb(t) - 'user_id' order by t.profession, t.cycle_id, t.added_at, t.item_ref), '[]') from public.user_shortlist_items t where t.user_id = me),
-    'user_rankings', (select coalesce(jsonb_agg(to_jsonb(t) - 'user_id' order by t.profession, t.cycle_id, t.list_key), '[]') from public.user_rankings t where t.user_id = me),
-    'user_ranking_items', (select coalesce(jsonb_agg(to_jsonb(t) - 'user_id' order by t.profession, t.cycle_id, t.list_key, t.position), '[]') from public.user_ranking_items t where t.user_id = me),
-    'user_saved_searches', (select coalesce(jsonb_agg(to_jsonb(t) - 'user_id' order by t.profession, t.cycle_id, t.name), '[]') from public.user_saved_searches t where t.user_id = me));
+  return json_build_object('exported_at', now(), 'user_id', me,
+    'beta_access', (select coalesce(json_agg(to_jsonb(t) - 'user_id' order by t.profession), '[]') from public.beta_access t where t.user_id = me),
+    'profession_workspaces', (select coalesce(json_agg(to_jsonb(t) - 'user_id' order by t.profession), '[]') from public.profession_workspaces t where t.user_id = me),
+    'user_preferences', (select coalesce(json_agg(to_jsonb(t) - 'user_id' order by t.profession, t.cycle_id, t.kind), '[]') from public.user_preferences t where t.user_id = me),
+    'user_shortlist_items', (select coalesce(json_agg(to_jsonb(t) - 'user_id' order by t.profession, t.cycle_id, t.added_at, t.item_ref), '[]') from public.user_shortlist_items t where t.user_id = me),
+    'user_rankings', (select coalesce(json_agg(to_jsonb(t) - array['user_id', 'saved_in'] order by t.profession, t.cycle_id, t.list_key), '[]') from public.user_rankings t where t.user_id = me),
+    'user_ranking_items', (select coalesce(json_agg(to_jsonb(t) - 'user_id' order by t.profession, t.cycle_id, t.list_key, t.position), '[]') from public.user_ranking_items t where t.user_id = me),
+    'user_saved_searches', (select coalesce(json_agg(to_jsonb(t) - 'user_id' order by t.profession, t.cycle_id, t.name), '[]') from public.user_saved_searches t where t.user_id = me));
 end $$;
 
 -- Loading ----------------------------------------------------------------------------------------------------------
+-- Text to a date or a number that is stored exactly as written, or refused. A plain cast would read 07/08/2027 by the
+-- settings of the session, and would round a figure without a word.
+create function atlas_private.plain_date(written text) returns date language plpgsql stable set search_path = '' as $$
+begin
+  if written !~ '^\d{4}-\d\d-\d\d$' then raise exception 'not a date in the form 2027-03-28: %', written using errcode = '22007'; end if;
+  return written::date;
+end $$;
+create function atlas_private.exact(written text, decimals int) returns numeric language plpgsql immutable set search_path = '' as $$
+begin
+  if written::numeric <> round(written::numeric, decimals) then raise exception 'more than % decimal places: %', decimals, written using errcode = '22003'; end if;
+  return written::numeric;
+end $$;
+
 -- Takes any release file. 001's loader reads what it knows, then this reads the additions. All or nothing, always a draft.
 create function atlas_private.load_platform(doc jsonb) returns text language plpgsql set search_path = '' as $$
-declare r jsonb := doc -> 'release'; rid text; prof text := r ->> 'profession'; cyc public.recruitment_cycles; bad text;
+declare r jsonb := doc -> 'release'; rid text; prof text := r ->> 'profession'; bad text;
 begin
   set constraints public.data_sources_hand_read, public.data_releases_loaded deferred;
+  perform atlas_private.plain_date(x.value ->> 'retrieved') from jsonb_each(doc -> 'sources') x;   -- 001 reads this one with a plain cast
   rid := atlas_private.load_release(doc);
 
   update public.data_releases d set supersedes = r ->> 'supersedes',
-    slot = coalesce(r ->> 'slot', (select o.slot from public.data_releases o where o.id = r ->> 'supersedes'), d.slot) where d.id = rid;
-  -- A cycle is one row for good. A file can fill a gap in it but not change what is there.
-  select c.* into cyc from public.recruitment_cycles c join public.data_releases d on d.cycle_id = c.id where d.id = rid;
-  if cyc.entry_year <> (r ->> 'entryYear')::int or cyc.country <> r ->> 'country' then raise exception 'release % disagrees with cycle % about its entry year or country', rid, cyc.id; end if;
-  update public.recruitment_cycles set entry_year = coalesce(entry_year, (r ->> 'entryYear')::int2), country = coalesce(country, r ->> 'country') where id = cyc.id;
+    slot = coalesce(r ->> 'slot', (select o.slot from public.data_releases o where o.id = r ->> 'supersedes'), d.slot),
+    entry_year = (r ->> 'entryYear')::int2, country = r ->> 'country' where d.id = rid;
 
-  update public.data_sources s set verified_on = (x.value ->> 'verifiedOn')::date, verified_by = x.value ->> 'verifiedBy', reuse = x.value ->> 'reuse', licence_url = x.value ->> 'licenceUrl',
-    attribution = x.value ->> 'attribution', first_retrieved = (x.value ->> 'firstRetrieved')::date, access_note = x.value ->> 'accessNote'
+  update public.data_sources s set verified_on = atlas_private.plain_date(x.value ->> 'verifiedOn'), verified_by = x.value ->> 'verifiedBy', reuse = x.value ->> 'reuse', licence_url = x.value ->> 'licenceUrl',
+    attribution = x.value ->> 'attribution', first_retrieved = atlas_private.plain_date(x.value ->> 'firstRetrieved'), access_note = x.value ->> 'accessNote'
     from jsonb_each(doc -> 'sources') x where s.release_id = rid and s.id = x.key;
   update public.timeline_events t set is_deadline = (x ->> 'isDeadline')::boolean from jsonb_array_elements(coalesce(doc -> 'timeline', '[]')) x
     where t.release_id = rid and t.id = x ->> 'id' and x ->> 'isDeadline' is not null;
   update public.dental_schemes s set original_id = x ->> 'originalId' from jsonb_array_elements(coalesce(doc -> 'schemes', '[]')) x where s.release_id = rid and s.id = x ->> 'id' and x ? 'originalId';
   update public.dental_practices p set precision = x ->> 'precision', original_id = x ->> 'originalId' from jsonb_array_elements(coalesce(doc -> 'practices', '[]')) x where p.release_id = rid and p.id = x ->> 'id';
 
-  insert into public.training_pathways select prof, x ->> 'id', x ->> 'name' from jsonb_array_elements(coalesce(doc -> 'pathways', '[]')) x on conflict do nothing;
+  insert into public.training_pathways select prof, x ->> 'id', upper(x ->> 'id') from jsonb_array_elements(coalesce(doc -> 'pathways', '[]')) x on conflict do nothing;   -- named on publication
   insert into public.pathway_details (release_id, id, name, short, nations, length_months, how, src)
     select rid, x ->> 'id', x ->> 'name', x ->> 'short', array(select jsonb_array_elements_text(coalesce(x -> 'nations', '[]'))),
       coalesce(x ->> 'lengthMonths', substring(x ->> 'length' from '^(\d+) months$'))::int2, x ->> 'how', x ->> 'src' from jsonb_array_elements(coalesce(doc -> 'pathways', '[]')) x;
@@ -546,19 +685,26 @@ begin
   update public.sites s set nation = x ->> 'nation', region_id = x ->> 'regionId', employer_id = x ->> 'employerId', original_id = x ->> 'originalId'
     from jsonb_array_elements(coalesce(doc -> 'sites', '[]')) x where s.release_id = rid and s.id = x ->> 'id';
   insert into public.catalogue_items (release_id, id, kind, title, original_id, region_id, employer_id, places, start_date, details, src)
-    select rid, x ->> 'id', x ->> 'kind', x ->> 'title', x ->> 'originalId', x ->> 'regionId', x ->> 'employerId', (x ->> 'places')::int, (x ->> 'startDate')::date, coalesce(x -> 'details', '{}'), x ->> 'src'
+    select rid, x ->> 'id', x ->> 'kind', x ->> 'title', x ->> 'originalId', x ->> 'regionId', x ->> 'employerId', (x ->> 'places')::int, atlas_private.plain_date(x ->> 'startDate'), coalesce(x -> 'details', '{}'), x ->> 'src'
     from jsonb_array_elements(coalesce(doc -> 'items', '[]')) x;
   insert into public.item_rotations (release_id, item_id, position, setting, weeks, site_id, site_basis)
-    select rid, x ->> 'itemId', (x ->> 'order')::int2, x ->> 'setting', (x ->> 'weeks')::numeric, x ->> 'siteId', x ->> 'siteBasis' from jsonb_array_elements(coalesce(doc -> 'rotations', '[]')) x;
+    select rid, x ->> 'itemId', (x ->> 'order')::int2, x ->> 'setting', atlas_private.exact(x ->> 'weeks', 1), x ->> 'siteId', x ->> 'siteBasis' from jsonb_array_elements(coalesce(doc -> 'rotations', '[]')) x;
   insert into public.item_sites (release_id, item_id, site_id, position)
     select rid, x ->> 'itemId', x ->> 'siteId', (x ->> 'order')::int2 from jsonb_array_elements(coalesce(doc -> 'itemSites', '[]')) x;
   insert into public.compensation (release_id, id, item_id, pathway, basis, amount, amount_max, currency, period, pay_year, note, src)
-    select rid, x ->> 'id', x ->> 'itemId', x ->> 'pathway', x ->> 'basis', (x ->> 'amount')::numeric, (x ->> 'amountMax')::numeric, x ->> 'currency', x ->> 'period', x ->> 'payYear', x ->> 'note', x ->> 'src'
+    select rid, x ->> 'id', x ->> 'itemId', x ->> 'pathway', x ->> 'basis', atlas_private.exact(x ->> 'amount', 2), atlas_private.exact(x ->> 'amountMax', 2), x ->> 'currency', x ->> 'period', x ->> 'payYear', x ->> 'note', x ->> 'src'
     from jsonb_array_elements(coalesce(doc -> 'compensation', '[]')) x;
   insert into public.working_hours (release_id, item_id, weekly, pattern, note, src)
-    select rid, x ->> 'itemId', (x ->> 'weekly')::numeric, x ->> 'pattern', x ->> 'note', x ->> 'src' from jsonb_array_elements(coalesce(doc -> 'hours', '[]')) x;
+    select rid, x ->> 'itemId', atlas_private.exact(x ->> 'weekly', 2), x ->> 'pattern', x ->> 'note', x ->> 'src' from jsonb_array_elements(coalesce(doc -> 'hours', '[]')) x;
   insert into public.eligibility_rules (release_id, id, item_id, pathway, rule, value, body, src)
     select rid, x ->> 'id', x ->> 'itemId', x ->> 'pathway', x ->> 'rule', x ->> 'value', x ->> 'text', x ->> 'src' from jsonb_array_elements(coalesce(doc -> 'eligibility', '[]')) x;
+  insert into public.scheme_facts (release_id, id, scheme_id, year, published_name, kind, study_day, stated_places, allocation_method, process_year, src)
+    select rid, x ->> 'id', x ->> 'schemeId', (x ->> 'year')::int2, x ->> 'publishedName', x ->> 'type', x ->> 'studyDay', (x ->> 'statedPlaces')::int, x ->> 'allocationMethod', x ->> 'processYear', x ->> 'src'
+    from jsonb_array_elements(coalesce(doc -> 'schemeFacts', '[]')) x;
+  insert into public.area_facts (release_id, id, subject, key, town, area_name, area_type, area_code, match, match_kind, period, rent_all, rent_one_bed, rent_two_bed, annual_change_pct, src)
+    select rid, x ->> 'id', x ->> 'subject', x ->> 'key', x ->> 'town', x ->> 'areaName', x ->> 'areaType', x ->> 'areaCode', x ->> 'match', x ->> 'matchKind', x ->> 'period',
+      atlas_private.exact(x ->> 'rentAll', 2), atlas_private.exact(x ->> 'rentOneBed', 2), atlas_private.exact(x ->> 'rentTwoBed', 2), atlas_private.exact(x ->> 'annualChangePct', 2), x ->> 'src'
+    from jsonb_array_elements(coalesce(doc -> 'areaFacts', '[]')) x;
   insert into public.data_conflicts (release_id, id, subject, field, differing, resolution, note)
     select rid, x ->> 'id', x ->> 'subject', x ->> 'field', x -> 'values', x ->> 'resolution', x ->> 'note' from jsonb_array_elements(coalesce(doc -> 'conflicts', '[]')) x;
 
@@ -567,22 +713,49 @@ begin
     union all select pathway from public.eligibility_rules where release_id = rid) u
     where u.pathway is not null and not exists (select 1 from public.training_pathways p where p.profession = prof and p.id = u.pathway) limit 1;
   if bad is not null then raise exception 'pathway % is not a % pathway', bad, prof; end if;
+  if prof <> 'dentistry' and exists (select 1 from public.scheme_facts where release_id = rid) then raise exception 'dental scheme facts are in a % file', prof; end if;
 
   set constraints public.data_sources_hand_read, public.data_releases_loaded immediate;   -- check and log now, not when the caller commits
   set constraints public.data_sources_hand_read, public.data_releases_loaded deferred;
   return rid;
 end $$;
 
+-- What the import changed, [{table, id, field, from, to, rule}], and the quality report of one draft. It replaces what was
+-- there. The record of changes is sealed on publication, so load it before that.
+create function atlas_private.load_reports(which text, lineage jsonb, quality jsonb) returns void language plpgsql set search_path = '' as $$
+begin
+  perform 1 from public.data_releases where id = which and state = 'draft' for update;
+  if not found then raise exception 'release % is not a draft', which; end if;
+  if jsonb_typeof(lineage) is distinct from 'array' or jsonb_typeof(quality) is distinct from 'object' then raise exception 'the record of changes must be a list and the quality report an object' using errcode = '22023'; end if;
+  if quality -> 'release' ->> 'id' <> which then raise exception 'the quality report is about %, not %', quality -> 'release' ->> 'id', which; end if;
+  delete from public.record_lineage where release_id = which;
+  insert into public.record_lineage (release_id, position, table_name, record_id, field, original_value, new_value, rule)
+    select which, x.n, x.item ->> 'table', x.item ->> 'id', x.item ->> 'field', x.item ->> 'from', x.item ->> 'to', x.item ->> 'rule' from jsonb_array_elements(lineage) with ordinality x (item, n);
+  delete from public.quality_reports where release_id = which;
+  insert into public.quality_reports values (which, coalesce(atlas_private.uk_time(quality ->> 'generated', false), now()), quality);
+end $$;
+
+-- As 001's, but it says so when there is nothing to publish.
+create or replace function atlas_private.publish_release(which text) returns void language plpgsql set search_path = '' as $$
+begin
+  update public.data_releases set state = 'published', published_at = now() where id = which and state = 'draft';
+  if not found then raise exception 'release % is not a draft, so nothing was published (it is %)', which, coalesce((select state from public.data_releases where id = which), 'not loaded'); end if;
+end $$;
+
 -- Publishes a correction and withdraws the release it names, both or neither. The old release stays in the database.
 create function atlas_private.supersede_release(new_id text) returns void language plpgsql set search_path = '' as $$
-declare old_id text;
+declare old_id text; holder text;
 begin
   select supersedes into old_id from public.data_releases where id = new_id and state = 'draft' for update;
   if not found then raise exception 'release % is not a draft', new_id; end if;
   if old_id is null then raise exception 'release % does not name a release to replace; use publish_release', new_id; end if;
   perform set_config('atlas.superseded_by', new_id, true);
   update public.data_releases set state = 'withdrawn' where id = old_id and state = 'published';
-  if not found then raise exception 'release % is not published, so there is nothing to replace; use publish_release', old_id; end if;
+  if not found then
+    select o.id into holder from public.data_releases o join public.data_releases n on n.slot = o.slot where n.id = new_id and o.state = 'published';
+    if found then raise exception 'release % is no longer published; % took its place, so load % again with % in supersedes', old_id, holder, new_id, holder; end if;
+    raise exception 'release % is not published, so there is nothing to replace; use publish_release', old_id;
+  end if;
   perform set_config('atlas.superseded_by', '', true);
   update public.data_releases set state = 'published', published_at = now() where id = new_id;
 end $$;
@@ -607,18 +780,23 @@ begin
   end if;
   return old;
 end $$;
+-- TRUNCATE passes by every lock on a row, and Supabase's service key is allowed to use it.
+create function atlas_private.refuse_truncate() returns trigger language plpgsql set search_path = '' as $$
+begin raise exception '% holds releases that are kept as history and cannot be emptied', tg_table_name; end $$;
 do $$
 declare t text;
 begin
   for t in select c.relname from pg_catalog.pg_class c join pg_catalog.pg_attribute a on a.attrelid = c.oid
-    where c.relnamespace = 'public'::regnamespace and c.relkind = 'r' and a.attname = 'release_id' and not a.attisdropped and c.relname <> 'quality_reports' loop
-    execute format('create trigger sealed before insert or update or delete on public.%I for each row execute function atlas_private.seal()', t);
+    where c.relnamespace = 'public'::regnamespace and c.relkind = 'r' and a.attname = 'release_id' and not a.attisdropped loop
+    if t <> 'quality_reports' then execute format('create trigger sealed before insert or update or delete on public.%I for each row execute function atlas_private.seal()', t); end if;
+    execute format('create trigger never_emptied before truncate on public.%I for each statement execute function atlas_private.refuse_truncate()', t);
   end loop;
 end $$;
+create trigger never_emptied before truncate on public.data_releases for each statement execute function atlas_private.refuse_truncate();   -- emptying the cycles reaches this one too
 
-revoke all on function atlas_private.add_pathway(), atlas_private.default_slot(text, text), atlas_private.row_counts(text), atlas_private.guard_release(), atlas_private.log_release(),
+revoke all on function atlas_private.add_pathway(), atlas_private.guard_cycle(), atlas_private.check_room(), atlas_private.plain_date(text), atlas_private.exact(text, int), atlas_private.refuse_truncate(), atlas_private.default_slot(text, text), atlas_private.row_counts(text), atlas_private.guard_release(), atlas_private.log_release(),
   atlas_private.check_hand_read(), atlas_private.check_conflict(), atlas_private.uk_time(text, boolean), atlas_private.set_event_times(), atlas_private.step_revision(), atlas_private.check_ranking(),
-  atlas_private.load_platform(jsonb), atlas_private.supersede_release(text), atlas_private.seal() from public, anon, authenticated;
+  atlas_private.load_platform(jsonb), atlas_private.load_reports(text, jsonb, jsonb), atlas_private.supersede_release(text), atlas_private.seal() from public, anon, authenticated;
 revoke all on function public.save_workspace(text, jsonb, int), public.save_preferences(text, text, text, jsonb, jsonb, jsonb, int), public.save_ranking(text, text, text, jsonb, int),
   public.export_my_data() from public, anon, authenticated;
 grant execute on function public.save_workspace(text, jsonb, int), public.save_preferences(text, text, text, jsonb, jsonb, jsonb, int), public.save_ranking(text, text, text, jsonb, int),

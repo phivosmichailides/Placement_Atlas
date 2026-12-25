@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from '../../pathways/app/core/catalogue.js';
 import { scoreAll, scoreItem, explain, fact, unknown } from '../../pathways/app/core/score.js';
-import { CAVEATS, DIMENSIONS, EMPHASIS, FORBIDDEN_INPUTS, TOO_CLOSE, criteriaFor, rankAll, recommend, sensitivity } from '../../pathways/app/core/recommend.js';
+import { CAVEATS, DIMENSIONS, EMPHASIS, FORBIDDEN_INPUTS, carryOver, criteriaFor, rankAll, recommend, scoreWith, sensitivity, settled } from '../../pathways/app/core/recommend.js';
 import * as F from '../../pathways/app/core/criteria.js';
 import * as M from '../../pathways/app/professions/medicine.js';
 import * as D from '../../pathways/app/professions/dentistry.js';
@@ -34,11 +34,38 @@ test('every question belongs to one of the seven dimensions, and says so in plai
 test('no question is asked in a dimension that has no published facts', () => { for (const { mod, criteria } of everyKind) for (const c of criteria) assert.ok(!(c.dimension in mod.DIMENSIONS_NOT_PUBLISHED), c.id); });
 test('the beta pages never see a staging question', () => {
   for (const mod of PROFESSIONS) for (const [kind, criteria] of Object.entries(mod.CRITERIA)) {
-    assert.ok(criteria.every(c => !c.stage), `${mod.id} ${kind}`); assert.deepEqual(criteriaFor(mod.ALL_CRITERIA[kind]), criteria); assert.deepEqual(criteriaFor(mod.ALL_CRITERIA[kind], { staging: true }), mod.ALL_CRITERIA[kind]);
+    assert.ok(criteria.every(c => !c.stage), `${mod.id} ${kind}`); assert.deepEqual(criteriaFor(mod.ALL_CRITERIA[kind]), criteria); assert.deepEqual(criteriaFor(criteria, { staging: true }), criteria);
   }
   assert.deepEqual(M.CRITERIA.programmes.map(c => c.id), ['want', 'avoid', 'distance', 'settled', 'mix']); assert.deepEqual(D.CRITERIA.schemes.map(c => c.id), ['region', 'length', 'distance']);
-  assert.deepEqual(M.ALL_CRITERIA.programmes.slice(5).map(c => c.id), ['journey', 'f1marks', 'f2marks', 'stay', 'breadth']); assert.deepEqual(D.ALL_CRITERIA.schemes.slice(3).map(c => c.id), ['lengthwish', 'studyday', 'process']);
+  assert.deepEqual(M.ALL_CRITERIA.programmes.slice(5).map(c => c.id), ['journey', 'f1marks', 'f2marks', 'include', 'stay', 'breadth']); assert.deepEqual(D.ALL_CRITERIA.schemes.slice(3).map(c => c.id), ['lengthwish', 'studyday', 'process']);
   assert.deepEqual(criteriaFor(undefined), []);
+});
+
+test('at staging a newer question takes the place of the one it replaces, so nothing is asked or counted twice', () => {
+  const ids = (mod, kind) => criteriaFor(mod.ALL_CRITERIA[kind], { staging: true }).map(c => c.id);
+  assert.deepEqual(ids(M, 'programmes'), ['journey', 'f1marks', 'f2marks', 'include', 'stay', 'breadth']); assert.deepEqual(ids(D, 'schemes'), ['region', 'distance', 'lengthwish', 'studyday', 'process']);
+  assert.deepEqual(ids(M, 'schools'), M.CRITERIA.schools.map(c => c.id)); assert.deepEqual(ids(D, 'practices'), D.CRITERIA.practices.map(c => c.id));
+  for (const { criteria } of everyKind) for (const c of criteria) for (const old of [].concat(c.replaces || [])) assert.ok(c.stage && criteria.some(x => x.id === old && !x.stage), `${c.id} replaces ${old}`);
+  assert.deepEqual(criteriaFor([{ id: 'a' }, { id: 'b' }, { id: 'c', stage: 'staging', replaces: 'a' }, { id: 'd', stage: 'later', replaces: 'b' }], { staging: true }).map(c => c.id), ['b', 'c'], 'one that is not open replaces nothing');
+});
+test('an older answer is read by the newer question, and the newer answer wins if there is one', () => {
+  const now = criteriaFor(M.ALL_CRITERIA.programmes, { staging: true }), old = { weights: { want: 5, avoid: 1, distance: 3, settled: 0, mix: 1 }, answers: { want: ['cardiology', 'urology'], avoid: ['urology'], distance: '25', settled: 'variety', mix: 'deep' }, hard: [{ id: 'want', value: 'cardiology' }, { id: 'distance', value: '50' }] }, before = structuredClone(old), read = carryOver(now, old);
+  assert.deepEqual(old, before, 'what is saved is not altered'); assert.deepEqual(read.answers.f1marks, ['want:cardiology', 'not:urology']); assert.deepEqual(read.answers.f2marks, read.answers.f1marks); assert.equal(read.answers.journey, '25|75'); assert.equal(read.answers.stay, 'variety'); assert.equal(read.answers.breadth, 'deep');
+  assert.deepEqual(['f1marks', 'f2marks', 'journey', 'stay', 'breadth'].map(k => read.weights[k]), [5, 5, 3, 0, 1]); assert.deepEqual(read.hard, [{ id: 'include', value: 'cardiology' }, { id: 'journey', value: '50' }], 'a must-have still holds, in the same place in the list');
+  for (const id of ['journey', 'stay', 'breadth']) assert.ok(now.find(c => c.id === id).options.some(o => o[0] === read.answers[id]), `${id} shows as chosen`);
+  for (const answer of ['10|30', '']) assert.equal(carryOver(now, { ...old, answers: { ...old.answers, journey: answer } }).answers.journey, answer, 'even one that has been cleared');
+  const both = { weights: { distance: 5, journey: 2 }, answers: { distance: '10', journey: '50|150' }, hard: [] }, r = recommend(cat.medicine.programmes[0], now, carryOver(now, both), ctxFor(M)); assert.deepEqual(r.factors.map(f => [f.id, f.weight]), [['journey', 2]], 'counted once');
+  assert.deepEqual(carryOver(now, { weights: {}, answers: {}, hard: [] }), { weights: {}, answers: {}, hard: [] }); assert.deepEqual(carryOver(now, undefined).answers, {});
+  const dental = carryOver(criteriaFor(D.ALL_CRITERIA.schemes, { staging: true }), { weights: { length: 3 }, answers: { length: '12' }, hard: [{ id: 'length', value: '12' }] }); assert.equal(dental.answers.lengthwish, '12'); assert.deepEqual(dental.hard, [{ id: 'lengthwish', value: '12' }]);
+  assert.equal(recommend({ id: 's', months: 24 }, criteriaFor(D.ALL_CRITERIA.schemes, { staging: true }), dental, ctxFor(D)).state, 'excluded');
+});
+test('the first distance answer means the same to the newer journey question', () => {
+  const [old, now] = ['distance', 'journey'].map(id => M.ALL_CRITERIA.programmes.find(c => c.id === id)), ctx = ctxFor(M);
+  for (const [value] of old.options) for (const p of cat.medicine.programmes.filter(p => p.posts.every(x => x.specialty !== 'general-practice'))) { const a = old.evaluate(p, value, ctx), b = now.evaluate(p, `${value}|${value * 3}`, ctx); close(a.fit, b.fit); close(a.known, b.known); }
+});
+test('the score on a card counts emphasis, and still shows the weight the person chose', () => {
+  const item = looseItem(random(5), 1), prefs = { weights: { a: 3, b: 2 }, answers: { a: 'y', b: 'y' }, hard: [], emphasis: { geography: 2 } }, r = scoreWith(item, LOOSE, prefs);
+  assert.equal(r.mid, recommend(item, LOOSE, prefs).range?.mid); assert.deepEqual(Object.fromEntries(r.reasons.map(x => [x.id, x.weight])), { a: 3, b: 2 }); assert.deepEqual(settled(LOOSE, prefs).weights, { a: 6, b: 2 });
 });
 
 /* Guard rails --------------------------------------------------------------------------------------------------- */
@@ -209,6 +236,8 @@ test("the research's dentistry example comes out too", () => {
   const prefs = { weights: { area: 5, study: 3, length: 2, process: 2 }, answers: { area: 'y', study: 'y', length: '12', process: 'ranked' } };
   const out = [['Harbour', [20, 50], 35, 12, 'ranked'], ['City', [25, 40], 30, 24], ['Vale', [35, 70], 60, 12, 'ranked']].map(([id, area, study, months, process]) => { const r = scoreItem({ id, area, study, months, process }, C, prefs); return [id, ...[r.low, r.high].map(oneDecimal)]; });
   assert.deepEqual(out, [['Harbour', 78.7, 97.2], ['City', 65.7, 91.7], ['Vale', 46.3, 78.7]]);
+  const rows = rankAll([['Harbour', [20, 50], 35, 12, 'ranked'], ['City', [25, 40], 30, 24], ['Vale', [35, 70], 60, 12, 'ranked']].map(([id, area, study, months, process]) => ({ id, area, study, months, process })), C, prefs);
+  assert.deepEqual(rows.map(r => r.tooCloseTo), [['City'], ['Harbour', 'Vale'], ['City']], 'every pair whose ranges overlap is too close to call');
 });
 
 /* Must-haves, gaps and dimensions with nothing published --------------------------------------------------------- */
@@ -243,7 +272,7 @@ test('"too close" and "needs your decision" are flags, and never reorder the lis
   for (let i = 0; i < 300; i++) {
     const items = Array.from({ length: 25 }, (_, n) => looseItem(r, n)), prefs = loosePrefs(r), rows = rankAll(items, LOOSE, prefs); assert.deepEqual(rows.map(x => x.item.id), scoreAll(items, LOOSE, prefs).map(x => x.item.id));
     rows.forEach((row, n) => {
-      const beside = [rows[n - 1], rows[n + 1]].filter(o => o && row.result.state === 'scored' && o.result.state === 'scored' && o.result.low <= row.result.high + 1e-9 && row.result.low <= o.result.high + 1e-9 && Math.abs(o.result.mid - row.result.mid) <= TOO_CLOSE + 1e-9);
+      const beside = [rows[n - 1], rows[n + 1]].filter(o => o && row.result.state === 'scored' && o.result.state === 'scored' && o.result.low <= row.result.high + 1e-9 && row.result.low <= o.result.high + 1e-9);
       assert.equal(row.tooClose, beside.length > 0); assert.deepEqual(row.tooCloseTo, beside.map(o => o.item.id)); assert.equal(row.needsDecision, ['scored', 'insufficient'].includes(row.result.state) && row.recommendation.range.width > 0.4 + 1e-9); near += row.tooClose; wide += row.needsDecision;
     });
   }
@@ -296,6 +325,7 @@ test('dentistry: length with "either", and study day and practice process unknow
   assert.deepEqual([['12', 12], ['12', 24], ['24', 24], ['either', 12], ['either', 24]].map(([a, months]) => ask('lengthwish', { months }, a)[1]), [1, 0.5, 1, 1, 1]);
   assert.deepEqual(ask('studyday', {}, ['Friday']), [0, 0]); assert.deepEqual(ask('studyday', { studyDay: 'Friday' }, ['Friday']), [1, 1]); assert.deepEqual(ask('studyday', { studyDay: 'Monday' }, ['Friday']), [1, 0]);
   assert.deepEqual(ask('studyday', { studyDay: 'Thursday, Friday' }, ['Friday']), [0, 0], 'two days, and it does not say which'); assert.deepEqual(ask('studyday', { studyDay: 'Thursday, Friday' }, ['Thursday', 'Friday']), [1, 1]);
+  const facts = { year: 2025, studyDay: 'Friday', allocationMethod: 'ranked', src: 'pack' }; assert.deepEqual([ask('studyday', { facts }, ['Friday']), ask('process', { facts }, 'ranked')], [[1, 1], [1, 1]], "facts from the scheme's own pack are read"); assert.deepEqual([by('studyday').src({ src: 'list', facts }), by('studyday').src({ src: 'list' })], ['pack', null]);
   assert.deepEqual(ask('process', {}, 'ranked'), [0, 0]); assert.deepEqual(ask('process', { allocationMethod: 'Trainees rank practices; allocated by national ranking' }, 'ranked'), [1, 1]); assert.deepEqual(ask('process', { allocationMethod: 'Fixed post: allocated the stated practice through national selection' }, 'ranked'), [1, 0]);
   for (const vague of ['Allocated by national ranking (fixed small set of posts)', 'Not an allocation list', 'Trainee and trainer choose each other', '', null]) assert.equal(D.practiceProcess(vague), null, vague);
   const prefs = { weights: { length: 3, studyday: 3 }, answers: { length: '12', studyday: ['Friday'] } }, gap = recommend({ id: 's', months: 12 }, D.ALL_CRITERIA.schemes, prefs); assert.deepEqual([gap.range.low, gap.range.high], [0.5, 1]);
@@ -308,4 +338,16 @@ test('10,000 programmes are ranked and explained in under 1.5 seconds', () => {
 });
 test('trying every small change over 400 programmes takes under a second', () => {
   const started = performance.now(), s = sensitivity(many(400), M.ALL_CRITERIA.programmes, allAnswered(M.ALL_CRITERIA.programmes, M), ctxFor(M)), ms = performance.now() - started; assert.ok(s.changes.length > 20); assert.ok(ms < 1000, `${ms} ms`);
+});
+
+test('a mark is changed on its own, and "fine" is not kept because it is what no mark means', () => {
+  assert.deepEqual(F.setMark(undefined, 'a', 'want'), ['want:a']); assert.deepEqual(F.setMark(['want:a', 'not:b'], 'a', 'not'), ['not:b', 'not:a']); assert.deepEqual(F.setMark(['want:a', 'not:b'], 'a', 'fine'), ['not:b']); assert.deepEqual(F.setMark(['want:a'], 'a', 'nonsense'), []);
+});
+test('an amount is saved as a number, and read back into the box', () => {
+  assert.equal(F.amountAnswer('30000'), '30000'); assert.equal(F.amountAnswer('30000', true), '30000|more'); for (const bad of ['', '0', '-5', 'x', undefined]) assert.equal(F.amountAnswer(bad, true), '');
+  assert.deepEqual(F.readAmount('30000|more'), { value: '30000', more: true }); assert.deepEqual(F.readAmount('37.5'), { value: '37.5', more: false }); assert.deepEqual(F.readAmount(undefined), { value: '', more: false });
+});
+test('wanting more time in fewer areas is the opposite of wanting a wide mix, gaps included', () => {
+  const c = PARTS.find(x => x.id === 'breadth'), item = { parts: [{ tags: ['a-1'] }, { tags: ['a-2'] }, { tags: ['b-1'] }, { tags: [] }] }, range = answer => { const { known, fit } = c.evaluate(item, answer, {}); return [known * fit, known * fit + 1 - known]; };
+  const [low, high] = range('broad'), [less, more] = range('deep'); close(low, 0.5); close(high, 0.75); close(less, 1 - high); close(more, 1 - low);
 });

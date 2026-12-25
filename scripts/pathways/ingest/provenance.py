@@ -56,13 +56,14 @@ class Lineage:
     Written beside the reports, never into the release. A builder returns it as the third part of its result."""
 
     def __init__(self):
-        self.rows = []
+        self.rows, self.seen = [], set()   # seen: so that a change recorded twice is kept once, without reading every row again
 
     def changed(self, table, record_id, field, original, value, rule):
         """Record one change and hand the new value back, so it can be used in place. An unchanged value is not recorded."""
         row = {"table": table, "id": record_id, "field": field, "original": original, "value": value, "rule": rule}
         if type(original) is not type(value) or original != value:
-            if row not in self.rows: self.rows.append(row)
+            mark = json.dumps(row, ensure_ascii=False, sort_keys=True, default=str)
+            if mark not in self.seen: self.seen.add(mark); self.rows.append(row)
         return value
 
     def write(self, release_id, folder=REPORTS):

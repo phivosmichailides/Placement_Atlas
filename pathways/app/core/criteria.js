@@ -6,8 +6,8 @@
  *
  * Each factory takes { id, label, question, dimension, ... } and returns a complete criterion. `stage` marks one that
  * only the staging level shows. `src(item, answer, ctx)` may name the source of the fact, for the explanation. */
-import { fact, unknown } from './score.js?v=20261225111057-48d4af56d2';
-import { miles, roundMiles } from './geo.js?v=20261225111057-48d4af56d2';
+import { fact, unknown } from './score.js?v=20261225115636-738f008ccf';
+import { miles, roundMiles } from './geo.js?v=20261225115636-738f008ccf';
 
 const list = names => names.length < 2 ? names[0] || '' : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 const number = value => typeof value === 'number' ? value : typeof value === 'string' && value.trim() ? Number(value.replace(/[£,\s]/g, '')) : NaN;
@@ -30,8 +30,10 @@ function average(parts, points) {
   parts.forEach((p, i) => { const x = points(p); total += by[i]; if (x != null) { known += by[i]; sum += by[i] * x; } });
   return { known: total ? known / total : 0, fit: known ? sum / known : 0 };
 }
-/** The fields every criterion has, and only the optional ones that were given. */
-const base = ({ id, label, question, dimension, stage, needsHome, src }, rest) => ({ id, label, question, dimension, ...(stage && { stage }), ...(needsHome && { needsHome }), ...(src && { src }), ...rest });
+/** The fields every criterion has, and only the optional ones that were given. `replaces`, `carry` and `rulesFrom` say which
+ * older question this one takes over from, and how its answer and must-haves read here (carryOver in recommend.js). */
+const OPTIONAL = ['stage', 'needsHome', 'src', 'replaces', 'carry', 'rulesFrom', 'unit', 'more'];
+const base = (spec, rest) => ({ id: spec.id, label: spec.label, question: spec.question, dimension: spec.dimension, ...Object.fromEntries(OPTIONAL.filter(k => spec[k]).map(k => [k, spec[k]])), ...rest });
 const withMust = (spec, must) => spec.mustOptions ? { must, mustLabel: spec.mustLabel, mustOptions: spec.mustOptions } : {};
 
 /** Straight-line miles from home. `points(item, ctx)` gives one place, or null, for each part. The answer is a number of miles. */
@@ -87,6 +89,11 @@ export function journey(spec) {
 export const MARKS = [['want', 'Want'], ['fine', 'Fine'], ['not', 'Rather not']];
 const POINTS = { want: 1, fine: 0.5, not: 0 };
 export const readMarks = answer => new Map((Array.isArray(answer) ? answer : []).map(x => { const at = x.indexOf(':'); return [x.slice(at + 1), x.slice(0, at)]; }).filter(([, mark]) => Object.hasOwn(POINTS, mark)));
+/** The same answer with one mark changed. "Fine" is what an unmarked option already means, so it is not kept. */
+export function setMark(answer, key, mark) {
+  const marks = readMarks(answer); marks.delete(key); if (mark !== 'fine' && Object.hasOwn(POINTS, mark)) marks.set(key, mark);
+  return [...marks].map(([k, m]) => `${m}:${k}`);
+}
 /** Marks over an item's parts. `parts(item, ctx)` gives [{ tags: [key], length? }]; no tags means it is not published.
  * A part that names two things takes the average of their marks. */
 export function tags(spec) {
@@ -126,20 +133,25 @@ export function spread(spec) {
   });
 }
 
-/** How wide the mix is: different families, out of the number of parts. `families(item, ctx)` gives a family, or null, for each part. */
+/** How wide the mix is: different families, out of the number of parts. The answer 'deep' wants the opposite. `families(item, ctx)` gives a family, or null, for each part. */
 export function breadth(spec) {
   return base(spec, {
     type: 'one', options: spec.options || [['broad', 'Yes, a wide mix']],
     evaluate(item, answer, ctx) {
       const all = spec.families(item, ctx), named = new Set(all.filter(x => x != null)).size, gaps = all.filter(x => x == null).length;
       if (!named) return unknown('What the placements are is not published');
-      return between(named / all.length, (named + gaps) / all.length, `${named} different ${named === 1 ? 'area' : 'areas'} in ${all.length} ${all.length === 1 ? 'placement' : 'placements'}`);
+      const low = named / all.length, high = (named + gaps) / all.length, text = `${named} different ${named === 1 ? 'area' : 'areas'} in ${all.length} ${all.length === 1 ? 'placement' : 'placements'}`;
+      return answer === 'deep' ? between(1 - high, 1 - low, text) : between(low, high, text);
     }
   });
 }
 
 /* Pay and hours. Neither medicine nor dentistry publishes these for each option, so today only the general model carries them. */
 const pounds = n => `£${n.toLocaleString('en-GB', { maximumFractionDigits: 2 })}`;
+/** An amount as it is saved: a number, and '|more' if a higher one is better still. Nothing if it is not a real amount. */
+export function amountAnswer(value, more = false) { const n = number(value); return n > 0 ? `${n}${more ? '|more' : ''}` : ''; }
+/** Read it back, to show it in the box. */
+export const readAmount = answer => { const [value = '', more] = String(answer ?? '').split('|'); return { value, more: more === 'more' }; };
 /** Pay against the person's own floor, never against other options. `amount(item, ctx)` gives { amount, amountMax?, period? }.
  * At the floor or above is full marks. Below it the marks fall to nothing at `fall` (a fifth) under.
  * More is only better if they ask for that, with "30000|more": then the floor is half marks, and full marks are half as much again. */
@@ -148,7 +160,7 @@ export function salary(spec) {
   const read = (item, ctx) => { const a = spec.amount(item, ctx); return a && a.amount > 0 && (a.period || period) === period ? { low: a.amount, high: a.amountMax > a.amount ? a.amountMax : a.amount } : null; };
   const said = pay => pay.low === pay.high ? pounds(pay.low) : `${pounds(pay.low)} to ${pounds(pay.high)}`;
   return base(spec, {
-    type: 'amount', options: spec.options || [],
+    type: 'amount', options: spec.options || [], unit: spec.unit || `£ a ${period}`, more: 'More is better still',
     evaluate(item, answer, ctx) {
       const [first, more] = String(answer).split('|'), floor = number(first), pay = read(item, ctx);
       if (!pay) return unknown('Pay is not published');
@@ -167,7 +179,7 @@ export function salary(spec) {
 export function hours(spec) {
   const { fall = 0.25 } = spec, read = (item, ctx) => { const h = spec.hours(item, ctx); return Number.isFinite(h) && h > 0 ? h : null; };
   return base(spec, {
-    type: 'amount', options: spec.options || [],
+    type: 'amount', options: spec.options || [], unit: spec.unit || 'hours a week',
     evaluate(item, answer, ctx) {
       const h = read(item, ctx), most = number(answer);
       if (h == null) return unknown('Weekly hours are not published');

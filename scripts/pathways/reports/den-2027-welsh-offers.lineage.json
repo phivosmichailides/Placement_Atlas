@@ -1,0 +1,133 @@
+{
+ "release": "den-2027-welsh-offers",
+ "changes": [
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:wero-applications",
+   "field": "title",
+   "original": "Oriel applications",
+   "value": "WERO: Oriel applications",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:academic-applications",
+   "field": "title",
+   "original": "Academic DFT: applications",
+   "value": "Academic DFT in Wales: applications",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:academic-applications",
+   "field": "status",
+   "original": "confirmed",
+   "value": "subject-to-change",
+   "rule": "the page does not say which posts the dates are for"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:wero-shortlisting",
+   "field": "title",
+   "original": "Longlisting and shortlisting",
+   "value": "WERO: longlisting and shortlisting",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:academic-shortlisting",
+   "field": "title",
+   "original": "Academic DFT: longlisting and shortlisting",
+   "value": "Academic DFT in Wales: longlisting and shortlisting",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:academic-shortlisting",
+   "field": "status",
+   "original": "confirmed",
+   "value": "subject-to-change",
+   "rule": "the page does not say which posts the dates are for"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:wero-preferencing",
+   "field": "title",
+   "original": "Applicant preferencing",
+   "value": "WERO: applicants rank the posts",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:wero-interviews",
+   "field": "title",
+   "original": "Online interviews",
+   "value": "WERO: online interviews",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:academic-interviews",
+   "field": "title",
+   "original": "Academic DFT: online interviews",
+   "value": "Academic DFT in Wales: online interviews",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:academic-interviews",
+   "field": "status",
+   "original": "confirmed",
+   "value": "subject-to-change",
+   "rule": "the page does not say which posts the dates are for"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:wero-allocation",
+   "field": "title",
+   "original": "Applicant allocation",
+   "value": "WERO: applicants are allocated",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:academic-allocation",
+   "field": "title",
+   "original": "Academic DFT: applicant allocation",
+   "value": "Academic DFT in Wales: applicants are allocated",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:academic-allocation",
+   "field": "status",
+   "original": "confirmed",
+   "value": "subject-to-change",
+   "rule": "the page does not say which posts the dates are for"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:wero-offers",
+   "field": "title",
+   "original": "Offers released",
+   "value": "WERO: offers released",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:academic-offers",
+   "field": "title",
+   "original": "Academic DFT: offers released",
+   "value": "Academic DFT in Wales: offers released",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:academic-offers",
+   "field": "status",
+   "original": "confirmed",
+   "value": "subject-to-change",
+   "rule": "the page does not say which posts the dates are for"
+  }
+ ]
+}

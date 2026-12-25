@@ -1,7 +1,7 @@
 /* Dentistry: Dental Foundation Training in England, Wales and Northern Ireland, and vocational training in Scotland. */
-import { fact, unknown } from '../core/score.js?v=20261225111057-48d4af56d2';
-import { choice } from '../core/criteria.js?v=20261225111057-48d4af56d2';
-import { miles, roundMiles } from '../core/geo.js?v=20261225111057-48d4af56d2';
+import { fact, unknown } from '../core/score.js?v=20261225115636-738f008ccf';
+import { choice } from '../core/criteria.js?v=20261225115636-738f008ccf';
+import { miles, roundMiles } from '../core/geo.js?v=20261225115636-738f008ccf';
 
 export const id = 'dentistry';
 export const name = 'Dentistry';
@@ -29,6 +29,9 @@ const DISTANCES = [['5', 'Within 5 miles'], ['15', 'Within 15 miles'], ['30', 'W
 export const linksOf = (cat, schemeId) => cat.schemePractices.filter(l => l.schemeId === schemeId);
 export const practicesOf = (cat, schemeId) => linksOf(cat, schemeId).map(l => ({ link: l, practice: cat.byId.get(l.practiceId) })).filter(x => x.practice);
 
+const schemesByPractice = new WeakMap();
+/** The schemes each practice has been listed under. Worked out once for each catalogue. */
+const schemesOf = cat => { if (!schemesByPractice.has(cat)) { const by = new Map(); for (const l of cat.schemePractices) by.set(l.practiceId, [...(by.get(l.practiceId) || []), l.schemeId]); schemesByPractice.set(cat, by); } return schemesByPractice.get(cat); };
 /** Where the fact came from: the row's own source. */
 const own = item => item.src ?? null;
 const schemeCriteria = [
@@ -72,13 +75,28 @@ const practiceCriteria = [
     evaluate: (p, answer) => p.surgeries ? fact((p.surgeries <= 5) === (answer === 'small') ? 1 : 0.2, `${p.surgeries} surgeries`) : unknown('Number of surgeries is not given')
   }
 ];
+/** What each list can be filtered by. core/searches.js says what each part means. */
+export const FILTERS = {
+  schemes: [
+    { id: 'region', label: 'Region', read: s => s.regionKey, options: (items, cat) => regions(cat) },
+    { id: 'length', label: 'Length', single: true, read: s => s.months, options: [['12', '12 months'], ['24', '24 months']] }
+  ],
+  practices: [
+    { id: 'scheme', label: 'Scheme', read: (p, cat) => schemesOf(cat).get(p.id), name: (id, cat) => cat.byId.get(id)?.name || 'Other' },
+    { id: 'facility', label: 'Mentions', every: true, read: p => p.facilities, options: Object.entries(FACILITIES) },
+    { id: 'general', label: 'General allocation only', flag: true, read: (p, cat) => canRankPractice(p, cat) }
+  ]
+};
+export const SAVED_NOTE = 'Saving is a note to yourself. It is not part of your ranking, it is not sent to Oriel or to a practice, and it makes no difference to what you are offered.';
 export const CRITERIA = { schemes: schemeCriteria, practices: practiceCriteria };
 
 /* The research's own model for schemes, made from the shared parts. Staging only, so it is kept out of CRITERIA, which
  * the beta pages show in full. Past ranks and pay are facts to read, and never part of this. */
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+/** A fact from the scheme's own pack (`facts`, joined in core/catalogue.js), and where it came from. */
+const stated = (s, field) => s.facts?.[field] ?? s[field], statedSrc = field => s => s.facts?.[field] !== undefined ? s.facts.src ?? null : s[`${field}Src`] ?? null;
 /** The days a scheme names. If it names two, it does not say which one you would get. */
-const studyDays = s => WEEKDAYS.filter(d => String(s.studyDay ?? '').toLowerCase().includes(d.toLowerCase()));
+const studyDays = s => WEEKDAYS.filter(d => String(stated(s, 'studyDay') ?? '').toLowerCase().includes(d.toLowerCase()));
 /** How practices are given out, read from the scheme's own short description. Wording we do not recognise is unknown, not guessed. */
 export function practiceProcess(text) {
   const t = String(text ?? '').toLowerCase();
@@ -88,18 +106,18 @@ export function practiceProcess(text) {
 const PROCESS = { ranked: 'you rank the practices', fixed: 'the practice is fixed in advance' };
 const stagedSchemeCriteria = [
   choice({
-    id: 'lengthwish', label: 'Preferred length', dimension: 'career', stage: 'staging', src: own, question: 'One year, two years, or either?', type: 'one',
+    id: 'lengthwish', replaces: 'length', rulesFrom: 'length', carry: a => a.length, label: 'Preferred length', dimension: 'career', stage: 'staging', src: own, question: 'One year, two years, or either?', type: 'one',
     options: [['12', 'One year, but I would accept two'], ['24', 'Two years, but I would accept one'], ['either', 'Either']], either: 'either', other: 0.5,
-    read: s => s.months, say: m => `${m} months`, missing: 'The length is not given'
+    read: s => s.months, say: m => `${m} months`, missing: 'The length is not given', mustLabel: 'Must be', mustOptions: [['12', '12 months'], ['24', '24 months']]
   }),
   // These two facts come from the scheme's own pack, not the page the scheme was listed on, so each names its own source or none.
   choice({
-    id: 'studyday', label: 'Study day', dimension: 'environment', stage: 'staging', src: s => s.studyDaySrc ?? null, question: 'Which study days would suit you?',
+    id: 'studyday', label: 'Study day', dimension: 'environment', stage: 'staging', src: statedSrc('studyDay'), question: 'Which study days would suit you?',
     options: WEEKDAYS.map(d => [d, d]), read: studyDays, say: d => `study day on ${d}`, missing: 'The study day is not published'
   }),
   choice({
-    id: 'process', label: 'How practices are given out', dimension: 'environment', stage: 'staging', src: s => s.allocationMethodSrc ?? null, question: 'Help choose your practice, or know it in advance?', type: 'one',
-    options: [['ranked', 'I want to rank the practices'], ['fixed', 'I want to know the practice in advance']], read: s => practiceProcess(s.allocationMethod), say: k => PROCESS[k], missing: 'How practices are given out is not described'
+    id: 'process', label: 'How practices are given out', dimension: 'environment', stage: 'staging', src: statedSrc('allocationMethod'), question: 'Help choose your practice, or know it in advance?', type: 'one',
+    options: [['ranked', 'I want to rank the practices'], ['fixed', 'I want to know the practice in advance']], read: s => practiceProcess(stated(s, 'allocationMethod')), say: k => PROCESS[k], missing: 'How practices are given out is not described'
   })
 ];
 /** Everything there is to ask. Pass it through criteriaFor (core/recommend.js), which leaves out what this level must not show. */

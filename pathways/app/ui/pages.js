@@ -1,25 +1,29 @@
 /* Pages shared by medicine and dentistry. Anything that differs comes from the profession module. */
-import { html } from '../core/html.js?v=20261225111057-48d4af56d2';
-import { compareScenarios } from '../core/score.js?v=20261225111057-48d4af56d2';
-import { runPIA, runRankOrder } from '../core/allocation.js?v=20261225111057-48d4af56d2';
-import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261225111057-48d4af56d2';
-import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261225111057-48d4af56d2';
-import * as M from '../professions/medicine.js?v=20261225111057-48d4af56d2';
-import * as D from '../professions/dentistry.js?v=20261225111057-48d4af56d2';
-import * as mv from './medicine.js?v=20261225111057-48d4af56d2';
-import * as dv from './dentistry.js?v=20261225111057-48d4af56d2';
-import { badge, chip, empty, eyebrow, field, match, out, plural, select, timeline } from './parts.js?v=20261225111057-48d4af56d2';
+import { html } from '../core/html.js?v=20261225115636-738f008ccf';
+import { compareScenarios } from '../core/score.js?v=20261225115636-738f008ccf';
+import { DIMENSIONS, criteriaFor as forLevel, emphasisOf } from '../core/recommend.js?v=20261225115636-738f008ccf';
+import { MARKS, readAmount, readMarks } from '../core/criteria.js?v=20261225115636-738f008ccf';
+import { activeOf, findSearch, optionsOf, passes } from '../core/searches.js?v=20261225115636-738f008ccf';
+import { runPIA, runRankOrder } from '../core/allocation.js?v=20261225115636-738f008ccf';
+import { miles, roundMiles, visitOrder } from '../core/geo.js?v=20261225115636-738f008ccf';
+import { daysUntil, inWords, next, range, show, status } from '../core/dates.js?v=20261225115636-738f008ccf';
+import * as M from '../professions/medicine.js?v=20261225115636-738f008ccf';
+import * as D from '../professions/dentistry.js?v=20261225115636-738f008ccf';
+import * as mv from './medicine.js?v=20261225115636-738f008ccf';
+import * as dv from './dentistry.js?v=20261225115636-738f008ccf';
+import { badge, chip, empty, eyebrow, field, match, onlyStaging, out, plural, select, stagingMark, timeline } from './parts.js?v=20261225115636-738f008ccf';
 
 const NAMES = { medicine: 'Medicine', dentistry: 'Dentistry' };
-const h1 = (over, text, sub = '') => html`<header class="page-head"><div>${over && eyebrow(over)}<h1 tabindex="-1">${text}</h1>${sub && html`<p>${sub}</p>`}</div></header>`;
+export const h1 = (over, text, sub = '') => html`<header class="page-head"><div>${over && eyebrow(over)}<h1 tabindex="-1">${text}</h1>${sub && html`<p>${sub}</p>`}</div></header>`;
 
 export function shell(app, body) {
-  const p = app.profession, tabs = p && app.flags[p] ? app.mod.TABS : [], toast = app.toast, problem = p && app.store.problem(); app.toast = null;
+  const p = app.profession, tabs = p && app.flags[p] ? app.mod.TABS : [], toast = app.toast, problem = p && (app.store.problem() || (app.staging && app.extras.problem())); app.toast = null;
   return html`<header class="top"><div class="top-row"><a class="brand" href="#/"><img src="/placement-atlas-globe.svg" alt="" width="30" height="30"><span>Placement Atlas</span></a>
       <nav class="switch" aria-label="Profession"><a href="/">Pharmacy</a>${Object.entries(NAMES).map(([k, n]) => html`<a href="#/${k}/overview" ${k === p ? html`aria-current="true"` : ''}>${n}</a>`)}</nav>
       <button class="icon" data-act="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
-    ${tabs.length > 0 && html`<nav class="tabs" aria-label="${NAMES[p]}">${tabs.map(([id, label]) => html`<a href="#/${p}/${id}" ${app.page === id ? html`aria-current="page"` : ''}>${label}</a>`)}<a href="#/${p}/data" ${app.page === 'data' ? html`aria-current="page"` : ''}>My data</a></nav>`}</header>
+    ${tabs.length > 0 && html`<nav class="tabs" aria-label="${NAMES[p]}">${tabs.map(([id, label]) => html`<a href="#/${p}/${id}" ${app.page === id ? html`aria-current="page"` : ''}>${label}</a>${app.staging && app.shared.filter(x => (tabs.some(([t]) => t === x.after) ? x.after : tabs.at(-1)[0]) === id).map(x => html`<a href="#/${p}/${x.id}" data-staging ${app.page === x.id ? html`aria-current="page"` : ''}>${x.label}</a>`)}`)}<a href="#/${p}/data" ${app.page === 'data' ? html`aria-current="page"` : ''}>My data</a></nav>`}</header>
   <main id="main" class="wrap" tabindex="-1">
+    ${app.staging && html`<p class="staging-bar" role="note" data-staging><b>Staging:</b> unfinished features and unpublished data. Not for real decisions. <a href="${app.stagingOff}">Turn staging off</a>${app.stagingNote && html` <span>${app.stagingNote}</span>`}</p>`}
     ${app.sample && html`<div class="sample-bar" role="note"><b>Sample data.</b> <span>These hospitals, practices and programmes are made up. Nothing here can be applied for.</span> <button class="btn" data-act="real">Back to real data</button></div>`}
     ${(p ? app.flags.testing[p] : Object.values(app.flags.testing).some(Boolean)) && html`<p class="test-bar" role="note"><b>Test version.</b> Something may be wrong, so check before you rely on it. <a href="mailto:placementatlas@hotmail.com?subject=Medicine%20and%20dentistry%20test">Tell us what you find</a></p>`}
     ${problem && html`<p class="notice" role="alert" data-problem>${problem}</p>`}${body}</main>
@@ -38,8 +42,15 @@ export function chooser(app, stores) {
   <ul class="choices"><li><a href="/"><b>Pharmacy</b><span>Foundation pharmacist programmes</span><small>Opens the main Placement Atlas planner.</small></a></li>
     ${list.map(([k, t, d]) => html`<li class="${k}"><a href="#/${k}/overview"><b>${NAMES[k]}</b><span>${t}</span><small>${app.flags[k] ? stores[k].get().stage ? 'Carry on where you left off.' : d : 'Not open yet.'}</small></a></li>`)}</ul>`;
 }
+/** Someone who has never been here may have followed a link that a friend sent. Say that it has not been lost. */
+function followed(app) {
+  if (app.restaging) return '';
+  const item = app.args[0] && app.cat.byId.get(app.args[0]), what = item ? html`<b>${app.mod.title(item)}</b>${item.fictional ? html` ${badge('fictional')}` : ''}` : app.page === 'explore' && app.query.size > 0 ? 'a list' : null;
+  return what && html`<p class="notice" data-staging>The link you opened is to ${what}. Answer this first and it opens next.</p>`;
+}
 export function start(app) {
   return html`${h1(app.mod.name, 'Where are you up to?', 'We show what matters at your stage. You can change this later.')}
+  ${app.staging && followed(app)}
   <ul class="stages">${app.mod.STAGES.map(s => html`<li><button data-act="stage" data-id="${s.id}"><b>${s.label}</b><span>${s.hint}</span></button></li>`)}</ul>`;
 }
 
@@ -72,7 +83,8 @@ const matchPicker = app => {
 export function overview(app) {
   const s = app.state, p = app.profession, now = app.now(), dates = myDates(app);
   // Until a school is chosen, the big date is the one for England, Scotland and Wales. Northern Ireland's is in the list, as Scotland's are for dentists who are just looking.
-  const main = p === 'dentistry' ? dates.filter(d => s.stage !== 'exploring' || d.pathway !== 'dvt') : s.schoolId ? dates : dates.filter(d => d.appliesTo?.join() !== 'Northern Ireland'), soonest = next(main, now), upcoming = keyDate(app, main, now) || soonest, stage = app.mod.STAGES.find(x => x.id === s.stage), path = stagePath(app);
+  // Unpublished dates are in the list, marked. They never become the big one.
+  const known = dates.filter(d => !d.staging), main = p === 'dentistry' ? known.filter(d => s.stage !== 'exploring' || d.pathway !== 'dvt') : s.schoolId ? known : known.filter(d => d.appliesTo?.join() !== 'Northern Ireland'), soonest = next(main, now), upcoming = keyDate(app, main, now) || soonest, stage = app.mod.STAGES.find(x => x.id === s.stage), path = stagePath(app);
   const at = s.stage === 'exploring' ? -1 : path.findIndex(([id]) => id === (s.stage === 'school' && !path.some(([x]) => x === 'school') ? 'group' : s.stage)), kind = focusOf(app), days = upcoming && daysUntil(status(upcoming, now) === 'open' || !upcoming.start ? upcoming.end || upcoming.start : upcoming.start, now);
   const rankKind = kind === 'scotland' ? 'trainers' : kind, ranked = app.list(rankKind).order.length;
   const asks = kind === 'groups' ? 'programmes' : kind; // there is nothing to ask about groups
@@ -89,15 +101,15 @@ export function overview(app) {
   </div>
   <section class="panel"><div class="split"><h2>Your dates</h2><button class="btn" data-act="calendar">Add to my calendar</button></div>${timeline(dates, app.cat, { now })}
     ${p === 'dentistry' && !['scotland', 'practice'].includes(s.stage) && html`<p class="notice">Interested in Wales? It has also run its own offer for rural practices, with separate dates. We could not confirm the 2027 dates, so check ${out('https://heiw.nhs.wales/education-and-training/dental/training-programmes/dental-foundation-training/dft-national-recruitment', 'Health Education and Improvement Wales')}.</p>`}
-    <p class="small">UK time. ${p === 'medicine' ? html`From the ${out(app.cat.sources['ukfp-timeline']?.url, 'UKFPO timeline')}, which is still being added to.` : html`From the ${out(app.cat.sources['dft-timeline']?.url, 'DFT timeline')} and ${out(app.cat.sources['scot-dvt']?.url, 'NHS Education for Scotland')}.`} Checked ${show(Object.values(app.cat.sources).map(x => x.retrieved).filter(Boolean).sort()[0])}.</p></section>`;
+    <p class="small">UK time. ${p === 'medicine' ? html`From the ${out(app.cat.sources['ukfp-timeline']?.url, 'UKFPO timeline')}, which is still being added to.` : html`From the ${out(app.cat.sources['dft-timeline']?.url, 'DFT timeline')} and ${out(app.cat.sources['scot-dvt']?.url, 'NHS Education for Scotland')}.`} Checked ${show(Object.values(app.cat.sources).filter(x => !x.staging).map(x => x.retrieved).filter(Boolean).sort()[0])}.</p></section>`;
 }
 
 /* Explore ------------------------------------------------------------------------------------------------------- */
 /** The lists that apply to this person. Northern Ireland has no groups. */
-const kindsFor = app => Object.keys(app.mod.KINDS).filter(k => k !== 'groups' || M.usesGroups(app.cat.byId.get(app.view.schoolId)));
+export const kindsFor = app => Object.keys(app.mod.KINDS).filter(k => k !== 'groups' || M.usesGroups(app.cat.byId.get(app.view.schoolId)));
 const focusOf = app => { const focus = app.mod.STAGES.find(s => s.id === app.view.stage)?.focus; return focus === 'groups' && !kindsFor(app).includes('groups') ? 'programmes' : focus; };
 /** Questions we hold an answer to. Until practices are listed, distance would only cost someone their postcode. */
-export const criteriaFor = (app, kind) => (app.mod.CRITERIA[kind] || []).filter(c => app.profession !== 'dentistry' || !c.needsHome || (kind === 'practices' && app.sample) || app.cat.practices.some(p => !p.fictional));
+export const criteriaFor = (app, kind) => forLevel((app.staging ? app.mod.ALL_CRITERIA : app.mod.CRITERIA)[kind], { staging: app.staging }).filter(c => app.profession !== 'dentistry' || !c.needsHome || (kind === 'practices' && app.sample) || app.cat.practices.some(p => !p.fictional));
 export const kindOf = app => { const kinds = kindsFor(app), asked = app.query.get('kind'), focus = focusOf(app); return kinds.includes(asked) ? asked : app.sample ? kinds.at(-1) : kinds.includes(focus) ? focus : kinds[0]; };
 /** Sample mode covers made-up groups, programmes and practices. Everything else on the site is real, and must not sit under the sample banner. */
 export function showsRealData(app) {
@@ -111,73 +123,84 @@ function words(item, app) {
     ...(item.posts || []).flatMap(p => [p.title, p.employer, app.cat.byId.get(p.siteId)?.name, M.specialtyName(p.specialty)]), app.cat.byId.get(item.schoolId)?.name, app.cat.byId.get(item.groupId)?.name, ...(item.facilities ? app.cat.schemePractices.filter(l => l.practiceId === item.id).map(l => app.cat.byId.get(l.schemeId)?.name) : [])].filter(Boolean).join(' ').toLowerCase());
   return haystack.get(item);
 }
-export function results(app, kind) {
-  const f = app.filters, group = app.query.get('group'), terms = String(f.q || '').toLowerCase().split(/\s+/).filter(Boolean), ctx = app.ctx();
-  const kept = app.items(kind).filter(i => {
-    if (group && kind === 'programmes' && i.groupId !== group) return false;
+/** What a list holds under these filters, without working out any match. */
+export function filtered(app, kind, f = app.filters) {
+  // The older pages have one group in the address, beside the filters. In the newer ones it is a filter like the rest.
+  const group = !app.staging && kind === 'programmes' && app.query.get('group'), terms = String(f.q || '').toLowerCase().split(/\s+/).filter(Boolean), specs = app.filterSpecs(kind).filter(s => [f[s.id]].flat().some(Boolean));
+  return app.items(kind).filter(i => {
+    if (group && i.groupId !== group) return false;
     if (!f.hidden && app.state.hidden[i.id]) return false;
-    if (f.group && i.groupId !== f.group) return false;
-    if (f.nation && i.nation !== f.nation) return false;
-    if (f.region && i.regionKey !== f.region) return false;
-    if (f.length && String(i.months) !== f.length) return false;
-    if (f.kind && i.kind !== f.kind) return false;
-    if (f.specialty && !i.posts?.some(p => p.specialty === f.specialty || p.also?.includes(f.specialty))) return false;
-    if (f.site && !i.posts?.some(p => p.siteId === f.site)) return false;
-    if (f.scheme && !app.cat.schemePractices.some(l => l.practiceId === i.id && l.schemeId === f.scheme)) return false;
-    if (f.facility && !i.facilities?.includes(f.facility)) return false;
-    if (f.general && kind === 'practices' && !D.canRankPractice(i, app.cat)) return false;
+    if (!specs.every(s => passes(s, i, f[s.id], app.cat))) return false;
     if (terms.length) { const text = words(i, app); if (!terms.every(t => text.includes(t))) return false; }
     return true;
-  }).map(item => ({ item, result: app.score(kind, item) }));
+  });
+}
+export function results(app, kind) {
+  const f = app.filters, ctx = app.ctx(), kept = filtered(app, kind).map(item => ({ item, result: app.score(kind, item) }));
   const order = { scored: 0, 'not-personalised': 1, insufficient: 1, excluded: 2 }, name = i => i.code || `${i.region || ''} ${i.name}`;
   const distance = i => i.posts ? M.travel(i, app.cat, ctx.home).furthest : i.towns ? Math.min(...i.towns.map(t => miles(ctx.home, t) ?? Infinity)) : miles(ctx.home, i);
   const lastRank = i => { const y = i.history && Object.keys(i.history).sort().at(-1); return y ? i.history[y].last ?? Infinity : Infinity; };
   const sort = f.sort || 'match';
   const byName = (a, b) => name(a.item).localeCompare(name(b.item), 'en', { numeric: true });
   if (sort === 'distance' && ctx.home) { const d = new Map(kept.map(x => [x.item.id, distance(x.item) ?? Infinity])); kept.sort((a, b) => d.get(a.item.id) - d.get(b.item.id) || byName(a, b)); }
-  else if (sort === 'filled') kept.sort((a, b) => lastRank(a.item) - lastRank(b.item) || byName(a, b));
+  else if (sort === 'filled' && kind === 'schemes') kept.sort((a, b) => lastRank(a.item) - lastRank(b.item) || byName(a, b));
   else if (sort === 'name') kept.sort(byName);
   else kept.sort((a, b) => order[a.result.state] - order[b.result.state] || (a.result.state === 'scored' && b.result.state === 'scored' ? b.result.mid - a.result.mid || b.result.coverage - a.result.coverage : 0) || byName(a, b));
   return kept;
 }
+/** The older pages: one choice for each filter. */
 function filterFields(app, kind) {
-  const f = app.filters, items = app.items(kind), any = [['', 'Any']], uniq = list => [...new Map(list)].sort((a, b) => a[1].localeCompare(b[1]));
-  if (kind === 'schools') return field('Nation', select('nation', f.nation, [...any, ...['England', 'Scotland', 'Wales', 'Northern Ireland'].map(n => [n, n])]));
-  if (kind === 'groups') return '';
-  if (kind === 'programmes') return html`${field('Includes', select('specialty', f.specialty, [...any, ...uniq(items.flatMap(i => i.posts.flatMap(p => [p.specialty, ...(p.also || [])]).filter(Boolean).map(k => [k, M.specialtyName(k)])))]))}
-    ${field('At', select('site', f.site, [...any, ...uniq(items.flatMap(i => i.posts.filter(p => p.siteId).map(p => [p.siteId, app.cat.byId.get(p.siteId)?.name || p.siteId])))]))}
-    ${!app.query.get('group') && field('Group', select('group', f.group, [...any, ...uniq(items.map(i => [i.groupId, app.cat.byId.get(i.groupId)?.name || 'Other']))]))}
-    ${field('Type', select('kind', f.kind, [...any, ...uniq(items.map(i => [i.kind, i.kind]))]))}`;
-  if (kind === 'schemes') return html`${field('Region', select('region', f.region, [...any, ...D.regions(app.cat)]))}${field('Length', select('length', f.length, [...any, ['12', '12 months'], ['24', '24 months']]))}`;
-  return html`${field('Scheme', select('scheme', f.scheme, [...any, ...uniq(app.cat.schemePractices.filter(l => items.some(i => i.id === l.practiceId)).map(l => [l.schemeId, app.cat.byId.get(l.schemeId)?.name || 'Other']))]))}${field('Mentions', select('facility', f.facility, [...any, ...Object.entries(D.FACILITIES)]))}
-    <label class="check"><input type="checkbox" name="general" data-change="filter" ${f.general ? 'checked' : ''}> General allocation only</label>`;
+  const f = app.filters, items = app.items(kind);
+  return app.filterSpecs(kind).filter(s => !(s.id === 'group' && app.query.get('group'))).map(s => s.flag
+    ? html`<label class="check"><input type="checkbox" name="${s.id}" data-change="filter" ${f[s.id] ? 'checked' : ''}> ${s.label}</label>` : field(s.label, select(s.id, f[s.id], [['', 'Any'], ...optionsOf(s, items, app.cat)])));
+}
+/** The newer pages: as many choices as someone likes. Each filter opens and closes, and stays as it was left (data-hold, in app.js). */
+function facets(app, kind) {
+  const items = app.items(kind), f = app.filters;
+  return html`<div class="facets" data-staging>${app.filterSpecs(kind).map(s => { const chosen = f[s.id] || [];
+    if (s.flag) return html`<label class="check"><input type="checkbox" data-change="facet" data-id="${s.id}" data-key="facet-${s.id}" value="1" ${chosen.length ? 'checked' : ''}> ${s.label}</label>`;
+    const options = optionsOf(s, items, app.cat);
+    if (s.single) return html`<label class="field"><span>${s.label}</span><select data-change="facet" data-id="${s.id}" data-key="facet-${s.id}">${[['', 'Any'], ...options].map(([v, l]) => html`<option value="${v}" ${String(chosen[0] ?? '') === String(v) ? 'selected' : ''}>${l}</option>`)}</select></label>`;
+    if (!options.length) return '';
+    return html`<details data-hold="${kind}-${s.id}" ${chosen.length || options.length < 5 ? 'open' : ''}><summary>${s.label}${chosen.length > 0 && html` <span class="count">${chosen.length} chosen</span>`}</summary>
+      <div class="options" role="group" aria-label="${s.label}" data-hold="${kind}-${s.id}-list"><p class="small">${s.every ? 'Shows those with all you choose.' : 'Shows those with any you choose.'}</p>${options.map(([v, l]) => html`<label class="check"><input type="checkbox" data-change="facet" data-id="${s.id}" value="${v}" data-key="facet-${s.id}-${v}" ${chosen.includes(String(v)) ? 'checked' : ''}> ${l}</label>`)}</div></details>`; })}</div>`;
+}
+/** The filters in use, each with a button to take it off, and a way to keep them. */
+function inUse(app, kind) {
+  const active = activeOf(app.filterSpecs(kind), app.filters, app.items(kind), app.cat); if (!active.length && !app.filters.sort) return '';
+  const same = findSearch(app.extras.get().searches, app.searchQuery(kind)), error = app.searchError?.at === 'new' && app.searchError.text;
+  return html`<div class="in-use" data-staging>${active.length > 0 && html`<div role="group" aria-label="Filters in use" tabindex="-1" data-key="in-use"><ul class="chips">${active.map(a => html`<li><button type="button" class="chip" data-act="unfilter" data-id="${a.id}" data-value="${a.value}">${a.label}<span class="sr"> (remove)</span> <span aria-hidden="true">×</span></button></li>`)}</ul></div>`}
+    ${same ? html`<p class="small">Saved as <a href="#/${app.profession}/saved" data-key="search-kept">${same.name}</a>.</p>`
+    : app.naming ? html`<form class="row" data-form="savesearch">${field('Name for this search', html`<input name="searchname" maxlength="60" autocomplete="off" ${error ? html`aria-invalid="true" aria-describedby="search-error"` : ''}>`)}<button class="btn primary">Save</button><button type="button" class="btn" data-act="search-cancel">Cancel</button></form>${error && html`<p id="search-error" class="error">${error}</p>`}`
+    : html`<button type="button" class="btn" data-act="search-name" data-key="search-name">Save this search</button>`}</div>`;
 }
 export function explore(app) {
   const kind = kindOf(app), p = app.profession, all = app.items(kind), stage = app.mod.STAGES.find(s => s.id === app.view.stage), kinds = kindsFor(app).map(k => [k, app.mod.KINDS[k]]), f = app.filters;
   const tabs = html`<nav class="segments" aria-label="What to explore">${kinds.map(([k, d]) => html`<a href="#/${p}/explore?kind=${k}" ${k === kind ? html`aria-current="true"` : ''}>${d.many}</a>`)}</nav>`;
   const head = h1('', app.mod.KINDS[kind].many, kind === 'practices' ? 'A scheme offer does not come with a practice. These lists show where a scheme has trained people before.' : kind === 'schemes' ? 'Schemes that took trainees in 2025. The 2027 list was not out when we last checked, on 24 December 2026.' : '');
   if (!all.length) return html`${head}${tabs}${kind === 'practices' ? dv.noPractices(app) : mv.nothingYet(kind, app)}`;
-  const found = results(app, kind), shown = found.slice(0, app.limit), group = app.query.get('group'), personal = found.some(r => r.result.state !== 'not-personalised'), used = Object.entries(f).some(([k, v]) => v && k !== 'sort') || group;
+  const found = results(app, kind), shown = found.slice(0, app.limit), group = app.staging ? f.group?.length === 1 && f.group[0] : app.query.get('group'), personal = found.some(r => r.result.state !== 'not-personalised'), used = Object.entries(f).some(([k, v]) => v && k !== 'sort') || group;
   const sorts = [...(app.mod.CRITERIA[kind]?.length ? [['match', personal ? 'Best match first' : 'Standard order']] : [['match', 'Standard order']]), ['name', 'A to Z'], ...(app.state.home && kind !== 'groups' && kind !== 'schemes' ? [['distance', 'Nearest first']] : []), ...(kind === 'schemes' ? [['filled', 'Filled earliest in 2025']] : [])];
   const canMap = points(app).length > 0;
   return html`${head}${tabs}
-  <div class="explore"><form class="panel filters" role="search" aria-label="Filter ${app.mod.KINDS[kind].many.toLowerCase()}" data-form="none">
-      ${field('Search', html`<input type="search" name="q" data-change="filter" value="${f.q || ''}" autocomplete="off" placeholder="${kind === 'programmes' ? 'Code, hospital or specialty' : 'Name or place'}">`)}
-      ${filterFields(app, kind)}<label class="check"><input type="checkbox" name="hidden" data-change="filter" ${f.hidden ? 'checked' : ''}> Show ones I have hidden</label>
+  <div class="explore"><form class="panel filters" role="search" aria-label="Filter ${app.mod.KINDS[kind].many.toLowerCase()}" data-form="none" ${app.staging ? html`data-hold="filters"` : ''}>
+      ${field('Search', html`<input type="search" name="q" data-change="filter" value="${f.q || ''}" autocomplete="off" ${app.staging ? 'maxlength=100' : ''} placeholder="${kind === 'programmes' ? 'Code, hospital or specialty' : 'Name or place'}">`)}
+      ${app.staging ? facets(app, kind) : filterFields(app, kind)}<label class="check"><input type="checkbox" name="hidden" data-change="filter" ${f.hidden ? 'checked' : ''}> Show ones I have hidden</label>
       ${used && html`<a class="btn quiet" href="#/${p}/explore?kind=${kind}" data-act="clear">Clear filters</a>`}</form>
-    <section aria-label="Results"><div class="split found"><p aria-live="polite"><b>${plural(found.length, app.mod.KINDS[kind].one)}</b>${group ? ` in ${app.cat.byId.get(group)?.name}` : stage?.needs && app.view.schoolId ? ` in ${app.cat.byId.get(app.view.groupId || app.view.schoolId)?.name}` : ''}</p>
+    <section aria-label="Results"><div class="split found"><p ${app.staging ? '' : html`aria-live="polite"` /* there, app.js says it after each change */}><b>${plural(found.length, app.mod.KINDS[kind].one)}</b>${group ? ` in ${app.cat.byId.get(group)?.name}` : stage?.needs && app.view.schoolId ? ` in ${app.cat.byId.get(app.view.groupId || app.view.schoolId)?.name}` : ''}</p>
         <div class="row">${canMap && html`<button class="btn" data-act="map" data-key="map" aria-pressed="${app.mapOn}">${app.mapOn ? 'Hide map' : 'Show map'}</button>`}${field('Sort', select('sort', f.sort || 'match', sorts))}</div></div>
+      ${app.staging && inUse(app, kind)}
       ${canMap && app.mapOn && html`<div class="map tall" data-map></div>`}
-      ${!personal && app.mod.CRITERIA[kind]?.length > 0 && html`<p class="notice"><a href="#prefs">Say what matters to you</a> to see how each one fits, and why.</p>`}
+      ${!personal && app.mod.CRITERIA[kind]?.length > 0 && html`<p class="notice"><a href="${app.prefsLink(kind)}">Say what matters to you</a> to see how each one fits, and why.</p>`}
       ${shown.length ? html`<ul class="cards">${shown.map(({ item, result }) => cardView(kind, item, result, app))}</ul>` : empty('Nothing matches', 'Try fewer filters.', html`<button class="btn" data-act="clear">Clear filters</button>`)}
       ${found.length > shown.length && html`<p class="more"><button class="btn" data-act="more">Show ${Math.min(30, found.length - shown.length)} more</button> <span class="small">${shown.length} of ${found.length}</span></p>`}</section></div>`;
 }
 function cardView(kind, item, result, app) {
   const c = app.views.card(kind, item, result, app), criteria = app.mod.CRITERIA[kind]?.length;
-  return html`<li class="card ${item.fictional ? 'is-sample' : ''} ${app.state.hidden[item.id] ? 'is-hidden' : ''}"><div class="card-main"><div>${eyebrow(c.eyebrow)}<h2><a href="${c.href}">${c.title}</a></h2>${c.sub && html`<p class="small">${c.sub}</p>`}
-      <p class="chips">${item.dataStatus !== 'confirmed' && badge(item.dataStatus)}${c.chips.filter(Boolean).map(chip)}</p></div>${criteria && result.state !== 'not-personalised' ? match(result) : ''}</div>
+  return html`<li class="card ${item.fictional ? 'is-sample' : ''} ${app.state.hidden[item.id] ? 'is-hidden' : ''}" ${onlyStaging(item.staging)}><div class="card-main"><div>${eyebrow(c.eyebrow)}<h2><a href="${c.href}">${c.title}</a></h2>${c.sub && html`<p class="small">${c.sub}</p>`}
+      <p class="chips">${stagingMark(item)}${item.dataStatus !== 'confirmed' && badge(item.dataStatus)}${c.chips.filter(Boolean).map(chip)}</p></div>${criteria && result.state !== 'not-personalised' ? match(result, { to: app.prefsLink(kind) }) : ''}</div>
     ${c.body}${result.reasons.length > 0 && html`<p class="why">${result.failed.length ? `Ruled out: ${result.failed.map(x => x.text).join('; ')}.` : result.reasons.filter(r => r.direction !== 'neutral').slice(0, 2).map(r => html`<span class="${r.direction}">${r.text}</span>`)}</p>`}
-    ${c.locked ? html`<div class="actions"><a class="btn" href="${c.href}">Details</a></div>` : app.actions(kind, item)}</li>`;
+    ${c.locked ? html`<div class="actions"><a class="btn" href="${c.href}">Details</a>${app.keepButtons(kind, item)}</div>` : app.actions(kind, item)}</li>`;
 }
 export function points(app) {
   if (app.page === 'programme') { const i = app.cat.byId.get(app.args[0]); return i ? mv.programmeMap(i, app) : []; }
@@ -195,15 +218,15 @@ export function points(app) {
 /* Compare ------------------------------------------------------------------------------------------------------- */
 export function compare(app) {
   const items = app.compared.map(id => app.cat.byId.get(id)).filter(Boolean), kind = Object.keys(app.mod.KINDS).find(k => items.length && app.cat[app.mod.KINDS[k].table].includes(items[0]));
-  const own = items.filter(i => app.cat[app.mod.KINDS[kind].table].includes(i));
+  const own = kind ? items.filter(i => app.cat[app.mod.KINDS[kind].table].includes(i)) : [];
   return html`${h1('', 'Side by side', 'Up to four at a time. If a fact is missing, it is not in the sources we hold.')}
-  ${own.length ? html`<div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table class="compare"><thead><tr><td></td>${own.map(i => html`<th scope="col"><a href="${app.views.card(kind, i, app.score(kind, i), app).href}">${app.mod.title(i)}</a>${i.fictional ? badge('fictional') : ''}<button class="link" data-act="compare" data-id="${i.id}">Remove<span class="sr"> ${app.mod.title(i)}</span></button></th>`)}</tr></thead><tbody>${app.views.compareRows(kind, own, app)}</tbody></table></div>`
+  ${own.length ? html`<div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table class="compare"><thead><tr><td></td>${own.map(i => html`<th scope="col"><a href="${app.views.card(kind, i, app.score(kind, i), app).href}">${app.mod.title(i)}</a>${i.fictional ? badge('fictional') : ''}${stagingMark(i)}<button class="link" data-act="compare" data-id="${i.id}">Remove<span class="sr"> ${app.mod.title(i)}</span></button></th>`)}</tr></thead><tbody>${app.views.compareRows(kind, own, app)}</tbody></table></div>`
     : empty('Nothing to compare yet', 'Choose Compare on any card in Explore.', html`<a class="btn primary" href="#/${app.profession}/explore">Explore</a>`)}
   ${scenarios(app, kind || kindOf(app))}`;
 }
 function scenarios(app, kind) {
   const saved = app.state.scenarios.filter(s => s.kind === kind); if (saved.length < 1 || !app.mod.CRITERIA[kind]?.length) return '';
-  const all = [{ id: 'now', name: 'Now', prefs: app.prefs(kind) }, ...saved.slice(-3)], rows = compareScenarios(app.items(kind), app.criteria(kind), all, app.ctx(), 8);
+  const all = [{ id: 'now', name: 'Now', prefs: app.saved(kind) }, ...saved.slice(-3)], rows = compareScenarios(app.items(kind), app.criteria(kind), all.map(s => ({ ...s, prefs: app.settled(kind, s.prefs) })), app.ctx(), 8);
   return html`<section class="panel"><h2>What if your priorities changed?</h2><p>Where each ${app.mod.KINDS[kind].one} lands under the versions you saved.</p><div class="scroll" tabindex="0" role="region" aria-label="Scenario table"><table><thead><tr><th scope="col">${app.mod.KINDS[kind].one}</th>${all.map(s => html`<th scope="col">${s.name}</th>`)}</tr></thead><tbody>${rows.slice(0, 15).map(r => html`<tr><th scope="row">${app.mod.title(r.item)}</th>${r.positions.map(x => html`<td>${x ?? 'Not scored'}</td>`)}</tr>`)}</tbody></table></div></section>`;
 }
 
@@ -218,7 +241,7 @@ export function ranking(app) {
     <p class="small">Placement Atlas does not send this to Oriel. You need to enter it there yourself, and press Save.</p>
     <ol class="ranked">${rows.map(({ id, item }, i) => { const r = item && app.score(kind, item), name = item ? app.mod.title(item) : 'No longer in the list';
       return html`<li data-drag="${id}" data-kind="${kind}" draggable="true" class="${item && eligible.has(id) ? '' : 'gone'}"><span class="grip" aria-hidden="true">⠿</span><input class="pos" type="number" inputmode="numeric" min="1" max="${rows.length}" value="${i + 1}" data-change="position" data-kind="${kind}" data-id="${id}" data-key="pos-${id}" aria-label="Position of ${name}">
-        <div class="what"><b>${item ? html`<a href="${app.views.card(kind, item, r, app).href}">${name}</a>` : name}</b> ${item?.fictional ? badge('fictional') : ''}<span class="small">${!item ? id : !eligible.has(id) ? 'Outside your current school, group or scheme' : kind === 'programmes' ? item.posts.map(x => x.specialty ? M.specialtyName(x.specialty) : x.title || '?').join(' · ') : item.region || item.nation || item.area || item.postcode || ''}</span>
+        <div class="what"><b>${item ? html`<a href="${app.views.card(kind, item, r, app).href}">${name}</a>` : name}</b> ${item?.fictional ? badge('fictional') : ''}${stagingMark(item)}<span class="small">${!item ? id : !eligible.has(id) ? 'Outside your current school, group or scheme' : kind === 'programmes' ? item.posts.map(x => x.specialty ? M.specialtyName(x.specialty) : x.title || '?').join(' · ') : item.region || item.nation || item.area || item.postcode || ''}</span>
           <input class="note" data-change="note" data-owner="${p}" data-list="${key}" data-kind="${kind}" data-id="${id}" value="${l.notes[id] || ''}" placeholder="Add a note" aria-label="Note about ${name}" maxlength="2000"></div>
         <div class="side">${r?.state === 'scored' && html`<span class="small">${r.band}</span>`}${l.manual[id] && html`<button class="link" data-act="unfix" data-kind="${kind}" data-id="${id}">Placed by you<span class="sr">. Let suggestions move ${name}</span></button>`}
           <span class="arrows"><button data-act="up" data-kind="${kind}" data-id="${id}" data-key="up-${id}" aria-label="Move ${name} up" ${i ? '' : 'disabled'}>↑</button><button data-act="down" data-kind="${kind}" data-id="${id}" data-key="down-${id}" aria-label="Move ${name} down" ${i < rows.length - 1 ? '' : 'disabled'}>↓</button><button data-act="rank" data-kind="${kind}" data-id="${id}" data-key="drop-${id}" aria-label="Remove ${name}">×</button></span></div></li>`; })}</ol>`
@@ -231,6 +254,23 @@ export function ranking(app) {
 const homeForm = app => html`<form class="panel" data-form="home"><h2>Where is home?</h2>${app.state.home ? html`<p>Distances start from <b>${app.state.home.label}</b>. <button type="button" class="link" data-act="homeclear">Remove</button></p>` : ''}
   <div class="row">${field('Postcode', html`<input name="postcode" autocomplete="postal-code" value="${app.homeTried || ''}" ${app.homeError ? html`aria-invalid="true" aria-describedby="home-error"` : ''}>`)}<button class="btn primary" data-key="home-save">${app.state.home ? 'Change' : 'Save'}</button></div>${app.homeError && html`<p id="home-error" class="error">${app.homeError}</p>`}
   <p class="small">We send only the postcode to postcodes.io, an open UK postcode service, and keep a rough location on this device.</p></form>`;
+/** One mark for each thing listed. Radio buttons, so the Tab key goes from one to the next and the arrows choose. */
+const marksControl = (c, kind, options, answer) => { const marks = readMarks(answer), areas = [...new Set(options.map(o => o[2] || ''))];
+  return html`<div class="marks">${areas.map(area => html`<div>${area && html`<p class="eyebrow">${area}</p>`}${options.filter(o => (o[2] || '') === area).map(([v, label]) => html`<div class="mark-row" role="radiogroup" aria-label="${c.label}: ${label}"><span>${label}</span>${MARKS.map(([m, say]) => html`<label><input type="radio" name="mark-${c.id}-${v}" value="${m}" data-change="mark" data-kind="${kind}" data-id="${c.id}" data-option="${v}" data-key="mark-${c.id}-${v}-${m}" ${(marks.get(v) || 'fine') === m ? 'checked' : ''}> ${say}</label>`)}</div>`)}</div>`)}</div>`; };
+const amountControl = (c, kind, answer) => { const { value, more } = readAmount(answer), at = html`data-change="amount" data-kind="${kind}" data-id="${c.id}"`;
+  return html`<div class="amount"><label class="field"><span>${c.label}, in ${c.unit}</span><input type="number" inputmode="decimal" min="0" step="any" name="amount-${c.id}" value="${value}" ${at} data-key="amount-${c.id}"></label>${c.more && html`<label class="check"><input type="checkbox" name="more-${c.id}" ${more ? 'checked' : ''} ${at} data-key="more-${c.id}"> ${c.more}</label>`}</div>`; };
+const pressed = (act, kind, id, options, on, key) => options.map(([v, label]) => html`<button type="button" class="pick" data-act="${act}" data-kind="${kind}" data-id="${id}" data-value="${v}" data-key="${key}-${id}-${v}" aria-pressed="${!!on(v)}">${label}</button>`);
+/** One question, with the control its kind of answer needs, and how much it matters once it is answered. */
+export function question(c, kind, p, app) {
+  const options = c.options === 'regions' ? D.regions(app.cat) : c.options, a = p.answers[c.id], on = v => Array.isArray(a) ? a.includes(v) : a === v, answered = Array.isArray(a) ? a.length : a, w = p.weights[c.id] ?? 0;
+  return html`<fieldset class="panel question" ${onlyStaging(c.stage)}><legend>${c.question}</legend>${c.type === 'marks' ? marksControl(c, kind, options, a) : c.type === 'amount' ? amountControl(c, kind, a) : html`<div class="picks">${pressed('pick', kind, c.id, options, on, 'pick')}</div>`}
+      ${answered ? html`<div class="weights" role="group" aria-label="How much does ${c.label.toLowerCase()} matter?"><span>How much does it matter?</span>${pressed('weight', kind, c.id, [[0, 'Ignore'], [1, 'A little'], [3, 'Quite a bit'], [5, 'A lot']], v => w === v, 'w')}</div>` : ''}</fieldset>`;
+}
+/** Turn everything about, say, the commute up or down at once. Only the areas they have answered something in. */
+function emphasis(kind, criteria, p) {
+  const used = DIMENSIONS.filter(d => criteria.some(c => c.dimension === d.id && !c.ruleOnly && p.weights[c.id] > 0 && p.answers[c.id]?.length)); if (!used.length) return '';
+  return html`<section class="panel" data-staging><h2>Turn a whole area up or down</h2><p>This changes how much all your answers in that area count, without changing the answers.</p>${used.map(d => html`<div class="weights" role="group" aria-label="${d.label}"><span><b>${d.label}</b></span>${pressed('emphasis', kind, d.id, [[0, 'Leave out'], [0.5, 'Less'], [1, 'As it is'], [1.5, 'More'], [2, 'Most']], v => emphasisOf(p, d.id) === v, 'e')}</div>`)}</section>`;
+}
 export function preferences(app) {
   const kinds = kindsFor(app).filter(k => app.mod.CRITERIA[k].length), kind = kinds.includes(app.query.get('kind')) ? app.query.get('kind') : kinds.includes(kindOf(app)) ? kindOf(app) : kinds[0], p = app.prefs(kind), criteria = criteriaFor(app, kind);
   const saved = app.state.scenarios.filter(s => s.kind === kind), musts = criteria.filter(c => c.must);
@@ -238,11 +278,10 @@ export function preferences(app) {
   <nav class="segments" aria-label="Preferences for">${kinds.map(k => html`<a href="#/${app.profession}/preferences?kind=${k}" ${k === kind ? html`aria-current="true"` : ''}>${app.mod.KINDS[k].many}</a>`)}</nav>
   ${app.sample && html`<p class="notice">These are your own answers. Changes here stay when you leave the sample data.</p>`}
   ${criteria.some(c => c.needsHome) && homeForm(app)}
-  ${criteria.map(c => { const options = c.options === 'regions' ? D.regions(app.cat) : c.options, a = p.answers[c.id], on = v => Array.isArray(a) ? a.includes(v) : a === v, answered = Array.isArray(a) ? a.length : a, w = p.weights[c.id] ?? 0;
-    return html`<fieldset class="panel question"><legend>${c.question}</legend><div class="picks">${options.map(([v, label]) => html`<button type="button" class="pick" data-act="pick" data-kind="${kind}" data-id="${c.id}" data-value="${v}" data-key="pick-${c.id}-${v}" aria-pressed="${!!on(v)}">${label}</button>`)}</div>
-      ${answered ? html`<div class="weights" role="group" aria-label="How much does ${c.label.toLowerCase()} matter?"><span>How much does it matter?</span>${[[0, 'Ignore'], [1, 'A little'], [3, 'Quite a bit'], [5, 'A lot']].map(([v, label]) => html`<button type="button" class="pick" data-act="weight" data-kind="${kind}" data-id="${c.id}" data-value="${v}" data-key="w-${c.id}-${v}" aria-pressed="${w === v}">${label}</button>`)}</div>` : ''}</fieldset>`; })}
-  ${musts.length > 0 && html`<section class="panel"><h2>Must-haves</h2><p>These rule options out. If a fact is not published, we keep the option and tell you.</p><ul class="plain">${p.hard.map((r, i) => { const c = criteria.find(x => x.id === r.id); return html`<li>${c?.mustLabel} <b>${c?.mustOptions.find(o => o[0] === r.value)?.[1] || r.value}</b> <button class="link" data-act="unhard" data-kind="${kind}" data-index="${i}">Remove</button></li>`; })}</ul>
-    ${field('Add a must-have', html`<select data-change="hard" data-kind="${kind}" name="hard"><option value="">Choose…</option>${musts.map(c => html`<optgroup label="${c.mustLabel}">${c.mustOptions.map(([v, label]) => html`<option value="${c.id}|${v}">${label}</option>`)}</optgroup>`)}</select>`)}</section>`}
+  ${criteria.filter(c => !c.ruleOnly).map(c => question(c, kind, p, app))}
+  ${app.staging && emphasis(kind, criteria, p)}
+  ${musts.length > 0 && html`<section class="panel"><h2>Must-haves</h2><p>These rule options out. If a fact is not published, we keep the option and tell you.</p><ul class="plain">${p.hard.map((r, i) => { const c = criteria.find(x => x.id === r.id); return (c || !app.mod.ALL_CRITERIA[kind].find(x => x.id === r.id)?.stage) && html`<li ${onlyStaging(c?.stage)}>${c?.mustLabel} <b>${c?.mustOptions.find(o => o[0] === r.value)?.[1] || r.value}</b> <button class="link" data-act="unhard" data-kind="${kind}" data-index="${i}">Remove</button></li>`; })}</ul>
+    ${field('Add a must-have', html`<select data-change="hard" data-kind="${kind}" name="hard"><option value="">Choose…</option>${musts.map(c => html`<optgroup label="${c.mustLabel}" ${onlyStaging(c.stage)}>${c.mustOptions.map(([v, label]) => html`<option value="${c.id}|${v}">${label}</option>`)}</optgroup>`)}</select>`)}</section>`}
   <section class="panel"><h2>Save this version</h2><p>Keep a few versions, such as “near family” and “best rotations”, and compare what each one puts first.</p>${saved.length > 0 && html`<ul class="plain">${saved.map(s => html`<li><b>${s.name}</b> <button class="link" data-act="usescenario" data-id="${s.id}">Use</button> <button class="link" data-act="dropscenario" data-id="${s.id}">Delete</button></li>`)}</ul>`}
     <div class="row">${field('Name', html`<input name="scenario" maxlength="60">`)}<button class="btn" data-act="savescenario" data-kind="${kind}">Save version</button>${saved.length > 0 && html`<a class="btn" href="#/${app.profession}/compare">Compare versions</a>`}</div></section>
   <section class="panel"><h2>How the match works</h2><p>We compare each option with your answers, and count the ones you said matter more for more. If something is not published, it counts as neither for nor against, and we show the range it could fall in. If more than half is missing, we do not score it.</p><p><b>It is about you.</b> It does not measure how good the training is, or how likely you are to get it.</p>
@@ -265,7 +304,7 @@ export function allocation(app) {
   const skipped = r.log.find(x => x.id === 'you' && x.option === null && x.skipped);
   return html`${h1('', med ? 'School, then group, then programme' : 'Scheme first, practice later', med ? 'Your rank is a random number, not a score. What you control is your order.' : 'Your SJT rank and your order decide the scheme. The region decides the practice.')}
   ${!med && dv.steps('')}
-  <section class="panel"><h2>The rules</h2><ul class="ticks">${rules.map(x => html`<li>${x.text} <span class="small">${out(app.cat.sources[x.src]?.url, 'Source')}</span></li>`)}</ul></section>
+  <section class="panel"><h2>The rules</h2><ul class="ticks">${rules.map(x => html`<li ${onlyStaging(x.staging)}>${x.text}${stagingMark(x)} <span class="small">${out(app.cat.sources[x.src]?.url, 'Source')}</span></li>`)}</ul></section>
   <section class="panel"><h2>Try it with made-up people</h2><p>80 invented applicants, four invented places with 20 posts each. Ashdale is popular. Move your rank and your order to see what the rule does.</p>
     <div class="row">${field(`Your rank: ${t.rank} of 80`, html`<input type="range" min="1" max="80" value="${t.rank}" data-change="trial-rank" data-key="trial-rank" name="trialrank">`)}${[0, 1, 2, 3].map(i => field(`Choice ${i + 1}`, select(`trial${i}`, t.prefs[i], Object.entries(OPTIONS), 'trial-pref')))}</div>
     <p class="outcome" aria-live="polite"><b>${mine ? `You get ${OPTIONS[mine.option]}, your ${['first', 'second', 'third', 'fourth'][mine.choice - 1]} choice.` : 'You are not placed.'}</b> ${med ? (mine?.pass === 1 ? 'Your first choice still had room when your rank came up in the first pass.' : skipped ? `${OPTIONS[skipped.skipped]} was full when your rank came up. You waited for the second pass, after everyone else's first choices.` : '') : 'You were offered the highest choice that still had a post when your rank came up.'}</p>
@@ -306,7 +345,7 @@ export function scotland(app) {
   const s = app.state, now = app.now(), l = app.list('trainers'), dates = app.cat.timeline.filter(i => i.pathway === 'dvt'), rules = app.cat.rules.filter(r => r.pathway === 'dvt');
   return html`${h1('Scotland', 'Dental Vocational Training', 'In Scotland you match with a trainer, not a scheme. You visit first, then both sides rank each other.')}
   <section class="panel"><div class="split"><h2>The steps</h2><span class="small">${out(app.cat.sources['scot-dvt']?.url, 'Official page')}</span></div>${timeline(dates, app.cat, { now })}</section>
-  <section class="panel"><h2>The rules</h2><ul class="ticks">${rules.map(x => html`<li>${x.text}</li>`)}</ul><p class="small">${out(app.cat.sources['scot-dvt-handbook']?.url, 'Applicant handbook')}</p></section>
+  <section class="panel"><h2>The rules</h2><ul class="ticks">${rules.map(x => html`<li ${onlyStaging(x.staging)}>${x.text}${stagingMark(x)}</li>`)}</ul><p class="small">${out(app.cat.sources['scot-dvt-handbook']?.url, 'Applicant handbook')}</p></section>
   <form class="panel" data-form="trainer"><h2>Your trainers</h2><p>The list of trainers is only open to applicants, so add the ones you are interested in as you find them.</p><div class="row">${field('Trainer or practice', html`<input name="trainer" maxlength="120" autocomplete="off">`)}${field('Town, or postcode for distance', html`<input name="place" maxlength="120" autocomplete="off">`)}<label class="check"><input type="checkbox" name="rural"> Rural practice</label><button class="btn primary">Add</button></div><p class="small">Rural practices open for visits on 21 May 2027, three days before the rest, and can appoint directly.</p></form>
   ${s.trainers.length > 0 && html`<div class="row"><button class="btn" data-act="visit-calendar">Add visits to my calendar</button></div>`}
   ${s.trainers.length > 0 && html`<ul class="visits">${s.trainers.map(t => visitRow(app, t.id, s.visits[t.id] || { when: '', state: '', note: '' }, t, html`<div><button class="btn ${l.order.includes(t.id) ? 'on' : ''}" data-act="trainer-rank" data-key="seven-${t.id}" data-id="${t.id}" aria-pressed="${l.order.includes(t.id)}">${l.order.includes(t.id) ? 'In my seven' : 'Add to my seven'}<span class="sr">: ${t.name}</span></button></div>`))}</ul>
@@ -319,7 +358,7 @@ export function data(app) {
   const cat = app.cat, s = Object.entries(cat.sources).filter(([k]) => !['sample', 'import'].includes(k));
   return html`${h1('', 'Your choices and our sources')}
   <section class="panel"><h2>Your choices</h2><p>Saved on this device only, and kept apart from pharmacy and ${app.profession === 'medicine' ? 'dentistry' : 'medicine'}. Clearing your browser deletes them, so keep a copy.</p><p class="row"><button class="btn primary" data-act="backup">Download a copy</button><label class="btn file">Restore a copy<input type="file" accept="application/json,.json" data-change="restore" name="restore"></label><button class="btn danger" data-act="wipe">Delete everything</button></p></section>
-  <section class="panel"><h2>What we hold</h2><ul class="plain">${cat.releases.map(r => html`<li><b>${r.title}</b> ${badge(r.dataStatus)}<br><span class="small">${r.scope}</span></li>`)}</ul></section>
-  <section class="panel"><h2>Where it comes from</h2><div class="scroll" tabindex="0" role="region" aria-label="Sources"><table><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th><th scope="col">Checked</th></tr></thead><tbody>${s.map(([, x]) => html`<tr><th scope="row">${x.url ? out(x.url, x.title) : x.title}</th><td>${x.publisher}</td><td>${show(x.retrieved)}</td></tr>`)}</tbody></table></div>
+  <section class="panel"><h2>What we hold</h2><ul class="plain">${cat.releases.map(r => html`<li ${onlyStaging(r.staging)}><b>${r.title}</b> ${badge(r.dataStatus)}${stagingMark(r)}<br><span class="small">${r.scope}</span></li>`)}</ul></section>
+  <section class="panel"><h2>Where it comes from</h2><div class="scroll" tabindex="0" role="region" aria-label="Sources"><table><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th><th scope="col">Checked</th></tr></thead><tbody>${s.map(([, x]) => html`<tr ${onlyStaging(x.staging)}><th scope="row">${x.url ? out(x.url, x.title) : x.title} ${stagingMark(x)}</th><td>${x.publisher}</td><td>${show(x.retrieved)}</td></tr>`)}</tbody></table></div>
     <p class="small">Dental Hub material is used under the ${out('https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/', 'Open Government Licence v3.0')}. Place locations come from postcodes.io and contain OS data © Crown copyright and database right, Royal Mail data © Royal Mail copyright and database right, and National Statistics data © Crown copyright and database right.</p></section>`;
 }

@@ -8,7 +8,7 @@
  *
  * What it never does: use how popular something was, or who the person is; estimate what they will be allocated; or
  * reorder the list because of its own warnings. */
-import { activeCriteria, display, explain, scoreAll, scoreItem } from './score.js?v=20261225111057-48d4af56d2';
+import { activeCriteria, display, explain, scoreAll, scoreItem } from './score.js?v=20261225115636-738f008ccf';
 
 export const DIMENSIONS = [
   { id: 'geography', label: 'Geography', text: 'Which part of the UK it is in, and how far that area is from home.' },
@@ -36,12 +36,29 @@ export const FORBIDDEN_INPUTS = [
   'medicalSchool', 'medicalSchools', 'dentalSchool', 'schoolType', 'deprivation', 'eligible', 'eligibility', 'priorityProgrammes',
   'trainer', 'supervisor', 'rating', 'ratings', 'reviews', 'sponsored', 'sponsor', 'promoted', 'paid', 'payment'
 ];
-/** Research rules: neighbours closer than this are "too close to call"; a range wider than this "needs your decision". */
-export const TOO_CLOSE = 0.05, TOO_WIDE = 0.4;
+/** The research's rule: a range wider than this "needs your decision". Neighbours whose ranges overlap at all are "too close to call". */
+export const TOO_WIDE = 0.4;
 const EPS = 1e-9;
 
-/** The questions to ask at this level. The beta pages never see one marked for staging. */
-export const criteriaFor = (criteria, { staging = false } = {}) => (criteria || []).filter(c => !c.stage || (staging && c.stage === 'staging'));
+/** The questions to ask at this level. The beta pages never see one marked for staging. At staging, a question that a newer
+ * one `replaces` (an id, or a list of ids) is left out, so that nothing is asked or counted twice. */
+export function criteriaFor(criteria, { staging = false } = {}) {
+  const open = (criteria || []).filter(c => !c.stage || (staging && c.stage === 'staging')), old = new Set(open.flatMap(c => c.replaces || []));
+  return open.filter(c => !old.has(c.id));
+}
+/** Saved choices, read with these questions. An answer to a question that has been replaced is handed to the newer one,
+ * unless the newer one has been answered, or cleared, itself: then the newer answer wins. A must-have moves the same way.
+ * Nothing saved is changed, so the older pages still find the older answers. Must-haves keep their places in the list. */
+export function carryOver(criteria, prefs) {
+  const answers = { ...prefs?.answers }, weights = { ...prefs?.weights }, now = new Set(criteria.map(c => c.id));
+  for (const c of criteria) if (c.carry && !Object.hasOwn(answers, c.id)) {
+    const answer = c.carry(answers); if (answer === undefined || !answer.length) continue;
+    const before = [].concat(c.replaces).map(id => Number(weights[id])).filter(Number.isFinite);
+    answers[c.id] = answer; if (!Object.hasOwn(weights, c.id) && before.length) weights[c.id] = Math.max(...before);
+  }
+  const hard = (prefs?.hard || []).map(r => { const next = now.has(r.id) ? null : criteria.find(c => c.rulesFrom === r.id); return next ? { ...r, id: next.id } : r; });
+  return { ...prefs, answers, weights, hard };
+}
 
 /** How much a dimension counts: 1 unless the person has said otherwise. */
 export function emphasisOf(prefs, dimension) {
@@ -57,6 +74,14 @@ function prepare(criteria, prefs, ctx) {
   const usable = criteria.map(c => isClosed(c) && c.must ? { ...c, must: () => ({ status: 'unknown', text: closed[c.dimension] }) } : c);
   return { criteria: usable, prefs: { ...prefs, weights }, own: prefs, closed, byId: new Map(criteria.map(c => [c.id, c])) };
 }
+
+/** One score, with the emphasis counted, in the shape the cards already use. The weights shown stay the ones the person chose. */
+export function scoreWith(item, criteria, prefs, ctx = {}) {
+  const setup = prepare(criteria, prefs, ctx), result = scoreItem(item, setup.criteria, setup.prefs, ctx);
+  return { ...result, reasons: result.reasons.map(r => ({ ...r, weight: Number(prefs.weights[r.id]) })) };
+}
+/** Saved choices with the emphasis already worked into the weights, for the parts of score.js that take a whole list. */
+export const settled = (criteria, prefs, ctx = {}) => prepare(criteria, prefs, ctx).prefs;
 
 const share = (part, whole) => whole ? part / whole : 0;
 const percent = known => Math.max(1, Math.min(99, Math.round(known * 100)));
@@ -108,7 +133,7 @@ export function rankAll(items, criteria, prefs, ctx = {}) {
   }));
   for (let i = 1; i < rows.length; i++) {
     const a = rows[i - 1], b = rows[i]; if (a.result.state !== 'scored' || b.result.state !== 'scored') continue;
-    if (a.result.low <= b.result.high + EPS && b.result.low <= a.result.high + EPS && Math.abs(a.result.mid - b.result.mid) <= TOO_CLOSE + EPS) {
+    if (a.result.low <= b.result.high + EPS && b.result.low <= a.result.high + EPS) {
       a.tooClose = b.tooClose = true; a.tooCloseTo.push(b.item.id); b.tooCloseTo.push(a.item.id);
     }
   }

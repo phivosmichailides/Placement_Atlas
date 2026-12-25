@@ -1,10 +1,14 @@
 /* Small pieces used by both professions. */
-import { html, link } from '../core/html.js?v=20261225111057-48d4af56d2';
-import { display, explain } from '../core/score.js?v=20261225111057-48d4af56d2';
-import { calendar, daysUntil, inWords, range, show, status } from '../core/dates.js?v=20261225111057-48d4af56d2';
+import { html, link } from '../core/html.js?v=20261225115636-738f008ccf';
+import { display, explain } from '../core/score.js?v=20261225115636-738f008ccf';
+import { calendar, daysUntil, inWords, range, show, status } from '../core/dates.js?v=20261225115636-738f008ccf';
 
-const STATUS = { confirmed: ['Confirmed', 'ok'], 'subject-to-change': ['May change', 'warn'], provisional: ['May change', 'warn'], historical: ['Past list', 'warn'], fictional: ['Sample, not real', 'sample'], yours: ['Your file', 'info'] };
+const STATUS = { confirmed: ['Confirmed', 'ok'], 'subject-to-change': ['May change', 'warn'], provisional: ['May change', 'warn'], historical: ['Past list', 'warn'], fictional: ['Sample, not real', 'sample'], yours: ['Your file', 'info'], staging: ['Staging', 'warn'] };
 export const badge = key => { const [text, tone] = STATUS[key] || [key, 'info']; return html`<span class="badge ${tone}">${text}</span>`; };
+/** Beside anything that comes from unpublished data. Only the staging level has any. */
+export const stagingMark = item => item?.staging ? html`<span data-staging>${badge('staging')}</span>` : '';
+/** For the element that holds one such item, so that a test can see that nothing else changed. */
+export const onlyStaging = on => on ? html`data-staging` : '';
 export const chip = text => html`<span class="chip">${text}</span>`;
 export const eyebrow = text => html`<p class="eyebrow">${text}</p>`;
 export const out = (url, text) => html`<a href="${link(url)}" target="_blank" rel="noopener noreferrer">${text}<span class="sr"> (opens in a new tab)</span></a>`;
@@ -15,9 +19,9 @@ export function source(cat, item) {
   return html`<p class="source">Source: ${s.url ? out(s.url, s.title) : s.title}, ${s.publisher}.${s.retrieved ? ` Checked ${show(s.retrieved)}.` : ''}</p>`;
 }
 
-/** Personal match. Never a percentage chance, never a quality mark. */
-export function match(result, { full = false } = {}) {
-  if (result.state === 'not-personalised') return html`<div class="match none"><b>No match shown</b> <a href="#prefs">Set your preferences</a></div>`;
+/** Personal match. Never a percentage chance, never a quality mark. `to` is where the questions for this kind of thing are. */
+export function match(result, { full = false, to = null } = {}) {
+  if (result.state === 'not-personalised') return html`<div class="match none"><b>No match shown</b> ${to ? html`<a href="${to}">Set your preferences</a>` : ''}</div>`;
   const label = result.state === 'excluded' ? 'Ruled out by you' : result.state === 'insufficient' ? 'Not enough published' : result.band;
   const low = display(result.low), high = display(result.high);
   return html`<div class="match ${result.state}">
@@ -42,12 +46,12 @@ const mixed = items => items.some(i => i.pathway === 'dvt') && items.some(i => i
 export function timeline(items, cat, { now, limit = 99 }) {
   const rows = [...items].sort((a, b) => String(a.start || a.end).localeCompare(String(b.start || b.end))).filter(i => limit === 99 || status(i, now) !== 'past').slice(0, limit);
   return html`<ol class="timeline">${rows.map(i => { const s = status(i, now), day = i.start && s === 'upcoming' ? i.start : i.end || i.start, days = daysUntil(day, now);
-    return html`<li class="${s}"><div><b>${i.title}</b><span>${range(i)}</span>${i.appliesTo && i.appliesTo.length < 3 && (i.pathway !== 'dvt' || mixed(items)) && html`<span class="small">${i.appliesTo.join(' and ')} only</span>`}${i.note && html`<span class="small">${i.note}</span>`}</div>
-      <div class="when">${i.status !== 'confirmed' && badge(i.status)}<span>${s === 'past' ? 'Done' : s === 'open' ? `Open now, ends ${inWords(days)}` : `${!i.start ? 'Due' : i.end ? 'Opens' : ''} ${inWords(days)}`.trim().replace(/^./, c => c.toUpperCase())}</span></div></li>`; })}</ol>`;
+    return html`<li class="${s}" ${onlyStaging(i.staging)}><div><b>${i.title}</b><span>${range(i)}</span>${i.appliesTo && i.appliesTo.length < 3 && (i.pathway !== 'dvt' || mixed(items)) && html`<span class="small">${i.appliesTo.join(' and ')} only</span>`}${i.note && html`<span class="small">${i.note}</span>`}</div>
+      <div class="when">${stagingMark(i)}${i.status !== 'confirmed' && badge(i.status)}<span>${s === 'past' ? 'Done' : s === 'open' ? `Open now, ends ${inWords(days)}` : `${!i.start ? 'Due' : i.end ? 'Opens' : ''} ${inWords(days)}`.trim().replace(/^./, c => c.toUpperCase())}</span></div></li>`; })}</ol>`;
 }
 /** One entry for each moment that matters. A window gets two, so its closing time never reads as the time to start. */
 export const calendarFile = (items, now = new Date()) => calendar(items.filter(i => status(i, now) !== 'past').flatMap(i => {
-  const plain = i.title.replace(/^Visits open, /, 'Visits, '), title = i.pathway === 'dvt' && mixed(items) ? `Scotland, ${plain[0].toLowerCase()}${plain.slice(1)}` : plain, rank = i.title.startsWith('Rank'), note = `${i.start && i.end ? `${range(i)}, UK time. ` : ''}${i.note ? `${i.note} ` : ''}Check the official timeline before relying on this date.`;
+  const plain = i.title.replace(/^Visits open, /, 'Visits, '), title = `${i.staging ? 'STAGING, not checked: ' : ''}${i.pathway === 'dvt' && mixed(items) ? `Scotland, ${plain[0].toLowerCase()}${plain.slice(1)}` : plain}`, rank = i.title.startsWith('Rank'), note = `${i.start && i.end ? `${range(i)}, UK time. ` : ''}${i.note ? `${i.note} ` : ''}Check the official timeline before relying on this date.`;
   if (!i.start) return [{ id: i.id, title: `Deadline: ${title}`, when: i.end, note }];
   if (!i.end) return [{ id: i.id, title, when: i.start, note }];
   return [{ id: `${i.id}:start`, title: `${rank ? 'Opens' : 'Starts'}: ${title}`, when: i.start, note }, { id: `${i.id}:end`, title: `${rank ? 'Deadline' : 'Ends'}: ${title}`, when: i.end, note }];

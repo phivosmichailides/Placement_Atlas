@@ -48,6 +48,15 @@ class Releases(unittest.TestCase):
     def test_a_release_that_uses_every_shared_table_passes(self):
         self.assertEqual(validate.check_data(platform()), [])
 
+    def test_pay_is_for_one_option_or_for_one_pathway(self):
+        pay = platform()["compensation"][0]; both, neither = {**pay, "itemId": "i1"}, {k: v for k, v in pay.items() if k != "pathway"}
+        self.says(platform(compensation=[both]), "not both"); self.says(platform(compensation=[neither]), "neither which option nor which pathway")
+        self.assertEqual([m for *_, m in spec.problems(platform(compensation=[{**neither, "itemId": "i1"}]))], [])
+
+    def test_a_past_fact_about_a_scheme_needs_a_scheme_a_year_and_a_source(self):
+        fact = {"id": "f", "schemeId": "den:dft:ni:northern-ireland", "year": "2026", "src": "open"}; self.assertEqual(validate.check_data(platform(schemeFacts=[fact])), [])
+        self.says(platform(schemeFacts=[{**fact, "schemeId": "zz"}]), "unknown scheme zz"); self.says(platform(schemeFacts=[{k: v for k, v in fact.items() if k != "year"}]), "no year"); self.says(platform(schemeFacts=[{**fact, "studyDay": ""}]), "blank; leave it out")
+
     def test_a_missing_required_field_is_reported_and_never_stops_the_check(self):
         for make in (sample.medicine, sample.dentistry, platform, lambda: json.loads((ROOT / "pathways/data/medicine.json").read_text("utf-8")), lambda: json.loads((ROOT / "pathways/data/dentistry.json").read_text("utf-8"))):
             good = make()

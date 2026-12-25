@@ -1,0 +1,137 @@
+{
+ "report": 1,
+ "generated": "2026-12-25",
+ "release": {
+  "id": "med-ukfp-2027-step",
+  "profession": "medicine",
+  "cycle": "2027",
+  "title": "UK Foundation Programme 2027: the STEP form",
+  "dataStatus": "provisional"
+ },
+ "counts": {
+  "timeline": 1
+ },
+ "completeness": {
+  "timeline": {
+   "id": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "title": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "start": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "end": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "stage": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "appliesTo": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "status": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "pathway": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "note": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "isDeadline": {
+    "have": 0,
+    "missing": 1,
+    "share": 0.0
+   },
+   "src": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   }
+  }
+ },
+ "duplicates": {
+  "duplicate.id": 0,
+  "duplicate.name-postcode": 0,
+  "duplicate.same-place": 0,
+  "duplicate.original-id": 0
+ },
+ "conflicts": {
+  "conflict.declared": 0,
+  "conflict.ratio": 0,
+  "conflict.date": 0,
+  "conflict.region": 0
+ },
+ "geography": {
+  "geography.outside-country": 0,
+  "geography.outside-nation": 0,
+  "geography.swapped": 0,
+  "geography.no-precision": 0
+ },
+ "sources": {
+  "staleAfterDays": 60,
+  "list": {
+   "ukfp-step": {
+    "readBy": "a person",
+    "retrieved": null,
+    "verifiedOn": "2026-12-25",
+    "ageDays": 0,
+    "records": 1
+   }
+  }
+ },
+ "licence": {
+  "recordsByReuse": {
+   "facts-and-links": 1
+  },
+  "recordsByLicence": {
+   "none-stated": 1
+  }
+ },
+ "review": {
+  "incomplete": 1
+ },
+ "severity": {
+  "error": 0,
+  "warning": 0,
+  "note": 2
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "rule": "review.incomplete",
+   "table": null,
+   "record": null,
+   "field": null,
+   "message": "Applicant ranks released: Not built. No date is printed at the source: no date published. The phrase first recorded here was not on the timeline page on 25 December 2026, so check the source by hand."
+  },
+  {
+   "severity": "note",
+   "rule": "source.read-by-hand",
+   "table": "sources",
+   "record": "ukfp-step",
+   "field": "accessNote",
+   "message": "ukfp-step was not downloaded by the importer: Read on the official page by the research session. No copy was kept, so there is no fingerprint to compare a later copy with."
+  }
+ ]
+}

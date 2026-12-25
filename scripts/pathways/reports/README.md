@@ -14,6 +14,11 @@ Each release has a full report beside this file. A gap is something the source d
 | `den-2027-schemes` | Dental schemes, pathways and dates | provisional | 0 | 0 | 3 |
 | `med-sample` | Fictional sample programmes | fictional | 0 | 0 | 0 |
 | `med-ukfp-2027-schools` | UK Foundation Programme 2027: schools and dates | confirmed | 0 | 1 | 39 |
+| `den-rent-2026-11` | Average private rent by dental region, November 2026 | confirmed | 0 | 0 | 0 |
+| `den-2026-scheme-facts` | What the 2026 dental scheme packs said | historical | 0 | 0 | 42 |
+| `den-2027-welsh-offers` | Wales: the rural offer (WERO) and academic posts, 2027 dates | provisional | 0 | 0 | 2 |
+| `med-rent-2026-11` | Average private rent around foundation school towns, November 2026 | confirmed | 0 | 0 | 0 |
+| `med-ukfp-2027-step` | UK Foundation Programme 2027: the STEP form | provisional | 0 | 0 | 2 |
 
 ## Fictional sample practices
 
@@ -62,7 +67,7 @@ No findings.
 | --- | --- |
 | facts-and-links: 13, publish: 100 | none-stated: 13, ogl-3.0: 100 |
 
-9 sources. The oldest was last read 1 day before this report, the newest 1 day. Read by a person: 0. Not dated: 0.
+9 sources. The oldest was last read 1 day before this report, the newest 1 day. Read on the page and not downloaded: 0. Not dated: 0.
 
 | Finding | Severity | How many | First one |
 | --- | --- | --- | --- |
@@ -122,7 +127,7 @@ No findings.
 | --- | --- |
 | facts-and-links: 38 | none-stated: 38 |
 
-22 sources. The oldest was last read 1 day before this report, the newest 1 day. Read by a person: 0. Not dated: 0.
+22 sources. The oldest was last read 1 day before this report, the newest 1 day. Read on the page and not downloaded: 0. Not dated: 0.
 
 | Finding | Severity | How many | First one |
 | --- | --- | --- | --- |
@@ -130,10 +135,135 @@ No findings.
 | geography.no-precision | note | 1 | 225 mapped places in schools.towns do not say how exact the position is. |
 | review.not-mapped | note | 38 | East of England: North Hertfordshire: This is an area, could mean more than one place, or was not found in the gazetteer. Listed but not drawn on the map. |
 
+## Average private rent by dental region, November 2026
+
+`den-rent-2026-11`, dentistry, cycle 2027. Checked on 2026-12-25.
+
+| Holds | Records |
+| --- | --- |
+| areaFacts | 12 |
+
+| Field | Given | Missing |
+| --- | --- | --- |
+| areaFacts: one-bedroom rent | 10 of 12 | 2 |
+| areaFacts: two-bedroom rent | 10 of 12 | 2 |
+
+| Records by reuse | Records by licence |
+| --- | --- |
+| publish: 12 | ogl-3.0: 12 |
+
+1 source. The oldest was last read 1 day before this report, the newest 1 day. Read on the page and not downloaded: 0. Not dated: 0.
+
+No findings.
+
+## What the 2026 dental scheme packs said
+
+`den-2026-scheme-facts`, dentistry, cycle 2026. Checked on 2026-12-25.
+
+| Holds | Records |
+| --- | --- |
+| schemeFacts | 43 |
+
+| Field | Given | Missing |
+| --- | --- | --- |
+| schemeFacts: usual study day | 32 of 43 | 11 |
+| schemeFacts: officially stated places | 0 of 43 | 43 |
+| schemeFacts: how practices were allocated | 43 of 43 | 0 |
+| schemeFacts: year the process belongs to | 35 of 43 | 8 |
+
+| Records by reuse | Records by licence |
+| --- | --- |
+| facts-and-links: 8, publish: 35 | ogl-3.0: 35, ogl-unconfirmed: 8 |
+
+43 sources. The oldest was last read 1 day before this report, the newest 1 day. Read on the page and not downloaded: 0. Not dated: 0.
+
+| Finding | Severity | How many | First one |
+| --- | --- | --- | --- |
+| review.not-used | note | 14 | All: Contracts with foundation-dentist activity (no scheme names): This row about how practices are allocated is not about a 2026 scheme pack. |
+| review.unmatched-name | note | 28 | East of England: Bedfordshire Scheme: Not used, because no scheme that took trainees from 2023 to 2025 has this name in this region. The research has for it: study day Friday. |
+
+## Wales: the rural offer (WERO) and academic posts, 2027 dates
+
+`den-2027-welsh-offers`, dentistry, cycle 2027. Checked on 2026-12-25.
+
+| Holds | Records |
+| --- | --- |
+| timeline | 11 |
+| rules | 2 |
+
+| Field | Given | Missing |
+| --- | --- | --- |
+| timeline: start date | 11 of 11 | 0 |
+| timeline: end date | 9 of 11 | 2 |
+
+| Records by reuse | Records by licence |
+| --- | --- |
+| facts-and-links: 13 | no-republishing: 13 |
+
+4 sources. The oldest was last read 1 day before this report, the newest 0 days. Read on the page and not downloaded: 2. Not dated: 0.
+
+| Finding | Severity | How many | First one |
+| --- | --- | --- | --- |
+| source.read-by-hand | note | 2 | heiw-academic-dates was not downloaded by the importer: The dates are only in a picture, on a Welsh site that refuses automated reading. They were read by eye from the picture, so there is no fingerprint. |
+
+## Average private rent around foundation school towns, November 2026
+
+`med-rent-2026-11`, medicine, cycle 2027. Checked on 2026-12-25.
+
+| Holds | Records |
+| --- | --- |
+| areaFacts | 263 |
+
+| Field | Given | Missing |
+| --- | --- | --- |
+| areaFacts: one-bedroom rent | 214 of 263 | 49 |
+| areaFacts: two-bedroom rent | 214 of 263 | 49 |
+
+| Records by reuse | Records by licence |
+| --- | --- |
+| publish: 263 | ogl-3.0: 263 |
+
+1 source. The oldest was last read 1 day before this report, the newest 1 day. Read on the page and not downloaded: 0. Not dated: 0.
+
+No findings.
+
+## UK Foundation Programme 2027: the STEP form
+
+`med-ukfp-2027-step`, medicine, cycle 2027. Checked on 2026-12-25.
+
+| Holds | Records |
+| --- | --- |
+| timeline | 1 |
+
+| Field | Given | Missing |
+| --- | --- | --- |
+| timeline: start date | 1 of 1 | 0 |
+| timeline: end date | 1 of 1 | 0 |
+
+| Records by reuse | Records by licence |
+| --- | --- |
+| facts-and-links: 1 | none-stated: 1 |
+
+1 source. The oldest was last read 0 days before this report, the newest 0 days. Read on the page and not downloaded: 1. Not dated: 0.
+
+| Finding | Severity | How many | First one |
+| --- | --- | --- | --- |
+| review.incomplete | note | 1 | Applicant ranks released: Not built. No date is printed at the source: no date published. The phrase first recorded here was not on the timeline page on 25 December 2026, so check the source by hand. |
+| source.read-by-hand | note | 1 | ukfp-step was not downloaded by the importer: Read on the official page by the research session. No copy was kept, so there is no fingerprint to compare a later copy with. |
+
 ## Between releases
 
-Compared 4 releases on 2026-12-25: the same id twice, the same event with two dates, and registered sources that nothing uses.
+Compared 9 releases on 2026-12-25: the same id twice, the same event with two dates, and registered sources that nothing uses.
 
 | Finding | Severity | How many | First one |
 | --- | --- | --- | --- |
 | source.not-used | note | 14 | dft-offers is registered, but no record in these releases points to it. |
+
+## Dates set against the research
+
+The research session collected the same dates separately, and read the official pages again on 2026-12-25. Comparisons made: 87. The same: 86. Different: 1. Research events with no date printed at the source: 5. Research events for this cycle that were not compared: 54. They are in no release, or only in a staging release made from the same research.
+
+| Finding | Severity | How many | First one |
+| --- | --- | --- | --- |
+| conflict.official-pages | note | 1 | “Upgrades end”: the official pages give 2027-06-03T14:00 and 2027-06-03T16:00 for its end. The release says 2027-06-03T14:00, with the note: Official pages disagree: one says 2pm, another 4pm. Work to 2pm. |
+| research.not-printed-at-source | note | 5 | England, “Severn 2027 programme list first published”: not printed at source on 2026-12-25 (https://southwest.pgmdeducation.nhs.uk/foundation/severn-foundation-school/severn-recruitment/two-year-programmes/). |

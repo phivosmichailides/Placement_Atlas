@@ -2,7 +2,7 @@
  *
  * The keys are not in the pharmacy app's cloud-sync list on purpose: that sync removes tracked keys it does not
  * recognise, and it must never touch these. Signing in from here is a later step (docs/expansion/03-database.md). */
-import { emptyList } from './ranking.js?v=20261225111057-48d4af56d2';
+import { emptyList } from './ranking.js?v=20261225115636-738f008ccf';
 
 const BASE = 'atlas-pathways-v1';
 export const keyFor = profession => `${BASE}:${profession}`;
@@ -41,13 +41,14 @@ const cleanPrefs = p => ({
 });
 const visit = v => ({ when: /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v.when) ? v.when.slice(0, 16) : '', state: ['', 'asked', 'booked', 'done'].includes(v.state) ? v.state : '', note: String(v.note || '').slice(0, 2000) });
 
-export function createStore(storage, profession, now = () => new Date()) {
-  if (!PROFESSIONS.includes(profession)) throw new Error(`Unknown profession ${profession}`);
-  const key = keyFor(profession), listeners = new Set();
+/** One saved record: read once, checked, and written whole on every change. Used for the main record here and the newer one in extras.js. */
+export function createRecord(storage, key, clean, stamp = () => ({})) {
+  const listeners = new Set();
   let state, problem = null, saved = null, deletions = 0;
   try { saved = storage.getItem(key); state = clean(JSON.parse(saved || 'null')); }
-  catch { state = blank(); problem = 'Your saved choices could not be read, so this page started empty. The unreadable copy has been kept on this device.'; try { storage.setItem(`${key}:unreadable`, storage.getItem(key)); } catch { /* storage unavailable */ } }
-  return {
+  catch { state = clean(null); problem = 'Your saved choices could not be read, so this page started empty. The unreadable copy has been kept on this device.'; try { storage.setItem(`${key}:unreadable`, storage.getItem(key)); } catch { /* storage unavailable */ } }
+  const record = {
+    key,
     get: () => state,
     problem: () => problem,
     /** Whether anything is saved on this device. */
@@ -63,21 +64,29 @@ export function createStore(storage, profession, now = () => new Date()) {
       return true;
     },
     update(change) {
-      this.sync();
-      const nextState = { ...state, ...(typeof change === 'function' ? change(state) : change), updated: now().toISOString() };
-      state = nextState;
+      record.sync();
+      state = { ...state, ...(typeof change === 'function' ? change(state) : change), ...stamp() };
       try { const text = JSON.stringify(state); storage.setItem(key, text); saved = text; problem = null; }
       catch { problem = 'This browser is not letting the page save. Your changes will be lost when you close it, so download a copy from My data.'; }
       listeners.forEach(fn => fn(state));
       return !problem;
     },
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
-    backup: () => ({ app: 'placement-atlas-pathways', version: 1, profession, savedAt: now().toISOString(), state }),
+    clear() { storage.removeItem(key); storage.removeItem(`${key}:unreadable`); saved = null; deletions++; state = clean(null); listeners.forEach(fn => fn(state)); }
+  };
+  return record;
+}
+
+export function createStore(storage, profession, now = () => new Date()) {
+  if (!PROFESSIONS.includes(profession)) throw new Error(`Unknown profession ${profession}`);
+  const record = createRecord(storage, keyFor(profession), clean, () => ({ updated: now().toISOString() }));
+  return {
+    ...record,
+    backup: () => ({ app: 'placement-atlas-pathways', version: 1, profession, savedAt: now().toISOString(), state: record.get() }),
     restore(file) {
       if (file?.app !== 'placement-atlas-pathways') throw new Error('That is not a Placement Atlas Pathways backup.');
       if (file.profession !== profession) throw new Error(`That backup is for ${file.profession}, and you are in ${profession}. Switch profession first.`);
-      return this.update(clean(file.state));
-    },
-    clear() { storage.removeItem(key); storage.removeItem(`${key}:unreadable`); saved = null; deletions++; state = blank(); listeners.forEach(fn => fn(state)); }
+      return record.update(clean(file.state));
+    }
   };
 }

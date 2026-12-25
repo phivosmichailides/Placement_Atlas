@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "release": {
+  "id": "med-ukfp-2027-step",
+  "profession": "medicine",
+  "pathway": "ukfp",
+  "cycle": "2027",
+  "title": "UK Foundation Programme 2027: the STEP form",
+  "dataStatus": "provisional",
+  "scope": "One set of dates that is missing from the main list: when support information is passed to a foundation school. Read at the official page on 25 December 2026.",
+  "country": "GB",
+  "entryYear": 2027
+ },
+ "sources": {
+  "ukfp-step": {
+   "title": "STEP: timeline and deadlines",
+   "publisher": "UK Foundation Programme Office",
+   "url": "https://foundationprogramme.nhs.uk/resources/supporting-transition-and-entering-practice-step/timeline-and-deadlines/",
+   "cycle": "2027",
+   "licence": "none-stated",
+   "retrieved": null,
+   "sha256": null,
+   "reuse": "facts-and-links",
+   "verifiedOn": "2026-12-25",
+   "verifiedBy": "research re-check",
+   "accessNote": "Read on the official page by the research session. No copy was kept, so there is no fingerprint to compare a later copy with."
+  }
+ },
+ "timeline": [
+  {
+   "id": "med:ukfp:2027:date:step",
+   "title": "STEP form window: support information goes to your foundation school",
+   "start": "2027-03-01T09:00",
+   "end": "2027-05-12T09:00",
+   "pathway": "ukfp",
+   "stage": "school",
+   "appliesTo": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "status": "confirmed",
+   "note": "Medical schools set their own deadlines inside this window.",
+   "src": "ukfp-step"
+  }
+ ]
+}

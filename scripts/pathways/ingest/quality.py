@@ -5,8 +5,10 @@ validate.py says whether a release may be used. This says what a person should k
 looks like the same thing twice, where sources disagree, what is in an odd place, how old each source is, and what may
 be shown. It changes no data. A missing value is always reported as missing. It is never counted as zero.
 
+The published dates are also set against the research session's tables (crosscheck.py).
+
 --check  exit code 1 if any finding is an error. Warnings and notes never fail.
---write  save <release id>.quality.json for each file, between-releases.json and README.md in scripts/pathways/reports/.
+--write  save <release id>.quality.json for each file, between-releases.json, research-checks.json and README.md in scripts/pathways/reports/.
          A held release is written to pathways/data/held/reports/ instead, which is git-ignored, because its records are held.
 """
 import collections, datetime, json, math, re, sys, unicodedata
@@ -14,7 +16,7 @@ from pathlib import Path
 if __name__ == "__main__": sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import DATA, HELD, ROOT, SOURCES, STAGING, dump, load_lock
 from geo import REGIONS as SCHOOL_REGIONS
-from ingest import spec
+from ingest import crosscheck, spec
 from ingest.provenance import REPORTS, by_hand, report_path
 
 SEVERITY = ("error", "warning", "note")
@@ -27,10 +29,12 @@ RULES = {"duplicates": ("duplicate.id", "duplicate.name-postcode", "duplicate.sa
          "geography": ("geography.outside-country", "geography.outside-nation", "geography.swapped", "geography.no-precision")}
 # The fields a reader of the summary is most likely to need, where a gap changes what the pages can show.
 MATTERS = {"timeline": ("start", "end"), "schools": ("medicalSchools", "firstPreferences"), "schools.towns": ("lat",), "programmes": ("places",), "programmes.posts": ("specialty", "siteId"), "sites": ("postcode", "lat"),
-           "schemes": ("history",), "practices": ("postcode", "lat", "facilities", "surgeries"), "items": ("places", "employerId", "startDate"), "rotations": ("weeks", "siteId"), "compensation": ("payYear",), "employers": ("originalId",)}
+           "schemes": ("history",), "practices": ("postcode", "lat", "facilities", "surgeries"), "items": ("places", "employerId", "startDate"), "rotations": ("weeks", "siteId"), "compensation": ("payYear",), "employers": ("originalId",),
+           "schemeFacts": ("studyDay", "statedPlaces", "allocationMethod", "processYear"), "areaFacts": ("rentOneBed", "rentTwoBed")}
 NAMES = {"lat": "map position", "start": "start date", "end": "end date", "medicalSchools": "linked medical schools", "firstPreferences": "past first preferences", "places": "number of places", "specialty": "specialty",
          "siteId": "site", "postcode": "postcode", "history": "past results", "facilities": "facilities", "surgeries": "number of surgeries", "employerId": "employer", "startDate": "start date", "weeks": "length in weeks",
-         "payYear": "pay year", "originalId": "published identifier"}
+         "payYear": "pay year", "originalId": "published identifier", "studyDay": "usual study day", "allocationMethod": "how practices were allocated", "processYear": "year the process belongs to",
+         "rentOneBed": "one-bedroom rent", "rentTwoBed": "two-bedroom rent", "statedPlaces": "officially stated places"}
 
 
 def finding(severity, rule, message, table=None, record=None, field=None):
@@ -242,7 +246,7 @@ def report(release, review_items=None, registry=None, lock=None, today=None, hel
         if age is None: say("warning", "source.no-date", f"{source_id} does not say when it was read.", "retrieved")
         elif age < 0: say("warning", "source.future-date", f"{source_id} says it was read on {seen}, which is after this report.", "retrieved")
         elif age > limit: say("warning", "source.stale", f"{source_id} was last read {age} days ago. The limit is {limit} days.", "verifiedOn" if by_hand(source) else "retrieved")
-        if by_hand(source): say("note", "source.read-by-hand", f"{source_id} was read by a person: {source['accessNote']}", "accessNote")
+        if by_hand(source): say("note", "source.read-by-hand", f"{source_id} was not downloaded by the importer: {source['accessNote']}", "accessNote")
         elif lock.get(source_id, {}).get("sha256") and source.get("sha256") and lock[source_id]["sha256"] != source["sha256"]:
             say("warning", "source.newer-copy", f"{source_id} has been downloaded again since this release was made, and the file was different.", "sha256")
         reuse = meta.get("reuse")
@@ -308,7 +312,15 @@ def between(releases, registry=None, today=None):
     return {"report": 1, "generated": today.isoformat(), "releases": sorted(str(d["release"].get("id")) for d in releases), "severity": {s: sum(f["severity"] == s for f in found) for s in SEVERITY}, "findings": found}
 
 
-def readme(reports, across):
+def against_research(releases, today=None):
+    """The report on the published dates and the research tables, or None if these releases hold none of the dates that are compared."""
+    if not any(r.get("id") in crosscheck.EVENTS for d in releases for r in spec.rows(d, "timeline")): return None
+    found = crosscheck.compare([spec.readable(d) for d in releases])
+    found["findings"].sort(key=lambda f: (SEVERITY.index(f["severity"]), f["rule"], str(f["record"]), f["message"]))
+    return {"report": 1, "generated": str(today or datetime.date.today()), "checked": found["checked"], "counts": found["counts"], "severity": {s: sum(f["severity"] == s for f in found["findings"]) for s in SEVERITY}, "findings": found["findings"]}
+
+
+def readme(reports, across, research=None):
     """The summary a person reads. Made only from the reports, so it can be checked against them."""
     cell = lambda text: str(text).replace("|", "/").replace("\n", " ")
     many = lambda n, word: f"{n:,} {word}{'' if n == 1 else 's'}"
@@ -329,9 +341,13 @@ def readme(reports, across):
         if r["release"]["dataStatus"] == "fictional": out += ["", "Made-up data, so there is no outside source to date."]
         else:
             hand = sum(s["readBy"] == "a person" for s in listed)
-            out += ["", f"{many(len(listed), 'source')}. " + (f"The oldest was last read {many(max(ages), 'day')} before this report, the newest {many(min(ages), 'day')}. " if ages else "None says when it was read. ") + f"Read by a person: {hand}. Not dated: {len(listed) - len(ages)}."]
+            out += ["", f"{many(len(listed), 'source')}. " + (f"The oldest was last read {many(max(ages), 'day')} before this report, the newest {many(min(ages), 'day')}. " if ages else "None says when it was read. ") + f"Read on the page and not downloaded: {hand}. Not dated: {len(listed) - len(ages)}."]
         out += table_of(r["findings"])
     out += ["", "## Between releases", "", f"Compared {len(across['releases'])} releases on {across['generated']}: the same id twice, the same event with two dates, and registered sources that nothing uses.", *table_of(across["findings"])]
+    if research:
+        c = research["counts"]
+        out += ["", "## Dates set against the research", "", f"The research session collected the same dates separately, and read the official pages again on {research['checked']}. Comparisons made: {c['datesCompared']}. The same: {c['same']}. Different: {c['different']}. "
+                f"Research events with no date printed at the source: {c['notPrintedAtSource']}. Research events for this cycle that were not compared: {c['researchEventsNotCompared']}. They are in no release, or only in a staging release made from the same research.", *table_of(research["findings"])]
     return "\n".join(out) + "\n"
 
 
@@ -370,7 +386,9 @@ def outputs(done, today=None):
         across = between([d for _, d, _ in done] if held else [d for d, _ in part], SOURCES, today)
         out |= {report_path(r["release"]["id"], "quality", folder): r for _, r in part}
         out[folder / "between-releases.json"] = across
-        out[folder / "README.md"] = readme([r for _, r in part], across)
+        research = None if held else against_research([d for d, _ in part], today)
+        if research: out[folder / "research-checks.json"] = research
+        out[folder / "README.md"] = readme([r for _, r in part], across, research)
     return out
 
 
@@ -391,7 +409,8 @@ def main(args):
     if "--write" in args and files: print("--write covers every release, so that the summary is complete. Leave the file names out."); return 2
     done = everything(files, today, stale_after)
     across = between([d for _, d, _ in done], SOURCES, today) if not files or len(files) > 1 else None
-    for title, result in [(r["release"]["id"], r) for *_, r in done] + ([("between releases", across)] if across else []):
+    research = against_research([d for _, d, _ in done], today)
+    for title, result in [(r["release"]["id"], r) for *_, r in done] + ([("between releases", across)] if across else []) + ([("dates set against the research", research)] if research else []):
         print(f"{title}: " + ", ".join(f"{n} {s}{'' if n == 1 else 's'}" for s, n in result["severity"].items()))
         for f in result["findings"]:
             if f["severity"] != "note": print(f"  {f['severity']:7} {f['rule']}: {f['message']}")

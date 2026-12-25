@@ -36,10 +36,11 @@ class Field:
 class Table:
     """shared: ids share one namespace, because the pages look these records up by id alone.
     strict: an additive table, where a gap must be left out and never filled with a blank or "unknown".
-    professions: the only ones that may use the table. nested: tables inside a field of each record."""
+    professions: the only ones that may use the table. nested: tables inside a field of each record.
+    one_of: two fields of which a record must have exactly one, as a sum of money must be for one option or for a pathway."""
 
-    def __init__(self, fields, shared=False, strict=False, professions=None, nested=None, label="id"):
-        self.fields, self.shared, self.strict, self.professions, self.nested, self.label = fields, shared, strict, professions, nested or {}, label
+    def __init__(self, fields, shared=False, strict=False, professions=None, nested=None, label="id", one_of=()):
+        self.fields, self.shared, self.strict, self.professions, self.nested, self.label, self.one_of = fields, shared, strict, professions, nested or {}, label, one_of
 
 
 def need(kind="text", **more): return Field(kind, required=True, **more)
@@ -87,11 +88,19 @@ TABLES = {
     "rotations": Table({"itemId": need(link="items"), "order": need("whole", low=1), "setting": need(), "weeks": may("number", above=0), "siteId": may(link="sites"), "siteBasis": need(allowed=BASIS)}, strict=True, label="itemId"),
     "itemSites": Table({"itemId": need(link="items"), "siteId": need(link="sites"), "order": may("whole", low=1)}, strict=True, label="itemId"),
     "compensation": Table({"id": ID, "itemId": may(link="items"), "pathway": may(link="pathways", anywhere=True), "basis": need(allowed=("salary", "hourly", "scale")), "amount": need("number", above=0),
-                           "amountMax": may("number", above=0), "currency": need(allowed=("GBP",)), "period": need(allowed=("year", "hour")), "payYear": may(), "note": may(), "src": SRC}, strict=True),
+                           "amountMax": may("number", above=0), "currency": need(allowed=("GBP",)), "period": need(allowed=("year", "hour")), "payYear": may(), "note": may(), "src": SRC}, strict=True, one_of=("itemId", "pathway")),
     "hours": Table({"itemId": need(link="items"), "weekly": need("number", above=0, high=168), "pattern": may(), "note": may(), "src": SRC}, strict=True, label="itemId"),
     "eligibility": Table({"id": ID, "itemId": may(link="items"), "pathway": may(link="pathways", anywhere=True), "rule": need(), "value": need(allowed=("yes", "no", "unknown", "text")), "text": may(), "src": SRC}, strict=True),
     "conflicts": Table({"id": ID, "subject": need(), "field": need(), "values": need("list"), "resolution": may(), "note": may()}, strict=True,
                        nested={"values": Table({"value": Field("any", required=True), "src": SRC}, label=None)}),
+    # What was said about a scheme in one past year. It is history, so the year is always given and it never changes the scheme itself.
+    "schemeFacts": Table({"id": ID, "schemeId": need(link="schemes", anywhere=True), "year": need(), "publishedName": may(), "type": may(), "statedPlaces": may("whole", low=0), "studyDay": may(),
+                          "allocationMethod": may(), "processYear": may(), "src": SRC}, strict=True, professions=("dentistry",)),
+    # Average rent, in pounds a month, for the area round a place and not for the place itself. key: the `key` of a foundation school, or the region of a
+    # dental scheme. match is the wording of whoever matched the place to an area, and matchKind sorts it into four, because pages must word each one
+    # differently. areaName is the area the figure covers. Where no area was matched it repeats the place, and there is no figure and no month.
+    "areaFacts": Table({"id": ID, "subject": need(allowed=("school", "region")), "key": need(), "town": may(), "areaName": need(), "match": need(), "matchKind": need(allowed=("firm", "approximate", "not-matched", "no-position")),
+                        "areaType": may(), "areaCode": may(), "period": may(), "rentAll": may("number", above=0), "rentOneBed": may("number", above=0), "rentTwoBed": may("number", above=0), "annualChangePct": may("number"), "src": SRC}, strict=True),
 }
 WITH_ID = tuple(name for name, table in TABLES.items() if "id" in table.fields)
 # Top-level keys that are not tables. The two label lists come with the South West practices.
@@ -177,6 +186,8 @@ def problems(data):
                 yield name, None, None, f"{name} record {index + 1}: not a record"; continue
             label = label_of(name, table, row, index)
             for field, message in row_problems(label, table.fields, row, table.strict): yield name, row.get("id"), field, message
+            if table.one_of and (given := sum(not blank(row.get(f)) for f in table.one_of)) != 1:
+                yield name, row.get("id"), table.one_of[0], f"{label}: " + ("is for one option or for a pathway, not both" if given else "says neither which option nor which pathway it is for")
             for inner, part in table.nested.items():
                 inside = row.get(inner)
                 for n, piece in enumerate(inside if isinstance(inside, list) else []):

@@ -2,10 +2,15 @@
  "report": 1,
  "generated": "2026-12-25",
  "releases": [
+  "den-2026-scheme-facts",
   "den-2027-schemes",
+  "den-2027-welsh-offers",
+  "den-rent-2026-11",
   "den-sample",
+  "med-rent-2026-11",
   "med-sample",
-  "med-ukfp-2027-schools"
+  "med-ukfp-2027-schools",
+  "med-ukfp-2027-step"
  ],
  "severity": {
   "error": 0,

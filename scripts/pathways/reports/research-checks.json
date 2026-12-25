@@ -1,0 +1,68 @@
+{
+ "report": 1,
+ "generated": "2026-12-25",
+ "checked": "2026-12-25",
+ "counts": {
+  "datesCompared": 87,
+  "same": 86,
+  "different": 1,
+  "eventsReadAgain": 30,
+  "notPrintedAtSource": 5,
+  "researchEventsNotCompared": 54
+ },
+ "severity": {
+  "error": 0,
+  "warning": 0,
+  "note": 6
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "rule": "conflict.official-pages",
+   "table": "timeline",
+   "record": "den:dft:2027:date:upgrades",
+   "field": "end",
+   "message": "“Upgrades end”: the official pages give 2027-06-03T14:00 and 2027-06-03T16:00 for its end. The release says 2027-06-03T14:00, with the note: Official pages disagree: one says 2pm, another 4pm. Work to 2pm."
+  },
+  {
+   "severity": "note",
+   "rule": "research.not-printed-at-source",
+   "table": "timeline",
+   "record": null,
+   "field": null,
+   "message": "England, “Severn 2027 programme list first published”: not printed at source on 2026-12-25 (https://southwest.pgmdeducation.nhs.uk/foundation/severn-foundation-school/severn-recruitment/two-year-programmes/)."
+  },
+  {
+   "severity": "note",
+   "rule": "research.not-printed-at-source",
+   "table": "timeline",
+   "record": null,
+   "field": null,
+   "message": "Northern Ireland, “SFP preference form open”: not printed at source on 2026-12-25 (https://www.nimdta.gov.uk/foundation-training/foundation-recruitment/)."
+  },
+  {
+   "severity": "note",
+   "rule": "research.not-printed-at-source",
+   "table": "timeline",
+   "record": null,
+   "field": null,
+   "message": "Northern Ireland, “SFP waiting list ends”: not printed at source on 2026-12-25 (https://www.nimdta.gov.uk/foundation-training/foundation-recruitment/)."
+  },
+  {
+   "severity": "note",
+   "rule": "research.not-printed-at-source",
+   "table": "timeline",
+   "record": null,
+   "field": null,
+   "message": "Scotland, “SFP allocation process”: not printed at source on 2026-12-25 (https://www.scotmt.scot.nhs.uk/foundation/explore-regions-groups-and-programmes/scotland-sfp/)."
+  },
+  {
+   "severity": "note",
+   "rule": "research.not-printed-at-source",
+   "table": "timeline",
+   "record": null,
+   "field": null,
+   "message": "UK, “Applicant ranks released”: not printed at source on 2026-12-25 (https://foundationprogramme.nhs.uk/programmes/2-year-foundation-programme/ukfp/ukfp-2027-application-timelines/)."
+  }
+ ]
+}

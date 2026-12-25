@@ -2,14 +2,14 @@
  * home page when offline, so this narrower one takes over for these pages. Network first, so an update shows at once.
  * It only ever touches its own cache. */
 /* Written by scripts/pathways/stamp.py, here and in every link between these files. Each version has its own cache. */
-const VERSION = '20261225111057-48d4af56d2';
+const VERSION = '20261225115636-738f008ccf';
 const CACHE = `atlas-pathways-${VERSION}`;
 const versioned = file => /^(app|data)\/|^styles\.css$/.test(file) ? `${file}?v=${VERSION}` : file;
 /* Everything a first visit needs to work offline afterwards. A test checks that no app file is missing. */
 const SHELL = ['index.html', 'styles.css', 'app/theme.js',
-  'app/core/allocation.js', 'app/core/catalogue.js', 'app/core/criteria.js', 'app/core/csv.js', 'app/core/dates.js', 'app/core/flags.js', 'app/core/geo.js', 'app/core/html.js', 'app/core/idb.js', 'app/core/import.js', 'app/core/ranking.js',
-  'app/core/recommend.js', 'app/core/score.js', 'app/core/specialty.js', 'app/core/store.js', 'app/core/xlsx.js', 'app/professions/dentistry.js', 'app/professions/medicine.js',
-  'app/ui/app.js', 'app/ui/dentistry.js', 'app/ui/map.js', 'app/ui/medicine.js', 'app/ui/pages.js', 'app/ui/parts.js',
+  'app/core/allocation.js', 'app/core/catalogue.js', 'app/core/criteria.js', 'app/core/csv.js', 'app/core/dates.js', 'app/core/extras.js', 'app/core/flags.js', 'app/core/geo.js', 'app/core/html.js', 'app/core/idb.js', 'app/core/import.js', 'app/core/platform.js', 'app/core/ranking.js',
+  'app/core/recommend.js', 'app/core/score.js', 'app/core/searches.js', 'app/core/shortlist.js', 'app/core/specialty.js', 'app/core/store.js', 'app/core/xlsx.js', 'app/professions/dentistry.js', 'app/professions/medicine.js',
+  'app/ui/app.js', 'app/ui/dentistry.js', 'app/ui/map.js', 'app/ui/medicine.js', 'app/ui/pages.js', 'app/ui/parts.js', 'app/ui/saved.js',
   'data/index.json', 'data/medicine.json', 'data/dentistry.json', 'data/medicine-sample.json', 'data/dentistry-sample.json',
   '/vendor/leaflet.js', '/vendor/leaflet.css', '/fonts/PlusJakartaSans-VariableFont_wght.woff2', '/placement-atlas-globe.svg'];
 self.addEventListener('install', e => e.waitUntil((async () => {
@@ -30,7 +30,8 @@ self.addEventListener('fetch', e => {
       // By address, because Chrome may answer the request itself from that saved copy while this worker starts.
       const response = await (request.mode === 'navigate' ? fetch(url.href, { cache: 'no-cache', redirect: 'manual' }) : fetch(request));
       // Not the page: it may name files that are not saved yet. Offline, the installed page and its own files are used.
-      if (response.ok && response.type === 'basic' && request.mode !== 'navigate') cache.put(request, response.clone());
+      // Unpublished data is never kept: it is only for the visit that asked for it.
+      if (response.ok && response.type === 'basic' && request.mode !== 'navigate' && !url.pathname.includes('/staging/')) cache.put(request, response.clone());
       return response;
     } catch (error) {
       const saved = await cache.match(request.mode === 'navigate' ? 'index.html' : request);

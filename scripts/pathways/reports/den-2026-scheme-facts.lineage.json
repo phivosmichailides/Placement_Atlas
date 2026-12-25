@@ -1,0 +1,533 @@
+{
+ "release": "den-2026-scheme-facts",
+ "changes": [
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:east-midlands:derbyshire:facts:2026",
+   "field": "schemeId",
+   "original": "East Midlands: Derbyshire Scheme",
+   "value": "den:dft:east-midlands:derbyshire",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:east-midlands:leicestershire-and-northamptonshire:facts:2026",
+   "field": "schemeId",
+   "original": "East Midlands: Leicestershire and Northamptonshire Scheme",
+   "value": "den:dft:east-midlands:leicestershire-and-northamptonshire",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:east-midlands:lincolnshire-and-nottinghamshire:facts:2026",
+   "field": "schemeId",
+   "original": "East Midlands: Lincolnshire and Nottinghamshire Scheme",
+   "value": "den:dft:east-midlands:lincolnshire-and-nottinghamshire",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:east-midlands:nottinghamshire-and-leicestershire:facts:2026",
+   "field": "schemeId",
+   "original": "East Midlands: Nottinghamshire and Leicestershire Scheme",
+   "value": "den:dft:east-midlands:nottinghamshire-and-leicestershire",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-east:central:facts:2026",
+   "field": "schemeId",
+   "original": "North East: Central Scheme",
+   "value": "den:dft:north-east:central",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-east:central:facts:2026",
+   "field": "allocationMethod",
+   "original": "Practice map published on website from April; allocated applicants get an online folder on ESs and practices, rank all, allocated by national ranking; late forms processed last; pairings by 3-4 July 2026",
+   "value": "Practice map published on website from April; allocated applicants get an online folder on educational supervisors and practices, rank all, allocated by national ranking; late forms processed last; pairings by 3-4 July 2026",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-east:north:facts:2026",
+   "field": "schemeId",
+   "original": "North East: North Scheme",
+   "value": "den:dft:north-east:north",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-east:north:facts:2026",
+   "field": "allocationMethod",
+   "original": "Practice map published on website from April; allocated applicants get an online folder on ESs and practices, rank all, allocated by national ranking; late forms processed last; pairings by 3-4 July 2026",
+   "value": "Practice map published on website from April; allocated applicants get an online folder on educational supervisors and practices, rank all, allocated by national ranking; late forms processed last; pairings by 3-4 July 2026",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-east:south:facts:2026",
+   "field": "schemeId",
+   "original": "North East: South Scheme",
+   "value": "den:dft:north-east:south",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-east:south:facts:2026",
+   "field": "allocationMethod",
+   "original": "Practice map published on website from April; allocated applicants get an online folder on ESs and practices, rank all, allocated by national ranking; late forms processed last; pairings by 3-4 July 2026",
+   "value": "Practice map published on website from April; allocated applicants get an online folder on educational supervisors and practices, rank all, allocated by national ranking; late forms processed last; pairings by 3-4 July 2026",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-east:west:facts:2026",
+   "field": "schemeId",
+   "original": "North East: West Scheme",
+   "value": "den:dft:north-east:west",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-east:west:facts:2026",
+   "field": "allocationMethod",
+   "original": "Practice map published on website from April; allocated applicants get an online folder on ESs and practices, rank all, allocated by national ranking; late forms processed last; pairings by 3-4 July 2026",
+   "value": "Practice map published on website from April; allocated applicants get an online folder on educational supervisors and practices, rank all, allocated by national ranking; late forms processed last; pairings by 3-4 July 2026",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-west:region:jdfct:facts:2026",
+   "field": "schemeId",
+   "original": "North West: 2 Year Joint DFT & DCT Scheme",
+   "value": "den:dft:north-west:region:jdfct",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-west:region:jdfct:facts:2026",
+   "field": "allocationMethod",
+   "original": "Allocated FDs are emailed the list of approved ESs, rank practices, matched with highest national scorers first",
+   "value": "Allocated foundation dentists are emailed the list of approved educational supervisors, rank practices, matched with highest national scorers first",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-west:cheshire-and-merseyside:facts:2026",
+   "field": "schemeId",
+   "original": "North West: Cheshire and Merseyside Scheme",
+   "value": "den:dft:north-west:cheshire-and-merseyside",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-west:cheshire-and-merseyside:facts:2026",
+   "field": "allocationMethod",
+   "original": "Allocated FDs are emailed the list of approved ESs, rank practices, matched with highest national scorers first",
+   "value": "Allocated foundation dentists are emailed the list of approved educational supervisors, rank practices, matched with highest national scorers first",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-west:greater-manchester-north:facts:2026",
+   "field": "schemeId",
+   "original": "North West: Greater Manchester North Scheme",
+   "value": "den:dft:north-west:greater-manchester-north",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-west:greater-manchester-north:facts:2026",
+   "field": "allocationMethod",
+   "original": "Allocated FDs are emailed the list of approved ESs, rank practices, matched with highest national scorers first",
+   "value": "Allocated foundation dentists are emailed the list of approved educational supervisors, rank practices, matched with highest national scorers first",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-west:greater-manchester-south:facts:2026",
+   "field": "schemeId",
+   "original": "North West: Greater Manchester South Scheme",
+   "value": "den:dft:north-west:greater-manchester-south",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:north-west:greater-manchester-south:facts:2026",
+   "field": "allocationMethod",
+   "original": "Allocated FDs are emailed the list of approved ESs, rank practices, matched with highest national scorers first",
+   "value": "Allocated foundation dentists are emailed the list of approved educational supervisors, rank practices, matched with highest national scorers first",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:ni:northern-ireland:facts:2026",
+   "field": "schemeId",
+   "original": "Northern Ireland: Northern Ireland Scheme (NIMDTA)",
+   "value": "den:dft:ni:northern-ireland",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:ni:northern-ireland:facts:2026",
+   "field": "allocationMethod",
+   "original": "Two stages: FDs rank Schemes A, B and C (panel allocates); then rank all appointed ESs in the scheme, matched in national rank order; 48 h to accept",
+   "value": "Two stages: foundation dentists rank Schemes A, B and C (panel allocates); then rank all appointed educational supervisors in the scheme, matched in national rank order; 48 hours to accept",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:bath:longitudinal:facts:2026",
+   "field": "schemeId",
+   "original": "South West: Bath Longitudinal 24 month Scheme",
+   "value": "den:dft:south-west:bath:longitudinal",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:bath-and-west:facts:2026",
+   "field": "schemeId",
+   "original": "South West: Bath and West Scheme",
+   "value": "den:dft:south-west:bath-and-west",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:bath-and-west:facts:2026",
+   "field": "allocationMethod",
+   "original": "FDs rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "value": "Foundation dentists rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:bristol-and-south-cotswold:facts:2026",
+   "field": "schemeId",
+   "original": "South West: Bristol and South Cotswold Scheme",
+   "value": "den:dft:south-west:bristol-and-south-cotswold",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:bristol-and-south-cotswold:facts:2026",
+   "field": "allocationMethod",
+   "original": "Scheme document says only \"National Recruitment\"; regional guide: FDs rank practices, highest ranked first",
+   "value": "Scheme document says only \"National Recruitment\"; regional guide: foundation dentists rank practices, highest ranked first",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:devon-and-coastal:facts:2026",
+   "field": "schemeId",
+   "original": "South West: Devon and Coastal Scheme",
+   "value": "den:dft:south-west:devon-and-coastal",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:devon-and-coastal:facts:2026",
+   "field": "allocationMethod",
+   "original": "FDs rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "value": "Foundation dentists rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:dorset-and-wiltshire:facts:2026",
+   "field": "schemeId",
+   "original": "South West: Dorset and Wiltshire Scheme",
+   "value": "den:dft:south-west:dorset-and-wiltshire",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:dorset-and-wiltshire:facts:2026",
+   "field": "allocationMethod",
+   "original": "FDs rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "value": "Foundation dentists rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:plymouth:jdfct:facts:2026",
+   "field": "schemeId",
+   "original": "South West: Plymouth 2 year Joint DFT & DCT Scheme",
+   "value": "den:dft:south-west:plymouth:jdfct",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:plymouth:longitudinal:facts:2026",
+   "field": "schemeId",
+   "original": "South West: Plymouth Longitudinal 24 month Scheme",
+   "value": "den:dft:south-west:plymouth:longitudinal",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:plymouth:longitudinal:facts:2026",
+   "field": "allocationMethod",
+   "original": "FDs rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "value": "Foundation dentists rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:somerset:facts:2026",
+   "field": "schemeId",
+   "original": "South West: Somerset Scheme",
+   "value": "den:dft:south-west:somerset",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:somerset:facts:2026",
+   "field": "allocationMethod",
+   "original": "FDs rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "value": "Foundation dentists rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:taunton:longitudinal:facts:2026",
+   "field": "schemeId",
+   "original": "South West: Taunton Longitudinal 24 months Scheme",
+   "value": "den:dft:south-west:taunton:longitudinal",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:taunton:longitudinal:facts:2026",
+   "field": "allocationMethod",
+   "original": "FDs rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "value": "Foundation dentists rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:torbay:jdfct:facts:2026",
+   "field": "schemeId",
+   "original": "South West: Torbay 2 year Joint DFT & DCT Scheme",
+   "value": "den:dft:south-west:torbay:jdfct",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:west-devon-and-cornwall:facts:2026",
+   "field": "schemeId",
+   "original": "South West: West Devon and Cornwall Scheme",
+   "value": "den:dft:south-west:west-devon-and-cornwall",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:south-west:west-devon-and-cornwall:facts:2026",
+   "field": "allocationMethod",
+   "original": "FDs rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "value": "Foundation dentists rank practices in the scheme; higher national rank gets first choice; visits before ranking encouraged",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:thames-wessex:berkshire:facts:2026",
+   "field": "schemeId",
+   "original": "Thames Valley and Wessex: Berkshire Scheme",
+   "value": "den:dft:thames-wessex:berkshire",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:thames-wessex:berkshire:facts:2026",
+   "field": "allocationMethod",
+   "original": "After the upgrade deadline FDs receive practice presentations, rank them; priority by national score; 48 h to accept",
+   "value": "After the upgrade deadline foundation dentists receive practice presentations, rank them; priority by national score; 48 hours to accept",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:thames-wessex:buckinghamshire:facts:2026",
+   "field": "schemeId",
+   "original": "Thames Valley and Wessex: Buckinghamshire Scheme",
+   "value": "den:dft:thames-wessex:buckinghamshire",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:thames-wessex:buckinghamshire:facts:2026",
+   "field": "allocationMethod",
+   "original": "After the upgrade deadline FDs receive practice presentations, rank them; priority by national score; 48 h to accept",
+   "value": "After the upgrade deadline foundation dentists receive practice presentations, rank them; priority by national score; 48 hours to accept",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:thames-wessex:hampshire:facts:2026",
+   "field": "schemeId",
+   "original": "Thames Valley and Wessex: Hampshire Scheme",
+   "value": "den:dft:thames-wessex:hampshire",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:thames-wessex:hampshire:facts:2026",
+   "field": "allocationMethod",
+   "original": "After the upgrade deadline FDs receive practice presentations, rank them; priority by national score; 48 h to accept",
+   "value": "After the upgrade deadline foundation dentists receive practice presentations, rank them; priority by national score; 48 hours to accept",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:thames-wessex:oxfordshire:facts:2026",
+   "field": "schemeId",
+   "original": "Thames Valley and Wessex: Oxfordshire Scheme",
+   "value": "den:dft:thames-wessex:oxfordshire",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:thames-wessex:oxfordshire:facts:2026",
+   "field": "allocationMethod",
+   "original": "After the upgrade deadline FDs receive practice presentations, rank them; priority by national score; 48 h to accept",
+   "value": "After the upgrade deadline foundation dentists receive practice presentations, rank them; priority by national score; 48 hours to accept",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:thames-wessex:winchester:facts:2026",
+   "field": "schemeId",
+   "original": "Thames Valley and Wessex: Winchester Scheme",
+   "value": "den:dft:thames-wessex:winchester",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:thames-wessex:winchester:facts:2026",
+   "field": "allocationMethod",
+   "original": "After the upgrade deadline FDs receive practice presentations, rank them; priority by national score; 48 h to accept",
+   "value": "After the upgrade deadline foundation dentists receive practice presentations, rank them; priority by national score; 48 hours to accept",
+   "rule": "abbreviations written out"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:wales:cardiff-and-barry:facts:2026",
+   "field": "schemeId",
+   "original": "Wales: Cardiff and Barry Scheme (HEIW)",
+   "value": "den:dft:wales:cardiff-and-barry",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:wales:region:longitudinal:facts:2026",
+   "field": "schemeId",
+   "original": "Wales: DFT & DCT Longitudinal Scheme (HEIW)",
+   "value": "den:dft:wales:region:longitudinal",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:wales:glamorgan-vale-and-beacons:facts:2026",
+   "field": "schemeId",
+   "original": "Wales: Glamorgan Vale and Beacons Scheme (HEIW)",
+   "value": "den:dft:wales:glamorgan-vale-and-beacons",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:wales:newport-and-east-wales:facts:2026",
+   "field": "schemeId",
+   "original": "Wales: Newport and East Wales Scheme (HEIW)",
+   "value": "den:dft:wales:newport-and-east-wales",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:wales:north-wales:facts:2026",
+   "field": "schemeId",
+   "original": "Wales: North Wales Scheme (HEIW)",
+   "value": "den:dft:wales:north-wales",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:wales:swansea-vale:facts:2026",
+   "field": "schemeId",
+   "original": "Wales: Swansea Vale Scheme (HEIW)",
+   "value": "den:dft:wales:swansea-vale",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:wales:swansea-and-west-wales:facts:2026",
+   "field": "schemeId",
+   "original": "Wales: Swansea and West Wales Scheme (HEIW)",
+   "value": "den:dft:wales:swansea-and-west-wales",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:west-midlands:birmingham-and-solihull:facts:2026",
+   "field": "schemeId",
+   "original": "West Midlands: Birmingham and Solihull Scheme",
+   "value": "den:dft:west-midlands:birmingham-and-solihull",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:west-midlands:coventry-warwickshire:facts:2026",
+   "field": "schemeId",
+   "original": "West Midlands: Coventry and Warwickshire Scheme",
+   "value": "den:dft:west-midlands:coventry-warwickshire",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:west-midlands:herefordshire-and-worcestershire:facts:2026",
+   "field": "schemeId",
+   "original": "West Midlands: Herefordshire and Worcestershire Scheme",
+   "value": "den:dft:west-midlands:herefordshire-and-worcestershire",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:west-midlands:region:jdfct:facts:2026",
+   "field": "schemeId",
+   "original": "West Midlands: Longitudinal 2 year Joint DFT & DCT Scheme",
+   "value": "den:dft:west-midlands:region:jdfct",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:west-midlands:shropshire-telford-and-wrekin:facts:2026",
+   "field": "schemeId",
+   "original": "West Midlands: Shropshire, Telford and Wrekin Scheme",
+   "value": "den:dft:west-midlands:shropshire-telford-and-wrekin",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:west-midlands:staffordshire-and-stoke-on-trent:facts:2026",
+   "field": "schemeId",
+   "original": "West Midlands: Staffordshire and Stoke-on-Trent Scheme",
+   "value": "den:dft:west-midlands:staffordshire-and-stoke-on-trent",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:yorkshire-humber:region:jdfct:facts:2026",
+   "field": "schemeId",
+   "original": "Yorkshire and the Humber: Joint DFT & DCT Scheme",
+   "value": "den:dft:yorkshire-humber:region:jdfct",
+   "rule": "the scheme with this name and region in dentistry.json"
+  },
+  {
+   "table": "schemeFacts",
+   "id": "den:dft:yorkshire-humber:region:jdfct:facts:2026",
+   "field": "allocationMethod",
+   "original": "FDs preference practices in their Area; allocated by national ranking; all allocations final",
+   "value": "Foundation dentists preference practices in their Area; allocated by national ranking; all allocations final",
+   "rule": "abbreviations written out"
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "schemaVersion": 1,
+ "release": {
+  "id": "den-2027-welsh-offers",
+  "profession": "dentistry",
+  "pathway": "dft",
+  "cycle": "2027",
+  "title": "Wales: the rural offer (WERO) and academic posts, 2027 dates",
+  "dataStatus": "provisional",
+  "scope": "Two separate Welsh applications, with the dates read from pictures on the Welsh site and read again on 25 December 2026. Check them with Health Education and Improvement Wales before you rely on them.",
+  "country": "GB",
+  "entryYear": 2027
+ },
+ "sources": {
+  "heiw-academic": {
+   "title": "Academic DFT in Wales",
+   "publisher": "Health Education and Improvement Wales",
+   "url": "https://heiw.nhs.wales/education-training/a-z/dental/training-programmes/dental-foundation-training/adft/",
+   "cycle": "2027",
+   "licence": "no-republishing",
+   "retrieved": "2026-12-24",
+   "sha256": "b508ac657a6f53e57a48a4ed0b158e0d97b6496ba73562fe609b65c319e3b469",
+   "licenceUrl": "https://heiw.nhs.wales/use-of-site/terms-of-use/",
+   "reuse": "facts-and-links"
+  },
+  "heiw-academic-dates": {
+   "title": "Academic DFT 2027 dates (picture)",
+   "publisher": "Health Education and Improvement Wales",
+   "url": "https://emedia1.nhs.wales/HEIW2/cache/file/15E6218D-DCEA-4431-A1E56BF3D9EF3924.png",
+   "cycle": "2027",
+   "licence": "no-republishing",
+   "retrieved": null,
+   "sha256": null,
+   "reuse": "facts-and-links",
+   "verifiedOn": "2026-12-25",
+   "verifiedBy": "research re-check",
+   "accessNote": "The dates are only in a picture, on a Welsh site that refuses automated reading. They were read by eye from the picture, so there is no fingerprint.",
+   "licenceUrl": "https://heiw.nhs.wales/use-of-site/terms-of-use/"
+  },
+  "heiw-wero": {
+   "title": "DFT WERO, one year",
+   "publisher": "Health Education and Improvement Wales",
+   "url": "https://heiw.nhs.wales/education-training/a-z/dental/training-programmes/dental-foundation-training/welsh-enhanced-recruitment-offer-wero/dental-foundation-training-dft-wero-1-year/",
+   "cycle": "2027",
+   "licence": "no-republishing",
+   "retrieved": "2026-12-24",
+   "sha256": "08184c7741e7721179ef0cd05dadbcfd5768f4ab673203d0c62fe39aca2979d8",
+   "licenceUrl": "https://heiw.nhs.wales/use-of-site/terms-of-use/",
+   "reuse": "facts-and-links"
+  },
+  "heiw-wero-dates": {
+   "title": "WERO 2027 dates (picture)",
+   "publisher": "Health Education and Improvement Wales",
+   "url": "https://emedia1.nhs.wales/HEIW2/cache/file/15F026F7-2E51-42B2-8280F7C8C1EAC639.png",
+   "cycle": "2027",
+   "licence": "no-republishing",
+   "retrieved": null,
+   "sha256": null,
+   "reuse": "facts-and-links",
+   "verifiedOn": "2026-12-25",
+   "verifiedBy": "research re-check",
+   "accessNote": "The dates are only in a picture, on a Welsh site that refuses automated reading. They were read by eye from the picture, so there is no fingerprint.",
+   "licenceUrl": "https://heiw.nhs.wales/use-of-site/terms-of-use/"
+  }
+ },
+ "timeline": [
+  {
+   "id": "den:dft:2027:date:academic-applications",
+   "title": "Academic DFT in Wales: applications",
+   "start": "2027-02-02",
+   "end": "2027-02-26",
+   "pathway": "dft",
+   "stage": "applied",
+   "appliesTo": [
+    "Wales"
+   ],
+   "status": "subject-to-change",
+   "note": "A separate Oriel application. The picture with the dates does not say which posts it is for, so check with Health Education and Improvement Wales.",
+   "src": "heiw-academic-dates"
+  },
+  {
+   "id": "den:dft:2027:date:academic-shortlisting",
+   "title": "Academic DFT in Wales: longlisting and shortlisting",
+   "start": "2027-03-03",
+   "end": "2027-03-04",
+   "pathway": "dft",
+   "stage": "applied",
+   "appliesTo": [
+    "Wales"
+   ],
+   "status": "subject-to-change",
+   "note": "A separate Oriel application. The picture with the dates does not say which posts it is for, so check with Health Education and Improvement Wales.",
+   "src": "heiw-academic-dates"
+  },
+  {
+   "id": "den:dft:2027:date:academic-interviews",
+   "title": "Academic DFT in Wales: online interviews",
+   "start": "2027-03-16",
+   "end": "2027-03-18",
+   "pathway": "dft",
+   "stage": "applied",
+   "appliesTo": [
+    "Wales"
+   ],
+   "status": "subject-to-change",
+   "note": "A separate Oriel application. The picture with the dates does not say which posts it is for, so check with Health Education and Improvement Wales.",
+   "src": "heiw-academic-dates"
+  },
+  {
+   "id": "den:dft:2027:date:academic-allocation",
+   "title": "Academic DFT in Wales: applicants are allocated",
+   "start": "2027-03-19",
+   "end": null,
+   "pathway": "dft",
+   "stage": "applied",
+   "appliesTo": [
+    "Wales"
+   ],
+   "status": "subject-to-change",
+   "note": "A separate Oriel application. The picture with the dates does not say which posts it is for, so check with Health Education and Improvement Wales.",
+   "src": "heiw-academic-dates"
+  },
+  {
+   "id": "den:dft:2027:date:academic-offers",
+   "title": "Academic DFT in Wales: offers released",
+   "start": "2027-03-23",
+   "end": "2027-03-31",
+   "pathway": "dft",
+   "stage": "offered",
+   "appliesTo": [
+    "Wales"
+   ],
+   "status": "subject-to-change",
+   "note": "A separate Oriel application. The picture with the dates does not say which posts it is for, so check with Health Education and Improvement Wales. You have 48 hours to accept or decline.",
+   "src": "heiw-academic-dates"
+  },
+  {
+   "id": "den:dft:2027:date:wero-applications",
+   "title": "WERO: Oriel applications",
+   "start": "2027-02-02",
+   "end": "2027-02-26",
+   "pathway": "dft",
+   "stage": "applied",
+   "appliesTo": [
+    "Wales"
+   ],
+   "status": "confirmed",
+   "note": "A separate Welsh offer, not part of the national round. No closing time is published.",
+   "src": "heiw-wero-dates"
+  },
+  {
+   "id": "den:dft:2027:date:wero-shortlisting",
+   "title": "WERO: longlisting and shortlisting",
+   "start": "2027-03-02",
+   "end": "2027-03-03",
+   "pathway": "dft",
+   "stage": "applied",
+   "appliesTo": [
+    "Wales"
+   ],
+   "status": "confirmed",
+   "note": "A separate Welsh offer, not part of the national round.",
+   "src": "heiw-wero-dates"
+  },
+  {
+   "id": "den:dft:2027:date:wero-preferencing",
+   "title": "WERO: applicants rank the posts",
+   "start": "2027-03-09",
+   "end": "2027-03-12",
+   "pathway": "dft",
+   "stage": "applied",
+   "appliesTo": [
+    "Wales"
+   ],
+   "status": "confirmed",
+   "note": "A separate Welsh offer, not part of the national round.",
+   "src": "heiw-wero-dates"
+  },
+  {
+   "id": "den:dft:2027:date:wero-interviews",
+   "title": "WERO: online interviews",
+   "start": "2027-03-16",
+   "end": "2027-03-18",
+   "pathway": "dft",
+   "stage": "applied",
+   "appliesTo": [
+    "Wales"
+   ],
+   "status": "confirmed",
+   "note": "A separate Welsh offer, not part of the national round.",
+   "src": "heiw-wero-dates"
+  },
+  {
+   "id": "den:dft:2027:date:wero-allocation",
+   "title": "WERO: applicants are allocated",
+   "start": "2027-03-19",
+   "end": null,
+   "pathway": "dft",
+   "stage": "applied",
+   "appliesTo": [
+    "Wales"
+   ],
+   "status": "confirmed",
+   "note": "A separate Welsh offer, not part of the national round.",
+   "src": "heiw-wero-dates"
+  },
+  {
+   "id": "den:dft:2027:date:wero-offers",
+   "title": "WERO: offers released",
+   "start": "2027-03-23",
+   "end": "2027-03-31",
+   "pathway": "dft",
+   "stage": "offered",
+   "appliesTo": [
+    "Wales"
+   ],
+   "status": "confirmed",
+   "note": "A separate Welsh offer, not part of the national round. You have 48 hours to accept or decline. The page says places are known in April, but the picture with the dates gives these.",
+   "src": "heiw-wero-dates"
+  }
+ ],
+ "rules": [
+  {
+   "id": "wero",
+   "pathway": "dft",
+   "text": "WERO is the Welsh Enhanced Recruitment Offer: a separate application for specific rural practices in West, North and Central Wales. It is for people who took part in the national DFT round, including the November SJT, and who have a link to Wales.",
+   "src": "heiw-wero"
+  },
+  {
+   "id": "welsh-academic",
+   "pathway": "dft",
+   "text": "Academic DFT in Wales adds research or teaching to the foundation year. It is a separate Oriel application for people who sat the November SJT.",
+   "src": "heiw-academic"
+  }
+ ]
+}

@@ -30,13 +30,13 @@ def check(path):
     return check_data(json.loads(path.read_text("utf-8")), held=folder == "held", staging=folder == "staging")
 
 
-def _elsewhere(table, profession, folders):
-    """Ids of one table in the other releases of a profession. A list can be published apart from the school it is for."""
+def _elsewhere(table, profession, folders, field="id"):
+    """Ids, or another field, of one table in the other releases of a profession. A list can be published apart from the school it is for."""
     found = set()
     for path in release_files(*folders):
         other = json.loads(path.read_text("utf-8"))
         if other.get("release", {}).get("profession") == profession and other["release"].get("dataStatus") != "fictional":
-            found |= {r.get("id") for r in spec.rows(other, table)}
+            found |= {r.get(field) for r in spec.rows(other, table)}
     return found
 
 
@@ -173,15 +173,27 @@ def check_data(data, held=False, staging=False):
             slots.add(slot)
     for r in spec.rows(data, "rotations"):
         if (r.get("siteBasis") == "unknown") != (r.get("siteId") is None): err(f"{r.get('itemId')}: site basis does not match")
-    for row in [*spec.rows(data, "compensation"), *spec.rows(data, "eligibility")]:
+    for row in spec.rows(data, "eligibility"):
         if row.get("itemId") and row.get("pathway"): err(f"{row.get('id')}: is for one option or for a pathway, not both")
     for row in spec.rows(data, "eligibility"):
         if row.get("value") == "text" and not row.get("text"): err(f"{row.get('id')}: says the answer is in the text, but there is none")
     for row in spec.rows(data, "regions"):
         if row.get("parent") and (row.get("kind") == "nation" or row["parent"] == row.get("id")): err(f"{row.get('id')}: cannot be inside {row['parent']}")
     for row in spec.rows(data, "compensation"):
-        if not (row.get("itemId") or row.get("pathway")): err(f"{row.get('id')}: says neither which option nor which pathway it is for")
         if spec.is_number(row.get("amount")) and spec.is_number(row.get("amountMax")) and row["amountMax"] < row["amount"]: err(f"{row.get('id')}: the top of the range is below the bottom")
+
+    facts = spec.rows(data, "areaFacts")
+    if facts:
+        # A place that was not matched has no figure, and one that was matched has a figure and its month. Nothing in between.
+        table, field = {"medicine": ("schools", "key"), "dentistry": ("schemes", "region")}.get(profession, (None, None))
+        known = _elsewhere(table, profession, folders, field) | {r.get(field) for r in spec.rows(data, table)} if table else set()
+        for row in facts:
+            if row.get("key") not in known: err(f"{row.get('id')}: unknown school or region {row.get('key')}")
+            if row.get("subject") != {"medicine": "school", "dentistry": "region"}.get(profession): err(f"{row.get('id')}: {row.get('subject')} is not what a {profession} area is for")
+            figures = [k for k in ("rentAll", "rentOneBed", "rentTwoBed") if k in row]
+            if row.get("matchKind") in ("firm", "approximate"):
+                if not figures or not row.get("period"): err(f"{row.get('id')}: matched to an area, but its figure or month is missing")
+            elif figures or row.get("period") or row.get("areaCode"): err(f"{row.get('id')}: not matched to an area, but has a figure for one")
 
     if fictional:
         for name in ("schools", "programmes", "practices", "schemes", "items"):

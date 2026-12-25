@@ -1,0 +1,167 @@
+{
+ "about": "Totals from the pharmacy catalogue in the general release shape. No programme, employer, provider or place is named. Made by scripts/pathways/ingest/pharmacy.py --summary.",
+ "release": "pha-oriel-2027",
+ "catalogueSha256": "19292d0c13cb0951f726e498d5cf1f7feac6db4762dea493c073692390d9c834",
+ "counts": {
+  "sites": 3975,
+  "regions": 14,
+  "employers": 1547,
+  "items": 4064,
+  "rotations": 5716,
+  "itemSites": 5639,
+  "compensation": 4064,
+  "hours": 4064,
+  "eligibility": 4064
+ },
+ "programmes": {
+  "byNation": {
+   "England": 3930,
+   "Wales": 134
+  },
+  "regions": 12,
+  "sponsorship": {
+   "no": 3187,
+   "yes": 877
+  },
+  "statedAsNoPlaces": 64,
+  "rotationsEach": {
+   "1": 2435,
+   "2": 1609,
+   "3": 17,
+   "4": 3
+  },
+  "withoutPostcode": 14
+ },
+ "ranges": {
+  "places": {
+   "lowest": 0,
+   "highest": 8
+  },
+  "salary": {
+   "lowest": 23132,
+   "highest": 38488
+  },
+  "weeklyHours": {
+   "lowest": 35,
+   "highest": 45
+  }
+ },
+ "rotationSettings": {
+  "Academia": 8,
+  "Community Pharmacy": 3647,
+  "Distance selling/internet pharmacy": 18,
+  "General Practice": 915,
+  "Health and Justice": 12,
+  "Hospital": 1045,
+  "Industry": 23,
+  "Integrated Care Board": 5,
+  "Other": 43
+ },
+ "sites": {
+  "postcode": 760,
+  "unmapped": 3215
+ },
+ "names": {
+  "employers": 1548,
+  "employersWrittenTwoWays": 1,
+  "employersWrittenTwoWaysIgnoringSpaces": 3,
+  "trainingProviders": 69,
+  "trainingProvidersWrittenTwoWays": 7,
+  "trainingProvidersWrittenTwoWaysIgnoringSpaces": 7
+ },
+ "completenessPercent": {
+  "sites": {
+   "id": 100.0,
+   "name": 100.0,
+   "postcode": 100.0,
+   "lat": 19.1,
+   "lng": 19.1,
+   "precision": 100.0,
+   "nation": 0.0,
+   "regionId": 0.0,
+   "employerId": 0.0,
+   "originalId": 0.0,
+   "src": 100.0
+  },
+  "employers": {
+   "id": 100.0,
+   "name": 100.0,
+   "kind": 99.9,
+   "originalId": 0.0,
+   "src": 100.0
+  },
+  "items": {
+   "id": 100.0,
+   "kind": 100.0,
+   "title": 100.0,
+   "originalId": 100.0,
+   "regionId": 100.0,
+   "employerId": 100.0,
+   "places": 100.0,
+   "startDate": 100.0,
+   "details": 100.0,
+   "src": 100.0
+  },
+  "rotations": {
+   "itemId": 100.0,
+   "order": 100.0,
+   "setting": 100.0,
+   "weeks": 100.0,
+   "siteId": 0.0,
+   "siteBasis": 100.0
+  },
+  "compensation": {
+   "id": 100.0,
+   "itemId": 100.0,
+   "pathway": 0.0,
+   "basis": 100.0,
+   "amount": 100.0,
+   "amountMax": 0.0,
+   "currency": 100.0,
+   "period": 100.0,
+   "payYear": 0.0,
+   "note": 0.0,
+   "src": 100.0
+  },
+  "hours": {
+   "itemId": 100.0,
+   "weekly": 100.0,
+   "pattern": 0.0,
+   "note": 0.0,
+   "src": 100.0
+  },
+  "eligibility": {
+   "id": 100.0,
+   "itemId": 100.0,
+   "pathway": 0.0,
+   "rule": 100.0,
+   "value": 100.0,
+   "text": 0.0,
+   "src": 100.0
+  }
+ },
+ "detailsPercent": {
+  "description": 100.0,
+  "area": 100.0,
+  "employerType": 100.0,
+  "employerSize": 77.3,
+  "specialties": 13.8,
+  "trainingProvider": 100.0,
+  "website": 91.8,
+  "licences": 100.0,
+  "rotationCount": 100.0,
+  "outwardCodes": 0.5
+ },
+ "valuesChanged": {
+  "a dash means that nothing was given": 4725,
+  "day/month/year written as year-month-day": 4064,
+  "one space before the last three characters, and a nought where a letter O was typed": 520,
+  "text read as a number": 26036,
+  "the first spelling of an employer written in two ways": 2,
+  "the setting names the app uses": 22,
+  "yes, no or unknown": 4064
+ },
+ "findings": {
+  "warning: duplicate.same-place": 8
+ }
+}

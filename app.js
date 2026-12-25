@@ -1,5 +1,16 @@
 'use strict';
 (()=>{
+  // The programmes are the same for everyone, so they start downloading before anything about the account is known.
+  // app-base.js uses these answers, and asks again itself for any that failed. Someone's own uploaded file replaces them.
+  try{
+    if(!localStorage.getItem('phivos-desk-csv-v2')){
+      window.AtlasCatalogueText={};
+      for(let part=1;part<=5;part++){
+        const path='data/oriel-2026.part-0'+part+'.txt';
+        window.AtlasCatalogueText[path]=fetch('./'+path,{cache:'no-cache'}).then(response=>response.ok?response.text():null).catch(()=>null);
+      }
+    }
+  }catch{}
   const boot=async()=>{
     // Cloud data must be restored before app-base.js reads localStorage.
     try{if(window.OrielCloudReady)await window.OrielCloudReady;}catch(error){console.warn('Oriel cloud bootstrap unavailable; continuing with local storage.',error);}
@@ -17,27 +28,27 @@
     };
     const loadOnboarding=()=>{
       const onboarding=document.createElement('script');
-      onboarding.src='onboarding.js?v=20261210premium1';
+      onboarding.src='onboarding.js?v=20261225mobile7';
       onboarding.onload=loadDeadlineDates;
       onboarding.onerror=loadDeadlineDates;
       document.body.appendChild(onboarding);
     };
     const loadSectors=()=>{
       const sectors=document.createElement('script');
-      sectors.src='sector-map.js?v=20261225mobile6';
+      sectors.src='sector-map.js?v=20261225mobile7';
       sectors.onload=loadOnboarding;
       sectors.onerror=loadOnboarding;
       document.body.appendChild(sectors);
     };
     const loadGeneric=()=>{
       const generic=document.createElement('script');
-      generic.src='generic-public.js?v=20261124qa1';
+      generic.src='generic-public.js?v=20261225mobile7';
       generic.onload=loadSectors;
       generic.onerror=loadSectors;
       document.body.appendChild(generic);
     };
     const product=document.createElement('script');
-    product.src='app-product.js?v=20261225mobile6';
+    product.src='app-product.js?v=20261225mobile7';
     product.onload=loadGeneric;
     product.onerror=()=>{
       const r=document.getElementById('results');

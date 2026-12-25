@@ -209,7 +209,7 @@
   // The Placement Desk dataset loads asynchronously; read its existing globals only.
   let checkCount=0;
   const timer=setInterval(()=>{
-    checkCount++;
+    if(window.__atlasCatalogueAnswered)checkCount++;
     if(getPlacements().length){
       refresh();
       clearInterval(timer);

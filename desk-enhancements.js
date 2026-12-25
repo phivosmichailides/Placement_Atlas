@@ -92,5 +92,6 @@
     $('radiusClear').onclick=clearRadius;$('resetBtn').addEventListener('click',clearRadius);
     if(centre)redraw();
   }
-  let tries=0;const timer=setInterval(()=>{install();if(installed||++tries>150)clearInterval(timer)},100);
+  // Until it is done: on a slow connection the programmes can take longer than any limit set here.
+  const timer=setInterval(()=>{install();if(installed)clearInterval(timer)},100);
 })();

@@ -2,7 +2,7 @@
 (()=>{
   const hadSaved=(()=>{try{return !!localStorage.getItem('phivos-desk-v2')}catch{return false}})();
   const base=document.createElement('script');
-  base.src='app-base.js?v=20261225mobile6';
+  base.src='app-base.js?v=20261225mobile7';
   base.onload=()=>{
     const decisions=[['','○','No Ranking'],['love','♡','Love'],['yes','✓','Strong yes'],['maybe','◐','Maybe'],['backup','◇','Only if needed'],['no','−','No'],['never','×','Absolutely not']];
     const decisionPicker=status=>{
@@ -496,7 +496,7 @@
     // Fill the active scope automatically once data, map and grouped pins are ready.
     let autoLocateChecks=0;
     const autoLocateTimer=setInterval(()=>{
-      autoLocateChecks++;
+      if(window.__atlasCatalogueAnswered)autoLocateChecks++;
       if(placements.length&&placementMap&&window.__sectorPinsInstalled&&!geoBusy){
         clearInterval(autoLocateTimer);
         resolveScopePins({auto:true});

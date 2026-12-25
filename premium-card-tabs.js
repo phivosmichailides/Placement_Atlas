@@ -295,14 +295,17 @@
     }
     expand.classList.add('atlasSampleExpandButton');
     quick.append(expand);
-    expand.textContent='View all details';
+    // A card that was open before the list was drawn again opens on the tab it was on (workspace-ux.js).
+    const reopened=card.classList.contains('uxExpanded')?window.AtlasOpenCards?.get(String(p.id)):null;
+    expand.textContent=reopened?'Hide details':'View all details';
     expand.setAttribute('aria-controls',sections.id);
     // Preserve product's delegated event handler and its single source of truth.
     // The button only toggles uxExpanded; tab content is revealed by CSS.
-    activateTab('overview',false);
+    activateTab(reopened?.tab||'overview',false);
     card.classList.add('atlasSampleCard');
     card.dataset.atlasSalary=String(salary);
     updateEstimate(card);
+    if(reopened?.slid)tabs.scrollLeft=reopened.slid;
   }
   // Cards are enhanced top first, in slices of about 8 ms, so a page of 36 cards on a phone is several short tasks
   // rather than one long one. A newer pass (the list was redrawn) takes over from an older one.
@@ -311,6 +314,8 @@
     if(typeof placements==='undefined'||!Array.isArray(placements))return;
     const lookup=new Map(placements.map(p=>[String(p.id),p]));
     const cards=[...results.querySelectorAll(':scope > .placement[data-id]')];
+    const open=window.AtlasOpenCards;
+    if(open?.size)cards.sort((a,b)=>open.has(b.dataset.id)-open.has(a.dataset.id));
     const mine=++pass;let i=0;
     const run=()=>{
       if(mine!==pass)return;

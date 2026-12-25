@@ -35,7 +35,15 @@
       const browse=document.createElement('button');
       browse.type='button';browse.className='btn primary atlasHeroPrimary';
       browse.textContent='Explore programmes';
-      browse.addEventListener('click',()=>{navigate('explore');scrollTo('results')});
+      browse.addEventListener('click',()=>{
+        navigate('explore');scrollTo('results');
+        // The line under the map can go from two lines to one on the way down, which leaves the first card under the header.
+        let moved=false;window.addEventListener('touchstart',()=>{moved=true},{once:true,passive:true});window.addEventListener('wheel',()=>{moved=true},{once:true,passive:true});
+        setTimeout(()=>{
+          const off=$('results').getBoundingClientRect().top-(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0);
+          if(!moved&&Math.abs(off)>2&&Math.abs(off)<80)$('results').scrollIntoView({behavior:'instant',block:'start'});
+        },1000);
+      });
       const match=document.createElement('button');
       match.type='button';match.className='btn atlasHeroSecondary';
       match.textContent=profileExists()?'See my matches':'Find my matches';
@@ -323,7 +331,8 @@
     return hero&&navigation&&stats&&filters;
   };
   let checks=0;
-  const timer=setInterval(()=>{checks++;if(activate()||checks>130)clearInterval(timer)},100);
+  // The count starts when the programmes have arrived, however slow the connection.
+  const timer=setInterval(()=>{if(window.__atlasCatalogueAnswered)checks++;if(activate()||checks>130)clearInterval(timer)},100);
   const results=$('results');
   if(results){
     let queued=false;

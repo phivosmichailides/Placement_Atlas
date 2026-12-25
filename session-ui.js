@@ -366,7 +366,7 @@
  }
  let tries=0;
  const timer=setInterval(()=>{
-   tries++;
+   if(window.__atlasCatalogueAnswered)tries++;
    const ready=(typeof placements!=='undefined'&&placements.length>0)&&typeof switchTab==='function';
    if(ready||tries>160){clearInterval(timer);if(saved)restore();finishInitialRoute();}
  },100);

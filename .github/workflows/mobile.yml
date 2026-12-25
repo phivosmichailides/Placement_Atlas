@@ -53,6 +53,9 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci && npm run sync ios
         working-directory: mobile
+      - name: Check an Apple key on a Mac, with made-up keys
+        run: node --test --test-name-pattern="badly pasted" tests/app.test.mjs
+        working-directory: mobile
       - name: Pack the app as TestFlight would get it, unsigned
         run: BUILD_NUMBER=7.1 mobile/ios/testflight.sh archive
   iphone:

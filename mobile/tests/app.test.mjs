@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { generateKeyPairSync } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
@@ -64,6 +65,13 @@ test('no signing keys or passwords are in the app folder', () => {
 test('only a person can start a TestFlight upload, and only from main', () => {
   const flow = readFileSync(new URL('../.github/workflows/testflight.yml', root), 'utf8'), triggers = flow.slice(flow.indexOf('\non:'), flow.indexOf('\npermissions:'));
   assert.equal(triggers.trim(), 'on:\n  workflow_dispatch:'); assert.match(flow, /if: github\.ref == 'refs\/heads\/main'/); assert.doesNotMatch(readFileSync(new URL('../.github/workflows/mobile.yml', root), 'utf8'), /secrets\./);
+});
+test('a badly pasted Apple key is repaired or explained, and never shown', () => {
+  const pem = generateKeyPairSync('ec', { namedCurve: 'P-256' }).privateKey.export({ type: 'pkcs8', format: 'pem' }).trim(), middle = pem.split('\n').slice(1, -1).join('\n');
+  const check = key => { const r = spawnSync('bash', [fileURLToPath(new URL('ios/testflight.sh', root)), 'check'], { encoding: 'utf8', env: { ...process.env, APPLE_TEAM_ID: 'ABCDE12345', APP_STORE_KEY_ID: 'KEY1234567', APP_STORE_ISSUER_ID: '00000000-0000-0000-0000-000000000000', APP_STORE_KEY: key } }); return { ok: r.status === 0, said: r.stdout + r.stderr }; };
+  for (const key of [pem, `${pem}\n`, pem.replaceAll('\n', '\r\n'), pem.replaceAll('\n', ' '), pem.replaceAll('\n', '\\n'), pem.replaceAll('-----', '—–'), middle]) { const r = check(key); assert.ok(r.ok, r.said); }
+  const wrong = [['pbcopy < ~/Downloads/AuthKey_KEY1234567.p8', /Terminal command/], ['COPIED - now paste into GitHub', /message Terminal showed/], ['AuthKey_KEY1234567.p8', /name of the file/], ['KEY1234567', /three IDs/], ['{\\rtf1 x}', /formatted document/], [pem.slice(0, 120), /120 characters.*BEGIN line: yes\. END line: no/], ['', /Missing GitHub secrets: APP_STORE_KEY/]];
+  for (const [key, reason] of wrong) { const r = check(key); assert.ok(!r.ok); assert.match(r.said, reason); assert.ok(!r.said.includes(pem.slice(28, 60))); }
 });
 test('the privacy page matches what the app contacts and asks for', () => {
   const page = readFileSync(new URL('../privacy.html', root), 'utf8'), section = page.slice(page.indexOf('id="phone-app"'), page.indexOf('<h2>12.'));

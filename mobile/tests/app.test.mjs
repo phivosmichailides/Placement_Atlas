@@ -101,3 +101,15 @@ test('the privacy page matches what the app contacts and asks for', () => {
   assert.deepEqual([...file('ios/App/App/Info.plist').matchAll(/<key>NS(\w+)UsageDescription/g)].map(m => m[1]).sort(), ['Camera', 'PhotoLibrary']);
   assert.deepEqual([...file('android/app/src/main/AndroidManifest.xml').matchAll(/uses-permission android:name="([^"]+)"/g)].map(m => m[1]), ['android.permission.INTERNET']);
 });
+
+test('iPhones, which cannot make WebP, get the encoder, and it is in the package', () => {
+  const profile = readFileSync(new URL('../placement-profile.js', root), 'utf8');
+  assert.match(profile, /vendor\/webp-encoder\.js/); assert.match(profile, /blob\.type!=='image\/webp'\)\{const encoder/);
+  assert.ok(readFileSync(new URL('../vendor/webp-encoder.js', root), 'utf8').includes('PlacementAtlasWebp'));
+});
+
+test('our pages opened from the app are marked, and marked pages skip LinkedIn', () => {
+  assert.match(readFileSync(new URL('app/main.js', root), 'utf8'), /searchParams\.set\('from', 'app'\)/);
+  const consent = readFileSync(new URL('../linkedin-consent.js', root), 'utf8');
+  assert.match(consent, /if \(FROM_APP \|\| loaded/); assert.match(consent, /function openSettings\(\) \{\s+if \(FROM_APP\) return;/);
+});

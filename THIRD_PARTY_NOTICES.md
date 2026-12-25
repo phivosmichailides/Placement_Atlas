@@ -17,6 +17,10 @@ acknowledge dependencies; they do not imply endorsement or affiliation.
   https://github.com/maplibre/maplibre-gl-leaflet
 - **Supabase JavaScript client** — optional signed-in workspace persistence.
   https://github.com/supabase/supabase-js
+- **@jsquash/webp 1.5.0** — makes the small profile photo on browsers that cannot
+  write WebP themselves, such as Safari. Apache-2.0, built from Squoosh and libwebp
+  (BSD-3-Clause). Licences are in `vendor/WEBP-ENCODER-LICENSE`.
+  https://github.com/jamsinclair/jSquash
 - **Plus Jakarta Sans** — variable typeface by Tokotype, self-hosted from Google
   Fonts under the SIL Open Font License 1.1. The complete licence is retained in
   `fonts/OFL.txt`. https://github.com/google/fonts/tree/main/ofl/plusjakartasans

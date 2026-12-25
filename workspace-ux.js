@@ -106,7 +106,8 @@
  document.addEventListener('desk:before-navigation',e=>{
    const from=e.detail?.from||currentTab;
    if(from)scrollByTab.set(from,window.scrollY||0);
-   pendingNavigation=e.detail?.to;
+   // Already there, as with "Explore programmes" on Explore itself: whoever asked is about to scroll, so nothing is put back.
+   pendingNavigation=from===e.detail?.to?null:e.detail?.to;
  });
  document.addEventListener('desk:after-navigation',e=>{
    currentTab=e.detail?.to||'explore';

@@ -965,7 +965,7 @@
     $('tinderYes').onclick=()=>{const p=nextProgramme();if(p)commit(p,'yes',1)};
     $('tinderSuper').onclick=()=>{const p=nextProgramme();if(p)commit(p,'love',0)};
     document.addEventListener('keydown',e=>{
-      if(drawerMode!==null||!$('#tinderMode')?.classList.contains('active')||e.altKey||e.metaKey||e.ctrlKey)return;
+      if(drawerMode!==null||!$('tinderMode')?.classList.contains('active')||e.altKey||e.metaKey||e.ctrlKey)return;
       if(['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName)||e.target?.isContentEditable)return;
       const p=nextProgramme();
       if(e.key==='ArrowLeft'&&p){e.preventDefault();commit(p,'no',-1)}

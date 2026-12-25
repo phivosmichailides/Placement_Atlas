@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from '../../pathways/app/core/catalogue.js';
-import { scoreAll, scoreItem, explain, fact, unknown } from '../../pathways/app/core/score.js';
-import { CAVEATS, DIMENSIONS, EMPHASIS, FORBIDDEN_INPUTS, carryOver, criteriaFor, rankAll, recommend, scoreWith, sensitivity, settled } from '../../pathways/app/core/recommend.js';
+import { compareResults, scoreAll, scoreItem, explain, fact, unknown } from '../../pathways/app/core/score.js';
+import { CAVEATS, DIMENSIONS, EMPHASIS, FORBIDDEN_INPUTS, areas, carryOver, criteriaFor, rankAll, recommend, scoreWith, sensitivity, settled } from '../../pathways/app/core/recommend.js';
 import * as F from '../../pathways/app/core/criteria.js';
 import * as M from '../../pathways/app/professions/medicine.js';
 import * as D from '../../pathways/app/professions/dentistry.js';
+import { results } from '../../pathways/app/ui/pages.js';
 
 const json = p => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8'));
 const releases = ['medicine', 'medicine-sample', 'dentistry', 'dentistry-sample'].map(f => json(`pathways/data/${f}.json`));
@@ -59,6 +60,19 @@ test('an older answer is read by the newer question, and the newer answer wins i
   const dental = carryOver(criteriaFor(D.ALL_CRITERIA.schemes, { staging: true }), { weights: { length: 3 }, answers: { length: '12' }, hard: [{ id: 'length', value: '12' }] }); assert.equal(dental.answers.lengthwish, '12'); assert.deepEqual(dental.hard, [{ id: 'lengthwish', value: '12' }]);
   assert.equal(recommend({ id: 's', months: 24 }, criteriaFor(D.ALL_CRITERIA.schemes, { staging: true }), dental, ctxFor(D)).state, 'excluded');
 });
+test('an older answer set to Ignore is not counted by the newer question', () => {
+  const now = criteriaFor(M.ALL_CRITERIA.programmes, { staging: true }), read = (want, avoid) => carryOver(now, { weights: { want, avoid }, answers: { want: ['cardiology'], avoid: ['psychiatry'] }, hard: [] });
+  assert.deepEqual([read(0, 3).answers.f1marks, read(0, 3).weights.f1marks], [['not:psychiatry'], 3]); assert.deepEqual([read(3, 0).answers.f2marks, read(3, 0).weights.f2marks], [['want:cardiology'], 3]); assert.deepEqual([read(0, 0).answers.f1marks, read(0, 0).weights.f1marks], [['want:cardiology', 'not:psychiatry'], 0], 'and if both are ignored they are shown, and ignored');
+  assert.deepEqual(carryOver(now, { weights: { want: 3, avoid: 5 }, answers: { want: ['cardiology'], avoid: [] }, hard: [] }).weights.f1marks, 3, 'a question with nothing chosen has no weight to give');
+});
+test('older answers count for as much, all together, as they did before', () => {
+  const now = criteriaFor(M.ALL_CRITERIA.programmes, { staging: true }), sample = cat.medicine.programmes.filter(p => [1, 2].every(y => p.posts.some(x => x.year === y && x.specialty)) && p.posts.every(x => x.specialty !== 'general-practice'))[0], share = (criteria, prefs, id) => recommend(sample, criteria, prefs, ctxFor(M)).dimensions.find(d => d.id === id).share; assert.ok(sample);
+  for (const weights of [{ want: 3, distance: 3 }, { want: 5, avoid: 1, distance: 3 }, { want: 1, avoid: 5, distance: 5, mix: 3 }, { avoid: 3, distance: 1, settled: 5 }, { want: 0, avoid: 3, distance: 3 }]) {
+    const old = { weights, answers: { want: ['cardiology'], avoid: ['psychiatry'], distance: '25', settled: 'one', mix: 'broad' }, hard: [] }, read = carryOver(now, old); for (const id of ['specialty', 'commute', 'environment']) close(share(M.CRITERIA.programmes, old, id), share(now, read, id), `${JSON.stringify(weights)} ${id}`);
+  }
+  const read = carryOver(now, { weights: { want: 3, distance: 3 }, answers: { want: ['cardiology'], distance: '25' }, hard: [] }); assert.deepEqual(read.shared, { f1marks: 0.5, f2marks: 0.5 }); assert.equal(recommend(sample, now, read, ctxFor(M)).factors.find(f => f.id === 'f1marks').weight, 3, 'the weight shown is still the one they chose');
+  const mine = carryOver(now, { weights: { want: 3, f1marks: 5 }, answers: { want: ['cardiology'], f1marks: ['want:urology'] }, hard: [] }); assert.deepEqual([mine.weights.f1marks, mine.shared], [5, { f2marks: 0.5 }], 'one they have answered since counts on its own');
+});
 test('the first distance answer means the same to the newer journey question', () => {
   const [old, now] = ['distance', 'journey'].map(id => M.ALL_CRITERIA.programmes.find(c => c.id === id)), ctx = ctxFor(M);
   for (const [value] of old.options) for (const p of cat.medicine.programmes.filter(p => p.posts.every(x => x.specialty !== 'general-practice'))) { const a = old.evaluate(p, value, ctx), b = now.evaluate(p, `${value}|${value * 3}`, ctx); close(a.fit, b.fit); close(a.known, b.known); }
@@ -77,7 +91,10 @@ function watched(target, seen) {
     const value = Reflect.get(t, key, t instanceof Map ? t : undefined);
     if (t instanceof Map && typeof value === 'function') return (...args) => watched(value.apply(t, args), seen);
     return typeof value === 'function' ? value : watched(value, seen);
-  } });
+  },
+  has(t, key) { if (typeof key === 'string') seen.add(key); return Reflect.has(t, key); },
+  ownKeys(t) { for (const key of Object.keys(t)) seen.add(key); return Reflect.ownKeys(t); },
+  getOwnPropertyDescriptor(t, key) { if (typeof key === 'string') seen.add(key); const d = Reflect.getOwnPropertyDescriptor(t, key); return d && 'value' in d && d.configurable ? { ...d, value: watched(d.value, seen) } : d; } });
 }
 const reads = (criteria, item, prefs, ctx) => { const seen = new Set(); recommend(watched(item, seen), criteria, prefs, { ...ctx, cat: watched(ctx.cat, seen) }); return [...seen].filter(k => FORBIDDEN_INPUTS.includes(k)); };
 test('no question ever reads past demand, ranks, money received, or anything about the person', () => {
@@ -89,6 +106,41 @@ test('no question ever reads past demand, ranks, money received, or anything abo
 test('the watch would catch a question that did', () => {
   const nosy = field => [{ id: 'x', label: 'x', dimension: 'career', evaluate: item => fact(item.inner[field] ? 1 : 0, 'x') }], prefs = { weights: { x: 1 }, answers: { x: 'y' } };
   for (const field of ['firstPreferences', 'history', 'ratio', 'median', 'last', 'accepted', 'gender', 'medicalSchool', 'sponsored']) assert.deepEqual(reads(nosy(field), { id: 'i', inner: {} }, prefs, {}), [field]);
+  const sly = { 'a descriptor': i => Object.getOwnPropertyDescriptor(i, 'history'), 'the word in': i => 'history' in i, 'a list of its fields': i => Object.keys(i).length, 'a copy': i => ({ ...i }).name, 'text made from it': i => JSON.stringify(i) }; for (const [name, look] of Object.entries(sly)) assert.deepEqual(reads([{ id: 'x', label: 'x', dimension: 'career', evaluate: item => { look(item); return fact(1, 'x'); } }], { id: 'i', name: 'n', history: { 2025: 1 } }, prefs, {}), ['history'], name);
+});
+/** The releases with every forbidden field taken out, however deep. */
+const without = v => Array.isArray(v) ? v.map(without) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => !FORBIDDEN_INPUTS.includes(k)).map(([k, x]) => [k, without(x)])) : v;
+const bare = { medicine: join(without(structuredClone(releases)), 'medicine'), dentistry: join(without(structuredClone(releases)), 'dentistry') };
+/** Just enough of the app for the function that orders the list on the page. */
+const pageOf = (mod, kind, criteria, prefs, catalogue, items, home) => { const ctx = ctxFor(mod, { cat: catalogue, home }); return { profession: mod.id, mod, cat: catalogue, staging: true, filters: {}, state: { hidden: {}, home }, query: new URLSearchParams(), filterSpecs: () => [], items: () => items, ctx: () => ctx, score: (k, item) => scoreWith(item, criteria, prefs, ctx) }; };
+test('take away past demand, ranks and rent, and every score, every reason and the order on the page are the same', () => {
+  assert.ok(!/"(?:firstPreferences|history|ratio|last|median)"/.test(JSON.stringify([bare.medicine.schools, bare.dentistry.schemes]))); let ties = 0;
+  for (const { mod, kind, criteria, items } of everyKind) for (const home of [HOME, null]) for (let i = 0; i < 4; i++) for (const only of [null, criteria[i % criteria.length].id]) {
+    // One question at a time leaves many draws, and a draw is where a quiet preference would show.
+    const all = allAnswered(criteria, mod, i), prefs = only ? { ...all, weights: { [only]: 3 } } : { ...all, hard: criteria.filter(c => c.must).slice(0, 1).map(c => ({ id: c.id, value: c.mustOptions[i % c.mustOptions.length][0] })) }, table = mod.KINDS[kind].table, plain = bare[mod.id][table], name = `${mod.id} ${kind} ${only || 'all'} ${home ? 'with' : 'without'} a home`;
+    const said = (list, c) => rankAll(list, criteria, prefs, ctxFor(mod, { cat: c, home })).map(({ item, ...rest }) => [item.id, rest]), full = said(items, cat[mod.id]); assert.deepEqual(full, said(plain, bare[mod.id]), name);
+    const order = (list, c) => results(pageOf(mod, kind, criteria, prefs, c, list, home), kind).map(r => r.item.id); const shown = order(items, cat[mod.id]); assert.deepEqual(shown, order(plain, bare[mod.id]), `${name}: the page`); ties += full.filter(([, r], n) => n && r.result.mid === full[n - 1][1].result.mid).length;
+    const mids = new Map(full.map(([id, r]) => [id, r.result.state === 'scored' ? [r.result.mid, r.result.coverage] : r.result.state])); assert.deepEqual(shown.map(id => mids.get(id)), full.map(([id]) => mids.get(id)), `${name}: the page has the order of the match`);
+  }
+  assert.ok(ties > 500, 'there were draws to settle');
+});
+test('the page puts an option with a gap by the middle of its range, not by the low end of it', () => {
+  const c = [{ id: 'x', label: 'X', dimension: 'career', evaluate: i => fact(i.fit, 'x', i.known) }], prefs = { weights: { x: 1 }, answers: { x: 'y' } }, items = [{ id: 'weak', name: 'A', fit: 0.3, known: 1 }, { id: 'half', name: 'B', fit: 0.5, known: 0.5 }, { id: 'strong', name: 'C', fit: 0.9, known: 1 }], order = results(pageOf(M, 'schools', c, prefs, cat.medicine, items, null), 'schools');
+  assert.deepEqual(order.map(r => r.item.id), ['strong', 'half', 'weak']); assert.ok(order[1].result.low < order[2].result.low, 'though its low end is lower'); assert.ok(compareResults(order[1].result, order[2].result) < 0);
+});
+test('last year\'s scheme packs and rent are there to read, and the match cannot see them', () => {
+  for (const field of ['facts', 'schemeFacts', 'statedPlaces', 'areaFacts', 'rent', 'rentAll', 'rentOneBed', 'rentTwoBed', 'annualChangePct']) assert.ok(FORBIDDEN_INPUTS.includes(field), field);
+  const staged = json('pathways/staging/index.json').releases.map(r => { const x = json(`pathways/staging/${r.file}`); x.release.staging = true; return x; }); let packs = 0, rents = 0;
+  for (const { mod, kind, criteria } of everyKind) {
+    const full = join([...structuredClone(releases), ...structuredClone(staged)], mod.id), table = mod.KINDS[kind].table, ctx = { ...ctxFor(mod), cat: full }, plain = cat[mod.id][table]; packs += full[table].filter(i => i.facts).length; rents += full.areaFacts.length;
+    for (let i = 0; i < 4; i++) {
+      const prefs = { ...allAnswered(criteria, mod, i), hard: criteria.filter(c => c.must).map(c => ({ id: c.id, value: c.mustOptions[i % c.mustOptions.length][0] })) };
+      for (const item of [...full[table].slice(0, 12), ...full[table].filter(x => x.facts).slice(0, 12)]) assert.deepEqual(reads(criteria, item, prefs, ctx), [], `${mod.id} ${kind} ${item.id}`);
+      const said = (items, c) => rankAll(items, criteria, prefs, c).map(({ item, ...rest }) => [item.id, rest]); assert.deepEqual(said(full[table], ctx), said(plain, ctxFor(mod)), `${mod.id} ${kind}: the same list, with them or without`);
+    }
+  }
+  assert.ok(packs > 40 && rents > 200, 'there was something to see');
+  for (const field of ['facts', 'areaFacts', 'rentAll', 'rentOneBed', 'rentTwoBed']) assert.deepEqual(reads([{ id: 'x', label: 'x', dimension: 'career', evaluate: item => fact(item.inner[field] ? 1 : 0, 'x') }], { id: 'i', inner: {} }, { weights: { x: 1 }, answers: { x: 'y' } }, {}), [field], 'and the watch would catch it');
 });
 test('nothing the match says about any option sounds like a prediction or a promise', () => {
   const banned = /chance|likely|likelihood|probability|odds|guarantee/i; let looked = 0;
@@ -227,7 +279,7 @@ test('and so does what the example says about it', () => {
   // "If Sam lowers F2 rotations from 4 to 3, INV/002 moves ahead (74.4 against 74.3)."
   const lower = rankAll(INV, PARTS, { ...limited, weights: { ...sam.weights, f2: 3 } }); assert.deepEqual(lower.slice(0, 2).map(r => [r.item.id, oneDecimal(r.result.mid)]), [['INV/002', 74.4], ['INV/001', 74.3]]);
   const s = sensitivity(INV, PARTS, limited); assert.equal(s.top, 'INV/001'); assert.equal(s.steady, false);
-  assert.deepEqual(s.flips.find(c => c.id === 'f2'), { type: 'criterion', id: 'f2', label: 'F2 rotations', direction: 'down', from: 4, to: 3, top: 'INV/002', changesTop: true });
+  assert.deepEqual(s.flips.find(c => c.id === 'f2'), { type: 'criterion', id: 'f2', label: 'F2 rotations', direction: 'down', from: 4, to: 3, top: 'INV/002', level: ['INV/002'], changesTop: true });
 });
 test("the research's dentistry example comes out too", () => {
   // Priya's schemes, Model B. The area is a range from the farthest town to the nearest.
@@ -246,7 +298,9 @@ test('a must-have never removes an option because a fact is missing', () => {
   for (const c of PARTS.filter(c => c.must)) for (const [value] of c.mustOptions) for (const item of [bare, { ...bare, parts: [] }]) assert.equal(c.must(item, value, {}).status, 'unknown', c.id);
   const post = (year, order) => ({ year, order, specialty: null, siteId: null, siteBasis: 'unknown' }), blank = { medicine: { id: 'b', posts: [1, 2, 3].flatMap(o => [post(1, o), post(2, o)]) }, dentistry: { id: 'b' } };
   const checked = { medicine: M.ALL_CRITERIA.programmes, dentistry: D.ALL_CRITERIA.schemes.filter(c => c.stage) };
-  for (const mod of PROFESSIONS) for (const c of checked[mod.id].filter(c => c.must)) for (const [value] of c.mustOptions) for (const home of [HOME, null]) assert.equal(c.must(blank[mod.id], value, ctxFor(mod, { home })).status, 'unknown', `${mod.id} ${c.id}`);
+  for (const mod of PROFESSIONS) for (const c of checked[mod.id].filter(c => c.must)) for (const [value] of c.mustOptions) for (const home of [HOME, null]) for (const item of [blank[mod.id], { ...blank[mod.id], posts: [] }]) assert.equal(c.must(item, value, ctxFor(mod, { home })).status, 'unknown', `${mod.id} ${c.id}`);
+  const include = M.ALL_CRITERIA.programmes.find(c => c.id === 'include'); assert.match(include.must({ posts: [] }, 'cardiology').text, /placements are not published/); assert.equal(include.must({ posts: [{ specialty: 'urology' }] }, 'cardiology').status, 'fail', 'but a full list without it still does');
+  assert.equal(M.CRITERIA.schools.find(c => c.id === 'nation').must({}, 'Wales').status, 'unknown');
   const r = recommend(bare, PARTS, { weights: { stay: 3 }, answers: { stay: 'one' }, hard: [{ id: 'journey', value: '75' }] }); assert.notEqual(r.state, 'excluded'); assert.equal(r.constraints[0].status, 'unknown'); assert.ok(!r.factors.some(f => f.id === 'journey'), 'a must-have is not a factor');
 });
 test('a must-have still holds when its dimension is turned off', () => { const r = recommend(INV[2], PARTS, { ...sam, hard: [{ id: 'journey', value: '75' }], emphasis: { commute: 0 } }); assert.equal(r.state, 'excluded'); assert.equal(r.band, null); });
@@ -284,8 +338,9 @@ test('a planted change of the top choice is found, by weight and by dimension', 
   const sure = fit => ({ known: 1, fit }), none = { c: sure(0), d: sure(0), e: sure(0) }, items = [{ id: 'p', a: sure(1), b: sure(0.5), ...none }, { id: 'q', a: sure(0.55), b: sure(1), ...none }];
   const s = sensitivity(items, LOOSE, { weights: { a: 3, b: 3 }, answers: { a: 'y', b: 'y' } }); assert.equal(s.top, 'q');
   assert.deepEqual(s.flips.map(c => [c.type, c.id, c.direction, c.top]), [['criterion', 'a', 'up', 'p'], ['criterion', 'b', 'down', 'p'], ['dimension', 'geography', 'up', 'p'], ['dimension', 'commute', 'down', 'p']]);
-  const firm = sensitivity([items[0], { id: 'z', a: sure(0), b: sure(0), ...none }], LOOSE, { weights: { a: 3, b: 3 }, answers: { a: 'y', b: 'y' } }); assert.equal(firm.steady, true); assert.deepEqual(firm.flips, []); assert.equal(firm.changes.length, 8);
-  assert.deepEqual(sensitivity([], LOOSE, { weights: { a: 3 }, answers: { a: 'y' } }).top, null); assert.deepEqual(sensitivity(items, LOOSE, {}), { top: null, changes: [], flips: [], steady: true });
+  const firm = sensitivity([items[0], { id: 'z', a: sure(0), b: sure(0), ...none }], LOOSE, { weights: { a: 3, b: 3 }, answers: { a: 'y', b: 'y' } }); assert.equal(firm.steady, true); assert.deepEqual(firm.flips, []); assert.equal(firm.changes.length, 8); assert.deepEqual([s.level, firm.level], [['q'], ['p']]);
+  const tied = sensitivity([items[0], { ...items[0], id: 'o' }, items[1]], LOOSE, { weights: { a: 5, b: 1 }, answers: { a: 'y', b: 'y' } }); assert.deepEqual(tied.level, ['o', 'p'], 'a tie is named, because the first of the two is only first by its id');
+  assert.deepEqual(sensitivity([], LOOSE, { weights: { a: 3 }, answers: { a: 'y' } }).top, null); assert.deepEqual(sensitivity(items, LOOSE, {}), { top: null, level: [], changes: [], flips: [], steady: true });
 });
 test('the changes tried agree with ranking the list again', () => {
   const r = random(51);
@@ -325,10 +380,18 @@ test('dentistry: length with "either", and study day and practice process unknow
   assert.deepEqual([['12', 12], ['12', 24], ['24', 24], ['either', 12], ['either', 24]].map(([a, months]) => ask('lengthwish', { months }, a)[1]), [1, 0.5, 1, 1, 1]);
   assert.deepEqual(ask('studyday', {}, ['Friday']), [0, 0]); assert.deepEqual(ask('studyday', { studyDay: 'Friday' }, ['Friday']), [1, 1]); assert.deepEqual(ask('studyday', { studyDay: 'Monday' }, ['Friday']), [1, 0]);
   assert.deepEqual(ask('studyday', { studyDay: 'Thursday, Friday' }, ['Friday']), [0, 0], 'two days, and it does not say which'); assert.deepEqual(ask('studyday', { studyDay: 'Thursday, Friday' }, ['Thursday', 'Friday']), [1, 1]);
-  const facts = { year: 2025, studyDay: 'Friday', allocationMethod: 'ranked', src: 'pack' }; assert.deepEqual([ask('studyday', { facts }, ['Friday']), ask('process', { facts }, 'ranked')], [[1, 1], [1, 1]], "facts from the scheme's own pack are read"); assert.deepEqual([by('studyday').src({ src: 'list', facts }), by('studyday').src({ src: 'list' })], ['pack', null]);
+  const facts = { year: 2026, studyDay: 'Friday', allocationMethod: 'ranked', src: 'pack' }; assert.deepEqual([ask('studyday', { facts }, ['Friday']), ask('process', { facts }, 'ranked')], [[0, 0], [0, 0]], "last year's pack is never read as this year's fact"); assert.deepEqual([by('studyday').src({ src: 'list', facts }), by('studyday').src({ src: 'list', studyDaySrc: 'new' })], [null, 'new']);
+  assert.deepEqual(['studyday', 'process'].map(id => [by(id).held({ facts }), by(id).held({ studyDay: 'Friday', allocationMethod: 'ranked' })]), [[false, true], [false, true]], 'so neither is asked until a scheme gives it');
   assert.deepEqual(ask('process', {}, 'ranked'), [0, 0]); assert.deepEqual(ask('process', { allocationMethod: 'Trainees rank practices; allocated by national ranking' }, 'ranked'), [1, 1]); assert.deepEqual(ask('process', { allocationMethod: 'Fixed post: allocated the stated practice through national selection' }, 'ranked'), [1, 0]);
   for (const vague of ['Allocated by national ranking (fixed small set of posts)', 'Not an allocation list', 'Trainee and trainer choose each other', '', null]) assert.equal(D.practiceProcess(vague), null, vague);
   const prefs = { weights: { length: 3, studyday: 3 }, answers: { length: '12', studyday: ['Friday'] } }, gap = recommend({ id: 's', months: 12 }, D.ALL_CRITERIA.schemes, prefs); assert.deepEqual([gap.range.low, gap.range.high], [0.5, 1]);
+});
+
+test('each of the seven areas says what it does now, before any option is looked at', () => {
+  const state = (criteria, prefs, ctx) => Object.fromEntries(areas(criteria, prefs, ctx).map(a => [a.id, a.state])), schools = M.CRITERIA.schools, prefs = { weights: { nation: 3, abroad: 3 }, answers: { nation: ['Wales'], abroad: 'yes' }, emphasis: { career: 0 } };
+  assert.deepEqual(state(schools, prefs, ctxFor(M)), { geography: 'active', commute: 'no-question', salary: 'not-published', lifestyle: 'not-published', specialty: 'no-question', environment: 'not-set', career: 'off' });
+  assert.equal(areas(schools, prefs, ctxFor(M)).find(a => a.id === 'salary').text, M.DIMENSIONS_NOT_PUBLISHED.salary);
+  for (const { mod, criteria, items } of everyKind) for (let i = 0; i < 4; i++) { const p = { ...allAnswered(criteria, mod, i), emphasis: { geography: i % 2 } }, real = recommend(items[0], criteria, p, ctxFor(mod)).dimensions; areas(criteria, p, ctxFor(mod)).forEach((a, n) => { assert.equal(a.state === 'active', real[n].state === 'active', a.id); assert.equal(a.state === 'not-published', real[n].state === 'not-published', a.id); }); }
 });
 
 /* Speed ---------------------------------------------------------------------------------------------------------- */

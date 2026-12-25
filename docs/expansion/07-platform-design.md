@@ -171,3 +171,20 @@ capability check, and a written contract for the bridge (`11-native-preparation.
 | `mobile/`, `.github/workflows/mobile.yml`, `testflight.yml`, `supabase/migrations/`, `supabase/pending/`, the live database | Architecture and release sessions. Not edited here |
 | `research/medicine-dentistry-expansion/` | Research session. Read, not edited |
 | Everything else in the repository | Pharmacy. Not edited |
+
+## What was built differently
+
+Added on 25 December 2026, when the work was finished.
+
+| Planned | Built |
+| --- | --- |
+| `training_pathways` is one table | Two. One lasting row for each pathway, and `pathway_details` for what each release says about it. Loading a draft then cannot change text that people already read |
+| Release files have the additions listed in section A | Two more: `schemeFacts` for last year's dental packs, and `areaFacts` for rent. Each has its own table |
+| No limits for one person are mentioned | There are limits on what one account can store. Without them one person could fill the database |
+| A source with no recorded reuse decision is not mentioned | A release with one cannot be published |
+| A question belongs to one of seven areas, and new ones are added | New questions also take the place of older ones, so that nothing is asked or counted twice. Older answers are carried over |
+| Dental study day and how practices are given out could count in the match | The only facts we have are last year's, so they are shown to read and are not part of the match. The two questions wait for 2027 facts |
+| "Too close to call" was first limited to options within 5 points | Any two neighbours whose ranges overlap, which is the research's own rule |
+| The list runs from best to worst match | Options with too little known are under a heading of their own, and so are those ruled out by a must-have |
+| Facts such as rent are not mentioned | Rent and last year's scheme packs are shown on the pages, never in the match |
+| Sharing covers links and files | Only links are shared. Files are still downloaded |

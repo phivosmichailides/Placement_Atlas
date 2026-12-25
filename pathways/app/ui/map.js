@@ -1,8 +1,10 @@
 /* A Leaflet map with a text list beside it, so nothing is only on the map. */
-import { escape } from '../core/html.js?v=20261225115636-738f008ccf';
+import { escape } from '../core/html.js?v=20261225134852-00a8442b34';
 let current = null;
-export function drawMap(node, points, { home = null, label = 'Map' } = {}) {
-  current?.remove(); current = null;
+/** One point with half a position would stop the whole map, so it is left off. */
+const placed = p => Number.isFinite(p?.lat) && Number.isFinite(p?.lng);
+export function drawMap(node, all, { home = null, label = 'Map' } = {}) {
+  current?.remove(); current = null; const points = all.filter(placed); if (!placed(home)) home = null;
   if (!node || !window.L || !(points.length || home)) return;
   const L = window.L, map = L.map(node, { scrollWheelZoom: false, attributionControl: true });
   current = map;

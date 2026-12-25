@@ -6,17 +6,18 @@
  *
  * Each factory takes { id, label, question, dimension, ... } and returns a complete criterion. `stage` marks one that
  * only the staging level shows. `src(item, answer, ctx)` may name the source of the fact, for the explanation. */
-import { fact, unknown } from './score.js?v=20261225115636-738f008ccf';
-import { miles, roundMiles } from './geo.js?v=20261225115636-738f008ccf';
+import { fact, unknown } from './score.js?v=20261225134852-00a8442b34';
+import { miles, roundMiles } from './geo.js?v=20261225134852-00a8442b34';
 
 const list = names => names.length < 2 ? names[0] || '' : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 const number = value => typeof value === 'number' ? value : typeof value === 'string' && value.trim() ? Number(value.replace(/[£,\s]/g, '')) : NaN;
 const pass = text => ({ status: 'pass', text }), fail = text => ({ status: 'fail', text }), gap = text => ({ status: 'unknown', text });
 
-/** An answer known only to lie between two values. The gap between them is the part that is unknown. */
-export function between(low, high, text) {
-  const known = 1 - (high - low);
-  return known <= 1e-9 ? unknown(text) : fact(low / known, text, known);
+/** An answer known only to lie between two values. The gap between them is the part that is unknown. That is not how much is
+ * published: `published` is the share of the parts we were given, and it is what the page may call published. */
+export function between(low, high, text, published) {
+  const known = 1 - (high - low), said = published === undefined ? {} : { published };
+  return { ...(known <= 1e-9 ? unknown(text) : fact(low / known, text, known)), ...said };
 }
 /** Full marks up to `comfortable`, none at `limit` or beyond, a straight line between. */
 export const line = (value, comfortable, limit) => value <= comfortable ? 1 : value >= limit ? 0 : (limit - value) / (limit - comfortable);
@@ -31,8 +32,9 @@ function average(parts, points) {
   return { known: total ? known / total : 0, fit: known ? sum / known : 0 };
 }
 /** The fields every criterion has, and only the optional ones that were given. `replaces`, `carry` and `rulesFrom` say which
- * older question this one takes over from, and how its answer and must-haves read here (carryOver in recommend.js). */
-const OPTIONAL = ['stage', 'needsHome', 'src', 'replaces', 'carry', 'rulesFrom', 'unit', 'more'];
+ * older question this one takes over from, and how its answer and must-haves read here (carryOver in recommend.js).
+ * `held` says whether an item has the fact. A question nothing in the list could answer is not asked. */
+const OPTIONAL = ['stage', 'needsHome', 'src', 'replaces', 'carry', 'rulesFrom', 'unit', 'more', 'held'];
 const base = (spec, rest) => ({ id: spec.id, label: spec.label, question: spec.question, dimension: spec.dimension, ...Object.fromEntries(OPTIONAL.filter(k => spec[k]).map(k => [k, spec[k]])), ...rest });
 const withMust = (spec, must) => spec.mustOptions ? { must, mustLabel: spec.mustLabel, mustOptions: spec.mustOptions } : {};
 
@@ -128,7 +130,8 @@ export function spread(spec) {
       if (!named) return unknown('The sites are not published');
       // Each site we do not know could be one already named, or a new one.
       const few = sitePoints(named), many = sitePoints(named + gaps), text = gaps ? `${named} named ${named === 1 ? 'site' : 'sites'}, and ${gaps} not published` : named === 1 ? 'one site throughout' : `${named} different sites`;
-      return answer === 'variety' ? between(1 - few, 1 - many, text) : between(many, few, text);
+      const published = (all.length - gaps) / all.length;
+      return answer === 'variety' ? between(1 - few, 1 - many, text, published) : between(many, few, text, published);
     }
   });
 }
@@ -141,7 +144,8 @@ export function breadth(spec) {
       const all = spec.families(item, ctx), named = new Set(all.filter(x => x != null)).size, gaps = all.filter(x => x == null).length;
       if (!named) return unknown('What the placements are is not published');
       const low = named / all.length, high = (named + gaps) / all.length, text = `${named} different ${named === 1 ? 'area' : 'areas'} in ${all.length} ${all.length === 1 ? 'placement' : 'placements'}`;
-      return answer === 'deep' ? between(1 - high, 1 - low, text) : between(low, high, text);
+      const published = (all.length - gaps) / all.length;
+      return answer === 'deep' ? between(1 - high, 1 - low, text, published) : between(low, high, text, published);
     }
   });
 }
@@ -167,7 +171,7 @@ export function salary(spec) {
       if (!(floor > 0)) return unknown('Say the lowest pay you would be comfortable with');
       const under = x => Math.max(0, 1 - (floor - x) / (floor * fall));
       const points = x => more !== 'more' ? x >= floor ? 1 : under(x) : x >= floor ? Math.min(1, 0.5 + (x - floor) / floor) : under(x) / 2;
-      return between(points(pay.low), points(pay.high), `${said(pay)} a ${period}, ${pay.low >= floor ? 'at or above' : pay.high >= floor ? 'around' : 'below'} your ${pounds(floor)}`);
+      return between(points(pay.low), points(pay.high), `${said(pay)} a ${period}, ${pay.low >= floor ? 'at or above' : pay.high >= floor ? 'around' : 'below'} your ${pounds(floor)}`, 1);
     },
     ...withMust(spec, (item, value, ctx) => {
       const pay = read(item, ctx), floor = number(value);
@@ -200,7 +204,7 @@ export function choice(spec) {
     evaluate(item, answer, ctx) {
       const values = read(item, ctx); if (!values.length) return unknown(missing);
       const wanted = [].concat(answer).map(String), points = values.map(v => wanted.includes(v) || (either && wanted.includes(either)) ? 1 : other);
-      return between(Math.min(...points), Math.max(...points), values.map(say).join(' or '));
+      return between(Math.min(...points), Math.max(...points), values.map(say).join(' or '), 1);
     },
     ...withMust(spec, (item, value, ctx) => {
       const values = read(item, ctx), hits = values.filter(v => v === String(value)).length, text = values.map(say).join(' or ');

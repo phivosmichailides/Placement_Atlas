@@ -2,14 +2,14 @@
  * home page when offline, so this narrower one takes over for these pages. Network first, so an update shows at once.
  * It only ever touches its own cache. */
 /* Written by scripts/pathways/stamp.py, here and in every link between these files. Each version has its own cache. */
-const VERSION = '20261225115636-738f008ccf';
+const VERSION = '20261225134852-00a8442b34';
 const CACHE = `atlas-pathways-${VERSION}`;
 const versioned = file => /^(app|data)\/|^styles\.css$/.test(file) ? `${file}?v=${VERSION}` : file;
 /* Everything a first visit needs to work offline afterwards. A test checks that no app file is missing. */
 const SHELL = ['index.html', 'styles.css', 'app/theme.js',
-  'app/core/allocation.js', 'app/core/catalogue.js', 'app/core/criteria.js', 'app/core/csv.js', 'app/core/dates.js', 'app/core/extras.js', 'app/core/flags.js', 'app/core/geo.js', 'app/core/html.js', 'app/core/idb.js', 'app/core/import.js', 'app/core/platform.js', 'app/core/ranking.js',
-  'app/core/recommend.js', 'app/core/score.js', 'app/core/searches.js', 'app/core/shortlist.js', 'app/core/specialty.js', 'app/core/store.js', 'app/core/xlsx.js', 'app/professions/dentistry.js', 'app/professions/medicine.js',
-  'app/ui/app.js', 'app/ui/dentistry.js', 'app/ui/map.js', 'app/ui/medicine.js', 'app/ui/pages.js', 'app/ui/parts.js', 'app/ui/saved.js',
+  'app/core/allocation.js', 'app/core/catalogue.js', 'app/core/criteria.js', 'app/core/csv.js', 'app/core/dates.js', 'app/core/explain.js', 'app/core/extras.js', 'app/core/facts.js', 'app/core/flags.js', 'app/core/geo.js', 'app/core/html.js', 'app/core/idb.js', 'app/core/import.js', 'app/core/platform.js', 'app/core/ranking.js',
+  'app/core/recommend.js', 'app/core/review.js', 'app/core/score.js', 'app/core/searches.js', 'app/core/setup.js', 'app/core/shortlist.js', 'app/core/specialty.js', 'app/core/store.js', 'app/core/xlsx.js', 'app/professions/dentistry.js', 'app/professions/medicine.js',
+  'app/ui/app.js', 'app/ui/dates.js', 'app/ui/dentistry.js', 'app/ui/explain.js', 'app/ui/facts.js', 'app/ui/map.js', 'app/ui/medicine.js', 'app/ui/pages.js', 'app/ui/parts.js', 'app/ui/review.js', 'app/ui/saved.js', 'app/ui/setup.js',
   'data/index.json', 'data/medicine.json', 'data/dentistry.json', 'data/medicine-sample.json', 'data/dentistry-sample.json',
   '/vendor/leaflet.js', '/vendor/leaflet.css', '/fonts/PlusJakartaSans-VariableFont_wght.woff2', '/placement-atlas-globe.svg'];
 self.addEventListener('install', e => e.waitUntil((async () => {

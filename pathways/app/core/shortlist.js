@@ -4,8 +4,8 @@
  *   saved: { id: { at, kind, name, note } }
  * The kind and the name are kept so that something that later leaves the catalogue can still be shown for what it was. The
  * name of something from a loaded file is not kept: the contents of that file stay out of this store (core/idb.js). */
-import { LIMITS } from './extras.js?v=20261225115636-738f008ccf';
-import { canShareId } from './platform.js?v=20261225115636-738f008ccf';
+import { LIMITS } from './extras.js?v=20261225134852-00a8442b34';
+import { canShareId } from './platform.js?v=20261225134852-00a8442b34';
 
 export const SAVED_LIMIT = LIMITS.saved, NOTE_LIMIT = LIMITS.note;
 
@@ -30,7 +30,7 @@ export function setNote(saved, id, text) {
 /** The list by kind, in the profession's own order, newest first. `sample` picks the made-up things or the real ones, never both.
  * Something that has left the catalogue has `item: null` and is still here. */
 export function byKind(saved, { kinds, cat, sample = false }) {
-  const rows = Object.entries(saved).map(([id, s], at) => { const item = cat.byId.get(id) || null; return { id, item, kind: kindIn(kinds, cat, id) || (kinds[s.kind] ? s.kind : null), name: s.name || '', note: s.note || '', at: s.at || '', place: at }; })
+  const rows = Object.entries(saved).map(([id, s], at) => { const item = cat.byId.get(id) || null; return { id, item, kind: kindIn(kinds, cat, id) || (Object.hasOwn(kinds, s.kind) ? s.kind : null), name: s.name || '', note: s.note || '', at: s.at || '', place: at }; })
     .filter(r => (r.item ? !!r.item.fictional : /^(med|den):(practice:)?sample/.test(r.id)) === sample)
     .sort((a, b) => b.at.localeCompare(a.at) || b.place - a.place);
   return [...Object.keys(kinds), null].map(kind => ({ kind, rows: rows.filter(r => r.kind === kind) })).filter(g => g.rows.length);

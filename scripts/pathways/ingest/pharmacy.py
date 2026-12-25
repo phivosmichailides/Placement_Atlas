@@ -136,7 +136,7 @@ def build(licence, reuse, text=None, positions=None):
             order += 1
             line.changed("rotations", id_, f"{order}.setting", raw, name, "the setting names the app uses")
             weeks = read(f"{order}.weeks", f"Length {n}", "rotations")
-            rotations.append({"itemId": id_, "order": order, "setting": name, **({"weeks": weeks} if weeks else {}), "siteBasis": "unknown"})   # the export does not say which place each setting is at
+            rotations.append({"itemId": id_, "order": order, "setting": name, **({"weeks": weeks} if weeks is not None else {}), "siteBasis": "unknown"})   # the export does not say which place each setting is at
         shown = f"{title} {employer}".upper()
         for n, found in enumerate(dict.fromkeys(c.replace(" ", "") for c in codes), 1):
             spaced, site = f"{found[:-3]} {found[-3:]}", f"pha:site:{found.lower()}"
@@ -145,8 +145,9 @@ def build(licence, reuse, text=None, positions=None):
             # The export gives a postcode inside a title, not the name of the place.
             sites.setdefault(site, {"id": site, "name": f"Place at {spaced}", "postcode": spaced, **({"lat": point[0], "lng": point[1], "precision": "postcode"} if point else {"precision": "unmapped"}), **src})
             links.append({"itemId": id_, "siteId": site, "order": n})
-        if amount := read("amount", "Salary", "compensation"): pay.append({"id": f"{id_}:pay", "itemId": id_, "basis": "salary", "amount": amount, "currency": "GBP", "period": "year", **src})
-        if weekly := read("weekly", "Hours Per Week", "hours"): hours.append({"itemId": id_, "weekly": weekly, **src})
+        # A published 0 is kept here too. Nobody is paid nought, so the checker reports it and a person looks.
+        if (amount := read("amount", "Salary", "compensation")) is not None: pay.append({"id": f"{id_}:pay", "itemId": id_, "basis": "salary", "amount": amount, "currency": "GBP", "period": "year", **src})
+        if (weekly := read("weekly", "Hours Per Week", "hours")) is not None: hours.append({"itemId": id_, "weekly": weekly, **src})
         eligibility.append({"id": f"{id_}:sponsorship", "itemId": id_, "rule": SPONSOR, "value": line.changed("eligibility", f"{id_}:sponsorship", "value", row.get("Skilled worker visa", ""), sponsorship(row), "yes, no or unknown"), **src})
     for id_, employer in employers.items():
         if len(kinds[id_]) == 1 and (kind := next(iter(kinds[id_]))): employer["kind"] = kind   # given only if every programme agrees
@@ -200,12 +201,18 @@ def checked(data, licence, reuse, today=RECEIVED):
     return quality.report(data, registry={SOURCE: registration(licence, reuse)}, today=today, held=reuse == "hold")
 
 
+def inside_repository(target):
+    """By name, and by asking the disk whether a folder above it is the repository, because one folder can be written in two ways: capitals
+    make no difference on most Macs and Windows machines. dump() never writes through a file that is already there, so a hard link is safe."""
+    return target.is_relative_to(ROOT) or any(p.exists() and p.samefile(ROOT) for p in target.parents)
+
+
 def main(args):
     option = lambda name: next((a.split("=", 1)[1] for a in args if a.startswith(f"--{name}=")), None)
     licence, reuse, out = option("licence"), option("reuse"), option("out")
     if not licence or reuse not in spec.SOURCE["reuse"].allowed or not (out or "--summary" in args): print(__doc__); return 2
     target = Path(out).resolve() if out else None
-    if target and target.is_relative_to(ROOT): print("The release may not be written inside the repository. Give a path outside it."); return 2
+    if target and inside_repository(target): print("The release may not be written inside the repository. Give a path outside it."); return 2
     data, line = build(licence, reuse)
     if target: dump(target, data); print("Wrote", target)
     if "--summary" in args: dump(SUMMARY, summary(data, line, checked(data, licence, reuse))); print("Wrote", SUMMARY.relative_to(ROOT))

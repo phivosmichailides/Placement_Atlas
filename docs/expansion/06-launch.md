@@ -11,7 +11,8 @@
 | By 7 April | 2027 dental schemes loaded. Scheme ranking opens. | The official list, due by April |
 | May | Scottish visits open on 21 and 24 May. Dental offers start on 18 May. | |
 | June | Practice lists, region by region as they are released. | Permission from each region |
-| Later | Accounts and sync, other languages, swipe mode. | Decision 4 |
+| Any time | Decide which staging features and datasets open to invited testers. | The privacy page first. See blocker 7 |
+| Later | Accounts and sync, other languages. | Decision 4 |
 
 Each step is separate from pharmacy, so none delays it.
 
@@ -60,16 +61,20 @@ Testers should know that:
 
 **Before accounts**
 
-6. The database plan is run on a test project first, with a backup of the live one. Section 10 of the privacy page is updated before sign-in opens, as it promises.
+6. The [migration plan](10-production-review.md#i-the-migration-plan) is followed: a backup that has been restored, then a test project, then the live one. Section 10 of the privacy page is updated before sign-in opens, as it promises.
+
+**Before staging features open to testers**
+
+7. Section 10 of the privacy page names what they save: things saved for later, saved searches, decisions, ticked dates and how much each area counts. Today it does not.
 
 **Before dentistry opens to everyone**
 
-7. The official 2027 scheme list is loaded and the June deadline conflict is settled with the national team.
+8. The official 2027 scheme list is loaded and the June deadline conflict is settled with the national team.
 
 ## Decisions for the owner
 
 1. **Merge this work.** Done. Both professions are open by invite link only.
 2. **Ask for reuse permission** from the UK Foundation Programme Office and NHS England's South West team.
 3. **Who to invite** to test, and when to open medicine to everyone.
-4. **Apply the database changes** to Supabase. Needed only for accounts.
+4. **Apply the database changes** to Supabase, two files. Needed only for accounts.
 5. **Pay for anything.** Nothing here costs money yet. The likely first cost is Supabase Pro, if the project is not on it already.

@@ -6,13 +6,18 @@ A field that is not described is allowed, because additions must not break older
 import datetime, re
 
 DATE = re.compile(r"20\d\d-\d\d-\d\d(T\d\d:\d\d)?\Z")
+ID_FORM = re.compile(r"[A-Za-z0-9][A-Za-z0-9:/._-]*\Z")   # ids go in addresses and are typed into code, so no spaces and no odd signs
+PREFIX = {"pharmacy": "pha:", "medicine": "med:", "dentistry": "den:"}   # of every id that shares the one namespace, apart from the short names of the pathways
 TRI = ("yes", "no", "see-page")
 STATUS = ("confirmed", "provisional", "historical", "fictional")
 
 # Rough boxes, drawn generously by hand: (south, north, west, east). They exist to catch a wrong place, a swapped pair or
 # a same-named town, and to make a person look. A box is not a border, so a point inside one proves nothing.
+# England takes four, because one box round Cornwall and Northumberland would also hold Dublin, and one round Kent and Norfolk would hold Calais.
+# nearby: places outside the UK that a UK foundation school still lists.
 COUNTRIES = {"GB": {"name": "the UK", "box": (49.8, 61, -8.3, 1.9), "nations": {
-    "England": (49.8, 55.9, -6.6, 1.9), "Scotland": (54.6, 61, -8.3, -0.6), "Wales": (51.3, 53.5, -5.5, -2.6), "Northern Ireland": (54.0, 55.4, -8.3, -5.3)}}}
+    "England": ((49.8, 51.3, -6.6, -1.9), (50.5, 51.3, -2.0, 1.5), (51.2, 55.9, -3.8, 1.5), (51.8, 53.1, 1.4, 1.8)), "Scotland": ((54.6, 61, -8.3, -0.6),), "Wales": ((51.3, 53.5, -5.5, -2.6),), "Northern Ireland": ((54.0, 55.4, -8.3, -5.3),)},
+    "nearby": {"Jersey": ((49.1, 49.3, -2.3, -1.95),), "Guernsey": ((49.4, 49.8, -2.75, -2.1),), "Isle of Man": ((54.0, 54.45, -4.9, -4.25),)}}}
 REGIONS = {"North East": (54.4, 55.9, -2.8, -0.7), "North West": (52.9, 55.3, -3.8, -1.8), "Yorkshire and the Humber": (53.2, 54.7, -2.7, 0.3), "East Midlands": (51.9, 53.7, -2.2, 0.5),
            "West Midlands": (51.7, 53.3, -3.3, -1.1), "Eastern": (51.4, 53.1, -0.9, 1.9), "London": (51.2, 51.8, -0.6, 0.4), "South East": (50.5, 52.3, -2.1, 1.6), "South West": (49.8, 52.2, -6.6, -1.4)}
 # Names used by the releases that mean one or more of the regions above.
@@ -23,7 +28,7 @@ POSTS = {"medicine": (6, 9)}
 
 
 class Field:
-    """kind: text, whole, number, flag, date, list, words (a list of texts) or object. Optional unless `required`.
+    """kind: id, text, whole, number, flag, date, list, words (a list of texts) or object. Optional unless `required`.
     null: may be written as null, which the first releases do. New tables leave the field out instead.
     link: the table the value must be found in. anywhere: that record may be in another release of the same profession."""
 
@@ -47,11 +52,11 @@ def need(kind="text", **more): return Field(kind, required=True, **more)
 def may(kind="text", **more): return Field(kind, **more)
 
 
-ID, SRC = need(), need()
+ID, SRC = need("id"), need()
 POINT = {"lat": may("number"), "lng": may("number")}
 BASIS = ("stated", "employer", "unknown")
 
-RELEASE = {"id": need(), "profession": need(allowed=("pharmacy", "medicine", "dentistry")), "pathway": need(), "cycle": need(), "title": need(), "dataStatus": need(),
+RELEASE = {"id": need("id"), "profession": need(allowed=("pharmacy", "medicine", "dentistry")), "pathway": need(), "cycle": need(), "title": need(), "dataStatus": need(),
            "scope": may(), "published": may("date"), "schemesFrom": may(), "country": may(allowed=tuple(COUNTRIES)), "entryYear": may("whole", low=2000, high=2100), "supersedes": may(null=True), "slot": may()}
 SOURCE = {"title": need(), "publisher": need(), "url": need(), "cycle": need(), "licence": need(), "retrieved": may("date", null=True), "sha256": may(null=True),
           "reuse": may(allowed=("publish", "facts-and-links", "hold")), "licenceUrl": may(), "attribution": may(), "verifiedOn": may("date"), "verifiedBy": may(), "firstRetrieved": may("date"), "accessNote": may()}
@@ -94,20 +99,20 @@ TABLES = {
     "conflicts": Table({"id": ID, "subject": need(), "field": need(), "values": need("list"), "resolution": may(), "note": may()}, strict=True,
                        nested={"values": Table({"value": Field("any", required=True), "src": SRC}, label=None)}),
     # What was said about a scheme in one past year. It is history, so the year is always given and it never changes the scheme itself.
-    "schemeFacts": Table({"id": ID, "schemeId": need(link="schemes", anywhere=True), "year": need(), "publishedName": may(), "type": may(), "statedPlaces": may("whole", low=0), "studyDay": may(),
-                          "allocationMethod": may(), "processYear": may(), "src": SRC}, strict=True, professions=("dentistry",)),
+    "schemeFacts": Table({"id": ID, "schemeId": need(link="schemes", anywhere=True), "year": need(), "publishedName": may(), "type": may(), "statedPlaces": may("whole", above=0), "studyDay": may(),
+                          "allocationMethod": may(), "processYear": may(), "src": SRC}, strict=True, professions=("dentistry",)),   # publishedName: only the title a person has read in the document itself
     # Average rent, in pounds a month, for the area round a place and not for the place itself. key: the `key` of a foundation school, or the region of a
     # dental scheme. match is the wording of whoever matched the place to an area, and matchKind sorts it into four, because pages must word each one
     # differently. areaName is the area the figure covers. Where no area was matched it repeats the place, and there is no figure and no month.
     "areaFacts": Table({"id": ID, "subject": need(allowed=("school", "region")), "key": need(), "town": may(), "areaName": need(), "match": need(), "matchKind": need(allowed=("firm", "approximate", "not-matched", "no-position")),
                         "areaType": may(), "areaCode": may(), "period": may(), "rentAll": may("number", above=0), "rentOneBed": may("number", above=0), "rentTwoBed": may("number", above=0), "annualChangePct": may("number"), "src": SRC}, strict=True),
 }
-WITH_ID = tuple(name for name, table in TABLES.items() if "id" in table.fields)
 # Top-level keys that are not tables. The two label lists come with the South West practices.
 OTHER_KEYS = ("schemaVersion", "release", "sources", "facilityLabels", "topicLabels")
 
-FILLERS = {"unknown", "n/a", "na", "tbc", "tba", "none", "null", "-", "not known", "not published"}
-WORDS = {"text": "text", "whole": "a whole number", "number": "a number", "flag": "true or false", "date": "a date", "list": "a list", "words": "a list of texts", "object": "an object"}
+FILLERS = {"unknown", "n/a", "na", "n/k", "nk", "tbc", "tba", "none", "nil", "null", "-", "--", "–", "—", "?", "...", "…", "not known", "not published", "not stated", "not given", "not available", "not applicable", "unspecified",
+           "to be confirmed", "to be announced"}
+WORDS = {"id": "text", "text": "text", "whole": "a whole number", "number": "a number", "flag": "true or false", "date": "a date", "list": "a list", "words": "a list of texts", "object": "an object"}
 
 
 def blank(value):
@@ -120,15 +125,23 @@ def is_number(value):
 
 
 def is_date(value):
+    """A real UK day, or a day and time. In the hour the clocks skip in March and the one that comes twice in October, a time
+    does not say when it is, and the database refuses it too."""
     if not (isinstance(value, str) and DATE.match(value)): return False
-    try: datetime.datetime.fromisoformat(value)
+    try: when = datetime.datetime.fromisoformat(value)
     except ValueError: return False
-    return True
+    return not (len(value) > 10 and when.month in (3, 10) and when.isoweekday() == 7 and when.day >= 25 and when.hour == 1)
+
+
+def backwards(start, end):
+    """True if the end is before the start. The times are compared only when both are given."""
+    if not (is_date(start) and is_date(end)): return False
+    return end < start if len(start) == len(end) else end[:10] < start[:10]
 
 
 def right_kind(kind, value):
     if kind == "any": return True
-    if kind in ("text", "date"): return isinstance(value, str)
+    if kind in ("id", "text", "date"): return isinstance(value, str)
     if kind == "whole": return isinstance(value, int) and not isinstance(value, bool)
     if kind == "number": return is_number(value)
     if kind == "flag": return isinstance(value, bool)
@@ -168,6 +181,7 @@ def row_problems(label, fields, row, strict=False):
             elif strict and name in row and not field.null: yield name, f"{label}: {name} is blank; leave it out"
             elif not strict and name in row and value is None and not field.null: yield name, f"{label}: {name} is empty; leave it out"
         elif not right_kind(field.kind, value): yield name, f"{label}: {name} should be {WORDS[field.kind]}"
+        elif field.kind == "id" and not ID_FORM.match(value): yield name, f"{label}: {name} may hold only letters, digits and : / . _ -"
         elif field.kind == "date" and not is_date(value): yield name, f"{label}: bad date {value}"
         elif field.allowed and value not in field.allowed: yield name, f"{label}: unknown {name} {value}"
         elif field.low is not None and value < field.low or field.high is not None and value > field.high or field.above is not None and value <= field.above: yield name, f"{label}: {name} cannot be {value}"
@@ -201,8 +215,19 @@ def inside(box, lat, lng):
     return south < lat < north and west < lng < east
 
 
-def swapped(box, lat, lng):
-    return not inside(box, lat, lng) and inside(box, lng, lat)
+def inside_any(boxes, lat, lng): return any(inside(box, lat, lng) for box in boxes)
+
+
+def nearby(land, lat, lng): return any(inside_any(boxes, lat, lng) for boxes in land["nearby"].values())
+
+
+def in_country(land, lat, lng):
+    """In one of its nations, or in one of the places nearby. The one large box round a country also holds parts of others."""
+    return nearby(land, lat, lng) or any(inside_any(boxes, lat, lng) for boxes in land["nations"].values())
+
+
+def swapped(land, lat, lng):
+    return not in_country(land, lat, lng) and in_country(land, lng, lat)
 
 
 def country(data):

@@ -14,10 +14,10 @@ Each release has a full report beside this file. A gap is something the source d
 | `den-2027-schemes` | Dental schemes, pathways and dates | provisional | 0 | 0 | 3 |
 | `med-sample` | Fictional sample programmes | fictional | 0 | 0 | 0 |
 | `med-ukfp-2027-schools` | UK Foundation Programme 2027: schools and dates | confirmed | 0 | 1 | 39 |
-| `den-rent-2026-11` | Average private rent by dental region, November 2026 | confirmed | 0 | 0 | 0 |
+| `den-rent-2026-11` | Average private rent by dental region, November 2026 | provisional | 0 | 0 | 0 |
 | `den-2026-scheme-facts` | What the 2026 dental scheme packs said | historical | 0 | 0 | 42 |
-| `den-2027-welsh-offers` | Wales: the rural offer (WERO) and academic posts, 2027 dates | provisional | 0 | 0 | 2 |
-| `med-rent-2026-11` | Average private rent around foundation school towns, November 2026 | confirmed | 0 | 0 | 0 |
+| `den-2027-welsh-offers` | Wales: the rural offer (WERO) and academic posts, 2027 dates | provisional | 0 | 1 | 2 |
+| `med-rent-2026-11` | Average private rent around foundation school towns, November 2026 | provisional | 0 | 0 | 0 |
 | `med-ukfp-2027-step` | UK Foundation Programme 2027: the STEP form | provisional | 0 | 0 | 2 |
 
 ## Fictional sample practices
@@ -67,7 +67,7 @@ No findings.
 | --- | --- |
 | facts-and-links: 13, publish: 100 | none-stated: 13, ogl-3.0: 100 |
 
-9 sources. The oldest was last read 1 day before this report, the newest 1 day. Read on the page and not downloaded: 0. Not dated: 0.
+9 sources. The oldest was last read 1 day before this report, the newest 1 day. Read by the research session and not by the importer: 0. Read with no copy kept: 0. Not dated: 0.
 
 | Finding | Severity | How many | First one |
 | --- | --- | --- | --- |
@@ -127,7 +127,7 @@ No findings.
 | --- | --- |
 | facts-and-links: 38 | none-stated: 38 |
 
-22 sources. The oldest was last read 1 day before this report, the newest 1 day. Read on the page and not downloaded: 0. Not dated: 0.
+22 sources. The oldest was last read 1 day before this report, the newest 1 day. Read by the research session and not by the importer: 0. Read with no copy kept: 0. Not dated: 0.
 
 | Finding | Severity | How many | First one |
 | --- | --- | --- | --- |
@@ -152,7 +152,7 @@ No findings.
 | --- | --- |
 | publish: 12 | ogl-3.0: 12 |
 
-1 source. The oldest was last read 1 day before this report, the newest 1 day. Read on the page and not downloaded: 0. Not dated: 0.
+1 source. The oldest was last read 1 day before this report, the newest 1 day. Read by the research session and not by the importer: 1. Read with no copy kept: 0. Not dated: 0.
 
 No findings.
 
@@ -175,7 +175,7 @@ No findings.
 | --- | --- |
 | facts-and-links: 8, publish: 35 | ogl-3.0: 35, ogl-unconfirmed: 8 |
 
-43 sources. The oldest was last read 1 day before this report, the newest 1 day. Read on the page and not downloaded: 0. Not dated: 0.
+43 sources. The oldest was last read 1 day before this report, the newest 1 day. Read by the research session and not by the importer: 43. Read with no copy kept: 0. Not dated: 0.
 
 | Finding | Severity | How many | First one |
 | --- | --- | --- | --- |
@@ -190,6 +190,8 @@ No findings.
 | --- | --- |
 | timeline | 11 |
 | rules | 2 |
+| conflicts | 1 |
+| conflicts.values | 2 |
 
 | Field | Given | Missing |
 | --- | --- | --- |
@@ -198,13 +200,14 @@ No findings.
 
 | Records by reuse | Records by licence |
 | --- | --- |
-| facts-and-links: 13 | no-republishing: 13 |
+| facts-and-links: 15 | no-republishing: 15 |
 
-4 sources. The oldest was last read 1 day before this report, the newest 0 days. Read on the page and not downloaded: 2. Not dated: 0.
+4 sources. The oldest was last read 1 day before this report, the newest 0 days. Read by the research session and not by the importer: 4. Read with no copy kept: 2. Not dated: 0.
 
 | Finding | Severity | How many | First one |
 | --- | --- | --- | --- |
-| source.read-by-hand | note | 2 | heiw-academic-dates was not downloaded by the importer: The dates are only in a picture, on a Welsh site that refuses automated reading. They were read by eye from the picture, so there is no fingerprint. |
+| conflict.declared | warning | 1 | Sources disagree about start of den:dft:2027:date:wero-offers: 2027-03-23 (heiw-wero-dates); 2027-04 (heiw-wero). Not settled. |
+| source.read-by-hand | note | 2 | heiw-academic-dates was not downloaded by the importer: The dates are only in a picture. The research session read them from it by eye. No copy was kept, so there is no fingerprint to compare a later copy with. |
 
 ## Average private rent around foundation school towns, November 2026
 
@@ -223,7 +226,7 @@ No findings.
 | --- | --- |
 | publish: 263 | ogl-3.0: 263 |
 
-1 source. The oldest was last read 1 day before this report, the newest 1 day. Read on the page and not downloaded: 0. Not dated: 0.
+1 source. The oldest was last read 1 day before this report, the newest 1 day. Read by the research session and not by the importer: 1. Read with no copy kept: 0. Not dated: 0.
 
 No findings.
 
@@ -244,7 +247,7 @@ No findings.
 | --- | --- |
 | facts-and-links: 1 | none-stated: 1 |
 
-1 source. The oldest was last read 0 days before this report, the newest 0 days. Read on the page and not downloaded: 1. Not dated: 0.
+1 source. The oldest was last read 0 days before this report, the newest 0 days. Read by the research session and not by the importer: 1. Read with no copy kept: 1. Not dated: 0.
 
 | Finding | Severity | How many | First one |
 | --- | --- | --- | --- |

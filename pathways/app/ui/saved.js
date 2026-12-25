@@ -1,10 +1,11 @@
 /* Saved: things kept for later, and saved searches. Every profession gets this page; its own words come from its module. */
-import { html } from '../core/html.js?v=20261225115636-738f008ccf';
-import { SEARCH_LIMIT, activeOf, isSample, readQuery, sharedPairs } from '../core/searches.js?v=20261225115636-738f008ccf';
-import { NOTE_LIMIT, byKind } from '../core/shortlist.js?v=20261225115636-738f008ccf';
-import { pageLink } from '../core/platform.js?v=20261225115636-738f008ccf';
-import { filtered, h1, kindsFor } from './pages.js?v=20261225115636-738f008ccf';
-import { badge, chip, empty, eyebrow, field, match, plural, stagingMark } from './parts.js?v=20261225115636-738f008ccf';
+import { html } from '../core/html.js?v=20261225134852-00a8442b34';
+import { SEARCH_LIMIT, activeOf, isSample, readQuery, sharedPairs } from '../core/searches.js?v=20261225134852-00a8442b34';
+import { NOTE_LIMIT, byKind } from '../core/shortlist.js?v=20261225134852-00a8442b34';
+import { pageLink } from '../core/platform.js?v=20261225134852-00a8442b34';
+import { filtered, h1, kindsFor } from './pages.js?v=20261225134852-00a8442b34';
+import { caveats, whyHere } from './explain.js?v=20261225134852-00a8442b34';
+import { badge, chip, empty, eyebrow, field, match, plural, stagingMark } from './parts.js?v=20261225134852-00a8442b34';
 
 export function savedPage(app) {
   const p = app.profession, x = app.extras.get(), kinds = app.mod.KINDS, own = { kinds, cat: app.cat };
@@ -16,11 +17,11 @@ export function savedPage(app) {
     : html`<section><h2>Saved searches <span class="count">${searches.length}</span></h2>${searches.length ? html`<ul class="searches cards">${searches.map(s => searchRow(app, s))}</ul>` : html`<p class="small">None yet. In Explore, choose some filters and then Save this search.</p>`}${x.searches.length >= SEARCH_LIMIT && html`<p class="small">You have ${SEARCH_LIMIT}, which is as many as you can keep.</p>`}</section>
     ${groups.map(g => html`<section><div class="split"><h2>${g.kind ? kinds[g.kind].many : 'Other'} <span class="count">${g.rows.length}</span></h2><button class="btn" data-act="exportsaved" data-kind="${g.kind || ''}">Download spreadsheet<span class="sr"> of saved ${g.kind ? kinds[g.kind].many.toLowerCase() : 'things'}</span></button></div>
       <ul class="saved-${g.kind || 'other'} cards">${g.rows.map(r => itemRow(app, g.kind, r))}</ul></section>`)}
-    ${groups.length > 0 && html`<p class="small">Newest first. This order is not a ranking.</p>`}`}</div>`;
+    ${groups.length > 0 && html`<p class="small">Newest first. This order is not a ranking.</p>${groups.some(g => g.kind && g.rows.some(r => r.item && app.score(g.kind, r.item).state !== 'not-personalised')) && caveats(app)}`}`}</div>`;
 }
 
 function searchRow(app, s) {
-  const p = app.profession, specs = app.filterSpecs(s.kind), kind = app.mod.KINDS[s.kind], ours = kind && kindsFor(app).includes(s.kind), f = readQuery(specs, s.query);
+  const p = app.profession, specs = app.filterSpecs(s.kind), kind = app.wordsFor(s.kind), ours = kind && kindsFor(app).includes(s.kind), f = readQuery(specs, s.query);
   // Counted now, from what is on the page. It is never kept, so it cannot be out of date.
   const n = ours ? filtered(app, s.kind, f).length : 0, about = kind ? activeOf(specs, f, app.items(s.kind), app.cat).map(a => a.label) : [];
   const pairs = sharedPairs(specs, s.query), open = !!kind && !!pageLink({ profession: p, page: 'explore', kind: s.kind, search: pairs }), error = app.searchError?.at === s.id && app.searchError.text;
@@ -35,5 +36,5 @@ function itemRow(app, kind, { id, item, name, note }) {
   const box = html`<label class="field"><span>Your note<span class="sr"> about ${title}</span></span><textarea rows="2" maxlength="${NOTE_LIMIT}" data-change="savednote" data-owner="${app.profession}" data-id="${id}" data-key="savednote-${id}">${note}</textarea></label>`;
   if (!item) return html`<li class="card gone"><div><h3>${title}</h3><p><b>No longer listed.</b> It may have left the published list, or come from a file that is not loaded now.</p>${!name && html`<p class="small">${id}</p>`}</div>${box}<div class="actions">${app.dropButton(id, title)}</div></li>`;
   return html`<li class="card ${item.fictional ? 'is-sample' : ''}"><div class="card-main"><div>${c.eyebrow && eyebrow(c.eyebrow)}<h3><a href="${c.href}">${title}</a></h3><p class="chips">${stagingMark(item)}${item.dataStatus !== 'confirmed' && badge(item.dataStatus)}${c.chips.filter(Boolean).map(chip)}</p></div>${app.mod.CRITERIA[kind]?.length > 0 && result.state !== 'not-personalised' && match(result, { to: app.prefsLink(kind) })}</div>
-    ${box}${c.locked ? html`<div class="actions"><a class="btn" href="${c.href}">Details</a>${app.keepButtons(kind, item, { drop: true })}</div>` : app.actions(kind, item, { saved: true })}</li>`;
+    ${whyHere(app, kind, item, 4)}${box}${c.locked ? html`<div class="actions"><a class="btn" href="${c.href}">Details</a>${app.keepButtons(kind, item, { drop: true })}</div>` : html`${!app.inList(kind, item) && !app.list(kind).order.includes(item.id) && html`<p class="small">${app.profession === 'medicine' ? 'Outside your current school or group' : 'Outside your current scheme'}, so it cannot go in this ranking.</p>`}${app.actions(kind, item, { saved: true })}`}</li>`;
 }

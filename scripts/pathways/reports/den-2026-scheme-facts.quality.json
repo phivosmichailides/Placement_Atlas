@@ -29,9 +29,9 @@
     "share": 1.0
    },
    "publishedName": {
-    "have": 43,
-    "missing": 0,
-    "share": 1.0
+    "have": 0,
+    "missing": 43,
+    "share": 0.0
    },
    "type": {
     "have": 43,
@@ -87,301 +87,301 @@
   "staleAfterDays": 60,
   "list": {
    "dft-pack-2026-east-midlands-derbyshire": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-east-midlands-leicestershire-and-northamptonshire": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-east-midlands-lincolnshire-and-nottinghamshire": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-east-midlands-nottinghamshire-and-leicestershire": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-ni-northern-ireland": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-north-east-central": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-north-east-north": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-north-east-south": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-north-east-west": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-north-west-cheshire-and-merseyside": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-north-west-greater-manchester-north": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-north-west-greater-manchester-south": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-north-west-region-jdfct": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-south-west-bath-and-west": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-south-west-bath-longitudinal": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-south-west-bristol-and-south-cotswold": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-south-west-devon-and-coastal": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-south-west-dorset-and-wiltshire": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-south-west-plymouth-jdfct": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-south-west-plymouth-longitudinal": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-south-west-somerset": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-south-west-taunton-longitudinal": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-south-west-torbay-jdfct": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-south-west-west-devon-and-cornwall": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-thames-wessex-berkshire": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-thames-wessex-buckinghamshire": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-thames-wessex-hampshire": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-thames-wessex-oxfordshire": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-thames-wessex-winchester": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-wales-cardiff-and-barry": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-wales-glamorgan-vale-and-beacons": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-wales-newport-and-east-wales": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-wales-north-wales": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-wales-region-longitudinal": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-wales-swansea-and-west-wales": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-wales-swansea-vale": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-west-midlands-birmingham-and-solihull": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-west-midlands-coventry-warwickshire": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-west-midlands-herefordshire-and-worcestershire": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-west-midlands-region-jdfct": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-west-midlands-shropshire-telford-and-wrekin": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-west-midlands-staffordshire-and-stoke-on-trent": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "dft-pack-2026-yorkshire-humber-region-jdfct": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,

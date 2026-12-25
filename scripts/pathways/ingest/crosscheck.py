@@ -1,7 +1,7 @@
 """The published dates set against the research session's tables, which were collected separately from the same official
 pages. A difference is reported with both dates and both sources. Neither side is ever changed here: a person decides.
 """
-import csv, re
+import csv, functools, re
 from common import ROOT
 from ingest import spec
 
@@ -50,6 +50,14 @@ PATHWAYS = {"UKFP": "ukfp", "SFP": "ukfp", "DFT": "dft", "DVT": "dvt"}   # the r
 
 def table(name):
     with open(RESEARCH / name, encoding="utf-8-sig", newline="") as file: return list(csv.DictReader(file))
+
+
+@functools.lru_cache(None)
+def register():
+    """{address: rows} of the research session's own list of the pages it saved, with the day and the fingerprint of each copy."""
+    out = {}
+    for row in table("source_register.csv"): out.setdefault(row["url"], []).append(row)
+    return out
 
 
 def differs(a, b):

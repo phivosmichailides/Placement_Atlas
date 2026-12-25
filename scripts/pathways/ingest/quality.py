@@ -14,10 +14,10 @@ The published dates are also set against the research session's tables (crossche
 import collections, datetime, json, math, re, sys, unicodedata
 from pathlib import Path
 if __name__ == "__main__": sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import DATA, HELD, ROOT, SOURCES, STAGING, dump, load_lock
+from common import DATA, HELD, ROOT, SOURCES, STAGING, dump, load_lock, read_json
 from geo import REGIONS as SCHOOL_REGIONS
 from ingest import crosscheck, spec
-from ingest.provenance import REPORTS, by_hand, report_path
+from ingest.provenance import REPORTS, by_hand, copies_in, report_path
 
 SEVERITY = ("error", "warning", "note")
 STALE_AFTER = 60     # days. A source can set its own staleAfterDays in sources.json
@@ -149,11 +149,19 @@ def date_clashes(events):
                 if end := clash(a, b): yield ra, a, rb, b, end
 
 
+def settled(rows, a, b, end):
+    """True if a `conflicts` record names one of the two events, holds both dates, and says what was decided."""
+    return any(row.get("subject") in (a.get("id"), b.get("id")) and row.get("field") == end and has_value(row.get("resolution")) and {a[end], b[end]} <= {str(v.get("value")) for v in spec.rows(row, "values")} for row in rows)
+
+
+SETTLE = "A page would show both. Settle it, or add a record to conflicts[] with both dates and what was decided."
+
+
 def conflicts(data):
     for row in spec.rows(data, "conflicts"):
         said = "; ".join(f"{v.get('value')} ({v.get('src')})" for v in spec.rows(row, "values"))
-        settled = has_value(row.get("resolution"))
-        yield finding("note" if settled else "warning", "conflict.declared", f"Sources disagree about {row.get('field')} of {row.get('subject')}: {said}." + (f" Settled: {row['resolution']}" if settled else " Not settled."), "conflicts", row.get("id"), row.get("field"))
+        done = has_value(row.get("resolution"))
+        yield finding("note" if done else "warning", "conflict.declared", f"Sources disagree about {row.get('field')} of {row.get('subject')}: {said}." + (f" Settled: {row['resolution']}" if done else " Not settled."), "conflicts", row.get("id"), row.get("field"))
     for school in spec.rows(data, "schools"):
         for year, whole in sorted((school.get("firstPreferences") or {}).items()):
             if not isinstance(whole, dict): continue
@@ -164,7 +172,7 @@ def conflicts(data):
                 if abs(first / places - ratio) > RATIO_SLACK:
                     yield finding("warning", "conflict.ratio", f"{school.get('name')} {year}: the published {name}ratio is {ratio}, but {first} ÷ {places} is {first / places:.2f}.", "schools", school.get("id"), f"firstPreferences.{year}")
     for _, a, _, b, end in date_clashes([(data["release"], r) for r in spec.rows(data, "timeline")]):
-        yield finding("warning", "conflict.date", f"“{a['title']}” has two dates for its {end}: {a[end]} ({a.get('src')}) and {b[end]} ({b.get('src')}).", "timeline", b.get("id"), end)
+        if not settled(spec.rows(data, "conflicts"), a, b, end): yield finding("error", "conflict.date", f"“{a['title']}” has two dates for its {end}: {a[end]} ({a.get('src')}) and {b[end]} ({b.get('src')}). {SETTLE}", "timeline", b.get("id"), end)
 
 
 def positions(data):
@@ -198,19 +206,32 @@ def geography(data):
     for table, record, p, name, nations, stated, regions in positions(data):
         lat, lng = p["lat"], p["lng"]
         if not has_value(p.get("precision")): unmarked[table] += 1
-        if spec.swapped(land["box"], lat, lng):
+        if spec.swapped(land, lat, lng):
             yield finding("error", "geography.swapped", f"{name} is at {lat}, {lng}. The latitude and longitude look swapped.", table, record, "lat"); continue
-        if not spec.inside(land["box"], lat, lng):
+        if not spec.in_country(land, lat, lng):
             yield finding("error", "geography.outside-country", f"{name} is at {lat}, {lng}, which is outside {land['name']}.", table, record, "lat"); continue
+        if not stated and spec.nearby(land, lat, lng): continue   # Jersey, for one, is in no nation or region of the UK, and a school in England lists it
         # One user of a place can be across a border, so a place is only odd if it fits none of the nations that use it.
         boxes = [land["nations"].get(n) for n in nations]
-        if boxes and all(boxes) and not any(spec.inside(b, lat, lng) for b in boxes):
+        if boxes and all(boxes) and not any(spec.inside_any(b, lat, lng) for b in boxes):
             yield finding("error" if stated else "warning", "geography.outside-nation", f"{name} is at {lat}, {lng}, which is not in {' or '.join(sorted(nations))}.", table, record, "lat"); continue
         parts = [[r] if r in spec.REGIONS else list(spec.REGION_NAMES.get(r, ())) for r in regions]
         if parts and all(parts) and not any(spec.inside(spec.REGIONS[r], lat, lng) for part in parts for r in part):
             yield finding("warning", "conflict.region", f"{name} is at {lat}, {lng}, which is well outside {' and '.join(sorted(regions))}. The region boxes are rough, so check it by hand.", table, record, "lat")
     for table, n in unmarked.items():
         yield finding("note", "geography.no-precision", f"{n} mapped places in {table} do not say how exact the position is.", table, None, "precision")
+
+
+FREE_TEXT = ("release", "timeline", "rules", "stages", "eligibility", "conflicts", "schemeFacts", "areaFacts")   # tables with no field for an address
+POSTCODE = re.compile(r"\b[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}\b")
+
+
+def addresses(data):
+    """A full postcode in a table that has no place for one. It can be somebody's address, so a person looks."""
+    for name in FREE_TEXT:
+        for row in [data["release"]] if name == "release" else spec.rows(data, name):
+            for field, value in row.items():
+                if isinstance(value, str) and (m := POSTCODE.search(re.sub(r"https?://\S+", " ", value))): yield finding("warning", "text.postcode", f"{row.get('id')} has the postcode {m.group()} in its {field}. Check that it is not a person's address.", name, row.get("id"), field)
 
 
 def pointed_at(value, skip=("sources",)):
@@ -223,6 +244,14 @@ def pointed_at(value, skip=("sources",)):
         for v in value: yield from pointed_at(v, ())
 
 
+def moved_on(entry, sha):
+    """True if the newest copy does not say what the copy with this fingerprint said. A page can carry a token that changes every
+    time, so where both copies were read, their readable text is compared and not the files."""
+    if entry["sha256"] == sha: return False
+    was = next((c.get("content") for c in copies_in(entry) if c["sha256"] == sha), None)
+    return not (was and was == entry.get("content"))
+
+
 def report(release, review_items=None, registry=None, lock=None, today=None, held=False, stale_after=STALE_AFTER):
     """Everything worth knowing about one release, as plain data. The same input and date always give the same report.
     release is the whole file. registry is the `sources` part of sources.json, and is the committed one if not given.
@@ -230,7 +259,7 @@ def report(release, review_items=None, registry=None, lock=None, today=None, hel
     whole, data = release, spec.readable(release)
     registry, lock, today = SOURCES if registry is None else registry, lock or {}, datetime.date.fromisoformat(str(today or datetime.date.today()))
     head, sources, fictional = data["release"], data["sources"], data["release"].get("dataStatus") == "fictional"
-    found = [*structure(whole), *duplicates(data), *conflicts(data), *geography(data)]
+    found = [*structure(whole), *duplicates(data), *conflicts(data), *geography(data), *addresses(data)]
 
     uses, ages = collections.Counter(pointed_at(data)), {}
     for source_id, source in sorted(sources.items()):
@@ -238,7 +267,8 @@ def report(release, review_items=None, registry=None, lock=None, today=None, hel
         seen = max((d[:10] for d in (source.get("retrieved"), source.get("verifiedOn")) if spec.is_date(d)), default=None)
         age = (today - datetime.date.fromisoformat(seen)).days if seen else None
         limit = meta.get("staleAfterDays") or stale_after
-        ages[source_id] = {"readBy": "nobody" if fictional else "a person" if by_hand(source) else "the pipeline", "retrieved": source.get("retrieved"), "verifiedOn": source.get("verifiedOn"), "ageDays": age, "records": uses[source_id]}
+        ages[source_id] = {"readBy": "nobody" if fictional else "the research session" if meta.get("from") == "research" else "a person" if by_hand(source) else "the pipeline", "retrieved": source.get("retrieved"), "verifiedOn": source.get("verifiedOn"), "ageDays": age, "records": uses[source_id]}
+        if by_hand(source): ages[source_id]["saved"] = False
         say = lambda severity, rule, message, field=None: found.append(finding(severity, rule, message, "sources", source_id, field))
         if not uses[source_id]: say("warning", "source.not-pointed-at", f"{source_id} is listed as a source, but no record points to it. Facts taken from it cannot be traced to it.")
         if fictional: continue
@@ -247,8 +277,9 @@ def report(release, review_items=None, registry=None, lock=None, today=None, hel
         elif age < 0: say("warning", "source.future-date", f"{source_id} says it was read on {seen}, which is after this report.", "retrieved")
         elif age > limit: say("warning", "source.stale", f"{source_id} was last read {age} days ago. The limit is {limit} days.", "verifiedOn" if by_hand(source) else "retrieved")
         if by_hand(source): say("note", "source.read-by-hand", f"{source_id} was not downloaded by the importer: {source['accessNote']}", "accessNote")
-        elif lock.get(source_id, {}).get("sha256") and source.get("sha256") and lock[source_id]["sha256"] != source["sha256"]:
-            say("warning", "source.newer-copy", f"{source_id} has been downloaded again since this release was made, and the file was different.", "sha256")
+        elif lock.get(source_id, {}).get("sha256") and source.get("sha256") and moved_on(lock[source_id], source["sha256"]):
+            say("warning", "source.newer-copy", f"{source_id} has been downloaded again since this release was made, and what it says was different.", "sha256")
+        if by_hand(source) and lock.get(source_id): say("warning", "source.copy-to-compare", f"A copy of {source_id} was saved on {lock[source_id].get('retrieved')}. Somebody should check the release against it, and then the source can be dated and fingerprinted.", "accessNote")
         reuse = meta.get("reuse")
         if not held:
             if reuse == "hold": say("error", "licence.hold", f"{source_id} may not be published, but it is in a file that is.", "reuse")
@@ -281,8 +312,20 @@ def report(release, review_items=None, registry=None, lock=None, today=None, hel
 COMMON = ("rules", "pathways", "regions", "specialties", "employers", "stages")
 
 
-def between(releases, registry=None, today=None):
-    """What can only be seen by comparing releases: one id in two of them, one event with two dates, and registered
+def slot_of(head):
+    """What a release is a list of. Without a slot, it is what its id says after the year, as the database reads it."""
+    return head.get("slot") or f"{head.get('pathway')}:{head.get('cycle')}:{str(head.get('id')).partition('-' + str(head.get('cycle')) + '-')[2] or head.get('id')}"
+
+
+def replaces(new, old, published):
+    """True if `new` takes the place of `old`. Saying so is not enough: it must be the same list (a new one that names no slot takes the
+    old one's, as in the database), and they may not both be published, because then nothing has been replaced and a page shows both."""
+    return (new.get("supersedes") == old.get("id") and all(new.get(k) == old.get(k) for k in ("profession", "pathway", "cycle"))
+            and (not new.get("slot") or new["slot"] == slot_of(old)) and not {new.get("id"), old.get("id")} <= set(published))
+
+
+def between(releases, registry=None, today=None, published=()):
+    """published: the ids of the releases in pathways/data/. What can only be seen by comparing releases: one id in two of them, one event with two dates, and registered
     sources that nothing uses. Two professions never share a catalogue, so they are never compared with each other."""
     registry, found, homes = SOURCES if registry is None else registry, [], collections.defaultdict(list)
     today, releases = datetime.date.fromisoformat(str(today or datetime.date.today())), [spec.readable(r) for r in releases]
@@ -291,17 +334,23 @@ def between(releases, registry=None, today=None):
         for name, table in spec.TABLES.items():
             for row in spec.rows(data, name):
                 if "id" in table.fields and has_value(row.get("id")): homes[head.get("profession"), "" if table.shared else name, row["id"]].append((head, name, row))
-    replaces = lambda a, b: a.get("supersedes") == b.get("id") or b.get("supersedes") == a.get("id")
+    replaced = lambda a, b: replaces(a, b, published) or replaces(b, a, published)
+    heads = {d["release"].get("id"): d["release"] for d in releases}
+    for head in heads.values():
+        old = heads.get(head.get("supersedes"))
+        if not old: continue
+        if replaces(head, old, published): found.append(finding("note", "release.replaces", f"{head['id']} takes the place of {old['id']}, so the two were not compared. {old['id']} must be withdrawn when it is published.", "release", head["id"], "supersedes"))
+        else: found.append(finding("error", "release.replaces", f"{head['id']} says it takes the place of {old['id']}, but " + ("both are published." if {head["id"], old["id"]} <= set(published) else "they are not the same list."), "release", head["id"], "supersedes"))
     for (_, _, key), group in homes.items():
         for i, (ra, name, a) in enumerate(group):
             for rb, other, b in group[i + 1:]:
-                if ra.get("id") == rb.get("id") or replaces(ra, rb): continue
+                if ra.get("id") == rb.get("id") or replaced(ra, rb): continue
                 same = name == other and a == b
                 severity = "note" if same else "warning" if name in COMMON and name == other else "error"
                 found.append(finding(severity, "duplicate.across-releases", f"{key} is in {ra.get('id')} and in {rb.get('id')}, " + ("and is the same in both." if same else "and is not the same. The pages would keep only one."), other, key, "id"))
     for ra, a, rb, b, end in date_clashes([(d["release"], r) for d in releases for r in spec.rows(d, "timeline")]):
-        if ra.get("id") != rb.get("id") and not replaces(ra, rb):
-            found.append(finding("warning", "conflict.date", f"“{a['title']}” has two dates for its {end}: {a[end]} in {ra.get('id')} and {b[end]} in {rb.get('id')}.", "timeline", b.get("id"), end))
+        if ra.get("id") != rb.get("id") and not replaced(ra, rb) and not settled([c for d in releases if d["release"].get("id") in (ra.get("id"), rb.get("id")) for c in spec.rows(d, "conflicts")], a, b, end):
+            found.append(finding("error", "conflict.date", f"“{a['title']}” has two dates for its {end}: {a[end]} in {ra.get('id')} and {b[end]} in {rb.get('id')}. {SETTLE}", "timeline", b.get("id"), end))
     for key, group in repeats([d["release"] for d in releases], lambda r: r.get("id")): found.append(finding("error", "duplicate.release", f"{len(group)} files hold a release called {key}.", "release", key, "id"))
     used = {s for data in releases for s in pointed_at(data)}
     listed = {s for data in releases for s in data["sources"]}
@@ -340,8 +389,8 @@ def readme(reports, across, research=None):
         ages, listed = [s["ageDays"] for s in r["sources"]["list"].values() if s["ageDays"] is not None], r["sources"]["list"].values()
         if r["release"]["dataStatus"] == "fictional": out += ["", "Made-up data, so there is no outside source to date."]
         else:
-            hand = sum(s["readBy"] == "a person" for s in listed)
-            out += ["", f"{many(len(listed), 'source')}. " + (f"The oldest was last read {many(max(ages), 'day')} before this report, the newest {many(min(ages), 'day')}. " if ages else "None says when it was read. ") + f"Read on the page and not downloaded: {hand}. Not dated: {len(listed) - len(ages)}."]
+            hand, session = sum(s.get("saved") is False for s in listed), sum(s["readBy"] == "the research session" for s in listed)
+            out += ["", f"{many(len(listed), 'source')}. " + (f"The oldest was last read {many(max(ages), 'day')} before this report, the newest {many(min(ages), 'day')}. " if ages else "None says when it was read. ") + f"Read by the research session and not by the importer: {session}. Read with no copy kept: {hand}. Not dated: {len(listed) - len(ages)}."]
         out += table_of(r["findings"])
     out += ["", "## Between releases", "", f"Compared {len(across['releases'])} releases on {across['generated']}: the same id twice, the same event with two dates, and registered sources that nothing uses.", *table_of(across["findings"])]
     if research:
@@ -371,19 +420,22 @@ def everything(files=None, today=None, stale_after=STALE_AFTER):
     from validate import release_files
     out, lock = [], load_lock()
     for path in map(lambda p: Path(p).resolve(), files or release_files(DATA, STAGING, HELD)):
-        data = json.loads(path.read_text("utf-8"))
+        data = read_json(path)
         items = review_for(path, str(data.get("release", {}).get("id"))) if path.parent in (DATA, STAGING, HELD) else []
-        out.append((path, data, report(data, items, SOURCES, lock, today, held=path.parent.name == "held", stale_after=stale_after)))
+        out.append((path, data, report(data, items, SOURCES, lock, today, held=path.parent == HELD.resolve(), stale_after=stale_after)))
     return out
+
+
+def in_public(done): return {str(d.get("release", {}).get("id")) for path, d, _ in done if path.parent == DATA.resolve()}
 
 
 def outputs(done, today=None):
     """{path: content} of every file --write would save. Held releases go to the git-ignored folder, on their own."""
     out = {}
     for held, folder in ((False, REPORTS), (True, HELD / "reports")):
-        part = [(d, r) for path, d, r in done if (path.parent == HELD) == held]
+        part = [(d, r) for path, d, r in done if (path.parent == HELD.resolve()) == held]
         if not part: continue
-        across = between([d for _, d, _ in done] if held else [d for d, _ in part], SOURCES, today)
+        across = between([d for _, d, _ in done] if held else [d for d, _ in part], SOURCES, today, in_public(done))
         out |= {report_path(r["release"]["id"], "quality", folder): r for _, r in part}
         out[folder / "between-releases.json"] = across
         research = None if held else against_research([d for d, _ in part], today)
@@ -408,7 +460,7 @@ def main(args):
     files, today, stale_after = [a for a in args if not a.startswith("--")], option("today") or datetime.date.today().isoformat(), int(option("stale-after") or STALE_AFTER)
     if "--write" in args and files: print("--write covers every release, so that the summary is complete. Leave the file names out."); return 2
     done = everything(files, today, stale_after)
-    across = between([d for _, d, _ in done], SOURCES, today) if not files or len(files) > 1 else None
+    across = between([d for _, d, _ in done], SOURCES, today, in_public(done)) if not files or len(files) > 1 else None
     research = against_research([d for _, d, _ in done], today)
     for title, result in [(r["release"]["id"], r) for *_, r in done] + ([("between releases", across)] if across else []) + ([("dates set against the research", research)] if research else []):
         print(f"{title}: " + ", ".join(f"{n} {s}{'' if n == 1 else 's'}" for s, n in result["severity"].items()))

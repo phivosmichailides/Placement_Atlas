@@ -7,7 +7,8 @@
  * It opens nothing that is closed. On the live site it is off until asked for; on a developer's computer it is on until turned off.
  * This only controls what the page shows. It is not access control: anything private has to be protected by the database. */
 export const PRODUCTION = { medicine: 'beta', dentistry: 'beta' };
-const LIVE = /(^|\.)(placementatlas\.co\.uk|github\.io)$/;
+/** The live site, also when its name is written with a dot at the end, which browsers keep. */
+const LIVE = /(^|\.)(placementatlas\.co\.uk|github\.io)\.?$/;
 const KEY = 'atlas-pathways-beta', STAGE = 'atlas-pathways-stage';
 
 /** Remembered on this device, like the invite. Turning it off is remembered too, or it would come back at the next link on a developer's computer. */

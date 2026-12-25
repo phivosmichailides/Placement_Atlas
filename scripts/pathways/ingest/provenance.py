@@ -5,17 +5,21 @@ from pathlib import Path
 REPORTS = Path(__file__).resolve().parents[1] / "reports"
 # Fields a source may carry beyond the first seven. They are published only when somebody has filled them in.
 EXTRAS = ("licenceUrl", "attribution", "verifiedOn", "verifiedBy", "accessNote")
+# What a release says about a source and the register decides. A release may repeat these and may not change them.
+DECIDED = ("title", "publisher", "url", "cycle", "licence", *EXTRAS)
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
 
 
 def by_hand(entry):
-    """A page a person read because the site refuses automated reading. The note says so."""
+    """A page that was read and not saved. The note says why. If the register also says `notYetSaved`, nothing is known to stop
+    the importer from saving a copy, so fetch.py asks for one, and the site's own rules decide."""
     return bool((entry.get("accessNote") or "").strip())
 
 
 def extras(meta, seen):
-    """The extra fields to publish for one source. Nothing is added for a source that has none of them, so a release made
-    before these existed is rebuilt byte for byte. `reuse` is known for every source, so it only goes out with the others."""
+    """The extra fields to publish for one source. Nothing is added for a source that has none of them, so with the lock file
+    as it was, a release made before these existed is rebuilt byte for byte. The first fetch after that gives every lock entry
+    a `firstRetrieved`, so the next build adds it to every source, once, even if no page changed. `reuse` is known for every source, so it only goes out with the others."""
     out = {k: meta[k] for k in EXTRAS if meta.get(k)}
     if out: out = {"reuse": meta["reuse"], **out}
     if seen.get("firstRetrieved") and not by_hand(meta): out["firstRetrieved"] = seen["firstRetrieved"]
@@ -24,13 +28,30 @@ def extras(meta, seen):
 
 def lock_entry(old, today, sha, content, size):
     """The lock record after a page was read. `retrieved`, `sha256`, `content` and `bytes` are what they always were.
-    `firstRetrieved` is the first day this content was seen. `history` gains one short line when the content changes, and
-    lines are never edited or removed."""
+    `firstRetrieved` is the first day this content was seen. `history` gains one short line for each earlier copy that was
+    not the same file, and lines are never edited or removed. Its `content` says whether the readable text was the same:
+    many pages carry a token that changes every time, and a release made from the earlier copy must still be recognised."""
     same, history = old.get("content") == content, list(old.get("history", []))
-    if old and not same:
-        history.append({"from": old.get("firstRetrieved") or old.get("retrieved"), "to": old.get("retrieved"), "sha256": old.get("sha256")})
+    if old and old.get("sha256") != sha:
+        history.append({"from": old.get("firstRetrieved") or old.get("retrieved"), "to": old.get("retrieved"), "sha256": old.get("sha256"), "content": old.get("content")})
     return {"retrieved": today, "sha256": sha, "content": content, "bytes": size,
             "firstRetrieved": (old.get("firstRetrieved") or old.get("retrieved") or today) if same else today, "checked": today, **({"history": history} if history else {})}
+
+
+def copies_in(entry):
+    """Every copy one lock entry knows: the days it was seen, its fingerprint and that of its readable text."""
+    return [{"from": entry.get("firstRetrieved") or entry.get("retrieved"), "to": entry.get("retrieved"), "sha256": entry.get("sha256"), "content": entry.get("content")}, *entry.get("history", [])] if entry else []
+
+
+def register_problems(source_id, source, registered, copies):
+    """What a release says about a source must be what the register says, and its fingerprint must be of a copy somebody really
+    took on that day. copies: the known ones, or None for a source that nobody saved."""
+    for field in DECIDED:
+        if source.get(field) != registered.get(field): yield f"source {source_id}: {field} is not what the register says"
+    if by_hand(source) or by_hand(registered) or not source.get("sha256"): return
+    known = [c for c in copies if c["sha256"] == source["sha256"]]
+    if not known: yield f"source {source_id}: there is no record of a copy with this fingerprint"
+    elif not any(str(c["from"]) <= str(source.get("retrieved")) <= str(c["to"]) for c in known): yield f"source {source_id}: the copy with this fingerprint was not taken on {source.get('retrieved')}"
 
 
 def source_problems(source_id, source, registered):

@@ -44,7 +44,8 @@ class Catalogue(unittest.TestCase):
         ids = [i["originalId"] for i in self.data["items"]]; self.assertEqual(len(set(ids)), 4064); self.assertTrue(all(i.endswith("/" + x["details"]["code"]) for i, x in zip(ids, self.data["items"])))
 
     def test_it_passes_the_same_checks_as_every_other_release(self):
-        with mock.patch.object(validate, "SOURCES", {pharmacy.SOURCE: pharmacy.registration("test", "hold")}):
+        s = self.data["sources"][pharmacy.SOURCE]; taken = [{"from": s["retrieved"], "to": s["retrieved"], "sha256": s["sha256"]}]
+        with mock.patch.multiple(validate, SOURCES={pharmacy.SOURCE: pharmacy.registration("test", "hold")}, copies=lambda *_: taken):
             self.assertEqual(validate.check_data(self.data, held=True), []); self.assertTrue(any("may not be published" in p for p in validate.check_data(self.data)))
 
     def test_the_quality_report_runs_and_finds_no_error(self):
@@ -66,6 +67,18 @@ class Values(unittest.TestCase):
         gaps, _ = one(**{"Places Available": "", "Salary": "", "Hours Per Week": "", "Length 1": "", "Start Date": "", "Region": "", "Skilled worker visa": "-"})
         item = gaps["items"][0]; self.assertFalse({"places", "startDate", "regionId"} & set(item)); self.assertEqual((gaps["compensation"], gaps["hours"]), ([], [])); self.assertNotIn("weeks", gaps["rotations"][0]); self.assertNotIn("specialties", item["details"])
         self.assertEqual(gaps["eligibility"][0]["value"], "unknown")
+
+    def test_a_published_nought_for_pay_hours_or_weeks_is_kept_and_then_reported(self):
+        data, _ = one(**{"Salary": "£0", "Hours Per Week": "0", "Length 1": "0"}); self.assertEqual((data["compensation"][0]["amount"], data["hours"][0]["weekly"], data["rotations"][0]["weeks"]), (0, 0, 0))
+        said = " ".join(m for *_, m in pharmacy.spec.problems(data)); [self.assertIn(f"{field} cannot be 0", said) for field in ("amount", "weekly", "weeks")]
+
+    def test_another_spelling_of_the_repository_or_another_name_for_a_file_is_no_way_in(self):
+        with tempfile.TemporaryDirectory() as folder:
+            real, alias = Path(folder, "repository").resolve(), Path(folder, "Repository-in-capitals"); real.mkdir(); alias.symlink_to(real)   # one folder with two names, as on a disk that ignores capitals
+            with mock.patch.object(pharmacy, "ROOT", alias): self.assertFalse((real / "x.json").is_relative_to(alias)); self.assertTrue(pharmacy.inside_repository(real / "new" / "x.json")); self.assertFalse(pharmacy.inside_repository(Path(folder, "x.json")))
+            inside, outside, made = real / "kept.json", Path(folder, "p.json"), one(); inside.write_text("kept"); outside.hardlink_to(inside)
+            with mock.patch.object(pharmacy, "build", lambda *_: made), contextlib.redirect_stdout(io.StringIO()): self.assertEqual(pharmacy.main(["--licence=x", "--reuse=hold", f"--out={outside}"]), 0)
+            self.assertEqual(inside.read_text(), "kept")
 
     def test_a_tag_in_the_title_counts_only_when_the_column_says_nothing(self):
         for column, title, said in (("", "Made-up SWV /7", "yes"), ("No", "Made-up SWV /7", "no"), ("YES", "Made-up /7", "yes"), ("", "Made-up /7", "unknown")): self.assertEqual(one(**{"Skilled worker visa": column, "Preference": title})[0]["eligibility"][0]["value"], said)

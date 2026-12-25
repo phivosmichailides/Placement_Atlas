@@ -6,8 +6,8 @@
   "pathway": "dft",
   "title": "Average private rent by dental region, November 2026",
   "cycle": "2027",
-  "dataStatus": "confirmed",
-  "scope": "Average monthly private rent for whole regions. The month is November 2026, or September 2026 for Northern Ireland. A region covers many towns, so this is too broad to choose a scheme by. Each figure is an average for existing and new tenancies in the whole area, not the asking rent for a new home. Always show its month and the area it covers, and the one-bedroom and two-bedroom figures. Where a place was not matched to an area, the rent is not known. Rent is not part of the match unless the person turns it on, and it never hides an option. The next figures are due on 20 January 2027.",
+  "dataStatus": "provisional",
+  "scope": "Average monthly private rent for whole regions. The month is November 2026, or September 2026 for Northern Ireland. A region covers many towns, so this is too broad to choose a scheme by. Each figure is an average for existing and new tenancies in the whole area, not the asking rent for a new home. Always show its month and the area it covers, and the one-bedroom and two-bedroom figures. Where a place was not matched to an area, the rent is not known. Rent is not part of the match unless the person turns it on, and it never hides an option. The next figures are due on 20 January 2027. The figures are copied as published. This release is provisional because the matching is our own and the Office for National Statistics calls the series official statistics in development.",
   "country": "GB",
   "entryYear": 2027
  },
@@ -22,7 +22,7 @@
    "sha256": "5eeaa376ed19835f0d40bf3d5cdf83e408b165befdfdf2b8ec7d6101e766328f",
    "reuse": "publish",
    "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-   "attribution": "Source: Office for National Statistics, Price Index of Private Rents, published 16 December 2026, under the Open Government Licence v3.0. The matching is ours."
+   "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: Office for National Statistics, Price Index of Private Rents, UK: monthly price statistics, 16 December 2026, https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics/16december2026/priceindexofprivaterentsukmonthlypricestatistics.xlsx, retrieved 2026-12-24. Adapted by Placement Atlas. The matching of places to areas is ours."
   }
  },
  "areaFacts": [

@@ -1,8 +1,8 @@
 /* Medicine: UK Foundation Programme. Words, stages, filters and criteria that only make sense here. */
-import { fact, unknown } from '../core/score.js?v=20261225115636-738f008ccf';
-import { breadth, journey, spread, tags } from '../core/criteria.js?v=20261225115636-738f008ccf';
-import { miles, roundMiles } from '../core/geo.js?v=20261225115636-738f008ccf';
-import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225115636-738f008ccf';
+import { fact, unknown } from '../core/score.js?v=20261225134852-00a8442b34';
+import { breadth, journey, spread, tags } from '../core/criteria.js?v=20261225134852-00a8442b34';
+import { miles, roundMiles } from '../core/geo.js?v=20261225134852-00a8442b34';
+import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225134852-00a8442b34';
 
 export const id = 'medicine';
 export const name = 'Medicine';
@@ -33,6 +33,14 @@ export const FILTERS = {
   ]
 };
 export const SAVED_NOTE = 'Saving is a note to yourself. It is not part of your ranking, it is not sent to Oriel, and it makes no difference to where you are placed.';
+/** What hiding does and does not do. Said on the ranking page and wherever something can be hidden one at a time. Medicine only:
+ * leaving something out means something else in dentistry. */
+export const HIDE_NOTE = {
+  schools: 'Hiding only affects Placement Atlas. Oriel still needs every school in your order.',
+  // What leaving a group out does in 2027 has not been said (research/medicine-dentistry-expansion/02-medicine-pathway.md, step 7). The rule about programmes is not a rule about groups.
+  groups: 'Hiding only affects Placement Atlas. What happens in 2027 if you leave a group out has not been published, so rank every group.',
+  programmes: 'Hiding only affects Placement Atlas. In Oriel, if none of your choices has room, you can be placed at random in one you left out.'
+};
 export const TABS = [['overview', 'Overview'], ['explore', 'Explore'], ['compare', 'Compare'], ['ranking', 'My ranking'], ['preferences', 'Preferences'], ['allocation', 'How places are decided'], ['import', 'Load a file']];
 
 export const specialtyName = key => LABEL[key]?.label ?? 'Not recognised';
@@ -73,7 +81,7 @@ const programmeCriteria = [
       if (!known) return unknown('Specialties are not published');
       return fact(Math.min(1, found.length / Math.min(answer.length, 3)), found.length ? `includes ${list(found.map(lower))}` : `has none of the specialties you chose`, known);
     },
-    must: (p, value) => has(p, value) ? { status: 'pass', text: `includes ${lower(value)}` } : p.posts.some(x => !x.specialty) ? { status: 'unknown', text: `may include ${lower(value)}: one placement is not published` } : { status: 'fail', text: `no ${lower(value)} placement` },
+    must: (p, value) => has(p, value) ? { status: 'pass', text: `includes ${lower(value)}` } : !p.posts.length || p.posts.some(x => !x.specialty) ? { status: 'unknown', text: `may include ${lower(value)}: ${p.posts.length ? 'one placement is' : 'the placements are'} not published` } : { status: 'fail', text: `no ${lower(value)} placement` },
     mustLabel: 'Must include', mustOptions: specialtyOptions
   },
   {
@@ -97,7 +105,7 @@ const programmeCriteria = [
       const t = travel(p, ctx.cat, ctx.home), limit = Number(value);
       if (!ctx.home) return { status: 'unknown', text: 'distance needs your postcode' };
       if (t.furthest > limit) return { status: 'fail', text: `a placement is ${roundMiles(t.furthest)} miles away` };
-      return t.known < t.total ? { status: 'unknown', text: `${t.total - t.known} of ${t.total} placements have no published location` } : { status: 'pass', text: `every placement is within ${limit} miles` };
+      return !t.total ? { status: 'unknown', text: 'the placements are not published' } : t.known < t.total ? { status: 'unknown', text: `${t.total - t.known} of ${t.total} placements have no published location` } : { status: 'pass', text: `every placement is within ${limit} miles` };
     },
     mustLabel: 'Every placement within', mustOptions: DISTANCES.map(([v, l]) => [v, l.replace('Within ', '')])
   },
@@ -141,7 +149,7 @@ const schoolCriteria = [
   {
     id: 'nation', label: 'Nation', dimension: 'geography', src: own, question: 'Which nations would you live in?', type: 'many', options: [['England', 'England'], ['Scotland', 'Scotland'], ['Wales', 'Wales'], ['Northern Ireland', 'Northern Ireland']],
     evaluate: (s, answer) => s.nation ? fact(answer.includes(s.nation) ? 1 : 0, `in ${s.nation}`) : unknown('Nation not given'),
-    must: (s, value) => s.nation === value ? { status: 'pass', text: `in ${value}` } : { status: 'fail', text: `not in ${value}` },
+    must: (s, value) => !s.nation ? { status: 'unknown', text: 'the nation is not given' } : s.nation === value ? { status: 'pass', text: `in ${value}` } : { status: 'fail', text: `not in ${value}` },
     mustLabel: 'Must be in', mustOptions: [['England', 'England'], ['Scotland', 'Scotland'], ['Wales', 'Wales'], ['Northern Ireland', 'Northern Ireland']]
   },
   {

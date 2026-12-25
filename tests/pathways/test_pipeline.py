@@ -99,6 +99,32 @@ class Pipeline(unittest.TestCase):
         out = diff(old, new)["programmes"]
         self.assertEqual((len(out["added"]), len(out["removed"]), len(out["changed"])), (0, 1, 1)); self.assertIn(gone["id"], json.dumps(out["removed"]))
 
+    def test_every_table_the_sources_and_the_head_of_a_release_are_compared(self):
+        old = {"release": {"id": "r", "dataStatus": "provisional"}, "sources": {"s": {"sha256": "a"}}, "hours": [{"itemId": "i", "weekly": 37.5}], "rotations": [{"itemId": "i", "order": 1, "setting": "A"}], "itemSites": [{"itemId": "i", "siteId": "p"}], "schemePractices": [{"schemeId": "s", "practiceId": "p"}]}
+        new = {"release": {"id": "r", "dataStatus": "confirmed"}, "sources": {"s": {"sha256": "b"}}, "hours": [{"itemId": "i", "weekly": 45}], "rotations": [{"itemId": "i", "order": 1, "setting": "B"}], "itemSites": [], "schemePractices": [{"schemeId": "s", "practiceId": "q"}]}
+        out = diff(old, new); self.assertEqual(set(out), set(old)); self.assertEqual(out["hours"]["changed"], {"i": ["weekly"]}); self.assertEqual(out["release"]["changed"], {"r": ["dataStatus"]}); self.assertEqual((out["schemePractices"]["added"], out["schemePractices"]["removed"]), (["s q"], ["s p"]))
+        self.assertEqual(diff(old, copy.deepcopy(old)), {}); self.assertEqual(diff({}, {"items": [{"title": "T"}]})["items"]["added"], ["record 1, which has no id"])
+
+    def build(self, folder, builders, published=()):
+        """build.py itself, writing to a folder of its own. Returns its exit code and what it said."""
+        import build, contextlib, io
+        from unittest import mock
+        with mock.patch.multiple(build, RELEASES=builders, DATA=folder, HELD=folder / "held"), mock.patch.object(build.research_csv, "PUBLISHED", published), mock.patch.object(build.stamp, "stamp", lambda: "v"), mock.patch.object(build.quality, "write_sidecars", return_value=[]) as after, contextlib.redirect_stdout(io.StringIO()) as said:
+            return build.main(), said.getvalue(), after
+
+    def test_a_published_research_release_is_built_with_the_rest(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp); code, said, after = self.build(folder, [("medicine-sample.json", False, lambda: (sample.medicine(), []))], ("med-rent-2026-11", "den-2026-scheme-facts")); self.assertEqual(code, 0, said)
+            self.assertEqual((folder / "medicine-rent-2026-11.json").read_text("utf-8"), (ROOT / "pathways/staging/medicine-rent-2026-11.json").read_text("utf-8"), "the same file as in staging")
+            self.assertEqual([r["id"] for r in json.loads((folder / "index.json").read_text("utf-8"))["releases"]], ["med-sample", "den-2026-scheme-facts", "med-rent-2026-11"]); self.assertEqual(list(json.loads((folder / "review.json").read_text("utf-8"))), ["den-2026-scheme-facts"])
+            self.assertEqual([i for i, *_ in after.call_args.args[0]], ["den-2026-scheme-facts"], "a release with no changed values has no list of them")
+
+    def test_a_refused_build_never_replaces_a_published_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder, bad, two = Path(temp), sample.medicine(), sample.medicine(); target = folder / "a.json"; target.write_text('"kept"'); bad["programmes"][0]["groupId"] = "nope"
+            event = {"id": "med:sample:a", "title": "Offers", "start": "2027-03-01", "stage": "s", "appliesTo": ["England"], "status": "confirmed", "src": "sample"}; two["timeline"] = [event, {**event, "id": "med:sample:b", "start": "2027-03-02"}]
+            for data, part in ((bad, "unknown group"), (two, "two dates for its start"), ("file", "no release")): code, said, _ = self.build(folder, [("a.json", False, lambda: (data, []))]); self.assertEqual((code, target.read_text()), (1, '"kept"')); self.assertIn(part, said)
+
     def test_browser_and_pipeline_use_the_same_specialty_list(self):
         texts = ["ITU", "Cardiology", "Trauma & Orthopaedics", "GP", "Endocrinology/Diabetes Mellitus", "Obs & Gynae", "Acute Medicine", "Haematology", "Wizardry", "", "ENT", "T & O", "GP - F2", "constructor", "Neurology", "Care of the Elderly", "Gen Surg (Vascular)", "Psychiatry of old age"]
         script = "import {classify} from './pathways/app/core/specialty.js';console.log(JSON.stringify(JSON.parse(process.argv[1]).map(t=>classify(t).key)))"

@@ -417,7 +417,8 @@
    "from": "research",
    "verifiedOn": "2026-12-25",
    "verifiedBy": "research re-check",
-   "accessNote": "Read on the official page by the research session. No copy was kept, so there is no fingerprint to compare a later copy with."
+   "accessNote": "Read on the official page by the research session. No copy was kept, so there is no fingerprint to compare a later copy with.",
+   "notYetSaved": true
   },
   "heiw-academic": {
    "title": "Academic DFT in Wales",
@@ -441,7 +442,8 @@
    "from": "research",
    "verifiedOn": "2026-12-25",
    "verifiedBy": "research re-check",
-   "accessNote": "The dates are only in a picture, on a Welsh site that refuses automated reading. They were read by eye from the picture, so there is no fingerprint.",
+   "accessNote": "The dates are only in a picture. The research session read them from it by eye. No copy was kept, so there is no fingerprint to compare a later copy with.",
+   "notYetSaved": true,
    "licenceUrl": "https://heiw.nhs.wales/use-of-site/terms-of-use/"
   },
   "heiw-wero": {
@@ -466,7 +468,8 @@
    "from": "research",
    "verifiedOn": "2026-12-25",
    "verifiedBy": "research re-check",
-   "accessNote": "The dates are only in a picture, on a Welsh site that refuses automated reading. They were read by eye from the picture, so there is no fingerprint.",
+   "accessNote": "The dates are only in a picture. The research session read them from it by eye. No copy was kept, so there is no fingerprint to compare a later copy with.",
+   "notYetSaved": true,
    "licenceUrl": "https://heiw.nhs.wales/use-of-site/terms-of-use/"
   },
   "dft-pack-2026-east-midlands-derbyshire": {
@@ -979,7 +982,7 @@
    "reuse": "publish",
    "from": "research",
    "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-   "attribution": "Source: Office for National Statistics, Price Index of Private Rents, published 16 December 2026, under the Open Government Licence v3.0. The matching is ours."
+   "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: Office for National Statistics, Price Index of Private Rents, UK: monthly price statistics, 16 December 2026, https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics/16december2026/priceindexofprivaterentsukmonthlypricestatistics.xlsx, retrieved 2026-12-24. Adapted by Placement Atlas. The matching of places to areas is ours."
   }
  }
 }

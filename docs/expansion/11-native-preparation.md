@@ -1,6 +1,6 @@
 # 11. Preparing for the phone app
 
-Written 25 December 2026, on `claude/zealous-fermat-3ea7qg` at `90a6445` (`main` at `642a6cc`).
+Written 25 December 2026, on `claude/zealous-fermat-3ea7qg` at `90a6445` (`main` at `642a6cc`). Compared with the web side later the same day, when that existed: see [What the web side does now](#what-the-web-side-does-now).
 
 This is an investigation and a written contract. **Nothing in `mobile/` was changed. None of the phone-app work
 described here has been done, and none of it is this sprint's to do.** The phone app belongs to the release session.
@@ -146,8 +146,8 @@ must change when the date changes, so that the page can find and cancel the old 
 
 ## The bridge contract
 
-The web side is being written in `pathways/app/core/platform.js`. It was not in the tree when this was written, so
-the two have not been checked against each other.
+The web side is in `pathways/app/core/platform.js`. The two have been compared, and this document has been corrected
+where they differed. The web side has been tested with a made-up bridge in Chromium, never with a phone.
 
 ```
 window.PlacementAtlasNative = { version: 1,
@@ -181,11 +181,11 @@ window.PlacementAtlasNative = { version: 1,
 | | |
 | --- | --- |
 | The web sends | `title`: a short plain name. `text`: plain text, optional. `url`: an `https://placementatlas.co.uk/` address, optional. `files`: optional. At least one of `text`, `url` and `files` |
-| `files` | The contract line does not say what a file is. This document proposes an array of `File` objects, as `navigator.share` takes, so the web side builds one thing for both routes. To be settled with `platform.js` |
+| `files` | An array with one `File` object, as `navigator.share` takes. `platform.js` sends it this way, though no page shares a file yet |
 | The phone must | Open the share sheet. For a file: read it with `file.text()`, not `fetch`, which the page blocks. Write it to the temporary folder with a cleaned name, and pass it on, as `saveFile` does. Answer `{ shared: true }` when the sheet finishes, and `{ shared: false }` when the person closes it or nothing could be shared |
 | Limits | Text files only: `saveFile` writes text. No size limit is set. The phone may refuse a large file with `{ shared: false }` |
 | When it fails | `{ shared: false }`: the page says nothing was shared and leaves its buttons where they are. It does not open a second sheet. A failed promise: the browser route. The plugin fails with "Share canceled" when the person closes the sheet, on both phones (plugin code). `main.js` line 22 already looks for "cancel". It also fails if a sheet is already open. On Android a finished sheet may only mean that an app was chosen, not that anything was sent: not verified |
-| Never sent | In `title`, `text` or `url`: preferences, a postcode, a home position, notes, a trainer's name, anything from a loaded Oriel file, or anything worded as a chance of allocation. A link holds only the profession, the page and public ids |
+| Never sent | In `title`, `text` or `url`: preferences, a postcode, a home position, notes, a trainer's name, anything from a loaded Oriel file, or anything worded as a chance of allocation. A link holds only the profession, the page and public ids. **One exception: a shared saved search also carries its filters and the words the person typed in the search box.** Without them the link would open a different list. The page shows the words and says that they are included. A full postcode in them is refused. The name the person gave the search is never sent |
 
 A file is passed only when the person pressed the button for that file. It is the same file "Download" gives in a
 browser. A ranking file can hold the person's notes and rows from a file they loaded, because that is the file they
@@ -201,12 +201,12 @@ ranking file may go this way is question 4 below.
 | Limit: how many | iPhone keeps at most 64 waiting notifications (`reminders.js` line 4, tested at `app.test.mjs` line 29). Manual reminders can use 15 × 3 = 45. That leaves **19** for this method. The phone refuses the twentieth |
 | Limit: ids | A manual reminder numbered `n` uses notification ids `n × 10` to `n × 10 + 3` (`reminders.js` lines 24 and 25). `n` starts at 1 and goes up (`nextId`, line 35), so today's ids are 10, 11, 12, 13, 20 and so on. The code sets no top. This method must use ids from **1,000,000,000** up. A manual reminder would have to be number 100,000,000 to reach that. The largest id the plugin allows is 2,147,483,647 (plugin code) |
 | Limit: time | The phone must refuse a past `at` itself. On iPhone the plugin shows a past notification at once instead of refusing it (plugin code). `at` is an exact moment. The phone must not read it as a time in its own zone. Published dates are UK clock times and the web side has already converted them (`ukTime` in `core/dates.js`). Manual reminders are different: they use the phone's zone (`parse`, `reminders.js` line 7) |
-| Limit: text | Proposed, to be settled with `platform.js`: `key` up to 120 characters, `title` up to 80, `body` up to 160. The phone refuses a longer one |
+| Limit: text | `key` up to 120 characters, `title` up to 80, `body` up to 160. `platform.js` sends nothing longer. The phone should refuse a longer one |
 | When it fails | `{ scheduled: false }` when permission is refused, when there is no room, when `at` is not a real moment or is not in the future, or when the plugin fails. The page then says plainly that no notification was set, and offers the calendar file. It never says a notice is set when it is not |
 | Never sent | Preferences, a postcode, a home position, notes, the name of a person or a practice the person typed, a programme from a loaded Oriel file, a position in a ranking, or any word about chances. The text can show on a locked screen |
 
-A date published with no time has no exact moment. The web side must not invent one. It should send a notice for
-the morning of that day, and the words should give the date and no hour.
+A date published with no time has no exact moment. The web side does not invent one. Its notices appear at nine in the
+morning, one week and one day before, and the words give the date and no hour.
 
 Dentistry practice visits hold names the person typed. They stay in the calendar file and are not sent here.
 
@@ -216,7 +216,7 @@ Dentistry practice visits hold names the person typed. They stay in the calendar
 | --- | --- |
 | `cancelDeadline` | Cancels the waiting notification for that key. It succeeds whether or not there was one. It fails only if the plugin fails. It never touches a manual reminder |
 | `pendingDeadlines` | Answers with the keys still waiting, taken from the phone's own list of waiting notifications and not from memory. It lists only notices set through this bridge, never a manual reminder. An empty list when there are none |
-| How the web uses them | When the dates page opens: cancel every key that is no longer in the published dates, and offer the ones that are missing. This is how a changed date is put right |
+| How the web uses them | When the overview opens, which is where the dates are: cancel every key that is no longer in the published dates, and tell the person. They can then press "Remind me" for the new date. This is how a changed date is put right |
 
 ### `storage.get`, `storage.set`, `storage.remove`
 
@@ -224,7 +224,7 @@ Dentistry practice visits hold names the person typed. They stay in the calendar
 | --- | --- |
 | The web sends | Text keys and text values. Every key starts `atlas-pathways-`. A value is one saved record, as JSON |
 | The phone must | Refuse any other key, so this method can never read or change pharmacy's saved data or `atlas-app-reminders-v1`. Keep each value in the plugin's `Library` folder. Not `Cache`, which the phone may empty. Not `Data`, which on iPhone is the documents folder. Write the whole value before replacing the old one. `get` answers `null` when there is nothing |
-| How the web uses it | `localStorage` stays the working copy, because `createStore` reads it in one step. After each save the page also calls `set`. When a page opens with nothing in `localStorage` and a record here, it restores that record through `clean()`. "Delete everything" must call `remove` and wait for it before saying the data is gone. Otherwise deleted choices would come back |
+| How the web uses it | `localStorage` stays the working copy, because `createStore` reads it in one step. After each save the page also calls `set`. When a page opens with nothing in `localStorage` and a record here, it puts that record back, and reads it through `clean()`. "Delete everything" must call `remove` and wait for it before saying the data is gone. Otherwise deleted choices would come back |
 | Limits | A size limit is needed and is not fixed. Proposed: accept 2 MB a value and refuse more |
 | When it fails | `get` fails: treat it as nothing kept there, and carry on with `localStorage`. `set` fails: the page still works from `localStorage`. `remove` fails: the page must say that not everything was deleted |
 | Never sent | A loaded Oriel file, or a full postcode. The file stays in IndexedDB. Nothing given to this method ever leaves the phone, apart from the phone's own backups, which section 11 already mentions |
@@ -242,18 +242,44 @@ should cross the bridge, leave `storage` unused. It is optional, and everything 
 | The web sends | `lat` and `lng`: the published position of a real site or practice. `label`: its published name |
 | The phone must | Check that the numbers are a real position, then open a map at that point, in the browser sheet or a maps app. Succeed once it has opened |
 | Limits | `lat` from -90 to 90, `lng` from -180 to 180. Proposed: `label` up to 80 characters |
-| When it fails | A failed promise. The web side opens its ordinary link |
+| When it fails | A failed promise. The web side opens its ordinary link, which goes to OpenStreetMap |
 | Never sent | The person's home position or postcode, so there are no directions from home. A place the person typed beside a trainer. A position from fictional sample data |
 
 ### What may cross, in one table
 
 | | `share` link and text | `share` file | `scheduleDeadline` | `storage` | `openMap` |
 | --- | --- | --- | --- | --- | --- |
-| Preferences | Never | Only in a backup file the person asked for | Never | Yes, kept on the phone only | Never |
+| Preferences | Never, except the filters of a saved search the person shares | Only in a backup file the person asked for | Never | Yes, kept on the phone only | Never |
 | Full postcode | Never | Never. It is not saved | Never | Never. It is not saved | Never |
 | First half of the postcode, rough home position | Never | Only in a backup file the person asked for | Never | Yes, kept on the phone only | Never |
 | Notes | Never | Only in a ranking or backup file the person asked for | Never | Yes, kept on the phone only | Never |
 | A loaded Oriel file | Never | The file itself: never. Rows the person ranked: in their ranking file, and as ids in a backup file | Never | The file itself: never. Ids of programmes the person ranked: yes, kept on the phone only | Never |
+
+### What the web side does now
+
+All of it is at staging level. An invited tester without staging has none of it.
+
+| Part | In `platform.js` | Used by a page |
+| --- | --- | --- |
+| `share`, for a link | Yes | Yes: item pages and saved searches |
+| `share`, for a file | Yes | **No.** Every download is still an ordinary download. In the app these would fail until a page uses `share` for files or `main.js` changes |
+| `scheduleDeadline`, `cancelDeadline`, `pendingDeadlines` | Yes | Yes: "Remind me" beside each date that closes. "Remind me" in a browser offers a calendar file |
+| `storage` | Yes | Yes: after each save, at start, and in "Delete everything" |
+| `openMap` | Yes | Yes: "Open in maps" on published towns, programme sites and practices |
+| Asking the browser to keep saved choices | Yes | Yes: once a visit, after something worth keeping has been saved |
+
+How it uses the bridge, where the contract left room:
+
+- **Two notices for each date**, one week and one day before, at the same UK clock time as the deadline. A date with no
+  time gets nine in the morning, and the words give no hour.
+- **The key** is `<event id>:end:<week or day>:<end date>`, in lower case. A changed date gives a new key.
+- **When the overview or the Scotland page opens in the app**, once a visit for each profession, notices for dates that have changed or gone are cancelled and the
+  person is told. They are not set again by themselves. If staging data could not be loaded, a missing date is left alone.
+- **"Delete everything"** cancels this profession's notices, and says so if the phone would not cancel one.
+- **Titles** are cut to 120 characters for `share`, and its text to 300. Both can be cut further by the phone.
+- **The stored copy** goes back into `localStorage` before anything is read, and then passes through `clean()`. Text that
+  cannot be read is treated like any damaged record.
+- **No size limit** is applied by the web side. If the phone refuses a large value, the page carries on and says nothing.
 
 ## What the release session would have to change
 
@@ -417,5 +443,5 @@ sheet, a "Share" action may appear beside the existing buttons.
 4. May a ranking file that a person exports go through the phone's share sheet? It can hold their notes and rows
    from a file they loaded. In the app it is the only way to save a file.
 5. Up to 19 deadline notices can wait beside the 15 manual reminders, which can use 45. Is that the right split?
-6. Should "Open in maps" on the website go to Google Maps, as pharmacy does, which needs a sentence in section 10 of
-   the privacy page, or to OpenStreetMap, which section 10 already names?
+6. "Open in maps" on the website now goes to OpenStreetMap, which section 10 of the privacy page already names. Are you
+   content with that? Pharmacy uses Google Maps, and the older "Directions" links beside it still do.

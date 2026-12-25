@@ -1,7 +1,7 @@
 /* Dentistry: Dental Foundation Training in England, Wales and Northern Ireland, and vocational training in Scotland. */
-import { fact, unknown } from '../core/score.js?v=20261225115636-738f008ccf';
-import { choice } from '../core/criteria.js?v=20261225115636-738f008ccf';
-import { miles, roundMiles } from '../core/geo.js?v=20261225115636-738f008ccf';
+import { fact, unknown } from '../core/score.js?v=20261225134852-00a8442b34';
+import { choice } from '../core/criteria.js?v=20261225134852-00a8442b34';
+import { miles, roundMiles } from '../core/geo.js?v=20261225134852-00a8442b34';
 
 export const id = 'dentistry';
 export const name = 'Dentistry';
@@ -88,15 +88,19 @@ export const FILTERS = {
   ]
 };
 export const SAVED_NOTE = 'Saving is a note to yourself. It is not part of your ranking, it is not sent to Oriel or to a practice, and it makes no difference to what you are offered.';
+/** What the ranking page says about schemes, said again where one can be hidden. Dentistry only: leaving something out means
+ * something else in medicine. We have no such words for practices, because each region has its own rules. */
+export const HIDE_NOTE = { schemes: 'Rank only schemes you would accept. Leave out any you would turn down.' };
 export const CRITERIA = { schemes: schemeCriteria, practices: practiceCriteria };
 
 /* The research's own model for schemes, made from the shared parts. Staging only, so it is kept out of CRITERIA, which
  * the beta pages show in full. Past ranks and pay are facts to read, and never part of this. */
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-/** A fact from the scheme's own pack (`facts`, joined in core/catalogue.js), and where it came from. */
-const stated = (s, field) => s.facts?.[field] ?? s[field], statedSrc = field => s => s.facts?.[field] !== undefined ? s.facts.src ?? null : s[`${field}Src`] ?? null;
+/** Where one of these facts came from. They are read from this year's list of schemes only. What last year's packs said
+ * (`facts`, joined in core/catalogue.js) is shown on the scheme's page to be read, and is never part of the match. */
+const statedSrc = field => s => s[`${field}Src`] ?? null;
 /** The days a scheme names. If it names two, it does not say which one you would get. */
-const studyDays = s => WEEKDAYS.filter(d => String(stated(s, 'studyDay') ?? '').toLowerCase().includes(d.toLowerCase()));
+const studyDays = s => WEEKDAYS.filter(d => String(s.studyDay ?? '').toLowerCase().includes(d.toLowerCase()));
 /** How practices are given out, read from the scheme's own short description. Wording we do not recognise is unknown, not guessed. */
 export function practiceProcess(text) {
   const t = String(text ?? '').toLowerCase();
@@ -110,14 +114,14 @@ const stagedSchemeCriteria = [
     options: [['12', 'One year, but I would accept two'], ['24', 'Two years, but I would accept one'], ['either', 'Either']], either: 'either', other: 0.5,
     read: s => s.months, say: m => `${m} months`, missing: 'The length is not given', mustLabel: 'Must be', mustOptions: [['12', '12 months'], ['24', '24 months']]
   }),
-  // These two facts come from the scheme's own pack, not the page the scheme was listed on, so each names its own source or none.
+  // Each names its own source or none, because it is not the page the scheme was listed on. No scheme for 2027 gives either yet, so neither is asked (`held`).
   choice({
-    id: 'studyday', label: 'Study day', dimension: 'environment', stage: 'staging', src: statedSrc('studyDay'), question: 'Which study days would suit you?',
+    id: 'studyday', held: s => studyDays(s).length > 0, label: 'Study day', dimension: 'environment', stage: 'staging', src: statedSrc('studyDay'), question: 'Which study days would suit you?',
     options: WEEKDAYS.map(d => [d, d]), read: studyDays, say: d => `study day on ${d}`, missing: 'The study day is not published'
   }),
   choice({
-    id: 'process', label: 'How practices are given out', dimension: 'environment', stage: 'staging', src: statedSrc('allocationMethod'), question: 'Help choose your practice, or know it in advance?', type: 'one',
-    options: [['ranked', 'I want to rank the practices'], ['fixed', 'I want to know the practice in advance']], read: s => practiceProcess(stated(s, 'allocationMethod')), say: k => PROCESS[k], missing: 'How practices are given out is not described'
+    id: 'process', held: s => !!practiceProcess(s.allocationMethod), label: 'How practices are given out', dimension: 'environment', stage: 'staging', src: statedSrc('allocationMethod'), question: 'Help choose your practice, or know it in advance?', type: 'one',
+    options: [['ranked', 'I want to rank the practices'], ['fixed', 'I want to know the practice in advance']], read: s => practiceProcess(s.allocationMethod), say: k => PROCESS[k], missing: 'How practices are given out is not described'
   })
 ];
 /** Everything there is to ask. Pass it through criteriaFor (core/recommend.js), which leaves out what this level must not show. */

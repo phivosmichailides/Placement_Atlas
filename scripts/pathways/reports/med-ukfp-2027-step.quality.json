@@ -92,11 +92,12 @@
   "staleAfterDays": 60,
   "list": {
    "ukfp-step": {
-    "readBy": "a person",
+    "readBy": "the research session",
     "retrieved": null,
     "verifiedOn": "2026-12-25",
     "ageDays": 0,
-    "records": 1
+    "records": 1,
+    "saved": false
    }
   }
  },

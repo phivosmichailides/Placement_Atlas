@@ -26,6 +26,9 @@ test('something that has left the catalogue is still in the list, and in the spr
   let s = L.setNote(L.save({}, { id: 'med:a', kind: 'schools', name: 'A' }, at(0)), 'med:a', 'Mine'); s = { ...s, 'med:old': { at: '' } }; const groups = L.byKind(s, { kinds, cat: catalogue([B]) });
   assert.deepEqual(groups.map(g => [g.kind, g.rows.map(r => [r.id, r.item, r.note])]), [['schools', [['med:a', null, 'Mine']]], [null, [['med:old', null, '']]]]); assert.deepEqual(L.savedTable(groups[0].rows, () => ({})), [['Name', 'Saved on', 'Notes'], ['No longer listed: A', '2026-12-25', 'Mine']]);
 });
+test('a kind that is not one of ours, however it is spelled, still lands somewhere it can be seen and removed', () => {
+  for (const kind of ['toString', 'constructor', '__proto__', 'hasOwnProperty', 'nonsense']) { const groups = L.byKind({ 'med:x': { at: '', kind, name: 'Gone', note: 'mine' } }, { kinds, cat: catalogue([A]) }); assert.deepEqual(groups.map(g => [g.kind, g.rows.map(r => r.note)]), [[null, ['mine']]], kind); }
+});
 test('made-up things and real things are never in one list', () => {
   const s = Object.fromEntries([A, S].map(i => [i.id, { at: '' }])), cat = catalogue([A, S]), ids = (c, sample) => L.byKind(s, { kinds, cat: c, sample }).flatMap(g => g.rows.map(r => r.id)); assert.deepEqual([ids(cat, false), ids(cat, true)], [['med:a'], ['med:sample:x']]); assert.deepEqual(ids(catalogue([A]), false), ['med:a'], 'even once the made-up one has left the catalogue');
 });

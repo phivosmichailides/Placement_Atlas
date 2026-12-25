@@ -35,6 +35,14 @@
   },
   {
    "table": "timeline",
+   "id": "den:dft:2027:date:wero-shortlisting",
+   "field": "status",
+   "original": "confirmed",
+   "value": "subject-to-change",
+   "rule": "the date has been read only once"
+  },
+  {
+   "table": "timeline",
    "id": "den:dft:2027:date:academic-shortlisting",
    "field": "title",
    "original": "Academic DFT: longlisting and shortlisting",
@@ -47,7 +55,7 @@
    "field": "status",
    "original": "confirmed",
    "value": "subject-to-change",
-   "rule": "the page does not say which posts the dates are for"
+   "rule": "the page does not say which posts the dates are for; the date has been read only once"
   },
   {
    "table": "timeline",
@@ -91,6 +99,14 @@
   },
   {
    "table": "timeline",
+   "id": "den:dft:2027:date:wero-allocation",
+   "field": "status",
+   "original": "confirmed",
+   "value": "subject-to-change",
+   "rule": "the date has been read only once"
+  },
+  {
+   "table": "timeline",
    "id": "den:dft:2027:date:academic-allocation",
    "field": "title",
    "original": "Academic DFT: applicant allocation",
@@ -103,7 +119,7 @@
    "field": "status",
    "original": "confirmed",
    "value": "subject-to-change",
-   "rule": "the page does not say which posts the dates are for"
+   "rule": "the page does not say which posts the dates are for; the date has been read only once"
   },
   {
    "table": "timeline",
@@ -112,6 +128,14 @@
    "original": "Offers released",
    "value": "WERO: offers released",
    "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "den:dft:2027:date:wero-offers",
+   "field": "status",
+   "original": "confirmed",
+   "value": "subject-to-change",
+   "rule": "another official page says something else"
   },
   {
    "table": "timeline",

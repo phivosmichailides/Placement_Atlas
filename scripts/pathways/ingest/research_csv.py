@@ -15,7 +15,7 @@ if __name__ == "__main__": sys.path.insert(0, str(Path(__file__).resolve().paren
 from common import DATA, HERE, ROOT, SOURCES, STAGING, Review, slug
 from dentistry import NAMES, normalise, title
 from ingest import provenance
-from ingest.crosscheck import CHECKED, CYCLE, RECHECK, table
+from ingest.crosscheck import CHECKED, CYCLE, RECHECK, register, table
 
 OGL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 HUB, UKFPO, HEIW, NIMDTA, ONS = "NHS England, Dental Hub", "UK Foundation Programme Office", "Health Education and Improvement Wales", "NIMDTA", "Office for National Statistics"
@@ -38,12 +38,12 @@ def reuse_of(owner):
 
 class Sources:
     """The sources of one release. `entries` is what sources.json must hold for them. A page in the research register keeps its own date and
-    fingerprint. One that is not there was only read, so it carries the day it was read and a note, and no fingerprint."""
+    fingerprint. One that is not there was read and not saved, so it carries the day it was read and a note, and no fingerprint. Nothing the
+    research wrote says that such a page refuses tools, so it is also marked for fetch.py to save a copy of."""
 
     def __init__(self, checked):
         self.checked, self.entries, self.released = checked, {}, {}
-        self.register = {}
-        for row in table("source_register.csv"): self.register.setdefault(row["url"], row)
+        self.register = {url: rows[0] for url, rows in register().items()}
 
     def add(self, id_, owner, name, url, cycle, format_, note=None, publisher=None, licence=None, attribution=None, reuse=None):
         reuse, seen = reuse or reuse_of(owner), self.register.get(url)
@@ -52,7 +52,7 @@ class Sources:
         meta = {"title": name, "url": url, "cycle": cycle, "format": format_, "publisher": publisher or owner, "licence": licence or LICENCES[owner], "reuse": reuse, "from": "research"}
         if meta["licence"] == "ogl-3.0": meta["licenceUrl"] = OGL
         if attribution: meta["attribution"] = attribution
-        if not seen: meta |= {"verifiedOn": self.checked, "verifiedBy": "research re-check", "accessNote": note}
+        if not seen: meta |= {"verifiedOn": self.checked, "verifiedBy": "research re-check", "accessNote": note, "notYetSaved": True}
         self.entries[id_] = meta
         self.released[id_] = {**{k: meta[k] for k in ("title", "publisher", "url", "cycle", "licence")}, "retrieved": seen["retrieved"] if seen else None, "sha256": seen["sha256"] if seen else None, **provenance.extras(meta, {})}
         return id_
@@ -65,6 +65,7 @@ def made(name, head, sources, tables, review, line, today):
 
 
 # Dates -------------------------------------------------------------------------------------------------------------
+NO_COPY = "No copy was kept, so there is no fingerprint to compare a later copy with."
 STEP_URL = "https://foundationprogramme.nhs.uk/resources/supporting-transition-and-entering-practice-step/timeline-and-deadlines/"
 PICTURE = "https://emedia1.nhs.wales/HEIW2/cache/file/{}.png"
 WERO, ACADEMIC = PICTURE.format("15F026F7-2E51-42B2-8280F7C8C1EAC639"), PICTURE.format("15E6218D-DCEA-4431-A1E56BF3D9EF3924")
@@ -79,7 +80,7 @@ EVENTS = {
     (WERO, "Applicant preferencing"): ("wero-preferencing", "WERO: applicants rank the posts", "applied", True, SEPARATE),
     (WERO, "Online interviews"): ("wero-interviews", "WERO: online interviews", "applied", True, SEPARATE),
     (WERO, "Applicant allocation"): ("wero-allocation", "WERO: applicants are allocated", "applied", True, SEPARATE),
-    (WERO, "Offers released"): ("wero-offers", "WERO: offers released", "offered", True, f"{SEPARATE} You have 48 hours to accept or decline. The page says places are known in April, but the picture with the dates gives these."),
+    (WERO, "Offers released"): ("wero-offers", "WERO: offers released", "offered", True, f"{SEPARATE} You have 48 hours to accept or decline. The page about this offer says places are known in April, but the picture with the dates gives these. Check with Health Education and Improvement Wales."),
     (ACADEMIC, "Academic DFT: applications"): ("academic-applications", "Academic DFT in Wales: applications", "applied", False, UNNAMED),
     (ACADEMIC, "Academic DFT: longlisting and shortlisting"): ("academic-shortlisting", "Academic DFT in Wales: longlisting and shortlisting", "applied", False, UNNAMED),
     (ACADEMIC, "Academic DFT: online interviews"): ("academic-interviews", "Academic DFT in Wales: online interviews", "applied", False, UNNAMED),
@@ -87,41 +88,60 @@ EVENTS = {
     (ACADEMIC, "Academic DFT: offers released"): ("academic-offers", "Academic DFT in Wales: offers released", "offered", False, f"{UNNAMED} You have 48 hours to accept or decline."),
 }
 
+# Events that two official places date differently: (page, event as the research names it) -> the other statement, as the second reading names it, the id
+# of its source, and the field it is about. Both are published in conflicts[], neither is chosen, and the date is not called confirmed.
+DISPUTED = {(WERO, "Offers released"): ("DFT WERO place known", "heiw-wero", "start")}
+
 
 def dates(profession, prefix, of_page, checked, review, line, sources):
-    """Timeline rows for the dates the research session read on the day of the check. A date counts as confirmed only if the research says so, its
-    second reading quotes the printed words, and the page itself says what the date is for."""
-    again, out = table(RECHECK.format(checked)), []
+    """(timeline rows, conflicts) for the dates the research session read on the day of the check. A date counts as confirmed only if the research says
+    so, it was read twice, the page itself says what the date is for, and no other official page says something else. A row of the re-check table
+    called new_milestone is where a date was first seen, and the timeline row was made from it, so the two are one reading."""
+    again, out, disputes = table(RECHECK.format(checked)), [], []
     for row in table("recruitment_timeline.csv"):
         if row["research_area"] != "verification" or row["profession"] != profession: continue
         known, source = EVENTS.get((row["source_url"], row["event"])), of_page.get(row["source_url"])
         if not row["start"] and not row["end"]: review.add("incomplete", row["event"], f"Not built. No date is printed at the source: {row['time_note']}.", row["source_url"]); continue
         if not known: review.add("unmatched-name", row["event"], "Not built. This event is not one the importer knows, so its name and stage need a person.", row["source_url"]); continue
         if not source: review.add("no-verdict", row["event"], "Not built. Nobody has recorded whether this source may be reused.", row["source_url"]); continue
+        if row["date_precision"] != "day": review.add("incomplete", row["event"], f"Not built. The source gives a {row['date_precision'] or 'date of unknown precision'} and not a day, so any day would be a guess.", row["source_url"]); continue
+        if row["recruitment_year"] != CYCLE: review.add("other-cycle", row["event"], f"Not built. This row is for {row['recruitment_year'] or 'no stated year'} and this release is for {CYCLE}.", row["source_url"]); continue
         key, name, stage, says_what, note = known
         id_ = f"{prefix}:date:{key}"
         read = [r for r in again if r["source_url"] == row["source_url"] and r["official_start"][:10] == row["start"] and r["official_end"][:10] == row["end"]]
         start, end = ((read[0]["official_start"], read[0]["official_end"]) if len(read) == 1 else (row["start"], row["end"]))
-        sure = row["status"] == "confirmed" and len(read) == 1 and read[0]["result"] in ("confirmed", "new_milestone") and says_what
-        for field, original, value in (("start", row["start"], start), ("end", row["end"], end)): line.changed("timeline", id_, field, original, value, "the clock time printed on the page, from the second reading")
+        once = len(read) == 1 and read[0]["result"] == "new_milestone"
+        dispute = DISPUTED.get((row["source_url"], row["event"]))
+        doubts = [why for doubt, why in ((not says_what, "the page does not say which posts the dates are for"), (once, "the date has been read only once"), (len(read) != 1 or read[0]["result"] not in ("confirmed", "new_milestone"), "the date was not read a second time"),
+                                         (dispute, "another official page says something else")) if doubt]
+        sure = row["status"] == "confirmed" and not doubts
+        for field, original, value in (("start", row["start"], start), ("end", row["end"], end)): line.changed("timeline", id_, field, original, value, f"the clock time printed on the page, from the {'only' if once else 'second'} reading")
         line.changed("timeline", id_, "title", row["event"], name, "named so that it is clear outside its own page")
-        if row["status"] == "confirmed" and not sure: line.changed("timeline", id_, "status", "confirmed", "subject-to-change", "the page does not say which posts the dates are for")
+        if row["status"] == "confirmed" and not sure: line.changed("timeline", id_, "status", "confirmed", "subject-to-change", "; ".join(doubts))
+        nations = line.changed("timeline", id_, "appliesTo", row["nation"], UK, "UK written as its four nations") if row["nation"] == "UK" else [row["nation"]]
+        if once: note = f"{note} Read once, on {spoken(checked)}. It has not been read a second time."
+        if dispute:
+            other, other_source, field = dispute
+            said = [r for r in again if r["event_id_or_event"] == other and r["result"] == "confirmed" and other_source in sources.released and r["source_url"] == sources.released[other_source]["url"]]
+            if len(said) == 1: disputes.append({"id": f"{id_}:{field}", "subject": id_, "field": field, "values": [{"value": {"start": start, "end": end}[field], "src": source}, {"value": said[0][f"official_{field}"], "src": other_source}],
+                                                "note": "The page gives only the month in which places are known, and the picture gives the days of the offers. Nobody has settled which is right."})
+            else: review.add("incomplete", row["event"], f"The research says that another official page gives a different date, but its row “{other}” was not found, so only one side is shown.", row["source_url"])
         out.append({"id": id_, "title": name, "start": start or None, "end": end or None, "pathway": "ukfp" if profession == "medicine" else "dft", "stage": stage,
-                    "appliesTo": UK if row["nation"] == "UK" else [row["nation"]], "status": "confirmed" if sure else "subject-to-change", "note": note, "src": source})
-    return sorted(out, key=lambda r: (r["src"], r["start"] or r["end"]))
+                    "appliesTo": nations, "status": "confirmed" if sure else "subject-to-change", "note": note, "src": source})
+    return sorted(out, key=lambda r: (r["src"], r["start"] or r["end"])), disputes
 
 
 def medicine_dates(checked=CHECKED):
     review, line, sources = Review(), provenance.Lineage(), Sources(checked)
-    step = sources.add("ukfp-step", UKFPO, "STEP: timeline and deadlines", STEP_URL, CYCLE, "html", "Read on the official page by the research session. No copy was kept, so there is no fingerprint to compare a later copy with.")
-    rows = dates("medicine", f"med:ukfp:{CYCLE}", {STEP_URL: step}, checked, review, line, sources)
+    step = sources.add("ukfp-step", UKFPO, "STEP: timeline and deadlines", STEP_URL, CYCLE, "html", f"Read on the official page by the research session. {NO_COPY}")
+    rows, _ = dates("medicine", f"med:ukfp:{CYCLE}", {STEP_URL: step}, checked, review, line, sources)
     return made("medicine-step-2027.json", {"id": "med-ukfp-2027-step", "profession": "medicine", "pathway": "ukfp", "cycle": CYCLE, "title": "UK Foundation Programme 2027: the STEP form", "dataStatus": "provisional",
-        "scope": f"One set of dates that is missing from the main list: when support information is passed to a foundation school. Read at the official page on {spoken(checked)}."}, sources, {"timeline": rows}, review, line, checked)
+        "scope": f"One set of dates that is missing from the main list: when support information is passed to a foundation school. Read once, at the official page, on {spoken(checked)}."}, sources, {"timeline": rows}, review, line, checked)
 
 
 def welsh_dates(checked=CHECKED):
     review, line, sources = Review(), provenance.Lineage(), Sources(checked)
-    note = "The dates are only in a picture, on a Welsh site that refuses automated reading. They were read by eye from the picture, so there is no fingerprint."
+    note = f"The dates are only in a picture. The research session read them from it by eye. {NO_COPY}"
     terms = next(r["clause_url"] for r in table("licensing_matrix.csv") if r["organisation"] == HEIW)
     of_page = {WERO: sources.add("heiw-wero-dates", HEIW, "WERO 2027 dates (picture)", WERO, CYCLE, "png", note), ACADEMIC: sources.add("heiw-academic-dates", HEIW, "Academic DFT 2027 dates (picture)", ACADEMIC, CYCLE, "png", note)}
     about = [("wero", sources.add("heiw-wero", HEIW, "DFT WERO, one year", f"{WELSH_PAGES}welsh-enhanced-recruitment-offer-wero/dental-foundation-training-dft-wero-1-year/", CYCLE, "html"),
@@ -132,10 +152,10 @@ def welsh_dates(checked=CHECKED):
     for part in (sources.entries, sources.released):
         for entry in part.values(): entry.setdefault("licenceUrl", terms)
     for id_, entry in sources.entries.items(): sources.released[id_] |= provenance.extras(entry, {})
-    rows = dates("dentistry", f"den:dft:{CYCLE}", of_page, checked, review, line, sources)
+    rows, disputes = dates("dentistry", f"den:dft:{CYCLE}", of_page, checked, review, line, sources)
     return made("dentistry-welsh-offers-2027.json", {"id": "den-2027-welsh-offers", "profession": "dentistry", "pathway": "dft", "cycle": CYCLE, "title": "Wales: the rural offer (WERO) and academic posts, 2027 dates", "dataStatus": "provisional",
-        "scope": f"Two separate Welsh applications, with the dates read from pictures on the Welsh site and read again on {spoken(checked)}. Check them with Health Education and Improvement Wales before you rely on them."},
-        sources, {"timeline": rows, "rules": [{"id": i, "pathway": "dft", "text": text, "src": src} for i, src, text in about if src]}, review, line, checked)
+        "scope": f"Two separate Welsh applications, with dates read from two pictures on the Welsh site. Most were read again on {spoken(checked)}, and some were read only then. Check them with Health Education and Improvement Wales before you rely on them."},
+        sources, {"timeline": rows, "rules": [{"id": i, "pathway": "dft", "text": text, "src": src} for i, src, text in about if src], **({"conflicts": disputes} if disputes else {})}, review, line, checked)
 
 
 # Last year's dental schemes ----------------------------------------------------------------------------------------
@@ -188,7 +208,9 @@ def scheme_facts(checked=CHECKED):
                              attribution=f"Contains public sector information licensed under the Open Government Licence v3.0. Source: {HUB}, {name}, {row['source_url']}, retrieved {taken}. Adapted by Placement Atlas." if own else None)
         if not source: review.add("no-verdict", label, "Not built. Nobody has recorded whether this source may be reused.", row["source_url"]); continue
         id_, same = f"{scheme['id']}:facts:{YEAR}", lists.pop(row["source_url"], [])
-        fact = {"id": id_, "schemeId": scheme["id"], "year": YEAR, "publishedName": row["scheme"], "type": row["type"]}
+        # No publishedName. The research's two tables often name one document differently, and add the owner to some names, so neither is known to be
+        # the title the pack prints. The name used for matching is in the lineage. A person who opens the pack can add the title.
+        fact = {"id": id_, "schemeId": scheme["id"], "year": YEAR, "type": row["type"]}
         line.changed("schemeFacts", id_, "schemeId", label, scheme["id"], "the scheme with this name and region in dentistry.json")
         if row["official_stated_places"]: fact["statedPlaces"] = line.changed("schemeFacts", id_, "statedPlaces", row["official_stated_places"], int(row["official_stated_places"]), "text read as a number")
         if row["usual_study_day"]: fact["studyDay"] = row["usual_study_day"]
@@ -210,11 +232,16 @@ def scheme_facts(checked=CHECKED):
 
 # Rent --------------------------------------------------------------------------------------------------------------
 RENT_URL = "https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics/16december2026/priceindexofprivaterentsukmonthlypricestatistics.xlsx"
-CREDIT = "Source: Office for National Statistics, Price Index of Private Rents, published 16 December 2026, under the Open Government Licence v3.0. The matching is ours."   # 22-cost-of-living.md
+RENT_TITLE = "Price Index of Private Rents, UK: monthly price statistics, 16 December 2026"
+# The form of words in 16-licensing.md for open government material, with its "Adapted by" line. 22-cost-of-living.md gives a shorter one for a caption.
+CREDIT = "Contains public sector information licensed under the Open Government Licence v3.0. Source: Office for National Statistics, {}, {}, retrieved {}. Adapted by Placement Atlas. The matching of places to areas is ours."
 FIGURES = (("rentAll", "rent_all"), ("rentOneBed", "rent_one_bed"), ("rentTwoBed", "rent_two_bed"), ("annualChangePct", "annual_change_pct"))
 # 22-cost-of-living.md, "Rules for the wording"
 RENT_RULES = ("Each figure is an average for existing and new tenancies in the whole area, not the asking rent for a new home. Always show its month and the area it covers, and the one-bedroom and two-bedroom figures. "
               "Where a place was not matched to an area, the rent is not known. Rent is not part of the match unless the person turns it on, and it never hides an option. The next figures are due on 20 January 2027.")
+
+# The figures are as published. What is not settled is the rest: enrichment_datasets.csv records the status of the series, and nobody else has checked the matching.
+RENT_STATUS = "The figures are copied as published. This release is provisional because the matching is our own and the Office for National Statistics calls the series official statistics in development."
 
 
 def match_kind(match):
@@ -228,7 +255,7 @@ def number(text):
 
 def rent(name, key, prefix, head, scope, checked):
     review, line, sources = Review(), provenance.Lineage(), Sources(checked)
-    src, facts = sources.add("ons-private-rents", ONS, "Price Index of Private Rents, UK: monthly price statistics, 16 December 2026", RENT_URL, "2026", "xlsx", attribution=CREDIT), []
+    src, facts = sources.add("ons-private-rents", ONS, RENT_TITLE, RENT_URL, "2026", "xlsx", attribution=CREDIT.format(RENT_TITLE, RENT_URL, sources.register[RENT_URL]["retrieved"])), []
     rows = table(name)
     if not src: review.add("no-verdict", name, "Not built. Nobody has recorded whether this source may be reused.", RENT_URL); rows = []
     for row in rows:
@@ -239,7 +266,7 @@ def rent(name, key, prefix, head, scope, checked):
         for field, column in (("areaType", "rent_area_type"), ("areaCode", "rent_area_code"), ("period", "period")):
             if row.get(column): fact[field] = row[column]
         facts.append({**fact, **{field: number(row[column]) for field, column in FIGURES if row[column]}, "src": src})
-    return made(f"{head['profession']}-rent-2026-11.json", {**head, "cycle": CYCLE, "dataStatus": "confirmed", "scope": f"{scope} {RENT_RULES}"}, sources, {"areaFacts": facts}, review, line, checked)
+    return made(f"{head['profession']}-rent-2026-11.json", {**head, "cycle": CYCLE, "dataStatus": "provisional", "scope": f"{scope} {RENT_RULES} {RENT_STATUS}"}, sources, {"areaFacts": facts}, review, line, checked)
 
 
 def medicine_rent(checked=CHECKED):
@@ -256,6 +283,11 @@ BUILDERS = (medicine_dates, welsh_dates, scheme_facts, medicine_rent, dental_ren
 # Ids of releases the owner has decided to publish. Their files are written to pathways/data/ and leave staging. The other steps are in
 # docs/expansion/08-imports-and-quality.md, "From staging to published".
 PUBLISHED = ()
+
+
+def published(checked=CHECKED):
+    """The finished releases the owner has decided to publish, for build.py. The builder of each one runs only when it is asked for."""
+    return (made for make in BUILDERS if PUBLISHED for made in [make(checked)] if made["data"]["release"]["id"] in PUBLISHED)
 
 
 # Writing and checking ----------------------------------------------------------------------------------------------

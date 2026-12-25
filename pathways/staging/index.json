@@ -30,7 +30,7 @@
    "profession": "medicine",
    "cycle": "2027",
    "title": "Average private rent around foundation school towns, November 2026",
-   "dataStatus": "confirmed"
+   "dataStatus": "provisional"
   },
   {
    "file": "dentistry-rent-2026-11.json",
@@ -38,7 +38,7 @@
    "profession": "dentistry",
    "cycle": "2027",
    "title": "Average private rent by dental region, November 2026",
-   "dataStatus": "confirmed"
+   "dataStatus": "provisional"
   }
  ]
 }

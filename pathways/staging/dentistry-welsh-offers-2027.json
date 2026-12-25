@@ -7,7 +7,7 @@
   "cycle": "2027",
   "title": "Wales: the rural offer (WERO) and academic posts, 2027 dates",
   "dataStatus": "provisional",
-  "scope": "Two separate Welsh applications, with the dates read from pictures on the Welsh site and read again on 25 December 2026. Check them with Health Education and Improvement Wales before you rely on them.",
+  "scope": "Two separate Welsh applications, with dates read from two pictures on the Welsh site. Most were read again on 25 December 2026, and some were read only then. Check them with Health Education and Improvement Wales before you rely on them.",
   "country": "GB",
   "entryYear": 2027
  },
@@ -34,7 +34,7 @@
    "reuse": "facts-and-links",
    "verifiedOn": "2026-12-25",
    "verifiedBy": "research re-check",
-   "accessNote": "The dates are only in a picture, on a Welsh site that refuses automated reading. They were read by eye from the picture, so there is no fingerprint.",
+   "accessNote": "The dates are only in a picture. The research session read them from it by eye. No copy was kept, so there is no fingerprint to compare a later copy with.",
    "licenceUrl": "https://heiw.nhs.wales/use-of-site/terms-of-use/"
   },
   "heiw-wero": {
@@ -59,7 +59,7 @@
    "reuse": "facts-and-links",
    "verifiedOn": "2026-12-25",
    "verifiedBy": "research re-check",
-   "accessNote": "The dates are only in a picture, on a Welsh site that refuses automated reading. They were read by eye from the picture, so there is no fingerprint.",
+   "accessNote": "The dates are only in a picture. The research session read them from it by eye. No copy was kept, so there is no fingerprint to compare a later copy with.",
    "licenceUrl": "https://heiw.nhs.wales/use-of-site/terms-of-use/"
   }
  },
@@ -89,7 +89,7 @@
     "Wales"
    ],
    "status": "subject-to-change",
-   "note": "A separate Oriel application. The picture with the dates does not say which posts it is for, so check with Health Education and Improvement Wales.",
+   "note": "A separate Oriel application. The picture with the dates does not say which posts it is for, so check with Health Education and Improvement Wales. Read once, on 25 December 2026. It has not been read a second time.",
    "src": "heiw-academic-dates"
   },
   {
@@ -117,7 +117,7 @@
     "Wales"
    ],
    "status": "subject-to-change",
-   "note": "A separate Oriel application. The picture with the dates does not say which posts it is for, so check with Health Education and Improvement Wales.",
+   "note": "A separate Oriel application. The picture with the dates does not say which posts it is for, so check with Health Education and Improvement Wales. Read once, on 25 December 2026. It has not been read a second time.",
    "src": "heiw-academic-dates"
   },
   {
@@ -158,8 +158,8 @@
    "appliesTo": [
     "Wales"
    ],
-   "status": "confirmed",
-   "note": "A separate Welsh offer, not part of the national round.",
+   "status": "subject-to-change",
+   "note": "A separate Welsh offer, not part of the national round. Read once, on 25 December 2026. It has not been read a second time.",
    "src": "heiw-wero-dates"
   },
   {
@@ -200,8 +200,8 @@
    "appliesTo": [
     "Wales"
    ],
-   "status": "confirmed",
-   "note": "A separate Welsh offer, not part of the national round.",
+   "status": "subject-to-change",
+   "note": "A separate Welsh offer, not part of the national round. Read once, on 25 December 2026. It has not been read a second time.",
    "src": "heiw-wero-dates"
   },
   {
@@ -214,8 +214,8 @@
    "appliesTo": [
     "Wales"
    ],
-   "status": "confirmed",
-   "note": "A separate Welsh offer, not part of the national round. You have 48 hours to accept or decline. The page says places are known in April, but the picture with the dates gives these.",
+   "status": "subject-to-change",
+   "note": "A separate Welsh offer, not part of the national round. You have 48 hours to accept or decline. The page about this offer says places are known in April, but the picture with the dates gives these. Check with Health Education and Improvement Wales.",
    "src": "heiw-wero-dates"
   }
  ],
@@ -231,6 +231,24 @@
    "pathway": "dft",
    "text": "Academic DFT in Wales adds research or teaching to the foundation year. It is a separate Oriel application for people who sat the November SJT.",
    "src": "heiw-academic"
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "den:dft:2027:date:wero-offers:start",
+   "subject": "den:dft:2027:date:wero-offers",
+   "field": "start",
+   "values": [
+    {
+     "value": "2027-03-23",
+     "src": "heiw-wero-dates"
+    },
+    {
+     "value": "2027-04",
+     "src": "heiw-wero"
+    }
+   ],
+   "note": "The page gives only the month in which places are known, and the picture gives the days of the offers. Nobody has settled which is right."
   }
  ]
 }

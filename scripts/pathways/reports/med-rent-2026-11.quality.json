@@ -6,7 +6,7 @@
   "profession": "medicine",
   "cycle": "2027",
   "title": "Average private rent around foundation school towns, November 2026",
-  "dataStatus": "confirmed"
+  "dataStatus": "provisional"
  },
  "counts": {
   "areaFacts": 263
@@ -112,7 +112,7 @@
   "staleAfterDays": 60,
   "list": {
    "ons-private-rents": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,

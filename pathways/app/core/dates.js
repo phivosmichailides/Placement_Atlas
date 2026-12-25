@@ -39,16 +39,37 @@ export function daysUntil(text, now = new Date()) {
 }
 export const inWords = days => days === 0 ? 'today' : days === 1 ? 'tomorrow' : days < 0 ? 'passed' : `in ${days} days`;
 
+/* Reminders ------------------------------------------------------------------------------------------------------ */
+/** Two notices before anything that closes: long enough to act, and a last call. */
+export const NOTICES = [{ id: 'week', days: 7, words: 'one week' }, { id: 'day', days: 1, words: 'one day' }];
+const daysBefore = (date, days) => new Date(Date.parse(`${date}T00:00Z`) - days * 864e5).toISOString().slice(0, 10);
+/** When each notice is due, as a real moment: the same UK clock time that many days before, so the clocks changing in
+ * between does not move it. A date with no time gets nine in the morning, and the words never give an hour for it. Only
+ * things that close, and only notices that are still to come. */
+export function noticesFor(item, now = new Date()) {
+  if (!item.end) return []; const [date, time] = item.end.split('T'), end = ukTime(item.end);
+  return NOTICES.map(n => { const at = ukTime(`${daysBefore(date, n.days)}T${time || '09:00'}`);
+    return { ...n, at, key: `${item.id}:end:${n.id}:${item.end}`.toLowerCase(), trigger: time ? `-PT${Math.round((end - at) / 36e5)}H` : `-P${n.days > 1 ? `${n.days - 1}D` : ''}T15H` }; }).filter(n => n.at > now);
+}
+/** The reminders a phone still holds for dates that have since changed or gone. `whole` is false when some dates could not
+ * be loaded: then one that is missing may only be missing for now, and is left alone. */
+export function staleNotices(keys, items, prefix, whole = true) {
+  const ends = new Map(items.map(i => [i.id.toLowerCase(), i.end?.toLowerCase()]));
+  return keys.filter(k => { const m = k.startsWith(prefix) && /^(.+):end:(?:week|day):(.+)$/.exec(k); return m && (ends.has(m[1]) ? ends.get(m[1]) !== m[2] : whole); });
+}
+
 const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
 const fold = line => line.replace(/(.{70})(?=.)/g, '$1\r\n ');
-const clean = text => String(text ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+/** Every kind of line end becomes the written form of one, or the rest of the text would be read as lines of the file. Other control characters go. */
+const clean = text => String(text ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|[\r\n\v\f\u0085\u2028\u2029]/g, '\\n').replace(/[\u0000-\u001f\u007f]/g, '');
 export function calendar(events, now = new Date()) {
   const body = events.flatMap(e => {
     const start = e.when.includes('T') ? ukTime(e.when) : null, day = e.when.slice(0, 10).replace(/-/g, '');
     const nextDay = new Date(Date.parse(`${e.when.slice(0, 10)}T00:00Z`) + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
     return ['BEGIN:VEVENT', `UID:${clean(e.id)}@placementatlas.co.uk`, `DTSTAMP:${stamp(now)}`,
       ...(start ? [`DTSTART:${stamp(start)}`, `DTEND:${stamp(new Date(+start + (e.minutes || 0) * 6e4))}`] : [`DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${nextDay}`]),
-      fold(`SUMMARY:${clean(e.title)}`), ...(e.note ? [fold(`DESCRIPTION:${clean(e.note)}`)] : []), 'END:VEVENT'];
+      fold(`SUMMARY:${clean(e.title)}`), ...(e.note ? [fold(`DESCRIPTION:${clean(e.note)}`)] : []),
+      ...(e.alarms || []).flatMap(a => ['BEGIN:VALARM', 'ACTION:DISPLAY', `TRIGGER:${a.trigger}`, fold(`DESCRIPTION:${clean(a.text)}`), 'END:VALARM']), 'END:VEVENT'];
   });
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Placement Atlas//Pathways//EN', ...body, 'END:VCALENDAR', ''].join('\r\n');
 }

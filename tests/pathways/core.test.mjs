@@ -81,6 +81,10 @@ test('flags: on the live site both are open by invite link only', () => {
   assert.equal(flagsFor('evil.github.io', '', memory()).held, false); assert.equal(flagsFor('localhost', '', memory()).held, true);
 });
 
+test('flags: the live address written with a dot at the end is still the live site', () => {
+  for (const host of ['placementatlas.co.uk.', 'www.placementatlas.co.uk.', 'someone.github.io.']) { const f = flagsFor(host, '', memory()); assert.deepEqual([f.live, f.medicine, f.dentistry, f.staging, f.held], [true, false, false, false, false], host); }
+  assert.equal(flagsFor('placementatlas.co.uk.example.org', '', memory()).live, false);
+});
 test('flags: staging is off on the live site until asked for, and changes nothing else', () => {
   const KEY = 'atlas-pathways-stage', on = (host, search, s) => flagsFor(host, search, s).staging;
   for (const host of ['placementatlas.co.uk', 'www.placementatlas.co.uk', 'someone.github.io']) {

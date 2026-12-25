@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createStore, keyFor } from '../../pathways/app/core/store.js';
+import { toRelease } from '../../pathways/app/core/import.js';
+import { save, setNote } from '../../pathways/app/core/shortlist.js';
 import { LIMITS, blank, clean, createExtras, extrasKeyFor } from '../../pathways/app/core/extras.js';
 
 const memory = (init = {}) => { const m = new Map(Object.entries(init)); return { m, getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) }; };
@@ -16,7 +18,11 @@ test('damaged or hostile extras are dropped, piece by piece', () => {
 test('every part of the extras has a limit', () => {
   const many = (n, v) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`id${i}`, v])), c = clean({ saved: many(6000, { at: '' }), decisions: many(6000, 'yes'), checklist: many(900, true), setup: many(40, true), emphasis: many(40, many(40, 1)), searches: Array.from({ length: 80 }, (_, i) => ({ id: `s${i}`, name: 'n'.repeat(500), kind: 'k'.repeat(500), query: 'q'.repeat(9999) })) });
   assert.deepEqual([c.saved, c.decisions, c.checklist, c.setup, c.emphasis].map(x => Object.keys(x).length), [LIMITS.saved, LIMITS.decisions, LIMITS.checklist, LIMITS.setup, LIMITS.emphasis]); assert.equal(Object.keys(c.emphasis.id0).length, 10); assert.equal(c.searches.length, LIMITS.searches); assert.ok(c.searches[0].name.length === LIMITS.name && c.searches[0].query.length === LIMITS.query && c.searches[0].kind.length === 40);
-  assert.deepEqual(clean({ saved: { ['x'.repeat(LIMITS.id + 1)]: { at: '' } } }).saved, {});
+  const long = 'x'.repeat(LIMITS.id + 1); assert.deepEqual([clean({ checklist: { [long]: true } }).checklist, clean({ setup: { [long]: true } }).setup], [{}, {}]);
+});
+test('something from a loaded file with a very long code keeps its place in Saved, its note and its decision', () => {
+  const table = { programmes: [{ code: 'A description of six placements '.repeat(20).trim(), title: '', group: 'North', school: 'Wales', posts: [], extra: {} }] }, [{ id }] = toRelease(table, { fileName: 'mine.csv', cycle: '2027', loadedAt: '2027-03-18T16:00:00Z' }).programmes; assert.ok(id.length > 600);
+  const s = memory(), x = createExtras(s, 'medicine'); x.update(old => ({ saved: setNote(save(old.saved, { id, kind: 'programmes' }), id, 'Near family'), decisions: { [id]: 'yes' } })); const later = createExtras(s, 'medicine').get(); assert.equal(later.saved[id].note, 'Near family'); assert.equal(later.decisions[id], 'yes');
 });
 test('a copy of the page that knows only the first key cannot damage the second', () => {
   const s = memory(), x = createExtras(s, 'medicine'); x.update(full); const kept = s.getItem(extrasKeyFor('medicine')), old = createStore(s, 'medicine');

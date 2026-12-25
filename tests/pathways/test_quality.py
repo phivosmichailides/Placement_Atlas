@@ -87,8 +87,22 @@ class Quality(unittest.TestCase):
         self.assertNotIn("conflict.ratio", self.rules(make(schools=[school(firstPreferences={"2026": {"programmes": 0, "firstChoices": 90, "ratio": 1}, "2025": {"ratio": 1}})])))
 
     def test_one_event_with_two_dates(self):
-        a = event("a"); self.pair("conflict.date", "warning", make(timeline=[a, event("b", "offers ", "2027-03-02")]), make(timeline=[a, event("b", "offers ", "2027-03-01T12:00")]))
+        a = event("a"); self.pair("conflict.date", "error", make(timeline=[a, event("b", "offers ", "2027-03-02")]), make(timeline=[a, event("b", "offers ", "2027-03-01T12:00")]))
         for other in (event("b", start="2027-04-01", appliesTo=["Scotland"]), event("b", start=None, end="2027-05-01"), event("b", "Results", "2027-04-01"), event("b", start="2027-04-01", pathway="other")): self.assertNotIn("conflict.date", self.rules(make(timeline=[a, other])))
+
+    def test_two_dates_are_allowed_only_when_somebody_has_said_which_is_right(self):
+        a, b = event("a"), event("b", start="2027-03-02"); row = {"id": "c", "subject": "b", "field": "start", "values": [{"value": "2027-03-01", "src": "web"}, {"value": "2027-03-02", "src": "web"}]}
+        for conflict in (row, {**row, "resolution": "The later page", "field": "end"}, {**row, "resolution": "The later page", "subject": "z"}, {**row, "resolution": "The later page", "values": row["values"][:1]}): self.assertEqual(self.rules(make(timeline=[a, b], conflicts=[conflict]))["conflict.date"], "error")
+        self.assertNotIn("conflict.date", self.rules(make(timeline=[a, b], conflicts=[{**row, "resolution": "The later page"}])))
+        with tempfile.TemporaryDirectory() as temp, contextlib.redirect_stdout(io.StringIO()), mock.patch.object(quality, "SOURCES", REGISTER):
+            path = Path(temp) / "x.json"; path.write_text(json.dumps(make(timeline=[a, b]))); self.assertEqual(quality.main([str(path), "--check"]), 1, "the build stops")
+
+    def test_a_postcode_in_a_sentence_is_looked_at(self):
+        self.pair("text.postcode", "warning", make(timeline=[event("a", note="12 Acacia Avenue, Bristol BS1 4DJ")]), make(timeline=[event("a", note="See https://a.example/BS1-4DJ or BS1")]))
+
+    def test_a_place_near_the_uk_that_a_school_lists_is_not_out_of_place(self):
+        jersey = make(schools=[school(key="wessex", towns=[{"name": "Jersey", "lat": 49.19, "lng": -2.11, "precision": "town"}])]); self.assertEqual(self.report(jersey)["findings"], [])
+        self.assertIn("geography.outside-nation", self.rules(make(sites=[site("a", nation="England", lat=49.19, lng=-2.11)])), "it is not in England, if the record says that it is")
 
     def test_a_place_outside_the_country(self):
         self.pair("geography.outside-country", "error", make(sites=[site("a", lat=48.85, lng=2.35)]), make(sites=[site("a", **LONDON)]))
@@ -122,6 +136,18 @@ class Quality(unittest.TestCase):
         hand = make(); hand["sources"]["web"].update(accessNote="Read in a browser", verifiedOn="2026-12-20", retrieved=None, sha256=None); self.pair("source.read-by-hand", "note", hand, make())
         self.assertEqual(self.report(hand)["sources"]["list"]["web"]["readBy"], "a person")
 
+    def test_a_source_the_research_read_is_not_called_the_importers(self):
+        data, register = make(), {"web": {"reuse": "publish", "from": "research"}}; self.assertEqual(quality.report(data, registry=register, today=TODAY)["sources"]["list"]["web"]["readBy"], "the research session")
+
+    def test_a_copy_saved_after_a_reading_is_to_be_compared(self):
+        hand = make(); hand["sources"]["web"].update(accessNote="No copy was kept", verifiedOn="2026-12-20", retrieved=None, sha256=None)
+        self.assertEqual(self.rules(hand, lock={"web": {"sha256": "b" * 64, "retrieved": "2026-12-24"}})["source.copy-to-compare"], "warning"); self.assertNotIn("source.copy-to-compare", self.rules(hand))
+
+    def test_a_page_with_a_changing_token_has_not_changed(self):
+        first = {"retrieved": "2026-12-24", "sha256": "a" * 64, "content": "words"}
+        again, moved = provenance.lock_entry(first, "2026-12-30", "b" * 64, "words", 1), provenance.lock_entry(first, "2026-12-30", "b" * 64, "other words", 1)
+        self.assertNotIn("source.newer-copy", self.rules(make(), lock={"web": again})); self.assertIn("source.newer-copy", self.rules(make(), lock={"web": moved}))
+
     def test_a_source_that_has_changed_since(self):
         moved, same = ({"web": {"sha256": c * 64}} for c in "ba"); self.assertIn("source.newer-copy", self.rules(make(), lock=moved)); self.assertNotIn("source.newer-copy", self.rules(make(), lock=same))
 
@@ -144,13 +170,21 @@ class Quality(unittest.TestCase):
         def says(a, b): return {f["rule"]: f["severity"] for f in quality.between([a, b], {}, TODAY)["findings"]}
         a, b = make("a", rules=[], sites=[site("x")]), make("b", rules=[], sites=[site("x", "Other")])
         self.assertEqual(says(a, b), {"duplicate.across-releases": "error"}); self.assertEqual(says(a, make("b", rules=[], sites=[site("x")])), {"duplicate.across-releases": "note"}); self.assertEqual(says(a, make("b", rules=[], sites=[site("y")])), {})
-        self.assertEqual(says(a, make("b", rules=[], sites=[site("x", "Other")], release={"supersedes": "a"})), {}, "a correction repeats the ids it corrects")
+        self.assertEqual(says(a, make("b", rules=[], sites=[site("x", "Other")], release={"supersedes": "a"})), {"release.replaces": "note"}, "a correction repeats the ids it corrects")
         self.assertEqual(says(a, make("b", rules=[], sites=[site("x", "Other")], release={"profession": "dentistry"})), {}, "professions never share a catalogue")
         self.assertEqual(says(make("a"), make("a")), {"duplicate.release": "error"})
 
     def test_one_event_with_two_dates_in_two_releases(self):
         def says(date): return [f["rule"] for f in quality.between([make("a", rules=[], timeline=[event("x")]), make("b", rules=[], timeline=[event("y", start=date)])], {}, TODAY)["findings"]]
         self.assertEqual(says("2027-03-02"), ["conflict.date"]); self.assertEqual(says("2027-03-01"), [])
+
+    def test_saying_that_a_release_is_replaced_hides_nothing_unless_it_is(self):
+        old, new = make("den-2027-x", rules=[], timeline=[event("x")]), lambda **head: make("den-2027-y", rules=[], timeline=[event("y", start="2027-03-02")], release={"supersedes": "den-2027-x", **head})
+        rules = lambda b, published=(): {f["rule"]: f["severity"] for f in quality.between([old, b], {}, TODAY, published)["findings"]}
+        self.assertEqual(rules(new(), {"den-2027-x"}), {"release.replaces": "note"}); self.assertEqual(rules(new(slot="ukfp:2027:x")), {"release.replaces": "note"}); self.assertEqual(quality.slot_of(old["release"]), "ukfp:2027:x")
+        self.assertEqual(rules(new(), {"den-2027-x", "den-2027-y"}), {"release.replaces": "error", "conflict.date": "error"}, "both are published, so a page shows both"); self.assertEqual(rules(new(slot="ukfp:2027:else")), {"release.replaces": "error", "conflict.date": "error"})
+        repeated = json.loads((common.DATA / "medicine.json").read_text("utf-8")); staged = json.loads((common.STAGING / "medicine-step-2027.json").read_text("utf-8")); staged["timeline"].append({**repeated["timeline"][0], "id": "med:other", "end": "2026-10-14T12:00", "src": "ukfp-step"})
+        self.assertIn(("conflict.date", "error"), {(f["rule"], f["severity"]) for f in quality.between([repeated, staged], today=TODAY)["findings"]})
 
     def test_the_report_is_the_same_every_time_for_one_date(self):
         data = make(sites=[site("b", "Two", **LONDON), site("a", "One", **LONDON), site("a", "Z")], sitez=[]); before = copy.deepcopy(data); one = json.dumps(self.report(data))

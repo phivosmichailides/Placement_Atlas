@@ -43,12 +43,14 @@ export async function load(profession, { base = 'data/', held = false, fetcher =
 
 /* Staging ------------------------------------------------------------------------------------------------------- */
 const isObject = v => !!v && typeof v === 'object' && !Array.isArray(v), text = v => typeof v === 'string' && v !== '', texts = v => Array.isArray(v) && v.every(text), date = v => v === undefined || v === null || /^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(v);
+/** A position is whole or not there. Half of one, or one in words, would break the map for everything else on it. */
+const placed = r => (r.lat ?? null) === null && (r.lng ?? null) === null || Number.isFinite(r.lat) && Number.isFinite(r.lng) && Math.abs(r.lat) <= 90 && Math.abs(r.lng) <= 180;
 /* The fields the pages read without asking whether they are there. A row without them would break a page, so its release is not used. */
 const NEEDS = {
   timeline: r => text(r.id) && text(r.title) && (text(r.start) || text(r.end)) && date(r.start) && date(r.end) && (r.appliesTo === undefined || texts(r.appliesTo)), rules: r => text(r.id) && text(r.text),
-  schools: r => text(r.id) && text(r.name) && texts(r.stages) && texts(r.medicalSchools) && Array.isArray(r.towns) && r.towns.every(t => isObject(t) && text(t.name)), groups: r => text(r.id) && text(r.name) && text(r.schoolId) && Number.isFinite(r.programmeCount),
-  programmes: r => text(r.id) && text(r.kind) && (text(r.name) || text(r.code)) && Array.isArray(r.posts) && r.posts.every(isObject), sites: r => text(r.id) && text(r.name), pathways: r => text(r.id),
-  schemes: r => text(r.id) && text(r.name) && text(r.region) && text(r.regionKey) && text(r.kind) && text(r.kindLabel) && isObject(r.history) && Object.values(r.history).every(y => isObject(y) && Number.isFinite(y.accepted) && (y.last === undefined || (Number.isFinite(y.last) && Number.isFinite(y.median)))), practices: r => text(r.id) && text(r.name) && texts(r.facilities) && texts(r.topics),
+  schools: r => text(r.id) && text(r.name) && texts(r.stages) && texts(r.medicalSchools) && Array.isArray(r.towns) && r.towns.every(t => isObject(t) && text(t.name) && placed(t)), groups: r => text(r.id) && text(r.name) && text(r.schoolId) && Number.isFinite(r.programmeCount),
+  programmes: r => text(r.id) && text(r.kind) && (text(r.name) || text(r.code)) && Array.isArray(r.posts) && r.posts.every(isObject), sites: r => text(r.id) && text(r.name) && placed(r), pathways: r => text(r.id),
+  schemes: r => text(r.id) && text(r.name) && text(r.region) && text(r.regionKey) && text(r.kind) && text(r.kindLabel) && isObject(r.history) && Object.values(r.history).every(y => isObject(y) && Number.isFinite(y.accepted) && (y.last === undefined || (Number.isFinite(y.last) && Number.isFinite(y.median)))), practices: r => text(r.id) && text(r.name) && texts(r.facilities) && texts(r.topics) && placed(r),
   schemePractices: r => text(r.schemeId) && text(r.practiceId), schemeFacts: r => text(r.schemeId) && Number(r.year) > 0, areaFacts: r => text(r.id) && ['school', 'region'].includes(r.subject) && text(r.key) && text(r.areaName)
 };
 const wrong = (r, profession) => {

@@ -7,7 +7,7 @@
   "cycle": "2027",
   "title": "UK Foundation Programme 2027: the STEP form",
   "dataStatus": "provisional",
-  "scope": "One set of dates that is missing from the main list: when support information is passed to a foundation school. Read at the official page on 25 December 2026.",
+  "scope": "One set of dates that is missing from the main list: when support information is passed to a foundation school. Read once, at the official page, on 25 December 2026.",
   "country": "GB",
   "entryYear": 2027
  },
@@ -40,8 +40,8 @@
     "Wales",
     "Northern Ireland"
    ],
-   "status": "confirmed",
-   "note": "Medical schools set their own deadlines inside this window.",
+   "status": "subject-to-change",
+   "note": "Medical schools set their own deadlines inside this window. Read once, on 25 December 2026. It has not been read a second time.",
    "src": "ukfp-step"
   }
  ]

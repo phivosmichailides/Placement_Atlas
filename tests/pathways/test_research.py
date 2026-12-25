@@ -62,7 +62,7 @@ class Staging(unittest.TestCase):
 
 class Dates(unittest.TestCase):
     def test_the_step_form_window_has_the_printed_times(self):
-        row, = BUILT["med-ukfp-2027-step"]["data"]["timeline"]; self.assertEqual((row["start"], row["end"], row["status"], row["stage"]), ("2027-03-01T09:00", "2027-05-12T09:00", "confirmed", "school"))
+        row, = BUILT["med-ukfp-2027-step"]["data"]["timeline"]; self.assertEqual((row["start"], row["end"], row["status"], row["stage"]), ("2027-03-01T09:00", "2027-05-12T09:00", "subject-to-change", "school"), "read once")
         self.assertEqual([r["subject"] for r in BUILT["med-ukfp-2027-step"]["review"]], ["Applicant ranks released"], "an event with no printed date is listed and not built")
 
     def test_every_verified_date_is_built_or_listed(self):
@@ -71,12 +71,42 @@ class Dates(unittest.TestCase):
 
     def test_a_date_is_confirmed_only_when_the_page_says_what_it_is_for(self):
         for r in BUILT["den-2027-welsh-offers"]["data"]["timeline"]:
-            self.assertEqual(r["status"], "confirmed" if ":wero-" in r["id"] else "subject-to-change", r["id"]); self.assertEqual((r["appliesTo"], r["pathway"]), (["Wales"], "dft")); self.assertIn("separate", r["note"])
+            self.assertEqual(r["status"], "confirmed" if r["id"].rsplit(":", 1)[1] in ("wero-applications", "wero-preferencing", "wero-interviews") else "subject-to-change", r["id"]); self.assertEqual((r["appliesTo"], r["pathway"]), (["Wales"], "dft")); self.assertIn("separate", r["note"])
 
     def test_a_date_that_was_not_read_again_is_not_confirmed(self):
         real = table
         with mock.patch.object(research_csv, "table", lambda name: [] if name.startswith("milestone") else real(name)):
             self.assertEqual({r["status"] for r in research_csv.medicine_dates()["data"]["timeline"] + research_csv.welsh_dates()["data"]["timeline"]}, {"subject-to-change"})
+
+    def with_rows(self, name, change, make=research_csv.welsh_dates):
+        """A builder run on the same tables with some rows of one of them changed."""
+        real = table
+        with mock.patch.object(research_csv, "table", lambda n: [change(dict(r)) for r in real(n)] if n == name else real(n)): return make()
+
+    def test_a_date_first_seen_at_the_check_has_been_read_once_and_is_not_confirmed(self):
+        first = [r for r in table("milestone_reverification_2026-12-25.csv") if r["result"] == "new_milestone"]; days = {(r["source_url"], r["official_start"][:10]) for r in first}; seen = 0
+        for b in (BUILT["med-ukfp-2027-step"], BUILT["den-2027-welsh-offers"]):
+            for r in b["data"]["timeline"]:
+                if (b["data"]["sources"][r["src"]]["url"], r["start"][:10]) in days: seen += 1; self.assertEqual(r["status"], "subject-to-change", r["id"]); self.assertIn("Read once, on 25 December 2026", r["note"])
+        self.assertEqual(seen, 5); self.assertNotIn("second reading", json.dumps(BUILT["med-ukfp-2027-step"]["lineage"].rows)); self.assertIn("read only once", json.dumps(BUILT["med-ukfp-2027-step"]["lineage"].rows))
+        later = self.with_rows("milestone_reverification_2026-12-25.csv", lambda r: {**r, "result": "confirmed"}, research_csv.medicine_dates); self.assertEqual(later["data"]["timeline"][0]["status"], "confirmed", "a later reading that agrees confirms it")
+
+    def test_a_date_two_official_pages_disagree_about_is_shown_with_both(self):
+        data = BUILT["den-2027-welsh-offers"]["data"]; row = next(r for r in data["timeline"] if r["id"].endswith("wero-offers")); self.assertEqual(row["status"], "subject-to-change"); conflict, = data["conflicts"]
+        self.assertEqual((conflict["subject"], conflict["values"]), (row["id"], [{"value": "2027-03-23", "src": "heiw-wero-dates"}, {"value": "2027-04", "src": "heiw-wero"}])); self.assertNotIn("resolution", conflict)
+        found = next(r for _, d, r in quality.everything(STAGED, research_csv.CHECKED) if d["release"]["id"] == "den-2027-welsh-offers"); self.assertEqual([f["rule"] for f in found["findings"] if f["severity"] == "warning"], ["conflict.declared"])
+        silent = self.with_rows("milestone_reverification_2026-12-25.csv", lambda r: {**r, "event_id_or_event": "Renamed"} if r["event_id_or_event"] == "DFT WERO place known" else r); self.assertNotIn("conflicts", silent["data"]); self.assertEqual([r["subject"] for r in silent["review"]], ["Offers released"])
+
+    def test_a_month_or_another_year_is_never_published_as_a_day(self):
+        for change, kind in (({"date_precision": "month"}, "incomplete"), ({"date_precision": "week"}, "incomplete"), ({"date_precision": ""}, "incomplete"), ({"recruitment_year": "2026"}, "other-cycle"), ({"recruitment_year": ""}, "other-cycle")):
+            b = self.with_rows("recruitment_timeline.csv", lambda r: {**r, **change} if r["event"] == "Online interviews" and r["research_area"] == "verification" else r)
+            self.assertNotIn("den:dft:2027:date:wero-interviews", {r["id"] for r in b["data"]["timeline"]}); self.assertEqual([(r["kind"], r["subject"]) for r in b["review"]], [(kind, "Online interviews")])
+
+    def test_writing_the_uk_as_four_nations_is_recorded(self):
+        self.assertIn(("appliesTo", "UK", research_csv.UK), [(c["field"], c["original"], c["value"]) for c in BUILT["med-ukfp-2027-step"]["lineage"].rows])
+
+    def test_the_notes_say_only_what_is_known_about_how_a_page_was_read(self):
+        for id_ in ("ukfp-step", "heiw-wero-dates", "heiw-academic-dates"): self.assertNotIn("refuse", common.SOURCES[id_]["accessNote"]); self.assertIn("No copy was kept", common.SOURCES[id_]["accessNote"]); self.assertTrue(common.SOURCES[id_]["notYetSaved"])
 
     def test_an_event_the_importer_does_not_know_is_not_guessed(self):
         real = table; new = lambda name: [{**r, "event": "Something new"} if r["research_area"] == "verification" else r for r in real(name)] if name == "recruitment_timeline.csv" else real(name)
@@ -96,6 +126,10 @@ class SchemeFacts(unittest.TestCase):
         self.assertEqual(find("North East", "Central Scheme")[0]["id"], "den:dft:north-east:central"); self.assertIsNone(find("North West", "Central Scheme")[0])
         self.assertIn("lasts 12 months", find("North East", "West 24 months Scheme", "two-year / longitudinal or joint DFT-DCT")[1]); self.assertIsNone(find("East of England", "Bedfordshire Scheme")[0], "a similar name is not the same name")
         double = [s for s in self.schemes if s["id"] == "den:dft:north-east:central"] * 2; self.assertEqual(research_csv.scheme_for({"region": "North East", "scheme": "Central Scheme", "type": "one-year DFT"}, double), (None, "2 schemes have this name"))
+
+    def test_the_name_in_the_research_is_not_called_the_published_name(self):
+        """The research's two tables name one document differently, so nobody knows yet what the pack itself is called."""
+        self.assertFalse(any("publishedName" in f for f in self.data["schemeFacts"])); self.assertIn("Wales: Cardiff and Barry Scheme (HEIW)", {c["original"] for c in BUILT["den-2026-scheme-facts"]["lineage"].rows})
 
     def test_two_packs_for_one_scheme_are_both_left_out(self):
         real = table
@@ -129,6 +163,11 @@ class Rent(unittest.TestCase):
         for id_ in ("med-rent-2026-11", "den-rent-2026-11"):
             scope = BUILT[id_]["data"]["release"]["scope"]
             for words in ("existing and new tenancies", "not the asking rent", "not known", "not part of the match", "November 2026"): self.assertIn(words, scope)
+
+    def test_the_credit_line_is_the_one_the_licence_page_asks_for(self):
+        for id_ in ("med-rent-2026-11", "den-rent-2026-11"):
+            source, head = BUILT[id_]["data"]["sources"]["ons-private-rents"], BUILT[id_]["data"]["release"]; self.assertEqual((head["dataStatus"], "official statistics in development" in head["scope"]), ("provisional", True))
+            for words in ("Contains public sector information licensed under the Open Government Licence v3.0.", source["url"], f"retrieved {source['retrieved']}", "Adapted by Placement Atlas", "The matching of places to areas is ours"): self.assertIn(words, source["attribution"])
 
     def test_a_figure_and_a_match_must_agree(self):
         good = BUILT["med-rent-2026-11"]["data"]; matched, not_matched = (next(i for i, f in enumerate(good["areaFacts"]) if f["matchKind"] == k) for k in ("firm", "no-position"))
@@ -185,6 +224,15 @@ class Database(unittest.TestCase):
             out = to_database.quoted(nasty); tag = out[:out.index("$", 1) + 1]; self.assertTrue(out.startswith(tag) and out.endswith(tag)); self.assertEqual(out.find(tag, len(tag)), len(out) - len(tag), "the tag appears again only at the end"); self.assertEqual(out[len(tag):-len(tag)], nasty)
         data = json.loads(STAGED[0].read_text("utf-8")); data["release"]["scope"] = "$doc$::jsonb); drop table x; --"; report = {"release": {"id": data["release"]["id"]}}
         self.assertIn("$doc1${", to_database.script(data, None, report)); self.assertIn("$doc1$::jsonb);\nselect", to_database.script(data, None, report))
+
+    def test_a_release_the_checker_refuses_gets_no_script(self):
+        good = json.loads((common.STAGING / "medicine-step-2027.json").read_text("utf-8")); report = {"release": {"id": good["release"]["id"]}}; self.assertIn("load_platform", to_database.script(good, None, report))
+        unknown = copy.deepcopy(good); unknown["sources"]["made-up"] = {**good["sources"]["ukfp-step"], "reuse": "publish", "attribution": "Made up"}; unknown["timeline"][0]["src"] = "made-up"
+        with self.assertRaisesRegex(SystemExit, "made-up: not in sources.json"): to_database.script(unknown, None, report)
+        claims = copy.deepcopy(good); claims["sources"]["ukfp-step"].update(reuse="publish", attribution="Made up")
+        with self.assertRaisesRegex(SystemExit, "attribution is not what the register says"): to_database.script(claims, None, report)
+        self.assertEqual({k: to_database.with_register(claims)["sources"]["ukfp-step"].get(k) for k in ("reuse", "attribution")}, {"reuse": "facts-and-links", "attribution": None}, "nothing the release claims is passed on")
+        with self.assertRaisesRegex(SystemExit, "two dates"): to_database.script(good, None, {**report, "findings": [{"severity": "error", "message": "It has two dates"}]})
 
     def test_reports_about_another_release_are_refused(self):
         data = json.loads(STAGED[0].read_text("utf-8"))

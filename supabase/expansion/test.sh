@@ -67,10 +67,42 @@ for f in pathways/staging/*.json; do
   fi
 done
 q -A -t -f "$DIR/platform.sql" 2>&1 | sed -n '/truncate cascades/d; s/^.*NOTICE:  //p; /ERROR/p'; test "${PIPESTATUS[0]}" = 0
+# A profession with no tables of its own fits too: the whole pharmacy catalogue, built in the temporary folder and never in the repository.
+# Its source is given as on hold, so it loads as a draft and cannot be published.
+python3 - "$DIR" > "$DIR/pharmacy.sql" <<'PY'
+import json, sys; sys.path.insert(0, "scripts/pathways")
+import validate
+from common import dump
+from pathlib import Path
+from ingest import pharmacy, to_database
+licence, reuse, out = "none-stated", "hold", Path(sys.argv[1], "pharmacy.json")
+assert not pharmacy.inside_repository(out)
+data, line = pharmacy.build(licence, reuse); dump(out, data)
+# The export is in no register, because the pharmacy app has its own rules. Register it for this run only, as tests/pathways/test_pharmacy.py does.
+source = data["sources"][pharmacy.SOURCE]
+validate.SOURCES = to_database.SOURCES = {pharmacy.SOURCE: pharmacy.registration(licence, reuse)}
+validate.copies = lambda *_: [{"from": source["retrieved"], "to": source["retrieved"], "sha256": source["sha256"]}]
+print(to_database.script(to_database.read_json(out), json.loads(line.write(data["release"]["id"], out.parent).read_text("utf-8")), pharmacy.checked(data, licence, reuse), held=True))
+PY
+q -A -t -f "$DIR/pharmacy.sql" >/dev/null
+ask() { q -A -t -c "$1"; }
+P="release_id = 'pha-oriel-2027'"
+holds() { [ "$(ask "$2")" = "$3" ] || { echo "ERROR: the pharmacy catalogue: $1 (got $(ask "$2"), wanted $3)"; exit 1; }; echo "ok   the pharmacy catalogue: $1"; }
+holds "4,064 programmes load, in the 12 regions" "select count(*) || ' ' || count(distinct region_id) from public.catalogue_items where $P" "4064 12"
+holds "each has its rotations, and 52 weeks of them" "select sum(n) || ' ' || count(*) || ' ' || min(w) || ' ' || max(w) from (select count(*) n, sum(weeks)::int w from public.item_rotations where $P group by item_id) x" "5716 4064 52 52"
+holds "each has its pay, in the published range" "select count(distinct item_id) || ' ' || min(amount)::int || ' ' || max(amount)::int from public.compensation where $P" "4064 23132 38488"
+holds "each has its hours, in the published range" "select count(distinct item_id) || ' ' || min(weekly)::int || ' ' || max(weekly)::int from public.working_hours where $P" "4064 35 45"
+holds "each has its sponsorship rule, yes or no as published" "select string_agg(value || ' ' || n, ' ' order by value) from (select value, count(*) n from public.eligibility_rules where $P and rule = 'skilled-worker-sponsorship' group by value) x" "no 3187 yes 877"
+holds "64 programmes published with 0 places still have 0, and none is empty" "select count(*) filter (where places = 0) || ' ' || count(*) filter (where places is null) from public.catalogue_items where $P" "64 0"
+holds "visitors see none of the draft" "set role anon; select count(*) from public.catalogue_items where $P" 0
+said=$(q -c "select atlas_private.publish_release('pha-oriel-2027')" 2>&1) && { echo "ERROR: the pharmacy catalogue was published with its source on hold"; exit 1; }
+grep -q 'on hold' <<<"$said" || { echo "ERROR: the pharmacy catalogue was refused for another reason: $said"; exit 1; }
+holds "it cannot be published while its source is on hold" "select state from public.data_releases where id = 'pha-oriel-2027'" draft
+q -c "delete from public.data_releases where id = 'pha-oriel-2027'"
+holds "and the draft can be thrown away whole" "select (select count(*) from public.catalogue_items where $P) + (select count(*) from public.item_rotations where $P)" 0
 # Two sessions at once. The first holds its change open for a moment while the second tries.
 B="set request.jwt.claim.sub = '00000000-0000-0000-0000-00000000000b'; set role authenticated;"
 together() { q -c "$1" -c "begin" -c "$2" -c "select pg_sleep(0.8)" -c "commit" >/dev/null 2>&1 & sleep 0.3; q -A -t -c "$1" -c "$3" 2>&1 | grep . || true; wait; }
-ask() { q -A -t -c "$1"; }
 search() { echo "insert into public.user_saved_searches (user_id, profession, cycle_id, name, query) select '00000000-0000-0000-0000-00000000000b', 'pharmacy', 'race', 's' || i, 'q' from generate_series($1, $2) i"; }
 left=$(ask "select 200 - count(*) from public.user_saved_searches where user_id = '00000000-0000-0000-0000-00000000000b'")
 q -c "$B" -c "$(search 1 $((left - 1)))"

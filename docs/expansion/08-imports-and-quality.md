@@ -5,8 +5,9 @@ Written 25 December 2026. This describes what the import layer does today. [04-d
 ## The short version
 
 - Five new releases are in staging. Nothing published has changed.
-- Every published and staging release passes the checker, and the quality reports hold no errors. There is one warning, and it is about data that was already published.
+- Every published and staging release passes the checker, and the quality reports hold no errors. There are two warnings. One is about data that was already published. The other is a date in Wales that two official pages give differently.
 - 87 date comparisons were made against the research session's tables. 86 agree. The other is a deadline that two official pages print differently, and our page already says so.
+- Only dates that were read twice, and that no other official page contradicts, are called confirmed. Of the 12 dates in staging, that is three.
 - 28 of last year's 71 dental scheme packs could not be matched to one scheme. They were left out and listed. None was guessed.
 - The pharmacy catalogue fits the general shape. The result is not in the repository, only its totals.
 
@@ -17,11 +18,11 @@ Written 25 December 2026. This describes what the import layer does today. [04-d
 | Register | Each source gets an entry with its address, publisher, licence and what we may do with it | `sources.json` |
 | Fetch | The page or file is saved as it was, with a date and a fingerprint. `robots.txt` is obeyed and a refusal is final | `fetch.py` |
 | Build | Records are made. Each points to its source. Each changed value is recorded with the original and the rule | `build.py`, `ingest/research_csv.py` |
-| Check | A release that breaks a rule is refused | `validate.py`, `ingest/spec.py` |
+| Check | A release that breaks a rule is refused, before any file is replaced | `validate.py`, `ingest/spec.py` |
 | Review | Anything uncertain goes on a list for a person | the review files |
 | Report | What is missing, repeated, old, in dispute or in an odd place | `ingest/quality.py`, `ingest/crosscheck.py` |
 
-The five staging releases were made from the research session's tables. Those tables came from the same official pages, collected on 24 December 2026 and read again on 25 December. To make them again:
+The five staging releases were made from the research session's tables. Those tables came from the same official pages, collected on 24 December 2026. The dates were read again on 25 December, and a few were first found that day. To make them again:
 
 ```bash
 python3 scripts/pathways/ingest/research_csv.py
@@ -38,18 +39,23 @@ The same tables always give the same files. The build fails if a committed file 
 | Recorded | Field | Note |
 | --- | --- | --- |
 | Address | `url` | The exact page or file |
-| Original identifier | `originalId`, `code` or `publishedName` on the record | What the source calls it. Published dental scheme names were not kept in the older release |
+| Original identifier | `originalId` or `code` on the record | What the source calls it. Published dental scheme names were not kept in the older release |
+| Published name | `publishedName` on a dental scheme fact | Empty today. See "Study days and allocation methods" below |
 | Retrieval date | `retrieved` | The day the file was downloaded |
 | First seen | `firstRetrieved` | Recorded from the next fetch onwards |
 | Verification date | `verifiedOn`, `verifiedBy` | The day the page was read again, and by which role. Never a person's name |
-| Fingerprint | `sha256` | Shows whether the file has changed since |
-| How it was read | `accessNote` | Only for a page that was read and not downloaded. It then has no retrieval date and no fingerprint |
+| Fingerprint | `sha256` | Shows whether the file has changed since. The checker refuses one that nobody is recorded as having taken |
+| How it was read | `accessNote` | Only for a page that was read and not saved. It then has no retrieval date and no fingerprint |
 | Licence | `licence`, `licenceUrl`, `attribution` | The credit line goes with the data |
 | Reuse class | `reuse` | See "Licence rules" |
 
 `sources.json` holds 94 sources: 45 from before, and 49 that came with the staging releases. The 49 are marked `"from": "research"`. The importer does not ask for them again, because the research register holds their dates and fingerprints.
 
-Three sources have no fingerprint. Two are pictures on a Welsh site that refuses automated reading, so the dates were read by eye. One is the page about the STEP form, which was read on 25 December without keeping a copy.
+Three sources have no fingerprint, because no copy was kept when they were read. Two are pictures on the Welsh site, and the dates were read from them by eye. One is the page about the STEP form. Nothing we hold says that these addresses refuse tools, so they are marked `notYetSaved` in `sources.json`. The next `fetch.py` will ask for them, and will leave them alone if the site's `robots.txt` says no. The release goes on saying that they were read by eye until a person has compared the saved copy with it. The quality report gives a warning until then.
+
+The title, publisher, address, licence and credit line of a source are decided in `sources.json`. A release that says anything else is refused.
+
+**The next fetch will change every source block once.** Each published source gains a `firstRetrieved` date at the next build, even if no page changed. That is expected.
 
 ## What is in staging
 
@@ -58,16 +64,29 @@ Three sources have no fingerprint. Two are pictures on a Welsh site that refuses
 | `med-ukfp-2027-step` | The dates of the STEP form, which passes support information to a foundation school: 1 March to 12 May 2027, 9am to 9am | Provisional |
 | `den-2027-welsh-offers` | 11 dates for two separate Welsh applications: WERO, for rural practices, and academic posts | Provisional |
 | `den-2026-scheme-facts` | What 43 of the 2026 scheme packs said: usual study day and how practices were allocated | Historical |
-| `med-rent-2026-11` | Average private rent around 263 foundation school towns. 214 have a figure | Confirmed |
-| `den-rent-2026-11` | Average private rent for 12 dental regions. 10 have a figure | Confirmed |
+| `med-rent-2026-11` | Average private rent around 263 foundation school towns. 214 have a figure | Provisional |
+| `den-rent-2026-11` | Average private rent for 12 dental regions. 10 have a figure | Provisional |
 
 **STEP dates** use the stage "I have my foundation school", because the form goes to that school. No new stage was made.
 
-**WERO dates are marked confirmed.** The picture prints them, and they were read from it on 25 December. **The academic dates are marked as subject to change.** That picture does not say which posts it is for, and the page it sits on was not read again. Someone should check both with Health Education and Improvement Wales.
+They are marked as subject to change. The page was first found on 25 December, so it has been read only once.
+
+**Three of the six WERO dates are marked confirmed:** applications, ranking and interviews. They were read from the picture on two days. The other three are subject to change:
+
+- Shortlisting and allocation were first recorded on 25 December, so they count as read once.
+- **Offers are in dispute.** The picture gives 23 to 31 March. The page it sits on says places are known in April. Both are in the release, under `conflicts`, and nobody has settled it.
+
+**The academic dates are all marked as subject to change.** That picture does not say which posts it is for, and the page it sits on was not read again. Someone should check the Welsh dates with Health Education and Improvement Wales.
+
+A later reading that agrees will confirm a date that was read once. A row with only a month, or for another year, is put on the review list and never given a day.
 
 **Study days and allocation methods** are last year's. 32 of the 43 packs gave a study day. The process may belong to an earlier year than the pack, so the pack's own statement of the year is kept beside it. Abbreviations were written out, and nothing else in the wording was changed. The research notes were not used, because they hold venues and other free text.
 
+**The packs' own titles are not recorded.** The research has two tables of these packs, and they often name the same document differently. Some names also carry the owner's initials, which the research added. So `publishedName` is left out until a person has read the title in each pack. The name that was used for matching is in the record of changes.
+
 **None of the 43 has a stated number of places.** The seven packs that state one are all for London or Kent, Surrey and Sussex, and none of those matches a scheme in our list. The numbers are on the review list.
+
+**Rent is provisional.** The figures are copied as published. The matching of places to areas is our own, and nobody else has checked it. The Office for National Statistics also calls the series official statistics in development.
 
 **Rent** keeps the research's own wording for how each town was matched to an area. `matchKind` sorts it into four:
 
@@ -91,18 +110,22 @@ The full lists are in [scripts/pathways/reports](../../scripts/pathways/reports/
 | Same name and postcode | One place entered twice | 0 |
 | Same place | Two names within 50 metres | 0 |
 | Same published identifier | Two records for one original | 0 |
-| Declared disagreement | A conflict recorded in the release | 0 |
+| Declared disagreement | A conflict recorded in the release | 1 warning: the date of the WERO offers |
 | Ratio | A published ratio that does not follow from its own numbers | 0 |
-| Date | One event with two dates | 0 |
+| Date | One event with two dates, in one release or in two. This is an error, unless `conflicts` holds both dates and says what was decided | 0 |
 | Region | A place well outside its region | 0 |
-| Outside the UK or the stated nation | A wrong or swapped position | 0 |
+| Outside the UK or the stated nation | A wrong or swapped position. Jersey, Guernsey and the Isle of Man are allowed, because schools list towns there | 0 |
+| Postcode in a sentence | Something that could be a person's address | 0 |
+| Replaced release | A release that says it replaces another, but is a list of something else, or is published beside it | 0 |
 | No precision | A position that does not say how exact it is | 1 note, covering 225 school towns |
 | Source not used by any record | A fact that cannot be traced | 1 warning: the page with the first-preference ratios. The figures are right, but each school points to its own page instead |
 | Age of source | More than 60 days since it was read | 0. The oldest is 1 day |
 | Not allowed to publish, or no verdict | A licence problem | 0 |
-| Newer copy | The file changed after the release was made | 0 |
+| Newer copy | What the page or file says changed after the release was made. A code on the page that changes every time does not count | 0 |
 | Registered but not used | A source no record needs | 14 notes. Ten belong to the held releases |
 | Review list | Things the builder could not settle | 84 items: 38 towns with no position, 28 scheme packs with no match, 14 rows that are not about scheme packs, 2 changes to dental schemes, 1 list not yet published and 1 event with no date |
+
+The checker also refuses a phone number, an email address, or a title followed by a name, such as "Dr" and a surname. **It cannot recognise every name, address or list.** A person still has to read the free text before a release is published.
 
 A gap is always reported as a gap. It is never counted as zero, and never against an option.
 
@@ -142,9 +165,9 @@ Staging is not a place for data we may not show. The repository is public, so he
 
 Publishing is the owner's decision. For each release:
 
-1. Read its quality report and its review list.
+1. Read its quality report, its review list and its free text.
 2. Add its id to `PUBLISHED` in `scripts/pathways/ingest/research_csv.py`, and run that script. The file moves to `pathways/data/`.
-3. Add its row to `pathways/data/index.json`, and its review items, if any, to `pathways/data/review.json`. Add its builder to `RELEASES` in `build.py`, so that the next full build keeps it.
+3. Add its row to `pathways/data/index.json`, and its review items, if any, to `pathways/data/review.json`. Nothing needs adding to `build.py`: a full build makes everything in `PUBLISHED`, after the dental schemes.
 4. Add the file to the offline list in `pathways/sw.js`. Run `stamp.py`, then `quality.py --write`.
 5. Run every check. The page must also be ready to show this kind of record with staging off.
 
@@ -154,7 +177,9 @@ Publishing is the owner's decision. For each release:
 python3 scripts/pathways/ingest/to_database.py pathways/staging/medicine-rent-2026-11.json
 ```
 
-This prints a script. It connects to nothing. The script loads the release as a draft, with its record of changes and its quality report, all in one step or not at all. A made-up release is refused.
+This prints a script. It connects to nothing. The script loads the release as a draft, with its record of changes and its quality report, all in one step or not at all. It gives no script for a made-up release, for a source that is not registered, or for anything the checker refuses. The licence and credit line always come from `sources.json`.
+
+The database accepts a mapped site or practice only from latitude 49.8, so it would refuse one in Jersey or Guernsey. None is in any release.
 
 ## Licence rules
 
@@ -162,7 +187,8 @@ This prints a script. It connects to nothing. The script loads the release as a 
 - `facts-and-links`: single facts in our own words, with a link. No text is copied.
 - `hold`: not published until the owner of the material agrees.
 - **No recorded verdict means ask.** Nothing is built from such a source.
-- No list of programmes or practices is published without permission.
+- No list of programmes or practices is published without permission. The checker goes by the source and not by the name of the table. A public or staging file may hold up to 10 facts from a source that is not `publish`, and up to 40 dates and rules. General items and sites need a `publish` source for every record.
+- A table that `spec.py` does not describe is refused in a public or staging file.
 - No names or contact details of people.
 
 | Source | Class in staging | Why |
@@ -171,11 +197,11 @@ This prints a script. It connects to nothing. The script loads the release as a 
 | Welsh and Northern Irish packs on that site | `facts-and-links` | They belong to other bodies, so the site's licence may not cover them |
 | Health Education and Improvement Wales | `facts-and-links` | Its terms forbid republishing without permission |
 | UK Foundation Programme Office | `facts-and-links` | No licence is stated |
-| Office for National Statistics, rent | `publish` | Open Government Licence v3.0. The verdict is in the research's table of datasets, because its licence table covers only postcodes for this body |
+| Office for National Statistics, rent | `publish` | Open Government Licence v3.0. The verdict, "use", is in the research's table of datasets. Its licence table covers only postcodes for this body, so **a row for rent should be added there**. The credit line follows the wording in the research's licensing document |
 
 ## The pharmacy catalogue
 
-`ingest/pharmacy.py` maps the catalogue to the general shape, to show that a profession with no tables of its own fits. The pharmacy app does not use it, and its files are only read. The full result can be written only to a path outside the repository. The totals are in `reports/pharmacy-catalogue.summary.json`.
+`ingest/pharmacy.py` maps the catalogue to the general shape, to show that a profession with no tables of its own fits. The pharmacy app does not use it, and its files are only read. The full result can be written only to a path outside the repository, however that path is spelled. The totals are in `reports/pharmacy-catalogue.summary.json`. The database test also loads it into the general tables, in a temporary database, and checks that it cannot be published.
 
 | Found | Number |
 | --- | --- |

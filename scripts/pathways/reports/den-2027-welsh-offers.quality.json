@@ -10,7 +10,9 @@
  },
  "counts": {
   "timeline": 11,
-  "rules": 2
+  "rules": 2,
+  "conflicts": 1,
+  "conflicts.values": 2
  },
  "completeness": {
   "timeline": {
@@ -91,6 +93,50 @@
     "missing": 0,
     "share": 1.0
    }
+  },
+  "conflicts": {
+   "id": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "subject": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "field": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "values": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "resolution": {
+    "have": 0,
+    "missing": 1,
+    "share": 0.0
+   },
+   "note": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "conflicts.values": {
+   "value": {
+    "have": 2,
+    "missing": 0,
+    "share": 1.0
+   },
+   "src": {
+    "have": 2,
+    "missing": 0,
+    "share": 1.0
+   }
   }
  },
  "duplicates": {
@@ -100,7 +146,7 @@
   "duplicate.original-id": 0
  },
  "conflicts": {
-  "conflict.declared": 0,
+  "conflict.declared": 1,
   "conflict.ratio": 0,
   "conflict.date": 0,
   "conflict.region": 0
@@ -115,57 +161,67 @@
   "staleAfterDays": 60,
   "list": {
    "heiw-academic": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
     "records": 1
    },
    "heiw-academic-dates": {
-    "readBy": "a person",
+    "readBy": "the research session",
     "retrieved": null,
     "verifiedOn": "2026-12-25",
     "ageDays": 0,
-    "records": 5
+    "records": 5,
+    "saved": false
    },
    "heiw-wero": {
-    "readBy": "the pipeline",
+    "readBy": "the research session",
     "retrieved": "2026-12-24",
     "verifiedOn": null,
     "ageDays": 1,
-    "records": 1
+    "records": 2
    },
    "heiw-wero-dates": {
-    "readBy": "a person",
+    "readBy": "the research session",
     "retrieved": null,
     "verifiedOn": "2026-12-25",
     "ageDays": 0,
-    "records": 6
+    "records": 7,
+    "saved": false
    }
   }
  },
  "licence": {
   "recordsByReuse": {
-   "facts-and-links": 13
+   "facts-and-links": 15
   },
   "recordsByLicence": {
-   "no-republishing": 13
+   "no-republishing": 15
   }
  },
  "review": {},
  "severity": {
   "error": 0,
-  "warning": 0,
+  "warning": 1,
   "note": 2
  },
  "findings": [
+  {
+   "severity": "warning",
+   "rule": "conflict.declared",
+   "table": "conflicts",
+   "record": "den:dft:2027:date:wero-offers:start",
+   "field": "start",
+   "message": "Sources disagree about start of den:dft:2027:date:wero-offers: 2027-03-23 (heiw-wero-dates); 2027-04 (heiw-wero). Not settled."
+  },
   {
    "severity": "note",
    "rule": "source.read-by-hand",
    "table": "sources",
    "record": "heiw-academic-dates",
    "field": "accessNote",
-   "message": "heiw-academic-dates was not downloaded by the importer: The dates are only in a picture, on a Welsh site that refuses automated reading. They were read by eye from the picture, so there is no fingerprint."
+   "message": "heiw-academic-dates was not downloaded by the importer: The dates are only in a picture. The research session read them from it by eye. No copy was kept, so there is no fingerprint to compare a later copy with."
   },
   {
    "severity": "note",
@@ -173,7 +229,7 @@
    "table": "sources",
    "record": "heiw-wero-dates",
    "field": "accessNote",
-   "message": "heiw-wero-dates was not downloaded by the importer: The dates are only in a picture, on a Welsh site that refuses automated reading. They were read by eye from the picture, so there is no fingerprint."
+   "message": "heiw-wero-dates was not downloaded by the importer: The dates are only in a picture. The research session read them from it by eye. No copy was kept, so there is no fingerprint to compare a later copy with."
   }
  ]
 }

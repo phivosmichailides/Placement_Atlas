@@ -86,6 +86,8 @@ export async function bringBack({ local, copy }, keys) {
 /* A web page cannot show a notice after it is closed. So outside the phone app the answer is always the calendar file,
  * and this never asks for permission to send notifications. */
 const CALENDAR = { scheduled: false, use: 'calendar' };
+/** Whether the phone app is there and can set one. A page must not offer a reminder of its own without this. */
+export const canRemind = (win = globalThis) => !!method(win, 'scheduleDeadline');
 /** One notice. `at` is the exact moment it should appear, not the deadline. `scheduled` is true only if the phone says so. */
 export async function scheduleDeadline({ key, title, body, at } = {}, win = globalThis, now = new Date()) {
   const app = method(win, 'scheduleDeadline'), when = new Date(at ?? NaN);
@@ -107,6 +109,8 @@ export async function pendingDeadlines(win = globalThis) {
 const place = ({ lat, lng } = {}) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
 /** An ordinary link to a published place, for every browser. Never pass a home or a made-up place. */
 export const mapLink = at => place(at) ? `https://www.openstreetmap.org/?mlat=${at.lat}&mlon=${at.lng}#map=15/${at.lat}/${at.lng}` : null;
+/** Whether the phone app can open a place. Asked before the click is taken from the ordinary link. */
+export const canOpenMap = (win = globalThis) => !!method(win, 'openMap');
 /** True if the phone app opened it. If not, let the ordinary link do its work. */
 export async function openMap({ lat, lng, label = '' } = {}, win = globalThis) {
   const app = method(win, 'openMap'); if (!app || !place({ lat, lng })) return false;

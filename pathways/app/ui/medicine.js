@@ -1,7 +1,9 @@
-import { html } from '../core/html.js?v=20261225115636-738f008ccf';
-import * as M from '../professions/medicine.js?v=20261225115636-738f008ccf';
-import { miles, roundMiles } from '../core/geo.js?v=20261225115636-738f008ccf';
-import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source, stagingMark } from './parts.js?v=20261225115636-738f008ccf';
+import { html } from '../core/html.js?v=20261225134852-00a8442b34';
+import * as M from '../professions/medicine.js?v=20261225134852-00a8442b34';
+import { miles, roundMiles } from '../core/geo.js?v=20261225134852-00a8442b34';
+import { caveats, whyHere } from './explain.js?v=20261225134852-00a8442b34';
+import { mapsLink, schoolRent } from './facts.js?v=20261225134852-00a8442b34';
+import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source, stagingMark } from './parts.js?v=20261225134852-00a8442b34';
 
 const YES = { yes: 'Yes', no: 'No', varies: 'Depends on the programme', 'see-page': 'See the school page', unknown: 'See the school page' };
 const LINKS = { programme: 'Kept to programme', group: 'Kept to group', school: 'Kept to school only', none: 'Not kept past the school stage', unknown: 'See the school page' };
@@ -40,13 +42,13 @@ export function programme(item, app) {
   <section class="panel"><h2>Your two years</h2>${posts(item, app)}<p class="small">${item.posts.length > 6 ? 'This programme lists six F2 placements. How they are arranged is not explained in the list, so ask the school.' : 'Shown in the order the list gives them.'} A “trust main site” is where the trust is based. The list does not name the hospital for that placement.</p></section>
   <div class="flow">
     <section class="panel"><h2>What you would spend time on</h2><ul class="bars">${e.rows.map(r => barRow(r.area, r.count, e.total, `${r.count} of ${e.total}`))}${e.unknown > 0 && barRow('Not published', e.unknown, e.total, `${e.unknown} of ${e.total}`)}</ul><p class="small">Counts placements. It says nothing about how good the training is.</p></section>
-    <section class="panel"><h2>How it fits you</h2>${match(result, { full: true, to: app.prefsLink('programmes') })}${reasons(result)}</section>
+    <section class="panel"><h2>How it fits you</h2>${match(result, { full: true, to: app.prefsLink('programmes') })}${reasons(result)}${result.state !== 'not-personalised' && caveats(app)}${whyHere(app, 'programmes', item)}</section>
     <section class="panel"><h2>Travel${view.home ? ` from ${view.home.label}` : ''}</h2>
       ${view.home ? html`<table><thead><tr><th scope="col">Placement</th><th scope="col">Where</th><th scope="col">Straight line</th></tr></thead><tbody>${t.legs.map(l => html`<tr><th scope="row">F${l.post.year}, ${l.post.order}</th><td>${l.site?.name || 'Not stated'}</td><td>${l.miles == null ? 'Not known' : `${roundMiles(l.miles)} miles`}</td></tr>`)}</tbody></table>
         <p>${t.furthest == null ? 'No placement here has a mapped location.' : t.furthest <= 25 ? 'The mapped placements are close enough that commuting may work. Check real journey times first.' : t.furthest <= 60 ? 'Some mapped placements are a long daily journey. Check real journey times, and think about living nearer.' : 'At least one mapped placement is too far for most people to travel to daily. Plan for a move.'}</p>` : html`<p>Add your postcode to see distances.</p><a class="btn" href="#/medicine/preferences?kind=programmes">Add postcode</a>`}
       <p class="small">Straight-line miles. Journeys by road or rail are longer.</p></section>
     <section class="panel"><h2>Where</h2>${!item.fictional && sites.some(x => x.lat) ? html`<div class="map" data-map></div>` : html`<p>${item.fictional ? 'Sample hospitals are not real, so there is no map.' : 'None of the named sites is mapped.'}</p>`}
-      <ul class="plain">${sites.map(x => html`<li>${x.name}${x.postcode ? ` · ${x.postcode}` : ''}${!x.lat ? ' · address not in the sources we hold' : x.postcode ? html` · ${out(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(x.postcode)}`, 'Directions')}` : ''}</li>`)}</ul></section>
+      <ul class="plain">${sites.map(x => html`<li>${x.name}${x.postcode ? ` · ${x.postcode}` : ''}${!x.lat ? ' · address not in the sources we hold' : x.postcode ? html` · ${out(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(x.postcode)}`, 'Directions')}` : ''}${mapsLink(app, x)}</li>`)}</ul></section>
   </div>
   <section class="panel"><h2>What we do not know</h2><p>On-call pattern, pay banding, supervisors, accommodation and exact dates are not in the published list. Ask the foundation school or the trust.</p>
     ${item.extra && Object.keys(item.extra).length > 0 && html`<h3>Other columns in your file</h3><dl class="facts">${Object.entries(item.extra).map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>`}${source(cat, item)}</section>`;
@@ -79,9 +81,10 @@ export function school(item, app) {
       <p>First choices for each place. The line marks one each. ${years.length > 0 && lastYear(...years.at(-1))}</p>
       <p class="small">This describes past years. It is not your chance of getting in, which depends on a random rank and on what others choose. For 2026 this counts the main allocation only. People on the reserve list are in the figures below.</p>
       <details><summary>Figures</summary><table><thead><tr><th scope="col">Year</th><th scope="col">Places</th><th scope="col">First choices</th><th scope="col">Per place</th></tr></thead><tbody>${all.flatMap(([y, d]) => d.primary ? [[`${y}, main allocation`, main(d)], [`${y}, with reserve list`, d]] : [[y, d]]).map(([y, d]) => html`<tr><th scope="row">${y}</th><td>${d.programmes?.toLocaleString('en-GB')}</td><td>${d.firstChoices?.toLocaleString('en-GB')}</td><td>${d.ratio?.toFixed(2)}</td></tr>`)}</tbody></table></details></section>
-    <section class="panel"><h2>Where it covers</h2>${mapped > 0 && html`<div class="map" data-map></div>`}<ul class="chips">${near.map(t => html`<li>${chip(t.m != null ? `${t.name}, ${roundMiles(t.m)} mi` : t.name)}</li>`)}</ul><p class="small">Places the school lists. The school says the list is not complete. ${mapped ? 'Points are towns, not hospitals.' : 'We could not place these on a map, because they are areas or cover more than one town.'}${mapped > 0 && mapped < near.length && ' Places that are areas, or that we could not place for certain, are not on the map.'}</p></section>
-    <section class="panel"><h2>How it fits you</h2>${match(result, { full: true, to: app.prefsLink('schools') })}${reasons(result)}</section>
+    <section class="panel"><h2>Where it covers</h2>${mapped > 0 && html`<div class="map" data-map></div>`}<ul class="chips">${near.map(t => html`<li>${chip(t.m != null ? `${t.name}, ${roundMiles(t.m)} mi` : t.name)}</li>`)}</ul><p class="small">Places the school lists. The school says the list is not complete. ${mapped ? 'Points are towns, not hospitals.' : 'We could not place these on a map, because they are areas or cover more than one town.'}${mapped > 0 && mapped < near.length && ' Places that are areas, or that we could not place for certain, are not on the map.'}</p>${app.staging && mapped > 0 && html`<details data-staging data-hold="towns-${item.id}"><summary>Open a town in maps</summary><ul class="plain maps">${schoolMap(item).map(t => html`<li>${t.name} ${mapsLink(app, t)}</li>`)}</ul></details>`}</section>
+    <section class="panel"><h2>How it fits you</h2>${match(result, { full: true, to: app.prefsLink('schools') })}${reasons(result)}${result.state !== 'not-personalised' && caveats(app)}${whyHere(app, 'schools', item)}</section>
   </div>
+  ${schoolRent(item, app)}
   <section class="panel"><h2>Groups and programmes</h2>${groups.length ? html`<ul class="plain">${groups.map(g => html`<li><a href="#/medicine/explore?kind=programmes&group=${encodeURIComponent(g.id)}">${g.name}</a> · ${plural(g.programmeCount, 'programme')}</li>`)}</ul>` : html`<p>We do not hold this school's list. It opens in Oriel to people allocated there. If you have the spreadsheet, <a href="#/medicine/import">load it here</a>. The ${out(item.url, 'school page')} links to its own site.</p>`}</section>`;
 }
 export const schoolMap = item => item.towns.filter(t => t.lat);

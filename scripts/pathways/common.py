@@ -12,7 +12,7 @@ HELD = DATA / "held"
 STAGING = ROOT / "pathways" / "staging"   # same shape and same rules as DATA; shown only to someone who switches staging on
 
 SOURCES = json.loads((HERE / "sources.json").read_text("utf-8"))["sources"]
-EXTENSION = {"html": "html", "pdf": "pdf", "xlsx": "xlsx"}
+EXTENSION = {"html": "html", "pdf": "pdf", "xlsx": "xlsx", "png": "png"}
 
 
 def raw_path(source_id):
@@ -28,8 +28,23 @@ def load_lock():
 
 
 def dump(path, value):
+    """Written beside the target and then moved over it, so a file is never half written, and another name for the old file (a hard link) keeps what it had."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=1, sort_keys=False) + "\n", "utf-8")
+    new = path.with_name(f".{path.name}.new"); new.unlink(missing_ok=True)
+    new.write_text(json.dumps(value, ensure_ascii=False, indent=1, sort_keys=False) + "\n", "utf-8"); new.replace(path)
+
+
+def _once(pairs):
+    out = {}
+    for key, value in pairs:
+        if key in out: raise ValueError(f"it holds “{key}” twice, and only one of them would be read")
+        out[key] = value
+    return out
+
+
+def read_json(path):
+    """A release file. Python keeps the last of two equal keys without a word, which could hide a whole table, so that is refused."""
+    return json.loads(Path(path).read_text("utf-8"), object_pairs_hook=_once)
 
 
 def squash(text):

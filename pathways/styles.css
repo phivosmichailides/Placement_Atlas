@@ -153,6 +153,10 @@ input:not([type=checkbox], [type=radio], [type=range], [type=file]), select, tex
 .card-main { display: flex; justify-content: space-between; gap: 20px; }
 .card.is-sample { border-style: dashed; border-color: var(--sample); }
 .card.is-hidden { opacity: .72; }
+/* Dimming takes small text below the contrast it needs. The newer pages put more of it on a card, so there a hidden one is flat instead. */
+.card.is-hidden:has([data-staging]) { opacity: 1; background: var(--bg); box-shadow: none; }
+/* Options with no place in the order, under a heading of their own. */
+.apart { border-top: 2px solid var(--line); padding-top: 14px; } .explore .apart { margin-top: 26px; } .apart > h2 { font-size: 1.25rem; }
 .card .actions { border-top: 1px solid var(--line); padding-top: 12px; }
 .why { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; max-width: none; }
 .why span::before { font-weight: 800; margin-right: 6px; }
@@ -284,7 +288,36 @@ thead th { font-weight: 700; } tbody th { font-weight: 600; }
 button.chip { min-height: 32px; border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent); text-align: left; }
 .saved > * + * { margin-top: 16px; } .saved section > * + * { margin-top: 12px; }
 .saved h3 { font-size: 1.05rem; } .saved .chips .badge { margin-left: 0; } .card.gone { border-style: dashed; }
+/* One at a time, and guided set-up. */
+.review > * + *, .setup > * + * { margin-top: 16px; }
+.review .match, .setup .match { width: 178px; }
+.review .chips .badge { margin-left: 0; }
+.walk-top { scroll-margin-top: 130px; } .walk-count { font-variant-numeric: tabular-nums; } .walk-count b { font-size: 1.12rem; }
+[data-swipe] { position: relative; touch-action: pan-y pinch-zoom; } .zoomed [data-swipe] { touch-action: auto; }
+.review:has(.dragged) { overflow-x: clip; } .dragged { user-select: none; }
+.swipe-hint { position: absolute; inset: 12px 12px auto; margin-inline: auto; width: fit-content; padding: 8px 16px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 700; } .swipe-hint:empty { display: none; }
+.decide { padding-block: 10px; background: var(--bg); } .decide .btn { flex: 1 1 90px; max-width: 200px; } .decide .small { margin-top: 8px; }
+.keys > * + * { margin-top: 6px; } .keys .chips { gap: 6px 18px; } kbd { display: inline-block; min-width: 28px; padding: 2px 8px; border: 1px solid var(--control); border-radius: 6px; background: var(--panel); font: inherit; font-weight: 700; text-align: center; }
+.decided { display: inline-block; padding: 2px 9px; border: 1px solid var(--control); border-radius: 7px; font-size: .8rem; font-weight: 600; line-height: 1.4; }
+.setup > .range { display: block; max-width: none; } .setup .weights + .weights { margin-top: 12px; }
+/* The buttons stay in reach on a long card, if there is room for them, and never cover what the keyboard is on. */
+@media (min-height: 600px) { .decide { position: sticky; bottom: 0; z-index: 2; } html:has(.decide) { scroll-padding-bottom: 170px; } }
+@media (max-width: 620px) { .walk-top { scroll-margin-top: 8px; } .review .match { width: auto; } }
 @media (min-width: 861px) { .filters:has(.facets) { max-height: calc(100vh - 136px); overflow-y: auto; } .options { max-height: none; } }
 @media (max-width: 860px) { .facets { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: no-preference) { .btn, .pick, .card, .tabs a { transition: border-color .15s, background-color .15s, color .15s; } }
 @media print { .top, .test-bar, .toast, .tools, .foot, .arrows, .grip, .segments, .more, .sample-bar .btn, .link { display: none !important; } body { background: #fff; color: #000; } .panel, .card, .ranked li { box-shadow: none; break-inside: avoid; } }
+/* Why it is here, facts to read, and dates to act on. */
+.why-here { border-top: 1px solid var(--line); padding-top: 4px; } .why-here > * + * { margin-top: 10px; } .why-here > h3, .why-here > h4 { margin-top: 18px; font-size: .95rem; }
+.why-here > summary, .rent summary, .areas summary, main details[data-staging] > summary { min-height: 42px; padding: 9px 0; font-weight: 600; } .why-here > summary { color: var(--accent); }
+.factors li, .musts li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .94rem; } .factors { gap: 0; } .musts { gap: 0; }
+.musts .fail span { color: var(--bad); font-weight: 600; } .moved { font-weight: 600; }
+.shift { position: relative; display: block; height: 10px; max-width: 300px; margin: 4px 0; border-radius: 5px; background: var(--soft); border: 1px solid var(--control); } .shift::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); } .shift i { position: absolute; inset-block: 0; background: var(--accent); }
+.match-mark { padding: 3px 9px; border: 1px dashed var(--warn); border-radius: 7px; color: var(--warn); font-size: .85rem; font-weight: 600; }
+.areas li { padding: 12px 0; border-top: 1px solid var(--line); } .areas .weights { border: 0; padding-top: 8px; }
+[data-staging] h2 .badge { vertical-align: middle; } .timeline div > [data-staging] > .badge { margin-left: 0; } details.rent p > .badge:first-child { margin: 0 4px 0 0; } details.rent > div > * + * { margin-top: 12px; } .rents { min-width: 600px; } .rents th { overflow-wrap: normal; } .rents th[scope=row] { min-width: 120px; } .rents td { overflow-wrap: normal; } .rents td { font-variant-numeric: tabular-nums; }
+.maps-link { display: inline-block; margin-left: 10px; padding: 4px 0; font-size: .92rem; }
+.timeline .ticked b { text-decoration: line-through; } .tick-label { font-size: .85rem; font-weight: 700; color: var(--accent); }
+.date-do input { width: 24px; height: 24px; } .date-do .small a { display: inline-block; padding-block: 4px; } /* big enough to press beside each other */
+.date-do { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; } .date-do .notice { flex: 1 1 100%; margin: 6px 0; } .date-do .notice .btn { margin-top: 8px; } .date-do .btn.quiet { padding-inline: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.date-notes > * + * { margin-top: 8px; }

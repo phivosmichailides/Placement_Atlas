@@ -12,7 +12,7 @@ let browser=null;
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'privacy.html',{waitUntil:'domcontentloaded'});
  await page.evaluate(()=>{localStorage.setItem('oriel-desk-theme-v1','dark');localStorage.setItem('oriel-desk-palette-v1','copper')});
- const paths=['privacy.html','terms.html','about.html','guide.html','programme-snapshot.html','industry-foundation-training.html','press.html'];
+ const paths=['privacy.html','terms.html','support.html','about.html','guide.html','programme-snapshot.html','industry-foundation-training.html','press.html'];
  let expectedWidth=null;
  for(const path of paths){
   console.log('Checking static article: '+path);

@@ -25,6 +25,7 @@ PAGES = {
     "programme-snapshot.html": "/programme-snapshot.html",
     "privacy.html": "/privacy.html",
     "terms.html": "/terms.html",
+    "support.html": "/support.html",
 }
 FULL_REFRESH = {
     "sitemap.xml",

@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { check, MAX, nextId, notifications, parse, read } from '../app/reminders.js';
@@ -60,11 +62,27 @@ test('the link back from the security check matches everywhere', () => {
 });
 test('no signing keys or passwords are in the app folder', () => {
   const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '.'], { cwd: fileURLToPath(root) }).toString();
-  assert.doesNotMatch(tracked, /\.(p8|p12|jks|keystore|mobileprovision|cer)$/m); assert.ok(readdirSync(new URL('app', root)).length > 4);
+  assert.doesNotMatch(tracked, /\.(p8|p12|pem|jks|keystore|mobileprovision|cer)$/m); assert.ok(readdirSync(new URL('app', root)).length > 4);
 });
-test('only a person can start a TestFlight upload, and only from main', () => {
-  const flow = readFileSync(new URL('../.github/workflows/testflight.yml', root), 'utf8'), triggers = flow.slice(flow.indexOf('\non:'), flow.indexOf('\npermissions:'));
-  assert.equal(triggers.trim(), 'on:\n  workflow_dispatch:'); assert.match(flow, /if: github\.ref == 'refs\/heads\/main'/); assert.doesNotMatch(readFileSync(new URL('../.github/workflows/mobile.yml', root), 'utf8'), /secrets\./);
+test('only a person can send a version to the stores, and only from main', () => {
+  for (const name of ['testflight', 'play']) {
+    const flow = readFileSync(new URL(`../.github/workflows/${name}.yml`, root), 'utf8'), triggers = flow.slice(flow.indexOf('\non:'), flow.indexOf('\npermissions:'));
+    assert.equal(triggers.trim(), 'on:\n  workflow_dispatch:'); assert.match(flow, /if: github\.ref == 'refs\/heads\/main'/);
+  }
+  assert.doesNotMatch(readFileSync(new URL('../.github/workflows/mobile.yml', root), 'utf8'), /secrets\./);
+});
+test('the Google Play upload key is checked, and never shown', () => {
+  // Makes the keys with the command people are given, so that is tested too.
+  const command = readFileSync(new URL('README.md', root), 'utf8').match(/^\(umask 077; .+$/m)[0];
+  const make = () => {
+    const home = mkdtempSync(join(tmpdir(), 'key-')); mkdirSync(join(home, 'Documents')); writeFileSync(join(home, 'pbcopy'), '#!/bin/sh\ncat > "$HOME/copied"\n', { mode: 0o755 });
+    const run = () => { assert.equal(execFileSync('bash', ['-c', command], { encoding: 'utf8', env: { ...process.env, HOME: home, PATH: `${home}:${process.env.PATH}` } }).trim(), 'COPIED'); return readFileSync(join(home, 'copied'), 'utf8'); };
+    const text = run(); assert.equal(run(), text, 'a second run should copy the same key'); const cut = text.indexOf('-----BEGIN CERTIFICATE'); return [text.slice(0, cut), text.slice(cut)];
+  };
+  const [key, cert] = make(), [, other] = make();
+  const check = text => { const r = spawnSync('bash', [fileURLToPath(new URL('android/play.sh', root)), 'check'], { encoding: 'utf8', env: { ...process.env, UPLOAD_KEY: text } }), said = r.stdout + r.stderr; assert.ok(!said.includes(key.split('\n')[2])); return { ok: r.status === 0, said }; };
+  for (const text of [key + cert, cert + key, (key + cert).replaceAll('\n', ' '), (key + cert).replaceAll('\n', '\r\n')]) { const r = check(text); assert.ok(r.ok, r.said); }
+  for (const [text, reason] of [['', /Missing GitHub secret/], [key, /no complete certificate/], [cert, /no complete private key/], [key + other, /don't belong together/], [key.replace(/.{64}\n/, '') + cert, /private key .* damaged/]]) { const r = check(text); assert.ok(!r.ok); assert.match(r.said, reason); }
 });
 test('a badly pasted Apple key is repaired or explained, and never shown', () => {
   const pem = generateKeyPairSync('ec', { namedCurve: 'P-256' }).privateKey.export({ type: 'pkcs8', format: 'pem' }).trim(), middle = pem.split('\n').slice(1, -1).join('\n');

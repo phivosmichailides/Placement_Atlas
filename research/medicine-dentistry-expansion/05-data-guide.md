@@ -23,7 +23,7 @@ Terms such as UKFP, DFT, group and scheme are explained in the [regional differe
 | [source_register.csv](data/source_register.csv) | 1,140 | Every source used, with address, date, licence, reliability and limits |
 | [document_inventory.csv](data/document_inventory.csv) | 467 | Downloaded documents, with file size and SHA-256. The files themselves are not in this folder |
 | [dataset_inventory.csv](data/dataset_inventory.csv) | 195 | Structured datasets found, and how usable each one is |
-| [recruitment_timeline.csv](data/recruitment_timeline.csv) | 308 | Dated events by profession, nation and year |
+| [recruitment_timeline.csv](data/recruitment_timeline.csv) | 313 | Dated events by profession, nation and year |
 | [licensing_matrix.csv](data/licensing_matrix.csv) | 44 | Reuse terms for each body, with a verdict |
 | [enrichment_datasets.csv](data/enrichment_datasets.csv) | 33 | Employer, place, travel, housing and quality data, each with a show or do-not-show verdict |
 | [student_needs_matrix.csv](data/student_needs_matrix.csv) | 49 | What students need, with the type and strength of evidence |

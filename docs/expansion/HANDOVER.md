@@ -46,6 +46,7 @@ Seventeen older pull requests (numbers 18 to 86) are also open. They are pharmac
 | --- | --- | --- |
 | Placement Atlas multi-profession architecture | `pathways/` code, tests, the phone app, Supabase | Do not edit its files from a research session. It has said it will switch on account deletion in the live database now that pull request 124 is merged. That is its job, not this one's |
 | Placement Atlas medicine/dentistry expansion (started 24 December) | The research documents and pull request 124 | Finished. Its documents are the base for this session |
+| Placement Atlas engineering sprint (branch `claude/zealous-fermat-3ea7qg`, pull request 128) | A staging area (`pathways/staging/`), an import and data-quality layer (`scripts/pathways/ingest/`), new modules under `pathways/app/`, a second staged SQL file, and `docs/expansion/07` to `12` | It reads this folder's tables and specifications as inputs and does not edit them. This session does not edit its files. Tell it before touching `pathways/`, `scripts/pathways/`, `tests/pathways/` or `supabase/expansion/` |
 | Placement Atlas multi-profession expansion (started from a phone on 25 December) | Not known | It can only be read from one of the owner's own devices. If it was given the same brief as this one, its output should be compared with this before either is merged |
 
 Only one session should merge any given pull request. The owner tells one of them.
@@ -90,7 +91,7 @@ In the order the calendar forces. Dates are in [recruitment_timeline.csv](../../
 | By | Task | Needs the owner? |
 | --- | --- | --- |
 | Before any payment, prize or grant is accepted | Read the three checks at the top of the owner's private commercial file | Yes |
-| Next build session | Add the support-needs form window (1 March to 12 May 2027) to the medicine dates, and the four Welsh dental dates to the timeline table. Mark six rows in `recruitment_timeline.csv` whose day or time is not printed on the source page | No |
+| Build session | Add the support-needs form window (1 March to 12 May 2027) and the four Welsh dental dates to the preview's data files. They are already in `recruitment_timeline.csv`, and the engineering session (pull request 128) is taking them into staging first | Owner decides when they go live |
 | 5 January 2027 | Send the reuse permission requests (template in [16-licensing.md](../../research/medicine-dentistry-expansion/16-licensing.md)) | Yes: approval to send |
 | 5 January | Try the rival medicine tools by hand with invented preferences | Yes: needs accounts |
 | From 11 January | Interview medical applicants (guide in [19-validation-questions.md](../../research/medicine-dentistry-expansion/19-validation-questions.md)) | Yes |

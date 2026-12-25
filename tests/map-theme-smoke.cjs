@@ -405,7 +405,7 @@ const sleep = t=>new Promise(resolve=>setTimeout(resolve,t));
         assert.equal(styleAudit.casingZoomIsTopLevel,true,'Road casing uses an invalid nested zoom expression: '+JSON.stringify(styleAudit));
         assert.equal(styleAudit.surfaceZoomIsTopLevel,true,'Road surface uses an invalid nested zoom expression: '+JSON.stringify(styleAudit));
         assert(styleAudit.roadMinZoom<=3,'Main roads are hidden at the national overview zoom: '+JSON.stringify(styleAudit));
-        assert(!styleAudit.sprites.includes('subway'),'Unused MapTiler subway sprite is still requested despite the custom TfL roundels');
+        assert(!styleAudit.sprites.includes('subway'),'Unused MapTiler subway sprite is still requested despite the custom station markers');
         assert.equal(styleAudit.backgroundColor,styleName==='editorial-light'?'#f7f3e9':'#1b2520','Light/dark map backgrounds do not match their intended palettes');
         assert.equal(styleAudit.bridgeRoadsIncluded,true,'Road bridges should remain visible above rivers: '+JSON.stringify(styleAudit));
         assert.equal(styleAudit.boroughSource,'geojson','Official London borough label source is missing: '+JSON.stringify(styleAudit));
@@ -422,7 +422,7 @@ const sleep = t=>new Promise(resolve=>setTimeout(resolve,t));
         for(const required of ['Camden','Islington','Kensington and Chelsea','Hammersmith and Fulham','Newham','Barnet','Haringey','Westminster','City of London']){
           assert(boroughsResponse.names.includes(required),'Missing London borough label: '+required);
         }
-        assert.equal(styleAudit.subwayLayerVisible,false,'Generic subway markers would duplicate the TfL Underground roundels');
+        assert.equal(styleAudit.subwayLayerVisible,false,'Generic subway markers would duplicate the station markers');
         assert(styleAudit.roadLabelsMinZoom<=11.5,'Road names are not visible at neighbourhood zoom');
          assert.deepEqual(styleAudit.fillExtrusionLayers,[],'Editorial style still contains unnecessary 3D building layers');
       }
@@ -924,18 +924,18 @@ const sleep = t=>new Promise(resolve=>setTimeout(resolve,t));
     await page.waitForFunction(()=>!!document.querySelector('.map-card #placementMap'));
     assert.equal(await page.locator('#atlasMapFocus .atlasMapFocusStage #placementMap').count(),0,'Closing the focus map should restore the original map position');
 
-    // Underground roundels are visible only when zoomed in to street level.
+    // Underground markers are visible only when zoomed in to street level.
     await page.waitForFunction(()=>Array.isArray(window.ORIEL_TUBE_STATIONS)&&window.ORIEL_TUBE_STATIONS.length>=250,null,{timeout:20000});
     const tubeDataCount=await page.evaluate(()=>window.ORIEL_TUBE_STATIONS.length);
     assert(tubeDataCount>=250,'TfL Underground station data did not load');
     await page.evaluate(()=>placementMap.setView([51.5074,-0.1278],12,{animate:false}));
-    assert.equal(await page.locator('#placementMap .oriel-tube-roundel').count(),0,'Tube icons clutter neighbourhood map');
+    assert.equal(await page.locator('#placementMap .oriel-tube-dot').count(),0,'Tube icons clutter neighbourhood map');
     await page.evaluate(()=>placementMap.setZoom(15.6,{animate:false}));
-    await page.waitForFunction(()=>document.querySelectorAll('#placementMap .oriel-tube-roundel').length>=1,null,{timeout:20000});
-    const mainTubeCount=await page.locator('#placementMap .oriel-tube-roundel').count();
-    assert(mainTubeCount>=1,'The close street-level map did not render an Underground roundel');
+    await page.waitForFunction(()=>document.querySelectorAll('#placementMap .oriel-tube-dot').length>=1,null,{timeout:20000});
+    const mainTubeCount=await page.locator('#placementMap .oriel-tube-dot').count();
+    assert(mainTubeCount>=1,'The close street-level map did not render an Underground marker');
     await page.evaluate(()=>placementMap.setZoom(12,{animate:false}));
-    await page.waitForFunction(()=>!document.querySelector('#placementMap .oriel-tube-roundel'),null,{timeout:10000});
+    await page.waitForFunction(()=>!document.querySelector('#placementMap .oriel-tube-dot'),null,{timeout:10000});
 
     await page.locator('[data-q="london"]').first().click();
     await page.waitForFunction(()=>{

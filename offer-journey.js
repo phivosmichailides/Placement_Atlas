@@ -168,5 +168,6 @@
    if(counter>130||(overlay&&$('atlasOfferDeadlineButton')))clearInterval(timer);
  },180);
  document.addEventListener('desk:after-navigation',ensureButtons);
+ document.addEventListener('atlas:open-offer',()=>{if(!overlay)createModal();open()});
  window.addEventListener('storage',event=>{if(event.key===KEY){guidance();renderStatus()}});
 })();

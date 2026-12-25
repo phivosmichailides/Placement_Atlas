@@ -257,7 +257,7 @@ fs.mkdirSync(output,{recursive:true});
   await page.mouse.up();
   await page.waitForFunction(expected=>document.querySelector('#tinderActiveCard .tdProgrammeName')?.textContent.trim()===expected,
     dragging.next,{timeout:10000});
-  // Test the special upward Super Like gesture and blue shine.
+  // Test the special upward Love it gesture and blue shine.
   await page.locator('#tinderSuper').click();
   await page.waitForFunction(()=>document.querySelector('#tinderActiveCard.tdLeavingSuper')&&
     document.querySelector('#tinderMode .tdCardDeck.tdShineSuper'),null,{timeout:4000});
@@ -273,18 +273,18 @@ fs.mkdirSync(output,{recursive:true});
       blue:getComputedStyle(card).boxShadow,nextDisplay:getComputedStyle(next).display,
       celebration:!!celebration,stars:celebration?.querySelectorAll('.tdSuperStar').length||0};
   });
-  assert(/translate3d\(\s*0px\s*,\s*-\d+(?:\.\d+)?px\s*,/.test(superFlight.transform),'Super Like should send the card upward: '+superFlight.transform);
-  assert.notEqual(superFlight.nextDisplay,'none','Super Like should reveal the next card in the visible stack');
-  assert(superFlight.bottom<0,'Super Like card should fully clear the top of the screen: '+superFlight.bottom);
-  assert(superFlight.celebration&&superFlight.stars>=10,'Super Like should trigger its full-screen blue starburst');
+  assert(/translate3d\(\s*0px\s*,\s*-\d+(?:\.\d+)?px\s*,/.test(superFlight.transform),'Love it should send the card upward: '+superFlight.transform);
+  assert.notEqual(superFlight.nextDisplay,'none','Love it should reveal the next card in the visible stack');
+  assert(superFlight.bottom<0,'Love it card should fully clear the top of the screen: '+superFlight.bottom);
+  assert(superFlight.celebration&&superFlight.stars>=10,'Love it should trigger its full-screen blue starburst');
   assert(await page.locator('#tinderActiveCard .tdExitTwinkles-Super i').count()>=6,
-    'Blue card-attached exit stars should appear on Super Like');
+    'Blue card-attached exit stars should appear on Love it');
   await page.waitForFunction(()=>!document.querySelector('#tinderActiveCard.tdLeavingSuper'),null,{timeout:10000});
-  // The same Super Like must be available as a deliberate upward card swipe.
+  // The same Love it must be available as a deliberate upward card swipe.
   const upTarget=page.locator('#tinderActiveCard .tdProgrammeName');
   await upTarget.hover();
   const upBox=await upTarget.boundingBox();
-  assert(upBox,'Programme title not visible for upward Super Like drag');
+  assert(upBox,'Programme title not visible for upward Love it drag');
   const upX=upBox.x+upBox.width*.5,upY=upBox.y+upBox.height*.5;
   await page.mouse.move(upX,upY);
   await page.mouse.down();
@@ -294,8 +294,8 @@ fs.mkdirSync(output,{recursive:true});
     transform:document.querySelector('#tinderActiveCard')?.style.transform,
     badge:document.querySelector('#tinderSwipeBadge')?.textContent
   }));
-  assert(upDrag.active&&upDrag.transform?.replaceAll(' ','').includes('translate3d(0px,-')&&upDrag.badge==='SUPER LIKE',
-    'Upward drag should show the blue Super Like state: '+JSON.stringify(upDrag));
+  assert(upDrag.active&&upDrag.transform?.replaceAll(' ','').includes('translate3d(0px,-')&&upDrag.badge==='LOVE IT',
+    'Upward drag should show the blue Love it state: '+JSON.stringify(upDrag));
   await page.mouse.up();
   await page.waitForFunction(()=>document.querySelector('#tinderActiveCard.tdLeavingSuper')&&
     document.querySelector('.tdSuperCelebration'),null,{timeout:5000});
@@ -303,7 +303,7 @@ fs.mkdirSync(output,{recursive:true});
     document.querySelector('#tinderActiveCard')?.style.transform||''
   ).replaceAll(' ','').startsWith('translate3d(0px,-'),null,{timeout:3000});
   const upwardFlight=await page.evaluate(()=>document.querySelector('#tinderActiveCard')?.getBoundingClientRect().bottom);
-  assert(upwardFlight<0,'Upward Super Like should fully clear the viewport: '+upwardFlight);
+  assert(upwardFlight<0,'Upward Love it should fully clear the viewport: '+upwardFlight);
   await page.waitForFunction(()=>!document.querySelector('#tinderActiveCard.tdLeavingSuper'),null,{timeout:10000});
   await page.locator('nav.tabs [data-tab=explore]').click();
   assert(await page.locator('#uxDrawerLauncher').isVisible(),
@@ -311,15 +311,15 @@ fs.mkdirSync(output,{recursive:true});
   await page.locator('#placementMap').screenshot({path:output+'/map-initial-london.png'});
   // Tube markers must be absent until close street-level zoom.
   await page.waitForFunction(()=>Array.isArray(window.ORIEL_TUBE_STATIONS)&&window.ORIEL_TUBE_STATIONS.length>=250,null,{timeout:20000});
-  assert.equal(await page.locator('#placementMap .oriel-tube-roundel').count(),0,'Underground icons clutter the initial London view');
+  assert.equal(await page.locator('#placementMap .oriel-tube-dot').count(),0,'Underground icons clutter the initial London view');
   await page.evaluate(()=>placementMap.setView([51.5074,-0.1278],15.4,{animate:false}));
   await page.waitForFunction(()=>Math.abs(placementMap.getZoom()-15.4)<.05,null,{timeout:10000});
-  assert.equal(await page.locator('#placementMap .oriel-tube-roundel').count(),0,'Underground icons appeared before street-level zoom');
+  assert.equal(await page.locator('#placementMap .oriel-tube-dot').count(),0,'Underground icons appeared before street-level zoom');
   await page.evaluate(()=>placementMap.setZoom(15.6,{animate:false}));
-  await page.waitForFunction(()=>document.querySelectorAll('#placementMap .oriel-tube-roundel').length>0,null,{timeout:12000});
-  assert(await page.locator('#placementMap .oriel-tube-roundel').count()>0,'Underground icons missing at close street-level zoom');
+  await page.waitForFunction(()=>document.querySelectorAll('#placementMap .oriel-tube-dot').length>0,null,{timeout:12000});
+  assert(await page.locator('#placementMap .oriel-tube-dot').count()>0,'Underground icons missing at close street-level zoom');
   await page.evaluate(()=>placementMap.setZoom(12,{animate:false}));
-  await page.waitForFunction(()=>Math.abs(placementMap.getZoom()-12)<.05&&!document.querySelector('#placementMap .oriel-tube-roundel'),null,{timeout:10000});
+  await page.waitForFunction(()=>Math.abs(placementMap.getZoom()-12)<.05&&!document.querySelector('#placementMap .oriel-tube-dot'),null,{timeout:10000});
   await page.evaluate(()=>placementMap.setView([51.5074,-0.1278],10.4,{animate:false}));
   // Custom controls and map interactions.
   const controls=page.locator('#atlasMapZoom');

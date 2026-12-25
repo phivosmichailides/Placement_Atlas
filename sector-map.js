@@ -163,7 +163,7 @@
     const tubeLayer=L.layerGroup();
     const tubeIcon=L.divIcon({
       className:'oriel-tube-marker',
-      html:'<span class="oriel-tube-roundel" aria-hidden="true"></span>',
+      html:'<span class="oriel-tube-dot" aria-hidden="true"></span>',
       iconSize:[19,19],iconAnchor:[9.5,9.5]
     });
     const safeText=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));

@@ -35,7 +35,7 @@ Nothing here replaces an earlier document. Where a part is marked "added", the n
 
 ## What is still thin, in order
 
-1. **No student has been asked.** Every statement about what applicants want rests on surveys from 2011 to 2021 and on public posts. The interview guide is [ready](19-validation-questions.md).
+1. **No student has been asked.** Every statement about what applicants want rests on surveys from 2011 to 2021 and on public posts. The [interview kit](interview-kit/README.md) is ready: consent form, script, notes sheet, survey and sketches. It waits on the university's answer about ethics review.
 2. **No real 2027 Oriel export has been seen.** The import is tested on public spreadsheets and invented files only. The first real one can exist on 25 February 2027, in Northern Ireland.
 3. **No rival has been tried behind its sign-in.** The gap described in [existing tools](09-competitors.md) is a judgement from public pages.
 4. **Cost of living is now assessed in [document 22](22-cost-of-living.md),** with rent for 214 towns. Still missing: a figure for ten Northern Ireland towns and for the three schools whose town lists could not be read, and any evidence that applicants would use it.

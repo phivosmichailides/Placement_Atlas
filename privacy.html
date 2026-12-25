@@ -12,7 +12,7 @@
 <style>
 :root{color-scheme:light;--bg:#f5f4f0;--panel:#fff;--ink:#171a20;--muted:#60666b;--line:#e3e2dc;--accent:#244f48}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 a{color:#205a51;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
 a:focus-visible{outline:3px solid #277968;outline-offset:4px;border-radius:3px}
@@ -53,8 +53,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:24px;text-ali
 <main id="main">
 <div class="eyebrow">Placement Atlas · Site information</div>
 <h1>Privacy Policy</h1>
-<p class="intro">Your choices should remain yours. This notice explains what Placement Atlas processes when you browse programmes, sign in with Google or email, save a shortlist, or use map and diagnostic features. The medicine and dentistry pages work differently: see <a href="#medicine-dentistry">section 10</a>.</p>
-<p class="date">Last updated: 24 December 2026</p>
+<p class="intro">Your choices should remain yours. This notice explains what Placement Atlas processes when you browse programmes, sign in with Google or email, save a shortlist, or use map and diagnostic features. The medicine and dentistry pages work differently: see <a href="#medicine-dentistry">section 10</a>. The phone app is covered in <a href="#phone-app">section 11</a>.</p>
+<p class="date">Last updated: 25 December 2026</p>
 <article>
 <section><h2>1. Who we are and how to contact us</h2>
 <p>Placement Atlas (<a href="https://placementatlas.co.uk/">placementatlas.co.uk</a>) is an independent web application created by <strong>Phivos Michailides</strong> to help prospective foundation pharmacists explore and compare training programmes in England and Wales. Pages for UK medicine and dentistry applicants are being built. Placement Atlas is not operated by Oriel, NHS England, NHS Education for Scotland, the UK Foundation Programme Office, a foundation school, a training provider or the General Pharmaceutical Council.</p>
@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:24px;text-ali
 <p>Where UK data protection law applies, we use information as necessary to provide the service or account features you request, and on legitimate interests in maintaining security, diagnosing errors and improving reliability, balanced against your rights. Features such as Google sign-in, cloud saves and entering a commute location are optional. You can decline them and still browse the programme catalogue.</p></section>
 <section><h2>8. Retention, security and deletion</h2>
 <p>Local browser data remains until you or your browser remove it, subject to browser behaviour. Saved account data remains associated with your account unless deleted following a request or service change. Operational logs and diagnostic records are retained according to the relevant provider settings and retention arrangements; backups and necessary security records may take additional time to expire.</p>
-<p>We use HTTPS and Supabase authentication and database access controls to help protect saved accounts. No online service can guarantee absolute security. If you want to delete your Placement Atlas account and its cloud workspace, email <a href="mailto:placementatlas@hotmail.com">placementatlas@hotmail.com</a> from your account email address (or explain how we can verify ownership). We will assess and process the request in accordance with applicable law.</p></section>
+<p>We use HTTPS and Supabase authentication and database access controls to help protect saved accounts. No online service can guarantee absolute security. If you want to delete your Placement Atlas account and its cloud workspace, email <a href="mailto:placementatlas@hotmail.com">placementatlas@hotmail.com</a> from your account email address (or explain how we can verify ownership). We will assess and process the request in accordance with applicable law. You can also ask this way if you used the <a href="#phone-app">phone app</a>.</p></section>
 <section><h2>9. Your data protection rights</h2>
 <p>Depending on the law that applies to you, you may have rights to request access, correction, deletion, restriction, portability, or to object to certain processing. You may also complain to the UK's <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">Information Commissioner's Office</a>. Contact us first if you would like help exercising a right or understanding which information is stored.</p></section>
 <section id="medicine-dentistry"><h2>10. Medicine and dentistry pages</h2>
@@ -121,7 +121,36 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:24px;text-ali
 <p>“Download a copy” in My data saves everything you saved for that profession to a file, except loaded spreadsheets. That includes your notes, your rough home location, and the names, places and visit details of trainers you added. Rankings and calendars you download can hold names, places and notes too. Keep these files private.</p>
 <p>“Delete everything” in My data removes what you saved for that profession, including loaded spreadsheets. It does not remove files you downloaded, the offline copies, any saved map pictures, or your display and invite settings. To remove everything except your downloads, clear this site’s data in your browser. That also clears anything the pharmacy planner has saved on that device. Do the same if the pages are closed or will not load.</p>
 <p>We do not hold what you save on these pages, so we cannot see it, recover it or delete it for you. If we add accounts to these pages, we will update this notice first.</p></section>
-<section><h2>11. Research features, external links and policy changes</h2>
+<section id="phone-app"><h2>11. Phone app</h2>
+<p>This section covers the Placement Atlas app for iPhone and Android. It may still be in testing when you read this. The app is the pharmacy planner in app form and uses the same optional account as the website, so sections 1 to 9 also apply, with the differences below.</p>
+<h3>What is different in the app</h3>
+<ul>
+<li>You sign in by email only. There is no Google sign-in.</li>
+<li>The LinkedIn tag, Sentry error reports and jsDelivr are not used inside the app.</li>
+<li>Signing in opens a Cloudflare Turnstile check on our website. The check does not receive your email address or password from us.</li>
+<li>Pages from our website or other websites open in a browser window over the app. There, each website’s own privacy terms and cookie choices apply, including ours.</li>
+</ul>
+<h3>What is kept on your phone</h3>
+<ul>
+<li>The choices, notes and optional postcode described in section 2, and your sign-in if you have an account.</li>
+<li>Reminders you add, with their name, date and time. They stay on the phone and are not saved to your account. A reminder’s name may show on your lock screen.</li>
+<li>A temporary copy of any file you share or save from the app. The app or person you send it to then has their own copy.</li>
+</ul>
+<p>On an iPhone, your choices and reminders may be included in your phone’s backups.</p>
+<h3>What the app asks to use</h3>
+<ul>
+<li><strong>Notifications</strong>, when you add your first reminder.</li>
+<li><strong>Your camera or photos</strong>, only if you add a profile photo. The app makes a small square copy and uploads that copy to your account. It does not upload the original.</li>
+</ul>
+<p>The app does not ask for your phone’s location or contacts, and it does not track you across other apps or websites. You can change these permissions in your phone’s settings.</p>
+<h3>What leaves your phone</h3>
+<p>The app contacts <strong>Supabase</strong> for accounts, <strong>MapTiler</strong> and <strong>OpenStreetMap</strong> for maps, <strong>Postcodes.io</strong> for postcode searches and <strong>Transport for London</strong> for travel estimates. Following a directions link opens <strong>Google Maps</strong>. Section 5 explains what each one receives.</p>
+<p><strong>Apple and Google</strong> handle app downloads under their own privacy policies. They give us download figures and, depending on your phone’s settings, may share usage figures and crash reports with us.</p>
+<p>If you test the iPhone app through <strong>TestFlight</strong>, Apple collects crash reports, usage information and any feedback you send, and shares them with us. They may include your name and email address, unless you joined only through a public link. Apple does not let testers turn this off. We use this information only to improve the app. See <a href="https://www.apple.com/legal/privacy/data/en/test-flight/" target="_blank" rel="noopener noreferrer">Apple’s TestFlight privacy page</a>.</p>
+<h3 id="delete-account">Deleting your account and data</h3>
+<p>In the app, open Preferences and choose “Delete my account”. This permanently deletes your Placement Atlas account, member profile, profile photo and saved workspace. It applies to the website too, because the account is the same. If the app says deletion is not switched on yet, or you no longer have the app, email <a href="mailto:placementatlas@hotmail.com">placementatlas@hotmail.com</a> from your account email address and we will delete it for you. Backups and security records may take longer to expire, as section 8 explains.</p>
+<p>Deleting your account or signing out also clears your saved choices from that phone, but not your reminders. You can remove those in Preferences. Deleting the app removes what it kept on the phone, but not your account, phone backups or files you saved elsewhere.</p></section>
+<section><h2>12. Research features, external links and policy changes</h2>
 <p>A previous optional in-app usability study is paused. Existing study results may remain in browser storage until deleted or exported by the participant; signed-in workspace sync may include previously saved local study data. The app contains links to independent websites with separate privacy policies.</p>
 <p>This notice may change as features or providers change. We will update its date and, where required, provide further notice before making materially different uses of personal data.</p>
 <p class="note"><strong>Need help?</strong> Contact <a href="mailto:placementatlas@hotmail.com">placementatlas@hotmail.com</a> with privacy, account or deletion questions.</p></section>

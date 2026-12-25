@@ -1,25 +1,26 @@
 /* Router, state and events. Views are pure functions that return escaped HTML; every change goes through the store. */
-import { html } from '../core/html.js?v=20261225001215-116abe391a';
-import { createStore, PROFESSIONS } from '../core/store.js?v=20261225001215-116abe391a';
-import { flagsFor } from '../core/flags.js?v=20261225001215-116abe391a';
-import { join, load } from '../core/catalogue.js?v=20261225001215-116abe391a';
-import { scoreItem } from '../core/score.js?v=20261225001215-116abe391a';
-import * as rank from '../core/ranking.js?v=20261225001215-116abe391a';
-import { findPostcode } from '../core/geo.js?v=20261225001215-116abe391a';
-import { parseCSV, toCSV } from '../core/csv.js?v=20261225001215-116abe391a';
-import { readXLSX } from '../core/xlsx.js?v=20261225001215-116abe391a';
-import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225001215-116abe391a';
-import { calendar } from '../core/dates.js?v=20261225001215-116abe391a';
-import * as idb from '../core/idb.js?v=20261225001215-116abe391a';
-import * as M from '../professions/medicine.js?v=20261225001215-116abe391a';
-import * as D from '../professions/dentistry.js?v=20261225001215-116abe391a';
-import * as mv from './medicine.js?v=20261225001215-116abe391a';
-import * as dv from './dentistry.js?v=20261225001215-116abe391a';
-import * as pages from './pages.js?v=20261225001215-116abe391a';
-import { calendarFile } from './parts.js?v=20261225001215-116abe391a';
-import { drawMap } from './map.js?v=20261225001215-116abe391a';
+import { html } from '../core/html.js?v=20261225002408-e9f0e63330';
+import { createStore, PROFESSIONS } from '../core/store.js?v=20261225002408-e9f0e63330';
+import { flagsFor } from '../core/flags.js?v=20261225002408-e9f0e63330';
+import { join, load } from '../core/catalogue.js?v=20261225002408-e9f0e63330';
+import { scoreItem } from '../core/score.js?v=20261225002408-e9f0e63330';
+import * as rank from '../core/ranking.js?v=20261225002408-e9f0e63330';
+import { findPostcode } from '../core/geo.js?v=20261225002408-e9f0e63330';
+import { parseCSV, toCSV } from '../core/csv.js?v=20261225002408-e9f0e63330';
+import { readXLSX } from '../core/xlsx.js?v=20261225002408-e9f0e63330';
+import { compareImports, findHeader, guessColumns, readTable, toRelease } from '../core/import.js?v=20261225002408-e9f0e63330';
+import { calendar } from '../core/dates.js?v=20261225002408-e9f0e63330';
+import * as idb from '../core/idb.js?v=20261225002408-e9f0e63330';
+import * as M from '../professions/medicine.js?v=20261225002408-e9f0e63330';
+import * as D from '../professions/dentistry.js?v=20261225002408-e9f0e63330';
+import * as mv from './medicine.js?v=20261225002408-e9f0e63330';
+import * as dv from './dentistry.js?v=20261225002408-e9f0e63330';
+import * as pages from './pages.js?v=20261225002408-e9f0e63330';
+import { calendarFile } from './parts.js?v=20261225002408-e9f0e63330';
+import { drawMap } from './map.js?v=20261225002408-e9f0e63330';
 
-const storage = (() => { try { const s = window.localStorage; s.setItem('atlas-pathways-check', '1'); s.removeItem('atlas-pathways-check'); return s; } catch { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) }; } })();
+// If the browser blocks storage, saving fails and the page says so. A full store can still be read and cleared.
+const storage = (() => { try { window.localStorage.getItem('x'); return window.localStorage; } catch { return { getItem: () => null, setItem() { throw new Error('storage is blocked'); }, removeItem() {} }; } })();
 const flags = flagsFor(location.hostname, location.search, storage);
 const root = document.getElementById('app'), live = document.getElementById('live');
 const PRO = { medicine: { mod: M, views: mv }, dentistry: { mod: D, views: dv } };
@@ -83,6 +84,7 @@ async function render({ focus = false } = {}) {
   else if (!flags[app.profession]) body = pages.closed(app, stores[app.profession].saved());
   else {
     try { await ensure(app.profession); } catch (error) { console.error(error); root.innerHTML = String(pages.shell(app, pages.failed())); return; }
+    if (app.sample && pages.showsRealData(app)) { app.sample = false; app.filters = {}; }
     // Filters belong to one list. Coming back to the same list keeps them.
     if (app.page === 'explore') { const place = `${app.profession}:${pages.kindOf(app)}:${app.sample}`; if (place !== filtersFor) { app.filters = {}; app.mapOn = false; filtersFor = place; } }
     try { body = !app.state.stage && app.page !== 'data' ? pages.start(app) : page(); }
@@ -90,6 +92,7 @@ async function render({ focus = false } = {}) {
   }
   root.innerHTML = String(pages.shell(app, body));
   document.title = `${root.querySelector('h1')?.textContent || 'Preview'} · Placement Atlas`;
+  const tab = root.querySelector('.tabs [aria-current]'); if (tab) tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - (tab.parentElement.clientWidth - tab.offsetWidth) / 2;
   const mapNode = root.querySelector('[data-map]');
   if (mapNode) drawMap(mapNode, pages.points(app), { home: app.state.home, label: `Map: ${root.querySelector('h1')?.textContent}` });
   if (fresh || focus) { if (lastPath !== null) { scrollTo(0, 0); root.querySelector('h1')?.focus({ preventScroll: true }); } }
@@ -127,6 +130,7 @@ const ACTS = {
     app.store.update({ compare: [...same, id] }); say(`${nameOf(id)} added to compare.`);
   },
   hide(el) { app.store.update(s => { const hidden = { ...s.hidden }; if (hidden[el.dataset.id]) delete hidden[el.dataset.id]; else hidden[el.dataset.id] = true; return { hidden }; }); say('Updated.'); },
+  shut() { /* drawing the page again removes the message */ },
   more() { app.limit += 30; },
   map() { app.mapOn = !app.mapOn; },
   clear() { app.filters = {}; app.limit = 30; },

@@ -32,7 +32,7 @@ Prices checked on 24 December 2026 at [Supabase](https://supabase.com/pricing), 
 Both professions are in beta. Everyone else sees "not open yet".
 
 - **The link:** `https://placementatlas.co.uk/pathways/?beta=on`. It is remembered in that browser. `?beta=off` closes the pages again there.
-- **On an iPhone:** open it in Safari. Safari [clears saved choices](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/), and the invite, after seven days of use without a visit to the site. A copy on the Home Screen keeps its own choices, so testers should use one or the other.
+- **On an iPhone:** open it in Safari. Safari [clears saved choices](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/), and the invite, after seven days of use without a visit to the site. A copy on the Home Screen keeps its own choices and its own invite, so testers should use one or the other. To use the Home Screen, open the invite link in Safari and add that page before moving to another one.
 - **To close testing:** set the profession back to `off` in `pathways/app/core/flags.js` and run `scripts/pathways/stamp.py`. People can still download or delete what they saved.
 
 Testers should know that:

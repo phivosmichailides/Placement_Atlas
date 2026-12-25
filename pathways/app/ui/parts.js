@@ -1,7 +1,7 @@
 /* Small pieces used by both professions. */
-import { html, link } from '../core/html.js?v=20261225001215-116abe391a';
-import { display, explain } from '../core/score.js?v=20261225001215-116abe391a';
-import { calendar, daysUntil, inWords, range, show, status } from '../core/dates.js?v=20261225001215-116abe391a';
+import { html, link } from '../core/html.js?v=20261225002408-e9f0e63330';
+import { display, explain } from '../core/score.js?v=20261225002408-e9f0e63330';
+import { calendar, daysUntil, inWords, range, show, status } from '../core/dates.js?v=20261225002408-e9f0e63330';
 
 const STATUS = { confirmed: ['Confirmed', 'ok'], 'subject-to-change': ['May change', 'warn'], provisional: ['May change', 'warn'], historical: ['Past list', 'warn'], fictional: ['Sample, not real', 'sample'], yours: ['Your file', 'info'] };
 export const badge = key => { const [text, tone] = STATUS[key] || [key, 'info']; return html`<span class="badge ${tone}">${text}</span>`; };
@@ -43,7 +43,13 @@ export function timeline(items, cat, { now, limit = 99 }) {
     return html`<li class="${s}"><div><b>${i.title}</b><span>${range(i)}</span>${i.appliesTo && i.appliesTo.length < 3 && i.pathway !== 'dvt' && html`<span class="small">${i.appliesTo.join(' and ')} only</span>`}${i.note && html`<span class="small">${i.note}</span>`}</div>
       <div class="when">${i.status !== 'confirmed' && badge(i.status)}<span>${s === 'past' ? 'Done' : s === 'open' ? `Open now, ends ${inWords(days)}` : `${!i.start ? 'Due' : i.end ? 'Opens' : ''} ${inWords(days)}`.trim().replace(/^./, c => c.toUpperCase())}</span></div></li>`; })}</ol>`;
 }
-export const calendarFile = items => calendar(items.map(i => ({ id: i.id, title: i.end && !i.start ? `Deadline: ${i.title}` : i.title, when: i.end && i.title.startsWith('Rank') ? i.end : i.start || i.end, note: `${i.note ? `${i.note} ` : ''}Check the official timeline before relying on this date.` })));
+/** One entry for each moment that matters. A window gets two, so its closing time never reads as the time to start. */
+export const calendarFile = (items, now = new Date()) => calendar(items.filter(i => status(i, now) !== 'past').flatMap(i => {
+  const title = i.title.replace(/^Visits open, /, 'Visits, '), rank = title.startsWith('Rank'), note = `${i.start && i.end ? `${range(i)}, UK time. ` : ''}${i.note ? `${i.note} ` : ''}Check the official timeline before relying on this date.`;
+  if (!i.start) return [{ id: i.id, title: `Deadline: ${title}`, when: i.end, note }];
+  if (!i.end) return [{ id: i.id, title, when: i.start, note }];
+  return [{ id: `${i.id}:start`, title: `${rank ? 'Opens' : 'Starts'}: ${title}`, when: i.start, note }, { id: `${i.id}:end`, title: `${rank ? 'Deadline' : 'Ends'}: ${title}`, when: i.end, note }];
+}));
 
 export const empty = (title, text, action = '') => html`<div class="empty"><h2>${title}</h2><p>${text}</p>${action}</div>`;
 export const field = (label, control, hint = '') => html`<label class="field"><span>${label}</span>${control}${hint && html`<small>${hint}</small>`}</label>`;

@@ -1,7 +1,7 @@
 /* Medicine: UK Foundation Programme. Words, stages, filters and criteria that only make sense here. */
-import { fact, unknown } from '../core/score.js?v=20261225001215-116abe391a';
-import { miles, roundMiles } from '../core/geo.js?v=20261225001215-116abe391a';
-import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225001215-116abe391a';
+import { fact, unknown } from '../core/score.js?v=20261225002408-e9f0e63330';
+import { miles, roundMiles } from '../core/geo.js?v=20261225002408-e9f0e63330';
+import { AREAS, LABEL, SPECIALTIES } from '../core/specialty.js?v=20261225002408-e9f0e63330';
 
 export const id = 'medicine';
 export const name = 'Medicine';
@@ -10,7 +10,7 @@ export const strap = 'UK Foundation Programme, starting August 2027';
 /* Where the applicant is decides what is worth looking at. */
 export const STAGES = [
   { id: 'exploring', label: 'Just looking', hint: 'You have not applied yet, or you are planning ahead.', focus: 'schools' },
-  { id: 'applied', label: 'Applied, waiting for a school', hint: 'You can still change your foundation school order in Oriel until 10 February 2027.', focus: 'schools' },
+  { id: 'applied', label: 'Applied, waiting for a school', hint: 'You can still change your foundation school order in Oriel until midday on 10 February 2027.', focus: 'schools' },
   { id: 'school', label: 'I have my foundation school', hint: 'Next, you rank groups. In Northern Ireland you go straight to programmes.', focus: 'groups', needs: 'school' },
   { id: 'group', label: 'I have my group', hint: 'Now you rank the programmes in it.', focus: 'programmes', needs: 'group' },
   { id: 'programme', label: 'I have my programme', hint: 'Look at your rotations and plan the move.', focus: 'programmes', needs: 'group' }

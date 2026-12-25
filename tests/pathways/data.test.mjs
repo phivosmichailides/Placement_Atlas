@@ -120,3 +120,12 @@ test('the privacy page names every outside service these pages may contact', () 
   const names = { 'https://tile.openstreetmap.org': 'OpenStreetMap', 'https://api.postcodes.io': 'Postcodes.io' };
   for (const host of csp.match(/https:[^ ;]+/g)) assert.ok(names[host] && section.includes(names[host]), `${host} is not in section 10`);
 });
+
+test('school towns are where people know them to be', () => {
+  const { schools } = JSON.parse(readFileSync(new URL('../../pathways/data/medicine.json', import.meta.url), 'utf8')), town = (key, name) => schools.find(s => s.key === key).towns.find(t => t.name === name), km = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 65);
+  // Hospital or town-hall positions, checked by hand. Each of these was once matched to a same-named place elsewhere.
+  for (const [key, name, lat, lng] of [['northern', 'Newcastle', 54.98, -1.61], ['london', 'Richmond', 51.46, -0.3], ['london', 'Croydon', 51.37, -0.1], ['london', 'Kingston', 51.41, -0.3], ['london', 'Sutton', 51.36, -0.19], ['london', 'Barking', 51.54, 0.08], ['london', 'Bromley', 51.4, 0.02],
+    ['east-of-england', 'Southend', 51.54, 0.71], ['kent-surrey-and-sussex', 'St. Leonards-on-Sea', 50.86, 0.55], ['north-west-of-england', 'Barrow', 54.11, -3.22], ['wales', 'Llandough', 51.45, -3.2], ['wales', 'Ynysmaerdy', 51.55, -3.39]]) assert.ok(km(town(key, name), { lat, lng }) < 4, `${name} is in the wrong place`);
+  // These could mean two places, or are areas, so they are listed without a position.
+  for (const [key, name] of [['kent-surrey-and-sussex', 'Ashford'], ['london', 'Hayes'], ['north-west-of-england', 'Upton'], ['yorkshire-and-humber', 'Airedale'], ['wessex', 'Isle of Wight']]) assert.equal(town(key, name).lat, undefined, name);
+});

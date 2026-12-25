@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/pathways"))
-import sample, specialties, specialties_js, stamp, validate  # noqa: E402
+import geo, sample, specialties, specialties_js, stamp, validate  # noqa: E402
 from diff_release import diff  # noqa: E402
 
 
@@ -22,6 +22,16 @@ class Pipeline(unittest.TestCase):
     def test_sample_builds_are_repeatable_and_match_the_committed_files(self):
         for name, build in (("medicine-sample.json", sample.medicine), ("dentistry-sample.json", sample.dentistry)):
             self.assertEqual(json.loads(json.dumps(build())), json.loads((ROOT / "pathways/data" / name).read_text("utf-8")))
+
+    def test_a_town_is_never_a_guess(self):
+        at = lambda type_, region, lat, lng, district="": {"type": type_, "region": region, "lat": lat, "lng": lng, "district": district}
+        fife, kent, surrey = at("Suburban Area", "Scotland", 56.2, -3.2), at("Town", "South East", 51.1, 0.9, "Ashford"), at("Town", "South East", 51.4, -0.5, "Spelthorne")
+        self.assertIsNone(geo.pick("Newcastle", [fife], ["North East"]), "a place in another region is not used")
+        self.assertIsNone(geo.pick("Ashford", [kent, surrey], ["South East"]), "two towns cannot be told apart")
+        self.assertEqual(geo.pick("Blackburn", [at("Village", "North West", 54, -3), kent | {"region": "North West"}], ["North West"])["type"], "Town")
+        bow, borough = at("Suburban Area", "London", 51.52, -0.02, "Tower Hamlets"), at("Other Settlement", "London", 51.4, 0.01, "Bromley")
+        self.assertEqual(geo.pick("Bromley", [bow, borough], ["London"]), borough); self.assertIsNone(geo.pick("Hayes", [bow, borough], ["London"]))
+        self.assertEqual(geo.pick("Llandough", [bow, borough], ["London"], near={"lat": 51.53, "lng": -0.03}), bow)
 
     def test_every_link_carries_the_current_version(self):
         self.assertEqual(stamp.check(), [], "run: python3 scripts/pathways/stamp.py")

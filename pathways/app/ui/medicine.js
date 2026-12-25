@@ -1,7 +1,7 @@
-import { html } from '../core/html.js?v=20261225001215-116abe391a';
-import * as M from '../professions/medicine.js?v=20261225001215-116abe391a';
-import { miles, roundMiles } from '../core/geo.js?v=20261225001215-116abe391a';
-import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225001215-116abe391a';
+import { html } from '../core/html.js?v=20261225002408-e9f0e63330';
+import * as M from '../professions/medicine.js?v=20261225002408-e9f0e63330';
+import { miles, roundMiles } from '../core/geo.js?v=20261225002408-e9f0e63330';
+import { badge, barRow, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225002408-e9f0e63330';
 
 const YES = { yes: 'Yes', no: 'No', varies: 'Depends on the programme', 'see-page': 'See the school page', unknown: 'See the school page' };
 const LINKS = { programme: 'Kept to programme', group: 'Kept to group', school: 'Kept to school only', none: 'Not kept past the school stage', unknown: 'See the school page' };
@@ -74,7 +74,7 @@ export function school(item, app) {
       <div><dt>Linked medical schools</dt><dd>${item.medicalSchools.join(', ') || 'Not listed'}</dd></div></dl>${source(cat, item)}</section>
     <section class="panel"><h2>How many people put it first</h2>
       <ul class="bars mark" style="--mark:${1 / max * 100}%">${years.map(([y, d]) => barRow(y, d.ratio || 0, max, d.ratio ? d.ratio.toFixed(2) : 'n/a'))}</ul>
-      <p>First choices for each place. The line marks one each. ${years.at(-1)?.[1].ratio > 1 ? 'More people put it first than it had places.' : 'It had more places than first choices.'}</p>
+      <p>First choices for each place. The line marks one each. ${years.length > 0 && `In ${years.at(-1)[0]}, ${years.at(-1)[1].ratio > 1 ? 'more people put it first than it had places' : years.at(-1)[1].ratio === 1 ? 'it had about as many first choices as places' : 'it had more places than first choices'}.`}</p>
       <p class="small">This describes past years. It is not your chance of getting in, which depends on a random rank and on what others choose. For 2026 this counts the main allocation only. People on the reserve list are in the figures below.</p>
       <details><summary>Figures</summary><table><thead><tr><th scope="col">Year</th><th scope="col">Places</th><th scope="col">First choices</th><th scope="col">Per place</th></tr></thead><tbody>${all.flatMap(([y, d]) => d.primary ? [[`${y}, main allocation`, main(d)], [`${y}, with reserve list`, d]] : [[y, d]]).map(([y, d]) => html`<tr><th scope="row">${y}</th><td>${d.programmes?.toLocaleString('en-GB')}</td><td>${d.firstChoices?.toLocaleString('en-GB')}</td><td>${d.ratio?.toFixed(2)}</td></tr>`)}</tbody></table></details></section>
     <section class="panel"><h2>Where it covers</h2><div class="map" data-map></div><ul class="chips">${near.map(t => html`<li>${chip(t.m != null ? `${t.name}, ${roundMiles(t.m)} mi` : t.name)}</li>`)}</ul><p class="small">Places the school lists. The school says the list is not complete. Points are town centres, not hospitals.</p></section>
@@ -88,7 +88,7 @@ const row = (label, items, cell) => html`<tr><th scope="row">${label}</th>${item
 export function compareRows(kind, items, app) {
   const score = i => app.score(kind, i);
   if (kind === 'schools') return html`${row('Your match', items, i => match(score(i)))}${row('Nation', items, i => i.nation)}${row('Both years in one place', items, i => YES[i.sameLocation])}${row('Linked applicants', items, i => LINKS[i.linksKeptTo])}${row('F2 abroad', items, i => YES[i.f2Abroad])}
-    ${row('Places, latest year', items, i => latest(i)?.programmes?.toLocaleString('en-GB'))}${row('Demand', items, i => demandText(latest(i)))}${row('Towns', items, i => i.towns.slice(0, 8).map(t => t.name).join(', ') + (i.towns.length > 8 ? ` and ${i.towns.length - 8} more` : ''))}`;
+    ${row('Places', items, i => latest(i)?.programmes ? `${latest(i).programmes.toLocaleString('en-GB')} (${latest(i).year})` : 'Not published')}${row('Demand', items, i => `${demandText(latest(i))}${latest(i)?.ratio ? ` (${latest(i).year})` : ''}`)}${row('Towns', items, i => i.towns.slice(0, 8).map(t => t.name).join(', ') + (i.towns.length > 8 ? ` and ${i.towns.length - 8} more` : ''))}`;
   if (kind === 'groups') return html`${row('School', items, i => app.cat.byId.get(i.schoolId)?.name)}${row('Programmes', items, i => i.programmeCount)}${row('Area', items, i => i.area || 'Not stated')}`;
   return html`${row('Your match', items, i => match(score(i)))}${row('Group', items, i => app.cat.byId.get(i.groupId)?.name)}
     ${[1, 2].flatMap(y => [1, 2, 3].map(o => row(`F${y}, placement ${o}`, items, i => { const p = i.posts.find(x => x.year === y && x.order === o); return p?.specialty ? M.specialtyName(p.specialty) : p?.title || 'Not published'; })))}
@@ -98,5 +98,9 @@ export function compareRows(kind, items, app) {
 export const exportRow = (kind, i, app) => kind === 'programmes'
   ? { School: app.cat.byId.get(i.schoolId)?.name, Group: app.cat.byId.get(i.groupId)?.name, Code: i.code, Title: i.name || '', ...Object.fromEntries([1, 2].flatMap(y => [1, 2, 3].map(o => { const p = i.posts.find(x => x.year === y && x.order === o); return [`F${y} placement ${o}`, p?.title || 'Not published']; }))) }
   : { Name: i.name, ...(kind === 'schools' ? { Nation: i.nation } : { School: app.cat.byId.get(i.schoolId)?.name }) };
-export const noProgrammes = app => empty('Programme lists are not open yet', 'Oriel shows programmes once you are matched to a group. In England, Scotland and Wales that is 18 March 2027. You can practise with a made-up set now, or load a spreadsheet you already have.',
+const DEMO = 'You can practise with a made-up set now, or load a spreadsheet you already have.';
+export const nothingYet = (kind, app) => empty(kind === 'groups' ? 'Groups are not open yet' : 'Programme lists are not open yet',
+  kind === 'groups' ? `Oriel shows groups once you have a foundation school. You rank them from midday on 25 February to midday on 10 March 2027. Northern Ireland has no groups. ${DEMO}`
+    : M.usesGroups(app.cat.byId.get(app.view.schoolId)) ? `Oriel shows programmes once you are matched to a group. In England, Scotland and Wales that is 18 March 2027. In Northern Ireland you rank them from 25 February. ${DEMO}`
+      : `In Northern Ireland you rank programmes from midday on 25 February to midday on 31 March 2027. There is no group step. ${DEMO}`,
   html`<p class="row"><button class="btn primary" data-act="sample">Try it with sample data</button><a class="btn" href="#/medicine/import">Load a file</a></p>`);

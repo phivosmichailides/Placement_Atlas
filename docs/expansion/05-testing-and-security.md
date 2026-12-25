@@ -4,11 +4,11 @@ Run on 24 and 25 December 2026.
 
 | Test | Result |
 | --- | --- |
-| Rules, data and isolation: `node --test tests/pathways/*.test.mjs` | 49 of 49 pass |
-| Import pipeline: `python3 -m unittest discover -s tests/pathways` | 12 of 12 pass |
+| Rules, data and isolation: `node --test tests/pathways/*.test.mjs` | 52 of 52 pass |
+| Import pipeline: `python3 -m unittest discover -s tests/pathways` | 13 of 13 pass |
 | Release files: `python3 scripts/pathways/validate.py` | 4 of 4 pass, and the 2 held releases |
 | Database: `bash supabase/expansion/test.sh` | 32 checks pass, or 34 with the held releases |
-| Browser: `node tests/pathways/browser-smoke.cjs` | 73 checks pass |
+| Browser: `node tests/pathways/browser-smoke.cjs` | 89 checks pass |
 | Accessibility (axe, WCAG 2.2 AA rules) | 16 screens, light and dark, phone and desktop: no violations |
 | Scoring 10,000 programmes | Under 1.5 seconds (limit in the test) |
 
@@ -23,6 +23,8 @@ Run on 24 and 25 December 2026.
 The three failures are not new. Two are in `visa-map-regression.test.cjs` and one is `browser-smoke.cjs`, and all three fail in the same way on the code before this work. None is run by the existing automated checks. `multilingual-mobile-browser-smoke.cjs` timed out once when four browser tests ran together, and passed when run again. `shortlist-badge-smoke.cjs` also times out now and then, with and without this work.
 
 The change to the pharmacy offline worker was also tried as an update over the current live version: saved data was kept, the old copy was cleared, and pharmacy still opened offline.
+
+**Found and fixed before the invite link opened:** 18 of the towns that foundation schools list had been matched to a same-named place elsewhere, or could mean two places. For example, Newcastle was placed in Fife. That made distances and maps wrong. A town is now placed only if one place fits in the regions the school covers, and the rest are listed without a position. The positions of the worst cases are now a test.
 
 **Not tested:** real phones, Safari, Firefox, screen readers with real users, a real Oriel medicine file, and the live Supabase project. Automated accessibility checks find only some problems.
 

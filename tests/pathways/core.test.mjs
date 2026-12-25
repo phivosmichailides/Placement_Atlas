@@ -7,6 +7,7 @@ import { parseCSV, toCSV, safeCell } from '../../pathways/app/core/csv.js';
 import { html } from '../../pathways/app/core/html.js';
 import { flagsFor, PRODUCTION } from '../../pathways/app/core/flags.js';
 import { ukTime, status, next, daysUntil, calendar } from '../../pathways/app/core/dates.js';
+import { calendarFile } from '../../pathways/app/ui/parts.js';
 import { createStore, clean, keyFor } from '../../pathways/app/core/store.js';
 import { miles, visitOrder } from '../../pathways/app/core/geo.js';
 
@@ -114,3 +115,10 @@ test('a deletion in one tab is not undone by another', () => {
   const before = b.deletions(); a.clear(); b.update({ stage: 'applied' }); assert.notEqual(b.deletions(), before); assert.ok(!s.getItem(keyFor('dentistry')).includes('"name":"A"'));
   a.update({ compare: ['x'] }); assert.equal(a.get().stage, 'applied');
 });
+
+test('a window gives two calendar entries, so its close never reads as the time to start', () => {
+  const now = new Date('2026-12-25T09:00Z'), item = { id: 'g', title: 'Rank your groups', start: '2027-02-25T12:00', end: '2027-03-10T12:00' }, ics = calendarFile([item, { id: 'old', title: 'Old', start: '2026-01-01' }, { id: 'd', title: 'Choices due', end: '2027-02-10T12:00' }], now).replace(/\r\n /g, '');
+  assert.match(ics, /DTSTART:20270225T120000Z[^]*?SUMMARY:Opens: Rank your groups[^]*?DTSTART:20270310T120000Z[^]*?SUMMARY:Deadline: Rank your groups/); assert.match(ics, /SUMMARY:Deadline: Choices due/); assert.match(ics, /25 February 2027\\, midday to 10 March 2027/); assert.ok(!ics.includes('Old')); assert.equal(ics.match(/BEGIN:VEVENT/g).length, 3);
+});
+
+test('a button that is not pressed says so', () => { assert.equal(String(html`<b aria-pressed="${false}">${false}</b>`), '<b aria-pressed="false"></b>'); });

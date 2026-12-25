@@ -1,7 +1,7 @@
-import { html } from '../core/html.js?v=20261225001215-116abe391a';
-import * as D from '../professions/dentistry.js?v=20261225001215-116abe391a';
-import { miles, roundMiles } from '../core/geo.js?v=20261225001215-116abe391a';
-import { badge, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225001215-116abe391a';
+import { html } from '../core/html.js?v=20261225002408-e9f0e63330';
+import * as D from '../professions/dentistry.js?v=20261225002408-e9f0e63330';
+import { miles, roundMiles } from '../core/geo.js?v=20261225002408-e9f0e63330';
+import { badge, chip, empty, eyebrow, match, out, plural, reasons, source } from './parts.js?v=20261225002408-e9f0e63330';
 
 export const steps = active => html`<ol class="two-step" aria-label="How a DFT place is decided"><li class="${active === 'scheme' ? 'on' : ''}"><b>1. Scheme</b><span>National. Decided by SJT rank and your order.</span></li><li class="${active === 'practice' ? 'on' : ''}"><b>2. Practice</b><span>Regional, afterwards. Decided by the region that runs the scheme.</span></li></ol>`;
 const newest = s => { const y = Object.keys(s.history).sort().at(-1); return y ? { year: y, ...s.history[y] } : null; };
@@ -61,8 +61,9 @@ export function practice(item, app) {
 const row = (label, items, cell) => html`<tr><th scope="row">${label}</th>${items.map(i => html`<td>${cell(i)}</td>`)}</tr>`;
 export function compareRows(kind, items, app) {
   const score = i => match(app.score(kind, i));
-  if (kind === 'schemes') return html`${row('Your match', items, score)}${row('Region', items, i => i.region)}${row('Length', items, i => i.kindLabel)}${row('Places, latest year', items, i => newest(i)?.accepted)}
-    ${row('Half the places gone by rank', items, i => newest(i)?.median?.toLocaleString('en-GB') || 'Not shown')}${row('Last rank accepted', items, i => newest(i)?.last?.toLocaleString('en-GB') || 'Not shown')}${row('Practice list held', items, i => { const n = D.practicesOf(app.cat, i.id).length; return n ? `${n}, last listed` : 'No'; })}`;
+  const past = field => i => { const h = newest(i); return h?.[field] ? `${h[field].toLocaleString('en-GB')} (${h.year})` : 'Not shown'; };
+  if (kind === 'schemes') return html`${row('Your match', items, score)}${row('Region', items, i => i.region)}${row('Length', items, i => i.kindLabel)}${row('Places', items, past('accepted'))}
+    ${row('Half the places gone by rank', items, past('median'))}${row('Last rank accepted', items, past('last'))}${row('Practice list held', items, i => { const n = D.practicesOf(app.cat, i.id).length; return n ? `${n}, last listed` : 'No'; })}`;
   return html`${row('Your match', items, score)}${row('Scheme', items, i => [...new Set(status(i, app).map(l => app.cat.byId.get(l.schemeId)?.name))].join(', '))}${row('Distance', items, i => { const m = miles(app.view.home, i); return m == null ? 'Not known' : `${roundMiles(m)} miles`; })}${row('Surgeries', items, i => i.surgeries ?? 'Not given')}
     ${row('Equipment mentioned', items, i => i.facilities.map(f => D.FACILITIES[f]).join(', ') || 'None mentioned')}${row('Interests mentioned', items, i => i.topics.map(f => D.TOPICS[f]).join(', ') || 'None mentioned')}${row('General allocation', items, i => D.canRankPractice(i, app.cat) ? 'Yes, when last listed' : 'No')}`;
 }

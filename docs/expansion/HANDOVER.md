@@ -94,7 +94,8 @@ In the order the calendar forces. Dates are in [recruitment_timeline.csv](../../
 | Build session | Add the support-needs form window (1 March to 12 May 2027) and the four Welsh dental dates to the preview's data files. They are already in `recruitment_timeline.csv`, and the engineering session (pull request 128) is taking them into staging first | Owner decides when they go live |
 | 5 January 2027 | Send the reuse permission requests (template in [16-licensing.md](../../research/medicine-dentistry-expansion/16-licensing.md)) | Yes: approval to send |
 | 5 January | Try the rival medicine tools by hand with invented preferences | Yes: needs accounts |
-| From 11 January | Interview medical applicants (guide in [19-validation-questions.md](../../research/medicine-dentistry-expansion/19-validation-questions.md)) | Yes |
+| First working day of term | Ask the university whether the interviews need ethics review, sending the [interview kit](../../research/medicine-dentistry-expansion/interview-kit/README.md) | Yes |
+| From 11 January | Interview medical applicants, using the kit | Yes |
 | 22 January | Decide whether students want this beyond what they already use | Yes |
 | Before 10 February | Open the medicine dates, rules and school guide to everyone, after the three release blockers in [06-launch.md](06-launch.md) | Yes: decision to open |
 | 25 February | Test the import with a real export from a volunteer in Northern Ireland | Yes: finding a volunteer |

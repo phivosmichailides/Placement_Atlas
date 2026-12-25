@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Two rough sketches for interviews (invented data)</title>
+<style>
+  :root { --ink:#1d1d1f; --soft:#5c5f66; --line:#b9bcc4; --fill:#f3f4f6; --mark:#e2e5ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px; background:#fff; color:var(--ink); font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  .made-up { border: 2px dashed var(--ink); padding: 8px 12px; margin: 0 0 20px; font-weight: 600; }
+  section { border: 2px solid var(--ink); border-radius: 10px; padding: 16px; margin: 0 0 28px; }
+  .sub { color: var(--soft); margin-bottom: 14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 12px; }
+  .chip { border:1.5px solid var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+  .chip.off { border-style: dashed; color: var(--soft); border-color: var(--line); }
+  ol.list { list-style: none; margin: 0; padding: 0; }
+  ol.list > li { border: 1.5px solid var(--line); border-radius: 8px; padding: 12px; margin: 0 0 10px; display: grid; grid-template-columns: 44px 1fr; gap: 12px; }
+  .pos { font-size: 22px; font-weight: 700; text-align:center; }
+  .grip { display:block; color: var(--soft); font-size: 13px; text-align:center; letter-spacing: 2px; }
+  .code { font-weight: 700; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; margin: 6px 0; }
+  .post { background: var(--fill); border:1px solid var(--line); border-radius: 6px; padding: 3px 8px; font-size: 13px; }
+  .yr { font-size: 12px; font-weight: 700; color: var(--soft); width: 26px; padding-top: 4px; }
+  .meta { font-size: 14px; color: var(--soft); }
+  .banner { background: var(--mark); border-radius: 8px; padding: 8px 12px; font-size: 14px; margin-top: 4px; }
+  .score { display:inline-block; border: 2px solid var(--ink); border-radius: 8px; padding: 2px 10px; font-size: 22px; font-weight: 700; margin-right: 8px; }
+  .score.range { font-size: 16px; }
+  .why { margin: 6px 0 0; padding: 0 0 0 18px; font-size: 14px; }
+  .why li { margin: 2px 0; }
+  .foot { font-size: 14px; border-top: 1.5px solid var(--line); padding-top: 10px; margin-top: 4px; }
+  @media (max-width: 520px) { body { padding: 12px; } ol.list > li { grid-template-columns: 34px 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Two rough sketches</h1>
+  <p class="made-up">Everything here is made up. These are not real programmes, hospitals or journeys.</p>
+
+  <section id="sketch-a" aria-labelledby="a-title">
+    <h2 id="a-title">Sketch A: a list you filter and drag</h2>
+    <p class="sub">You choose what to show, then put the programmes in your own order.</p>
+    <div class="chips" aria-label="Filters">
+      <span class="chip">Has emergency medicine</span>
+      <span class="chip">No journey over 60 minutes</span>
+      <span class="chip off">One hospital for both years</span>
+      <span class="chip off">Has general practice</span>
+    </div>
+    <ol class="list">
+      <li>
+        <div><span class="pos">1</span><span class="grip" aria-hidden="true">drag</span></div>
+        <div>
+          <span class="code">INV/001</span> <span class="meta">Hospital A, then Hospital B</span>
+          <div class="row"><span class="yr">F1</span><span class="post">General surgery</span><span class="post">Geriatric medicine</span><span class="post">Emergency medicine</span></div>
+          <div class="row"><span class="yr">F2</span><span class="post">Paediatrics</span><span class="post">General practice</span><span class="post">Cardiology</span></div>
+          <div class="meta">Journey: 25 minutes in F1, 50 minutes in F2</div>
+        </div>
+      </li>
+      <li>
+        <div><span class="pos">2</span><span class="grip" aria-hidden="true">drag</span></div>
+        <div>
+          <span class="code">INV/002</span> <span class="meta">Hospital A, F2 site not confirmed</span>
+          <div class="row"><span class="yr">F1</span><span class="post">Respiratory medicine</span><span class="post">Trauma and orthopaedics</span><span class="post">Emergency medicine</span></div>
+          <div class="row"><span class="yr">F2</span><span class="post">Obstetrics</span><span class="post">Psychiatry</span><span class="post">Not known yet</span></div>
+          <div class="meta">Journey: 25 minutes in F1. F2 not known for two placements</div>
+        </div>
+      </li>
+      <li>
+        <div><span class="pos">3</span><span class="grip" aria-hidden="true">drag</span></div>
+        <div>
+          <span class="code">INV/004PL</span> <span class="meta">Placeholder: employer and rotations not known yet</span>
+          <div class="meta">Shown because nothing is known that a filter could rule out</div>
+        </div>
+      </li>
+    </ol>
+    <div class="banner">1 programme is hidden by your filters. <strong>It still needs a position</strong>, because a programme you leave out can still be given to you.</div>
+  </section>
+
+  <section id="sketch-b" aria-labelledby="b-title">
+    <h2 id="b-title">Sketch B: a list with a score and reasons</h2>
+    <p class="sub">You answer a few questions about what matters to you. The list is ordered by how well each programme fits your answers.</p>
+    <ol class="list">
+      <li>
+        <div><span class="pos">1</span></div>
+        <div>
+          <span class="score">75</span><span class="code">INV/001</span> <span class="meta">Hospital A, then Hospital B</span>
+          <ul class="why">
+            <li>Helped by: F2 rotations you marked "want", and a 25-minute journey in F1</li>
+            <li>Held back by: a 50-minute journey in F2</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div><span class="pos">2</span></div>
+        <div>
+          <span class="score range">57 to 91</span><span class="code">INV/002</span> <span class="meta">Too close to call with 1st</span>
+          <ul class="why">
+            <li>Two F2 sites and one F2 rotation are not confirmed</li>
+            <li>Its score could be anywhere from 57 to 91</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div><span class="pos">3</span></div>
+        <div>
+          <span class="score">80</span><span class="code">INV/003</span> <span class="meta">Hospital C, then Hospital D</span>
+          <ul class="why">
+            <li>One placement is 85 minutes away, and you set a limit of 75</li>
+            <li>Without that limit it would be 1st</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div><span class="pos">4</span></div>
+        <div>
+          <span class="code">INV/004PL</span> <span class="meta">Placeholder</span>
+          <ul class="why"><li>Its employer and rotations are not known yet</li></ul>
+        </div>
+      </li>
+    </ol>
+    <p class="foot">This order reflects your answers. You can move anything.</p>
+  </section>
+</main>
+</body>
+</html>

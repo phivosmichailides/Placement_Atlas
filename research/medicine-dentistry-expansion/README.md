@@ -23,7 +23,7 @@ Checked on 24 December 2026. Every 2027 date in the preview was checked again on
 | 16 | [Licensing and republishing](16-licensing.md) |
 | 17 | [Effort and calendar](17-effort-estimate.md) |
 | 18 | Commercial assessment: kept by the project owner, not published |
-| 19 | [Questions to validate with students](19-validation-questions.md) |
+| 19 | [Questions to validate with students](19-validation-questions.md), with a ready-to-use [interview kit](interview-kit/README.md) |
 | 20 | [The brief of 25 December 2026, and where each part is answered](20-brief-coverage.md) |
 | 21 | [Reaching applicants, and the launch plan by date](21-distribution-and-launch.md) |
 | 22 | [Cost of living: what can be compared honestly](22-cost-of-living.md) |

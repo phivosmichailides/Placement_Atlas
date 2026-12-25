@@ -1,13 +1,15 @@
 /* Only for the app. The website never loads this file. */
-/* The app fills the whole screen, so keep clear of the clock and camera, and stop text scrolling behind them. */
+/* The app fills the whole screen, so keep clear of the clock and camera, and stop text scrolling behind them.
+   The strip has to be above the header (1650), whose first row slides up behind the clock, and below menus and windows. */
 html[data-atlas-app] body .shell { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
-html[data-atlas-app] body::after { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 900; background: var(--bg, #f5f5f2); pointer-events: none; }
+html[data-atlas-app] body::after { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 1655; background: var(--bg, #f5f5f2); pointer-events: none; }
 #installAppBtn, #cloudGoogleRegion, #cloudAuthDivider, a[href*="buymeacoffee.com"] { display: none !important; }
 .atlasAppCard { margin-top: 14px; scroll-margin-top: 160px; }
 .atlasAppCard[hidden], .atlasAppCard [hidden] { display: none !important; }
 .atlasAppForm { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 .atlasAppForm label { display: grid; gap: 4px; min-width: 0; font-weight: 600; font-size: 13px; }
 .atlasAppForm label:first-child, .atlasAppForm button { grid-column: 1 / -1; }
+[data-atlas-large-text] .atlasAppForm label { grid-column: 1 / -1; }
 .atlasAppCard .atlasAppForm input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft, transparent); color: var(--ink); font-size: 16px; font-family: inherit; appearance: none; }
 .atlasAppForm button, .atlasAppCard > button, .atlasAppActions button, .atlasAppList button { min-height: 44px; }
 .atlasAppActions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -19,3 +21,34 @@ html[data-atlas-app] body::after { content: ""; position: fixed; inset: 0 0 auto
 .atlasAppList li span { font-size: 13px; color: var(--mut); }
 html[data-atlas-app] body #atlasAppAccount .btn.atlasAppDanger { color: #a3261b !important; background: transparent !important; border-color: currentColor !important; }
 html[data-atlas-app][data-theme="dark"] body #atlasAppAccount .btn.atlasAppDanger { color: #ff9d92 !important; }
+.atlasFooter a[href^="mailto:"] { flex-wrap: wrap; }
+.atlasFooter a[href^="mailto:"] small { flex-basis: 100%; min-width: 0; overflow-wrap: anywhere; }
+
+/* Windows that fill the screen start under the clock on the website's rules. Leave the clock, the camera and the home
+   bar free, and make each window no taller than what is left. */
+html[data-atlas-app] { --app-top: max(9px, env(safe-area-inset-top, 0px)); --app-bottom: max(9px, env(safe-area-inset-bottom, 0px)); --app-room: calc(100dvh - var(--app-top) - var(--app-bottom)); }
+html[data-atlas-app] body :is(.cloudOverlay, .geoOverlay, .atlasMemberOverlay, .atlasOfferOverlay, .progPeekOverlay, .onboardSyncOverlay, .atlasMapFocus) { padding-top: var(--app-top); padding-bottom: var(--app-bottom); }
+html[data-atlas-app] body :is(.cloudDialog, .geoModal, .atlasMemberDialog, .atlasOfferDialog, .progPeekDialog, .onboardSyncDialog) { max-height: var(--app-room); }
+html[data-atlas-app] body .atlasMapFocusPanel { height: min(920px, var(--app-room)); }
+html[data-atlas-app] body .atlasStatOverlay { background: var(--panel); padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+html[data-atlas-app] body .atlasStatDialog { height: 100%; max-height: 100%; }
+html[data-atlas-app] body :is(.uxDrawer, .tdDecisionDrawer) { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: border-box; }
+
+/* Larger text (see text-size.js). -webkit-text-size-adjust is passed down, so one line gives a whole part of the page
+   its usual size back. The header keeps it, as the iPhone's own bars do: six tabs have to share the width of the
+   screen, and larger words would break in the middle. So do the row of buttons under
+   a Swipe Mode card, for the same reason, and the crosses, which are pictures more than words. */
+[data-atlas-large-text] body :is(header.atlasStickyHeader, .atlasOfferClose, .cloudClose, .onboardClose, .atlasMemberClose, .progPeekClose, .atlasStatClose, #tinderRegion, .tdMobileHistoryButton, .tdLauncher) { -webkit-text-size-adjust: 100%; }
+/* A saved programme was squeezed, and its lower half cut off, when the list was longer than the panel. */
+html[data-atlas-app] body .uxDrawerItems { grid-auto-rows: max-content; }
+[data-atlas-large-text] body .productIntro .introActions { flex-wrap: wrap !important; }
+[data-atlas-large-text] body .productIntro .introActions .btn { flex: 1 1 auto !important; width: auto !important; max-width: 100% !important; white-space: normal !important; }
+html.atlasPremiumPreview[data-atlas-large-text] body .productIntro #atlasDeadlineRow #orielDeadline { grid-template-columns: minmax(0, 1fr) !important; }
+html.atlasPremiumPreview[data-atlas-large-text] body .productIntro #orielDeadline > * { grid-column: 1 !important; text-align: left !important; white-space: normal !important; }
+html.atlasPremiumPreview[data-atlas-large-text] body #compare .compareTable thead .smallnote { -webkit-line-clamp: 4; }
+[data-atlas-large-text] body :is(.map-style-picker, .map-style-picker select) { min-width: 0; max-width: 100%; }
+/* On a small phone the title and search of the programme directory left no room for its list. Let all of it scroll, and keep its cross in reach. */
+[data-atlas-large-text] body .atlasStatDialog { display: block; overflow-y: auto; }
+[data-atlas-large-text] body .atlasStatScroll { overflow: visible; }
+[data-atlas-large-text] body .atlasStatHead { padding-right: 70px; }
+[data-atlas-large-text] body .atlasStatClose { position: fixed; z-index: 2; top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; }

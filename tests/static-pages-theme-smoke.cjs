@@ -81,6 +81,13 @@ let browser=null;
  await page.goto(base+'privacy.html',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('html').getAttribute('data-theme'),'light','Reading pages should remember the chosen theme');
  assert(!errors.length,'Reading pages must not throw: '+errors.join(' | '));
+ // A direct link must reach its heading even when the web font arrives late and moves the text.
+ const linked=await browser.newPage({viewport:{width:390,height:844}});
+ await linked.route('**/*.ttf*',async route=>{await new Promise(done=>setTimeout(done,600));await route.continue();});
+ await linked.goto(base+'privacy.html#delete-account',{waitUntil:'load'});
+ await linked.waitForTimeout(2500);
+ const [heading,bar]=await linked.evaluate(()=>[document.getElementById('delete-account').getBoundingClientRect().top,document.querySelector('.paDocHeader').getBoundingClientRect().bottom]);
+ assert(heading>=bar&&heading<bar+60,'The account deletion link should stop at its heading, below the page header: '+heading);
  await browser.close();
  console.log('Static reading pages share an accessible header and persistent light/dark mode.');
 })().catch(async error=>{console.error(error);try{await browser?.close()}catch{}process.exitCode=1});

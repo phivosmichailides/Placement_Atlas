@@ -20,7 +20,7 @@ This file is in a public repository. It holds no commercial terms, no contact de
 | How this brief maps onto that research | [20-brief-coverage.md](../../research/medicine-dentistry-expansion/20-brief-coverage.md) | Added in this session |
 | Structured specifications for the build session | [research/medicine-dentistry-expansion/spec/](../../research/medicine-dentistry-expansion/spec/README.md) | Added in this session |
 | Cost of living, with rent tables for foundation school towns | [22-cost-of-living.md](../../research/medicine-dentistry-expansion/22-cost-of-living.md) | Added in this session |
-| Ways to reach applicants, and the launch plan by date | [21-distribution-and-launch.md](../../research/medicine-dentistry-expansion/21-distribution-and-launch.md), `data/distribution_channels.csv` | Added in this session. Nobody has been contacted |
+| Ways to reach applicants, and the launch plan by date | [21-distribution-and-launch.md](../../research/medicine-dentistry-expansion/21-distribution-and-launch.md), `data/distribution_channels.csv` | Added in this session. Nine medical societies were contacted on 25 December, and nobody else |
 | Working preview of both professions | `/pathways/`, described in [README.md](README.md) | Merged in pull requests 115, 116, 118, 119 and 121. Open by invite link only |
 | Phone app (iPhone and Android wrapper) | `mobile/`, `.github/workflows/mobile.yml`, `testflight.yml` | Merged in pull requests 117, 120, 122 and 123 |
 | Database plan for accounts | `supabase/expansion/`, [03-database.md](03-database.md) | Written and tested locally. **Not applied** to the live project |
@@ -92,10 +92,10 @@ In the order the calendar forces. Dates are in [recruitment_timeline.csv](../../
 | --- | --- | --- |
 | Before any payment, prize or grant is accepted | Read the three checks at the top of the owner's private commercial file | Yes |
 | Build session | Add the support-needs form window (1 March to 12 May 2027) and the four Welsh dental dates to the preview's data files. They are already in `recruitment_timeline.csv`, and the engineering session (pull request 128) is taking them into staging first | Owner decides when they go live |
-| 5 January 2027 | Send the reuse permission requests (template in [16-licensing.md](../../research/medicine-dentistry-expansion/16-licensing.md)) | Yes: approval to send |
-| 5 January | Try the rival medicine tools by hand with invented preferences | Yes: needs accounts |
-| First working day of term | Ask the university whether the interviews need ethics review, sending the [interview kit](../../research/medicine-dentistry-expansion/interview-kit/README.md) | Yes |
-| From 11 January | Interview medical applicants, using the kit | Yes |
+| About 27 January 2027 | Replies are due to the seven reuse permission requests, which the owner sent on 25 December 2026. Routes are in [16-licensing.md](../../research/medicine-dentistry-expansion/16-licensing.md#where-each-request-goes). Until a body agrees, keep its lists out of published data | Yes: the owner reads the replies |
+| 5 January | Try the rival medicine tools by hand, using the [checklist](../../research/medicine-dentistry-expansion/23-rival-tools-checklist.md). One was offline on 25 December and one asks AI agents not to read it | Yes: needs a person and accounts |
+| From 4 January | Answer replies from the nine medical student societies written to on 25 December: Southampton, Leeds, Aberdeen, Exeter, Glasgow, Warwick, UEA, Keele and Ulster. Send the invite link to anyone who offers to test. **Do not write to these societies again before about 11 January, and then once only** | Yes: the owner replies |
+| From 11 January | Interview medical applicants, using the [interview kit](../../research/medicine-dentistry-expansion/interview-kit/README.md). These run as product feedback, not research, as decided on 25 December | Yes |
 | 22 January | Decide whether students want this beyond what they already use | Yes |
 | Before 10 February | Open the medicine dates, rules and school guide to everyone, after the three release blockers in [06-launch.md](06-launch.md) | Yes: decision to open |
 | 25 February | Test the import with a real export from a volunteer in Northern Ireland | Yes: finding a volunteer |

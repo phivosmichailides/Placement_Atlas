@@ -27,6 +27,7 @@ Checked on 24 December 2026. Every 2027 date in the preview was checked again on
 | 20 | [The brief of 25 December 2026, and where each part is answered](20-brief-coverage.md) |
 | 21 | [Reaching applicants, and the launch plan by date](21-distribution-and-launch.md) |
 | 22 | [Cost of living: what can be compared honestly](22-cost-of-living.md) |
+| 23 | [Trying the rival tools by hand: a checklist](23-rival-tools-checklist.md) |
 | | [Structured specifications for the build session](spec/README.md) |
 
 A working preview, built separately, is in [pull request 115](https://github.com/phivosmichailides/Placement_Atlas/pull/115). The executive report explains how the two fit together.

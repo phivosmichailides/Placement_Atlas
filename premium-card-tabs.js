@@ -9,7 +9,12 @@
   if(!results)return;
   const safeNum=x=>Number.isFinite(Number(x))&&Number(x)>0?Number(x):0;
   const money=n=>Number(n).toLocaleString('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
-  const dateFromSource=s=>String(s||'').trim()||'Not stated in catalogue';
+  // The catalogue writes 19/07/2027 00:00:00. Anything written another way is shown as it is.
+  const dateFromSource=s=>{
+    const text=String(s||'').trim(),at=/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+00:00(?::00)?)?$/.exec(text);
+    return at?new Date(Date.UTC(+at[3],at[2]-1,+at[1])).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):text||'Not stated in catalogue';
+  };
+  window.AtlasProgrammeDate=dateFromSource;
   const make=(tag,className,text)=>{
     const el=document.createElement(tag);
     if(className)el.className=className;
@@ -290,22 +295,27 @@
     }
     expand.classList.add('atlasSampleExpandButton');
     quick.append(expand);
-    expand.textContent='View all details';
+    // A card that was open before the list was drawn again opens on the tab it was on (workspace-ux.js).
+    const reopened=card.classList.contains('uxExpanded')?window.AtlasOpenCards?.get(String(p.id)):null;
+    expand.textContent=reopened?'Hide details':'View all details';
     expand.setAttribute('aria-controls',sections.id);
     // Preserve product's delegated event handler and its single source of truth.
     // The button only toggles uxExpanded; tab content is revealed by CSS.
-    activateTab('overview',false);
+    activateTab(reopened?.tab||'overview',false);
     card.classList.add('atlasSampleCard');
     card.dataset.atlasSalary=String(salary);
     updateEstimate(card);
+    if(reopened?.slid)tabs.scrollLeft=reopened.slid;
   }
   // Cards are enhanced top first, in slices of about 8 ms, so a page of 36 cards on a phone is several short tasks
   // rather than one long one. A newer pass (the list was redrawn) takes over from an older one.
-  let pass=0;
+  let pass=0,retries=0;
   function enhanceAll(){
     if(typeof placements==='undefined'||!Array.isArray(placements))return;
     const lookup=new Map(placements.map(p=>[String(p.id),p]));
     const cards=[...results.querySelectorAll(':scope > .placement[data-id]')];
+    const open=window.AtlasOpenCards;
+    if(open?.size)cards.sort((a,b)=>open.has(b.dataset.id)-open.has(a.dataset.id));
     const mine=++pass;let i=0;
     const run=()=>{
       if(mine!==pass)return;
@@ -317,7 +327,12 @@
         if(p)assembleCard(card,p);
         if(performance.now()>=until)break;
       }
-      if(i<cards.length)setTimeout(run,0);
+      window.AtlasHoldPlace?.();// workspace-ux.js
+      if(i<cards.length){setTimeout(run,0);return;}
+      // At the start, the list can be drawn again before premium-discovery-preview.js has prepared the cards. They are
+      // skipped above, so look again until they are ready. Without this they stayed in the old design for the whole visit.
+      if(cards.some(card=>card.isConnected&&card.dataset.atlasDetailTabs!=='1')){if(retries++<100)setTimeout(queue,100);}
+      else retries=0;
     };
     run();
   }

@@ -14,11 +14,19 @@ Everything needed to run the student conversations and survey planned in the [va
 
 ## Before the first conversation
 
-1. **Ask the university whether this needs ethics review,** on the first working day of term, and send these files with the question. Do not start until there is an answer. Put the answer in the information sheet.
-2. Fill in every part of the information sheet in [square brackets]: the date, the ethics line, the withdrawal date for that profession, and the thank-you line.
-3. Set up the two storage places the sheet promises: a separate locked file for names and contact details, and encrypted storage for notes.
-4. Decide who the second reader will be. They see note sheets with codes only.
-5. Practise once with a friend, with a timer.
+1. Fill in every part of the information sheet in [square brackets]: the date, the withdrawal date for that profession, and the thank-you line.
+2. Set up the two storage places the sheet promises: a separate locked file for names and contact details, and encrypted storage for notes.
+3. Decide who the second reader will be. They see note sheets with codes only.
+4. Practise once with a friend, with a timer.
+
+## Product feedback, not research
+
+These conversations are run as **product feedback, not research**, so no ethics review is sought. The kit says so to every participant. The earlier plan suggested asking the university first; this replaces that step, as decided on 25 December 2026. Four things follow:
+
+1. **Do not present what you learn as a study.** No journal article, poster, dissertation or university work built on these conversations. Writing about it on the Placement Atlas website, in plain terms and with counts only, is consistent with what participants are told.
+2. **Recruit through student societies and personal contacts,** which are independent of the university. Do not use a university's own channels, such as staff mailing lists or course pages, and do not suggest the university is involved.
+3. **Keep every protection in the kit.** Consent, the right to stop, no health questions, codes in place of names and the deletion dates do not depend on a committee. Data protection law applies either way.
+4. **If that changes,** for example a supervisor wants to use the results, ask for review before using them, not after.
 
 ## Why the second sketch has no warning on it
 

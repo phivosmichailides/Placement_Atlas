@@ -67,7 +67,7 @@ test('mobile Swipe Mode uses viewport-bound card, scrollable details and stable 
   assert.match(mobileCss,/\.tdSwipeBadge\.tdSwipeBadgeShow/);
 });
 
-test('Like, Like No and Super Like feedback stays anchored above scrollable card',()=>{
+test('Like, Like No and Love it feedback stays anchored above scrollable card',()=>{
   assert.match(swipe,/id="tinderSwipeBadge"/);
   assert.match(swipe,/const feedbackBadge=kind=>/);
   assert.match(swipe,/feedbackBadge\(status\)/);
@@ -78,7 +78,7 @@ test('Like, Like No and Super Like feedback stays anchored above scrollable card
   }
 });
 
-test('upward card gestures trigger the full-screen Super Like celebration',()=>{
+test('upward card gestures trigger the full-screen Love it celebration',()=>{
   assert.match(swipe,/deltaY< -95/);
   assert.ok(swipe.includes("feedbackBadge(dy< -50?'love':'')"));
   assert.match(swipe,/tdDragSuper/);
@@ -88,15 +88,15 @@ test('upward card gestures trigger the full-screen Super Like celebration',()=>{
 
 test('updated assets load in the website and offline application',()=>{
   for(const asset of [
-    "atlas-i18n.js?v=20261210guidance1",
-    "atlas-i18n-east-asia.js?v=20261121eastasia1",
-    "atlas-i18n-parity.js?v=20261124qa1",
+    "atlas-i18n.js?v=20261225mobile7",
+    "atlas-i18n-east-asia.js?v=20261225mobile7",
+    "atlas-i18n-parity.js?v=20261225mobile7",
     "atlas-i18n-quiz.js?v=20261121quiz1",
     "atlas-i18n.css?v=20261121el7",
-    "swipe-mobile-viewport.css?v=20261121mobile2",
-    "swipe-mobile-workspace.css?v=20261215topbar1",
-    "swipe-mobile-navigation.js?v=20261214swipeclean1",
-    "atlas-lazy-swipe.js?v=20261214swipeclean1"
+    "swipe-mobile-viewport.css?v=20261225mobile10",
+    "swipe-mobile-workspace.css?v=20261225mobile10",
+    "swipe-mobile-navigation.js?v=20261225mobile10",
+    "atlas-lazy-swipe.js?v=20261225mobile10"
 ]) {
     assert.ok(html.includes(asset),'homepage is missing '+asset);
     assert.ok(sw.includes(asset),'offline cache is missing '+asset);

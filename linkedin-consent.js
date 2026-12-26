@@ -11,6 +11,17 @@
   var tagState = 'not-requested';
   var memoryChoice = null;
 
+  /* Pages opened from the phone app never show this notice or load the tag, whatever was chosen before.
+     The app adds ?from=app, and the browser tab remembers it for links followed from there. */
+  var FROM_APP = (function () {
+    var key = 'placement-atlas-from-app';
+    var marked = new URLSearchParams(window.location.search).get('from') === 'app';
+    try {
+      if (marked) sessionStorage.setItem(key, '1');
+      return marked || sessionStorage.getItem(key) === '1';
+    } catch (error) { return marked; }
+  })();
+
   function readChoice() {
     try {
       var value = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -45,7 +56,7 @@
   }
 
   function loadLinkedIn() {
-    if (loaded || !safePage() || readChoice() !== 'allow') return;
+    if (FROM_APP || loaded || !safePage() || readChoice() !== 'allow') return;
     if (document.getElementById('atlas-linkedin-insight-script')) {
       loaded = true;
       return;
@@ -90,6 +101,7 @@
   }
 
   function openSettings() {
+    if (FROM_APP) return;
     closeNotice();
     var previous = readChoice();
     var notice = document.createElement('aside');
@@ -118,6 +130,10 @@
   }
 
   function init() {
+    if (FROM_APP) {
+      document.querySelectorAll('[data-atlas-cookie-settings]').forEach(function (link) { link.hidden = true; link.style.display = 'none'; });
+      return;
+    }
     document.addEventListener('click', function (event) {
       var trigger = event.target.closest('[data-atlas-cookie-settings]');
       if (trigger) {
@@ -133,7 +149,7 @@
 
   window.PlacementAtlasMarketing = {
     openSettings: openSettings,
-    hasConsent: function () { return readChoice() === 'allow'; },
+    hasConsent: function () { return !FROM_APP && readChoice() === 'allow'; },
     tagStatus: function () { return { consent: readChoice(), eligiblePage: safePage(), state: tagState, scriptPresent: !!document.getElementById('atlas-linkedin-insight-script'), partnerId: PARTNER_ID }; }
   };
 

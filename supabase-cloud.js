@@ -44,6 +44,14 @@
   const rawRemove=(key)=>{if(nativeRemove)nativeRemove.call(localStorage,key)};
   const isoNow=()=>new Date().toISOString();
   const parseTime=value=>{const n=Date.parse(value||'');return Number.isFinite(n)?n:0};
+  // Set from the moment someone has signed out until the page is loaded again. An answer that is still on its way from
+  // the server must not put their data back.
+  let leaving=false;
+  const clearAccountCopy=()=>{
+    suppress=true;
+    try{KEYS.forEach(rawRemove);rawRemove(MARKER);rawRemove(LAST_SYNC);rawRemove(LOCAL_CHANGE);}
+    finally{suppress=false;}
+  };
   const snapshot=()=>{
     const storage={};
     KEYS.forEach(key=>{const value=read(key);if(value!==null)storage[key]=value});
@@ -85,6 +93,7 @@
     rawRemove(LOCAL_CHANGE);
   };
   const applyWorkspace=(workspace,userId,updatedAt)=>{
+    if(leaving)return;
     if(!workspace||typeof workspace!=='object'||!workspace.storage||typeof workspace.storage!=='object'||Array.isArray(workspace.storage))throw new Error('The saved cloud workspace has an invalid format.');
     suppress=true;
     try{
@@ -109,6 +118,9 @@
   const status=(message,tone)=>{
     const node=$('orielCloudStatus');
     if(node){node.textContent=message||'';node.dataset.tone=tone||'neutral'}
+    // The line above is hidden in the header, so a failure is also said where people can see it, for long enough to read.
+    const note=$('toast');
+    if(tone==='error'&&message&&note){note.textContent=message;note.classList.add('show');clearTimeout(note._t);note._t=setTimeout(()=>note.classList.remove('show'),7000)}
   };
   const element=(tag,className,label)=>{
     const node=document.createElement(tag);
@@ -146,9 +158,14 @@
         if(syncActive&&read(LOCAL_CHANGE)){
           const saved=await flush();
           if(saved===false){status('Your latest changes are not backed up yet. Sign-out paused to protect your work.','error');signout.disabled=false;return;}
+        }else if(!syncActive&&read(LOCAL_CHANGE)&&!window.confirm('Some changes on this device are not saved to your account yet. Sign out and delete them from this device?')){
+          status('','neutral');signout.disabled=false;return;
         }
         const result=await client.auth.signOut();
-        if(result.error){status('Could not sign out: '+result.error.message,'error');signout.disabled=false;}
+        if(result.error){status('Could not sign out: '+result.error.message,'error');signout.disabled=false;return;}
+        // While the account is still loading nothing listens for the sign-out yet (initClient), so the next person at this
+        // computer would see the data. Clear it here as well.
+        if(!leaving){leaving=true;syncActive=false;currentUser=null;clearAccountCopy();window.location.reload();}
       });
       main.append(identity,signout);
     }else{
@@ -213,6 +230,7 @@
     return result.data||null;
   };
   const writeWorkspace=async(user,reason)=>{
+    if(leaving)throw new Error('Signed out.');
     const updatedAt=isoNow();
     const workspace={version:VERSION,updatedAt:updatedAt,storage:snapshot()};
     const result=await client.from(TABLE).upsert({user_id:user.id,workspace:workspace,updated_at:updatedAt},{onConflict:'user_id'}).select('updated_at').single();
@@ -230,6 +248,7 @@
     renderAccount();
     status('Checking your saved workspace…','pending');
     const row=await fetchWorkspace(user.id);
+    if(leaving)return;
     if(!row){
       const owner=read(MARKER);
       if(owner&&owner!==user.id){
@@ -409,11 +428,7 @@
     }else{
       // If a session expired outside the normal sign-out path, never expose its
       // cached shortlist to the next unauthenticated visitor on this device.
-      if(read(MARKER)){
-        suppress=true;
-        try{KEYS.forEach(rawRemove);rawRemove(MARKER);rawRemove(LAST_SYNC);rawRemove(LOCAL_CHANGE);}
-        finally{suppress=false;}
-      }
+      if(read(MARKER))clearAccountCopy();
       currentUser=null;renderAccount();
       status('','neutral');
     }
@@ -435,9 +450,7 @@
         if(wasAuthenticated||read(MARKER)){
           // Clear visible account data on sign-out, to avoid exposing it to the
           // next applicant who uses this browser. The cloud copy is retained.
-          suppress=true;
-          try{KEYS.forEach(rawRemove);rawRemove(MARKER);rawRemove(LAST_SYNC);rawRemove(LOCAL_CHANGE);}
-          finally{suppress=false;}
+          leaving=true;clearAccountCopy();
           window.location.reload();
           return;
         }

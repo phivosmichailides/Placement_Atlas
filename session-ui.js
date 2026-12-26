@@ -10,8 +10,10 @@
  const ids=['search','sector','region','hours','salary','sort','decision','visa','specialistView'];
  const getTab=()=>document.querySelector('.tab.active')?.dataset.tab||'explore';
  let lastTab=getTab(),restoreDone=false,restoreInProgress=false;
- // Filters start open on every screen; returning visitors can keep their saved choice.
- let collapsed=storage.get(L,COLLAPSE)==='1';
+ // Filters start open, except on a phone, where the form pushed the first programme several screens down.
+ // Whoever opens or closes them keeps that choice.
+ const savedCollapse=storage.get(L,COLLAPSE);
+ let collapsed=savedCollapse===null?!!window.matchMedia?.('(max-width:760px)').matches:savedCollapse==='1';
  // Start compact on laptop/desktop, while retaining a visitor's saved choice.
  // Touch/narrow screens keep native-size controls for accessibility.
  const recommendedZoom=()=>{
@@ -364,7 +366,7 @@
  }
  let tries=0;
  const timer=setInterval(()=>{
-   tries++;
+   if(window.__atlasCatalogueAnswered)tries++;
    const ready=(typeof placements!=='undefined'&&placements.length>0)&&typeof switchTab==='function';
    if(ready||tries>160){clearInterval(timer);if(saved)restore();finishInitialRoute();}
  },100);

@@ -154,7 +154,7 @@
   document.addEventListener('desk:catalogue-loaded',()=>{try{install()}catch(error){console.warn('Public defaults will apply after the first draw.',error)}},{once:true});
   let tries=0;
   const timer=setInterval(()=>{
-    tries++;
+    if(window.__atlasCatalogueAnswered)tries++;
     if(install()||tries>150)clearInterval(timer);
   },80);
 })();

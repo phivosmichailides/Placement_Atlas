@@ -4,7 +4,7 @@
 /* Placement Atlas · compact Swipe Mode on mobile Safari/Chrome.
    Keep one readable programme card and ALL four actions in the usable viewport.
    Content is scrollable inside the card, never clipped or silently hidden. */
-@media (max-width: 690px) and (pointer: coarse) {
+@media (max-width: 690px) and (pointer: coarse), (orientation: landscape) and (pointer: coarse) {
   body[data-atlas-view="tinderMode"] #tinderMode {
     --td-mobile-space: clamp(280px, calc(100dvh - 345px - env(safe-area-inset-bottom, 0px)), 550px);
     min-width: 0;

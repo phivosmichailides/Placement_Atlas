@@ -101,7 +101,7 @@
    // signed-in user's address. Never send an unverified reset request.
    bridge().openSignIn?.('forgot');
  });
- wrap.querySelectorAll('[data-pa-join]').forEach(button=>button.addEventListener('click',()=>bridge().openSignIn?.()));
+ wrap.querySelectorAll('[data-pa-join]').forEach(button=>button.addEventListener('click',()=>bridge().openSignIn?.(button.dataset.paJoin==='create'?'signup':'signin')));
  photo.addEventListener('click',()=>{if(bridge().getUser?.()&&!busy)file.click()});
  const edit=$('paEditName'),input=$('paNameInput');
  editBtn.addEventListener('click',()=>{edit.classList.add('is-open');input.value=name.textContent;input.focus()});
@@ -119,6 +119,13 @@
      window.dispatchEvent(new CustomEvent('placement:avatar',{detail:{url:avatarObjectUrl,initials:letters.textContent,name:value}}));
    }catch(err){say('Could not update name: '+(err.message||'Try again.'),'error')}
  });
+ let encoderScript=null;
+ const loadWebpEncoder=()=>encoderScript||=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src='vendor/webp-encoder.js?v=20261225webp1';
+   script.onload=()=>window.PlacementAtlasWebp?resolve(window.PlacementAtlasWebp):reject(new Error('Photo processing unavailable.'));
+   script.onerror=()=>{encoderScript=null;script.remove();reject(new Error('Photo processing could not load. Check your connection and try again.'))};
+   document.head.append(script);
+ });
  const squareWebp=async raw=>{
    if(raw.size>6*1024*1024)throw new Error('Please choose an image under 6 MB.');
    const url=URL.createObjectURL(raw);
@@ -130,7 +137,9 @@
      const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Photo processing unavailable.');
      const side=Math.min(image.naturalWidth,image.naturalHeight);
      ctx.drawImage(image,(image.naturalWidth-side)/2,(image.naturalHeight-side)/2,side,side,0,0,320,320);
-     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.80));
+     let blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.80));
+     // Safari shows WebP but cannot make it, so toBlob gives back a PNG. Use our own encoder there.
+     if(!blob||blob.type!=='image/webp'){const encoder=await loadWebpEncoder();blob=await encoder.encode(ctx.getImageData(0,0,320,320),80);}
      if(!blob||blob.type!=='image/webp')throw new Error('This browser cannot prepare the image. Please try another format.');
      if(blob.size>1048576)throw new Error('The resulting picture is too large.');
      return blob;

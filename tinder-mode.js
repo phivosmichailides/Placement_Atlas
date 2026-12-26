@@ -172,7 +172,7 @@
       card.inert=true;
     }else{
       card.id='tinderActiveCard';card.tabIndex=0;
-      card.setAttribute('aria-label','Programme '+(window.AtlasPrototypeCleanTitle?.(p.title||p.employer||'Programme',p)||p.title||p.employer||'Programme')+'. Swipe right to like, left for Like No, and up from the card header for Super Like; buttons below for other actions.');
+      card.setAttribute('aria-label','Programme '+(window.AtlasPrototypeCleanTitle?.(p.title||p.employer||'Programme',p)||p.title||p.employer||'Programme')+'. Swipe right to like, left for Like No, and up from the card header for Love it; buttons below for other actions.');
     }
     const top=document.createElement('div');top.className='tdCardTop';
     const tag=document.createElement('span');tag.className='tdCardCode';tag.textContent='PROGRAMME '+code(p);
@@ -228,7 +228,7 @@
     for(const [label,url] of [['Google reviews','https://www.google.com/search?q='+encodeURIComponent((p.employer||displayTitle)+' '+(p.region||'')+' reviews')],['Reddit discussions','https://www.reddit.com/search/?q='+encodeURIComponent(researchQuery)],['Google Maps','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.employer||displayTitle)+' '+(p.postcodes||[]).join(' '))]]){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;research.append(link)}
     detailsPanel.append(research);
     detailsButton.addEventListener('click',()=>{const open=detailsPanel.hidden;detailsPanel.hidden=!open;detailsButton.setAttribute('aria-expanded',String(open));detailsButton.textContent=open?'Hide details':'Show details'});
-    const stamps=document.createElement('div');stamps.className='tdStamps';stamps.innerHTML='<span class="tdStamp tdStampNo">LIKE NO</span><span class="tdStamp tdStampYes">LIKE</span><span class="tdStamp tdStampSuper">SUPER LIKE</span>';
+    const stamps=document.createElement('div');stamps.className='tdStamps';stamps.innerHTML='<span class="tdStamp tdStampNo">LIKE NO</span><span class="tdStamp tdStampYes">LIKE</span><span class="tdStamp tdStampSuper">LOVE IT</span>';
     card.append(top,name,employer,metrics,sites,rotations,pros,detailsButton,detailsPanel,stamps);
     if(!underlay)bindGesture(card,p);
     return card;
@@ -264,7 +264,7 @@
       no:{notes:[1046,831,784,698,622,523,466,392],gap:.17,duration:1.05,volume:.013,output:.78,echo:.23,echoMix:.29},
       // Like gets a brighter, more confident rising shimmer with a proper tail.
       yes:{notes:[659,784,988,1175,1397,1568,1760,2093],gap:.115,duration:1.02,volume:.0135,output:.82,echo:.16,echoMix:.24},
-      // Super Like is a longer, luminous major-key cascade with a sustained harmonic bed.
+      // Love it is a longer, luminous major-key cascade with a sustained harmonic bed.
       love:{notes:[523,659,784,1046,1318,1568,2093,2637,3136,3520],gap:.14,duration:1.28,volume:.015,output:.88,echo:.20,echoMix:.32}
     };
     const preset=presets[status]||presets.yes;
@@ -310,7 +310,7 @@
           addBell(233,.08,1.55,.0024,.18);
           addBell(293.66,.12,1.35,.0020,0);
         }
-        // Super Like gets a sustained, gently rising chord beneath the bright bell cascade.
+        // Love it gets a sustained, gently rising chord beneath the bright bell cascade.
         if(status==='love'){
           addBell(523,.04,1.55,.0042,-.35);
           addBell(659,.04,1.55,.0038,-.12);
@@ -376,7 +376,7 @@
       layer.append(spark);
     }
     deck.append(layer);
-    // Super Like briefly transforms the entire viewport into a blue, radiant
+    // Love it briefly transforms the entire viewport into a blue, radiant
     // burst — the card keeps its own stars, while this celebration fills the screen.
     if(status==='love'&&!reduced()){
       const celebration=document.createElement('div');
@@ -433,7 +433,7 @@
     if(!badge)return;
     const token=kind==='no'?'No':kind==='yes'?'Yes':kind==='love'?'Super':'';
     badge.className='tdSwipeBadge'+(token?' tdSwipeBadge'+token+' tdSwipeBadgeShow':'');
-    badge.textContent=token==='No'?'LIKE NO':token==='Yes'?'LIKE':token==='Super'?'SUPER LIKE':'';
+    badge.textContent=token==='No'?'LIKE NO':token==='Yes'?'LIKE':token==='Super'?'LOVE IT':'';
   };
   const commit=(p,status,vector,dragOffsetY=0)=>{
     if(animating)return;
@@ -457,7 +457,7 @@
       saveGame();
       animating=false;
       render();
-      note(status==='love'?'Super liked. Excellent taste.':status==='yes'?'Liked. Keep the good ones coming.':'Like No. Next contestant.');
+      note(status==='love'?'Loved. Excellent taste.':status==='yes'?'Liked. Keep the good ones coming.':'Like No. Next contestant.');
     };
     if(!card||reduced()){finish();return;}
     // Keep the preloaded stack visible while the front card exits.
@@ -566,7 +566,7 @@
     }
     const relocate=()=>{
       if(!float)return;
-      const mobile=window.matchMedia('(max-width:690px) and (pointer:coarse)').matches;
+      const mobile=window.matchMedia('(max-width:690px) and (pointer:coarse), (orientation:landscape) and (pointer:coarse)').matches;
       const target=mobile?controls:document.body;
       if(float.parentElement!==target)target.append(float);
     };
@@ -915,9 +915,9 @@
      '<label class="tdFilterCheck"><input id="tdHideDecided" type="checkbox"><span>Hide already-decided programmes</span></label>'+
      '<button type="button" id="tdFiltersReset" class="tdFilterReset">Clear game filters</button></div>'+
      '<div class="tdBoard"><div id="tinderSwipeHints" class="tdSwipeHints" hidden><span class="tdSwipeHint tdSwipeHintLeft"><span class="tdHintArrow" aria-hidden="true">←</span><span>Swipe left to exclude a programme</span></span><span class="tdSwipeHint tdSwipeHintRight"><span>Swipe right to shortlist a programme</span><span class="tdHintArrow" aria-hidden="true">→</span></span></div><div class="tdCardDeck"><div id="tinderCardSlot" class="tdCardSlot" aria-live="polite"></div><div id="tinderSwipeBadge" class="tdSwipeBadge" aria-hidden="true"></div></div>'+
-     '<div class="tdActions"><button id="tinderUndo" class="tdAction tdAction-undo" title="Undo last swipe" aria-label="Undo last swipe">'+icon.undo+'</button><button id="tinderNo" class="tdAction tdAction-no" title="Like No — not for me" aria-label="Like No — not for me">'+icon.no+'</button><button id="tinderYes" class="tdAction tdAction-yes" title="Like" aria-label="Like programme">'+icon.yes+'</button><button id="tinderSuper" class="tdAction tdAction-super" title="Super Like" aria-label="Super Like programme">'+icon.super+'</button></div>'+
-     '<div class="tdActionLegend"><span>Undo</span><span>Like No</span><span>Like</span><span>Super Like</span></div>'+
-     '<p class="tdExisting" id="tinderExisting">Not yet decided</p><p class="tdNotice" id="tinderNotice" role="status" aria-live="polite">Tip: ← Like No · → Like · ↑ Super Like · Backspace Undo</p>'+
+     '<div class="tdActions"><button id="tinderUndo" class="tdAction tdAction-undo" title="Undo last swipe" aria-label="Undo last swipe">'+icon.undo+'</button><button id="tinderNo" class="tdAction tdAction-no" title="Like No — not for me" aria-label="Like No — not for me">'+icon.no+'</button><button id="tinderYes" class="tdAction tdAction-yes" title="Like" aria-label="Like programme">'+icon.yes+'</button><button id="tinderSuper" class="tdAction tdAction-super" title="Love it" aria-label="Love this programme">'+icon.super+'</button></div>'+
+     '<div class="tdActionLegend"><span>Undo</span><span>Like No</span><span>Like</span><span>Love it</span></div>'+
+     '<p class="tdExisting" id="tinderExisting">Not yet decided</p><p class="tdNotice" id="tinderNotice" role="status" aria-live="polite">Tip: ← Like No · → Like · ↑ Love it · Backspace Undo</p>'+
      '<p class="tdDisclosure">Rotation weeks, salary and hours come from the Oriel CSV. Training areas are postcode-based approximations. Cheeky pros and cons are suggestions, not verified employer promises.</p></div>';
     $('simulator')?.after(section);
     mountDecisionDrawers();
@@ -965,7 +965,7 @@
     $('tinderYes').onclick=()=>{const p=nextProgramme();if(p)commit(p,'yes',1)};
     $('tinderSuper').onclick=()=>{const p=nextProgramme();if(p)commit(p,'love',0)};
     document.addEventListener('keydown',e=>{
-      if(drawerMode!==null||!$('#tinderMode')?.classList.contains('active')||e.altKey||e.metaKey||e.ctrlKey)return;
+      if(drawerMode!==null||!$('tinderMode')?.classList.contains('active')||e.altKey||e.metaKey||e.ctrlKey)return;
       if(['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName)||e.target?.isContentEditable)return;
       const p=nextProgramme();
       if(e.key==='ArrowLeft'&&p){e.preventDefault();commit(p,'no',-1)}
@@ -978,7 +978,7 @@
   let attempts=0;
   const boot=()=>{
     if(!getData().length||!document.querySelector('nav.tabs [data-tab="simulator"]')){
-      if(++attempts<90)setTimeout(boot,180);
+      if(!window.__atlasCatalogueAnswered||++attempts<90)setTimeout(boot,180);
       return;
     }
     mount();

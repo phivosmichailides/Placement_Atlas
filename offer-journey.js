@@ -162,11 +162,13 @@
  };
  let counter=0;
  const timer=setInterval(()=>{
-   counter++;
+   // The count starts when the programmes have arrived, however slow the connection.
+   if(window.__atlasCatalogueAnswered)counter++;
    if(!overlay)createModal();
    ensureButtons();renderStatus();
    if(counter>130||(overlay&&$('atlasOfferDeadlineButton')))clearInterval(timer);
  },180);
  document.addEventListener('desk:after-navigation',ensureButtons);
+ document.addEventListener('atlas:open-offer',()=>{if(!overlay)createModal();open()});
  window.addEventListener('storage',event=>{if(event.key===KEY){guidance();renderStatus()}});
 })();

@@ -2,7 +2,7 @@ name: Phone app
 on:
   pull_request:
     branches: [main]
-    paths: ['mobile/**', 'app-check.html', 'privacy.html', 'supabase/migrations/**', 'supabase/tests/**', 'index.html', 'map-basemap.js', 'supabase-cloud.js', 'onboarding.js', 'atlas-turnstile.js', '.github/workflows/mobile.yml', '.github/workflows/testflight.yml']
+    paths: ['mobile/**', 'app-check.html', 'privacy.html', 'supabase/migrations/**', 'supabase/tests/**', 'index.html', '*.js', '*.css', '.github/workflows/mobile.yml', '.github/workflows/play.yml', '.github/workflows/testflight.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,6 +41,10 @@ jobs:
         working-directory: mobile
       - run: ./gradlew assembleDebug --no-daemon -q
         working-directory: mobile/android
+      - name: Pack the app as Google Play would get it, with a made-up key
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 10000 -subj "/CN=Test" -keyout "$RUNNER_TEMP/key" -out "$RUNNER_TEMP/cert" 2>/dev/null
+          UPLOAD_KEY="$(cat "$RUNNER_TEMP/key" "$RUNNER_TEMP/cert")" BUILD_NUMBER=701 mobile/android/play.sh bundle
       - uses: actions/upload-artifact@v4
         with: { name: android-test-app, path: mobile/android/app/build/outputs/apk/debug/app-debug.apk, retention-days: 14 }
   iphone-package:
@@ -52,6 +56,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci && npm run sync ios
+        working-directory: mobile
+      - name: Check the store keys with a Mac's own tools, with made-up keys
+        run: PATH="/usr/bin:$PATH" node --test --test-name-pattern="never shown" tests/app.test.mjs
         working-directory: mobile
       - name: Pack the app as TestFlight would get it, unsigned
         run: BUILD_NUMBER=7.1 mobile/ios/testflight.sh archive

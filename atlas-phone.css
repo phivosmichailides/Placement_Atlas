@@ -1,0 +1,134 @@
+/* Phones and touch screens. Loaded last, so that one file has the final say on what fits a small screen. */
+
+/* Header: the name stays whole, all six tabs can be seen, and only the tabs stay on screen while scrolling. */
+@media(max-width:760px){
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > .brand h1{
+    overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap!important;font-size:17px!important;letter-spacing:-.03em!important;
+  }
+  html.atlasPremiumPreview body:not([data-atlas-view="tinderMode"]) .shell > header.top.atlasStickyHeader > nav.tabs{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:44px!important;
+    gap:4px!important;padding:2px!important;overflow:visible!important;max-height:none!important;min-height:0!important;
+  }
+  html.atlasPremiumPreview body:not([data-atlas-view="tinderMode"]) .shell > header.top.atlasStickyHeader > nav.tabs > :is(.tab,.paMobileNavTab){
+    width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;
+    padding:4px 3px!important;gap:5px!important;font-size:12px!important;white-space:normal!important;line-height:1.15!important;text-align:center!important;
+  }
+  html.atlasPremiumPreview body:not([data-atlas-view="tinderMode"]) .shell > header.top.atlasStickyHeader{
+    top:calc(env(safe-area-inset-top,0px) - 54px)!important;
+  }
+  /* The profile button was 87px wide and 72px tall round a 28px picture, so the name ran under it. */
+  html.atlasPremiumPreview body .atlasStickyHeader .atlasHeaderUtilities:not(.paSignedIn){height:44px!important;min-height:0!important}
+  html.atlasPremiumPreview body .atlasStickyHeader .paHeaderIdentity.paGuestIdentity{width:44px!important;min-width:44px!important;height:44px!important}
+  html.atlasPremiumPreview body .atlasStickyHeader .paGuestIdentity .paHeaderProfile{width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;justify-content:center!important}
+  html.atlasPremiumPreview body .atlasStickyHeader .paHeaderIdentity.paGuestIdentity .paHeaderSessionAction{display:none!important}
+  /* Someone signed in sees their own name there, so ours takes two lines to make room. */
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader:has(.atlasHeaderUtilities.paSignedIn) > .brand h1{white-space:normal!important}
+  /* "Explore programmes" went to two lines and stood taller than the button beside it. */
+  html.atlasPremiumPreview body .productIntro .btn{white-space:nowrap!important;padding-inline:8px!important;font-size:13px!important}
+}
+@media(max-width:359px){
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > .brand h1{font-size:14px!important}
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader:has(.atlasHeaderUtilities.paSignedIn) > .brand h1{font-size:12.5px!important}
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > .brand .logo{display:none!important}
+  html.atlasPremiumPreview body:not([data-atlas-view="tinderMode"]) .atlasStickyHeader > nav.tabs > .tab svg{display:none!important}
+}
+/* A phone on its side has little height, so the header scrolls away, and nothing sits under the notch. */
+@media(orientation:landscape) and (max-height:500px){
+  html.atlasPremiumPreview body .shell{
+    padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important;
+  }
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader{position:relative!important;top:auto!important}
+}
+
+/* Preferences: Safari's engine makes a menu as wide as its longest choice, which pushed the page sideways. */
+html body #prefs .field{min-width:0}
+html body #prefs .field :is(select,input){width:100%;max-width:100%;min-width:0}
+
+/* The shortlist button says what it is, is not in the way on the Shortlist itself, and is not see-through on a touch screen. */
+html body #uxDrawerLauncher svg{width:18px;height:18px;flex:none;margin-right:4px}
+html body[data-atlas-view="shortlist"] #uxDrawerLauncher{display:none!important}
+@media(hover:none),(pointer:coarse){
+  html body #uxDrawerLauncher{opacity:1!important;min-height:44px!important;bottom:max(15px,env(safe-area-inset-bottom,0px))!important;right:max(14px,env(safe-area-inset-right,0px))!important}
+}
+@media(orientation:landscape) and (max-height:500px){html body #uxDrawerLauncher{left:max(14px,env(safe-area-inset-left,0px))!important;right:auto!important}}
+
+/* Shortlist panel: the cross that removes a programme used to appear only after a swipe that nothing mentioned. The swipe still works. */
+@media(hover:none),(pointer:coarse){
+  html.atlasPremiumPreview body .uxDrawerItem>.atlasRemoveShortlist{
+    opacity:1!important;pointer-events:auto!important;transform:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  }
+  html.atlasPremiumPreview body .uxDrawerItem{padding-right:60px!important}
+}
+
+/* The map's own buttons covered the Open button of a programme's popup. */
+#placementMap:has(.leaflet-popup) :is(.atlasMapZoom,.atlasMapExpand){visibility:hidden}
+
+/* Sign-in: the message sits under the heading, and can be read in the dark. */
+html .cloudPasswordDialog .cloudError:empty{margin:0}
+html .cloudPasswordDialog .cloudError:not(:empty){margin:0 0 12px;font-size:13px}
+html[data-theme="dark"] .cloudPasswordDialog .cloudError:not(:empty):not([data-tone="success"]){color:#f4b4b4}
+
+/* Tablets. The header takes two rows up to 1500px, so a page has to stop further down or the header covers what was asked for. */
+@media(min-width:761px) and (max-width:1500px){
+  html{scroll-padding-top:162px!important}
+  html.atlasPremiumPreview body #shortlistList .rank-controls{top:162px!important}
+}
+/* From here an iPad has room for all of it in one row, which gives back a row of a short screen. */
+@media(min-width:1100px) and (max-width:1500px) and (pointer:coarse){
+  html{scroll-padding-top:118px!important}
+  html.atlasPremiumPreview body #shortlistList .rank-controls{top:118px!important}
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader{
+    grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"brand nav utility"!important;grid-template-rows:auto!important;
+  }
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > .brand{grid-area:1 / 1 / 2 / 2!important}
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > nav.tabs{grid-area:1 / 2 / 2 / 3!important;justify-content:center!important;gap:0!important}
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > .atlasHeaderUtilities{grid-area:1 / 3 / 2 / 4!important}
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > nav.tabs > .tab{padding-inline:7px!important}
+}
+@media(min-width:1100px) and (max-width:1179px) and (pointer:coarse){
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > nav.tabs{flex-wrap:nowrap!important}
+  html.atlasPremiumPreview body .shell > header.top.atlasStickyHeader > nav.tabs > .tab svg{display:none!important}
+}
+/* Grid: an open card takes a whole row. The cards after it fill the gap it left, instead of leaving a hole. */
+html.atlasPremiumPreview[data-layout="grid"] #results{grid-auto-flow:row dense}
+@media(max-width:760px){html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 122px)!important}}
+@media(orientation:landscape) and (max-height:500px){html{scroll-padding-top:12px!important}}
+/* "Find my matches" was tapped before the quiz had loaded: it is on its way. */
+html.atlasQuizWaiting body .productIntro :is(#showForYou,.atlasHeroSecondary)::before{
+  content:"";display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:atlasWaiting .8s linear infinite;
+}
+@keyframes atlasWaiting{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){html.atlasQuizWaiting body .productIntro :is(#showForYou,.atlasHeroSecondary)::before{animation-duration:4s}}
+
+/* Compare: a small cross on each programme takes just that one out. */
+html.atlasPremiumPreview body #compare .compareTable thead th{padding-right:44px!important;overflow-wrap:anywhere}
+html.atlasPremiumPreview body #compare .compareTable thead th:first-child{padding-right:12px!important}
+.compareRemove{position:absolute;top:0;right:0;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:var(--mut);font:400 22px/1 system-ui,sans-serif;cursor:pointer}
+.compareRemove:hover{color:var(--ink)}
+.compareRemove:focus-visible{outline:2px solid var(--ux-accent);outline-offset:-6px;border-radius:10px}
+/* On a phone two programmes stand side by side, with the name of each row above its values instead of in a column of its own.
+   With three or more, the edge of the next one shows that there is more to the side. */
+@media(max-width:760px){
+  html.atlasPremiumPreview body #compare .compareWrap{container-type:inline-size;max-height:75vh}
+  html.atlasPremiumPreview body #compare .compareTable{--column:50cqw;display:block;min-width:0!important;width:calc(var(--column)*var(--compared))!important}
+  html.atlasPremiumPreview body #compare .compareTable[data-compared="1"]{--column:100cqw}
+  html.atlasPremiumPreview body #compare .compareTable[data-compared="3"]{--column:47cqw}
+  html.atlasPremiumPreview body #compare .compareTable :is(thead,tbody){display:block}
+  html.atlasPremiumPreview body #compare .compareTable thead{position:sticky;top:0;z-index:5}
+  html.atlasPremiumPreview body #compare .compareTable tr{display:grid;grid-template-columns:repeat(var(--compared),var(--column))}
+  html.atlasPremiumPreview body #compare .compareTable :is(th,td){box-sizing:border-box;width:auto!important;min-width:0!important;padding:8px 12px!important;font-size:13px!important;line-height:1.4;overflow-wrap:anywhere}
+  html.atlasPremiumPreview body #compare .compareTable thead th{position:relative!important;top:auto!important;padding-right:40px!important}
+  html.atlasPremiumPreview body #compare .compareTable thead th:first-child{position:absolute!important;left:0;width:1px!important;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%)}
+  html.atlasPremiumPreview body #compare .compareTable .compareName{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  html.atlasPremiumPreview body #compare .compareTable thead br{display:none}
+  html.atlasPremiumPreview body #compare .compareTable thead .smallnote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:3px}
+  html.atlasPremiumPreview body #compare .compareTable tbody th{grid-column:1/-1;position:sticky;left:0;justify-self:start;max-width:100cqw;padding:7px 12px 0!important;border:0!important;background:transparent!important;color:var(--mut)!important;font-size:12px!important}
+  html.atlasPremiumPreview body #compare .compareTable tbody tr:nth-child(n) td{padding-top:2px!important;border-top:0!important;background:var(--panel)!important}
+}
+
+/* The map in the page: one finger scrolls past it. This says so to someone who tries to move it with one. */
+.atlasMapTwoFingers{
+  position:absolute;z-index:1080;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 40px);box-sizing:border-box;padding:10px 16px;
+  border-radius:999px;background:rgba(20,24,22,.86);color:#fff;font-size:13px;font-weight:700;line-height:1.3;text-align:center;opacity:0;transition:opacity .18s;pointer-events:none;
+}
+.atlasMapTwoFingers.on{opacity:1}

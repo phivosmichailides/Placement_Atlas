@@ -1,11 +1,12 @@
-/* Swipe Mode on phones runs full-screen, like an app (see swipe-mobile-workspace.css).
+/* Swipe Mode on phones, and on tablets held sideways, runs full-screen, like an app (see swipe-mobile-workspace.css).
    This sets html.tdAppMode while Swipe Mode is open on a phone, adds the ☰ menu and ⓘ buttons to the
    Swipe top bar, opens the site menu as an overlay and shows the notes in a sheet.
    Does not alter other tabs, desktop or app state. */
 (()=>{
 'use strict';
 const root=document.documentElement;
-const isMobile=()=>matchMedia('(max-width:690px) and (pointer:coarse)').matches;
+// A phone, or any touch screen on its side: there the page layout needs more height than the screen has.
+const isMobile=()=>matchMedia('(max-width:690px) and (pointer:coarse), (orientation:landscape) and (pointer:coarse)').matches;
 const isSwipe=()=>document.body.dataset.atlasView==='tinderMode';
 const ICON={
   menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -36,7 +37,7 @@ const infoSheet=()=>{
   sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','tdInfoTitle');
   sheet.innerHTML='<h2 id="tdInfoTitle">How Swipe Mode works</h2>'+
     '<ul><li>Swipe left or tap ✕ for Like No.</li><li>Swipe right or tap ♥ to shortlist.</li>'+
-    '<li>Swipe up or tap ★ for Super Like.</li><li>Undo brings back your last swipe. Your choices are saved to the same Shortlist as Explore.</li></ul>'+
+    '<li>Swipe up or tap ★ for Love it.</li><li>Undo brings back your last swipe. Your choices are saved to the same Shortlist as Explore.</li></ul>'+
     '<p id="tdInfoNotes"></p><button type="button" id="tdInfoClose">Close</button>';
   document.body.append(shade,sheet);
   sheet.querySelector('#tdInfoClose').addEventListener('click',()=>closeInfo());

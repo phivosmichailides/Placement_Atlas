@@ -76,15 +76,9 @@
     });
   });
 
-  // Offer status lives in the Oriel Simulation tracker, never in Profile.
+  // The offer tracker opens over the page the person is on (offer-journey.js listens for this).
   footer.querySelectorAll('[data-atlas-footer-action="offers"]').forEach(button=>{
-    button.addEventListener('click',()=>{
-      navigate('simulator');
-      window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-      const open=()=>document.getElementById('atlasOfferSimButton')?.click();
-      if(!document.getElementById('atlasOfferSimButton'))setTimeout(open,300);
-      else open();
-    });
+    button.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('atlas:open-offer')));
   });
 
   // "For You" is a subview of Explore, not another top-level app destination.

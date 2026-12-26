@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { check, MAX, nextId, notifications, parse, read } from '../app/reminders.js';
 import { deleteAccount, outcome } from '../app/account.js';
+import { LARGEST, percentFor } from '../app/text-size.js';
+import { transformSync } from 'esbuild';
 
 const root = new URL('../', import.meta.url), www = f => readFileSync(new URL(`www/${f}`, root), 'utf8'), file = f => readFileSync(new URL(f, root), 'utf8');
 execFileSync('node', ['build.mjs'], { cwd: fileURLToPath(root) });
@@ -112,4 +114,38 @@ test('our pages opened from the app are marked, and marked pages skip LinkedIn',
   assert.match(readFileSync(new URL('app/main.js', root), 'utf8'), /searchParams\.set\('from', 'app'\)/);
   const consent = readFileSync(new URL('../linkedin-consent.js', root), 'utf8');
   assert.match(consent, /if \(FROM_APP \|\| loaded/); assert.match(consent, /function openSettings\(\) \{\s+if \(FROM_APP\) return;/);
+});
+
+test('text follows the phone, within what the layout can hold', () => {
+  // The iPhone's body text at each setting: xS, S, M, L (usual), xL, xxL, xxxL, then the five accessibility sizes.
+  assert.deepEqual([14, 15, 16, 17, 19, 21, 23, 28, 33, 40, 47, 53].map(percentFor), [100, 100, 100, 100, 112, 124, 135, 135, 135, 135, 135, 135]);
+  assert.equal(percentFor(NaN), 100, 'a phone that will not say gets the usual size'); assert.equal(LARGEST, 135);
+  const html = www('index.html'); assert.ok(html.indexOf('atlas-app-early.js') > 0 && html.indexOf('atlas-app-early.js') < html.indexOf('rel="stylesheet"'), 'set before anything is drawn');
+  assert.equal(JSON.parse(file('capacitor.config.json')).ios.zoomEnabled, true); assert.doesNotMatch(html.match(/<meta name="viewport"[^>]*>/)[0], /maximum-scale|user-scalable/, 'or two fingers could not zoom');
+});
+
+test('nothing a person can read belongs to a website', () => {
+  const files = readdirSync(new URL('www/', root)).filter(f => /\.(js|html)$/.test(f) && !/^atlas-app/.test(f));   // atlas-app holds Capacitor's own messages for web pages
+  const bare = f => f.endsWith('.js') ? transformSync(www(f), { minifyWhitespace: true, charset: 'utf8', legalComments: 'none' }).code : www(f).replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, '');
+  const banned = /(this|your|my|the) browser|browser (storage|copy|tab|id)|refresh the page|reload the page|pop-ups?\b|placement desk|website language|another tab|new tab|improve this desk|researcher|install the app|make it a pdf|save as pdf|["'`]phivos-[\w-]+\.(csv|json)|github\.com\/phivos|linkedin\.com|project on github|about the creator/gi;
+  // The dictionary still has entries for the study tools, which the app never shows.
+  const found = files.flatMap(f => [...bare(f).matchAll(banned)].map(m => `${f}: ${m[0]}`)).filter(x => !/^atlas-i18n\.js: (improve this desk|Researcher)$/.test(x));
+  assert.deepEqual(found, []);
+  const html = www('index.html'); for (const keep of ['mailto:placementatlas@hotmail.com', 'Privacy Policy', 'Terms of Service', 'Independent of Oriel, the NHS and GPhC']) assert.ok(html.includes(keep), keep);
+});
+test('changed wording keeps its translation', () => {
+  const words = www('atlas-i18n.js');
+  for (const [key, where] of [['Share my shortlist', 'shortlist-refinement.js'], ['Share your ranked shortlist as a file to open, save or send', 'shortlist-refinement.js'], ['Clears your ratings, notes and uploaded CSV on this device only.', 'index.html'], ['Export or back up your shortlist, or import an updated programme list.', 'atlas-navigation.js']])
+    assert.ok(www(where).includes(key) && new RegExp(`"${key.replace(/[.]/g, '\\.')}": "[^"]*[α-ω]`).test(words), key);
+});
+test('work is still saved under the same names as on the website', () => {
+  const names = text => [...new Set(text.match(/["'](?:phivos|oriel)-[\w-]+-v\d["']/g))].sort();
+  for (const f of ['app-base.js', 'supabase-cloud.js', 'onboarding.js', 'simulator.js', 'theme-outcome.js']) assert.deepEqual(names(www(f)), names(readFileSync(new URL(`../${f}`, root), 'utf8')), f);
+});
+
+test('opening the app in the dark is dark', () => {
+  const folder = 'ios/App/App/Assets.xcassets/Splash.imageset/', { images } = JSON.parse(file(`${folder}Contents.json`)), dark = images.filter(i => i.appearances?.[0].value === 'dark');
+  assert.deepEqual(dark.map(i => i.scale), ['1x', '2x', '3x']); for (const i of images) assert.ok(existsSync(new URL(folder + i.filename, root)), i.filename);
+  // A fixed colour here would show between the launch picture and the page. Without one, the iPhone uses its own light or dark background.
+  const config = JSON.parse(file('capacitor.config.json')); assert.ok(!config.backgroundColor && !config.ios.backgroundColor); assert.ok(file('artwork.cjs').includes('#17191b') && www('index.html').includes("theme==='dark'?'#17191b'"), 'the same dark as the page');
 });

@@ -1,13 +1,14 @@
 /* What the app adds to the website: saving files through the share sheet, links in a browser sheet, reminders and
  * account deletion. Loaded in place of atlas-turnstile.js, before the site's own account scripts. */
 import { App } from '@capacitor/app';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import { Browser } from '@capacitor/browser';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { create } from './security-check.js';
 import { accountCard } from './account.js';
 import { remindersCard } from './reminders-ui.js';
+import { followTextSize } from './text-size.js';
 
 const SITE = 'https://placementatlas.co.uk';
 window.PlacementAtlasTurnstile = { create };
@@ -43,6 +44,14 @@ document.addEventListener('click', event => {
   if (local) url.searchParams.set('from', 'app');   // our pages then leave out the LinkedIn notice and tag
   event.preventDefault(); Browser.open({ url: local ? SITE + url.pathname + url.search + url.hash : url.href }).catch(() => say('The page could not be opened.'));
 }, true);
+
+/* The clock and battery follow the phone's light or dark setting by themselves. The app has its own switch, so tell
+ * the phone which one is showing, or the clock can be white on white. */
+const root = document.documentElement, matchClock = () => SystemBars.setStyle({ style: root.getAttribute('data-theme') === 'dark' ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
+if (Capacitor.getPlatform() === 'ios') { matchClock(); new MutationObserver(matchClock).observe(root, { attributeFilter: ['data-theme'] }); }
+
+/* Text size can also be changed from Control Centre, which never hides the app. */
+App.addListener('appStateChange', ({ isActive }) => { if (isActive) { followTextSize(); setTimeout(followTextSize, 600); } });
 
 App.addListener('backButton', ({ canGoBack }) => { if (canGoBack) history.back(); else App.minimizeApp(); });
 

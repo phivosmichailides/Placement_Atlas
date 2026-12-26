@@ -7,6 +7,8 @@ One app for iPhone and Android, built from the website's own files with [Capacit
 | Google or email sign-in | Email and password, or an emailed code. Google blocks its sign-in inside apps. Someone who joined with Google can use the emailed code with the same address |
 | Security check inside the sign-in window | The same check on `app-check.html`, opened over the app |
 | Downloads and printing | The phone's share sheet |
+| Text in fixed sizes | Follows the iPhone's text size setting, up to 135%, and two fingers zoom. Android already enlarges text by itself |
+| "This browser", "Refresh the page", the study tools, the GitHub and LinkedIn links | Reworded for an app, or left out. The list is in `build.mjs` |
 | Other websites and reading pages | Open over the app |
 | LinkedIn adverts, crash reporting, donation links | Left out |
 | Account deletion by email | A button in Preferences. It removes the photo, then calls `atlas_delete_my_account`, switched on in the live database on 25 December 2026 |

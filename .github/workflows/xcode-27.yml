@@ -1,0 +1,71 @@
+name: Phone app with Xcode 27
+# From April 2027 Apple only accepts apps built with the iOS 27 SDK. This builds the app with it, without signing or
+# sending anything, and opens the same build on iOS 27, 26 and 18. "Send to TestFlight" still uses Xcode 26.
+on:
+  pull_request:
+    branches: [main]
+    paths: ['mobile/ios/**', 'mobile/package-lock.json', '.github/workflows/xcode-27.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sw_vers -productVersion && xcode-select -p && xcodebuild -version && xcodebuild -showsdks | grep -i ios
+      - run: npm ci && npm test && npm run sync ios
+        working-directory: mobile
+      - name: Pack the app as TestFlight would get it, unsigned
+        run: BUILD_NUMBER=27.1 mobile/ios/testflight.sh archive
+      - name: The package uses the new SDK and still runs on the same iPhones as before
+        run: |
+          plist=mobile/ios/App/build/testflight/PlacementAtlas.xcarchive/Products/Applications/App.app/Info.plist
+          get() { /usr/libexec/PlistBuddy -c "Print :$1" "$plist"; }
+          echo "SDK $(get DTSDKName), Xcode $(get DTXcode), from iOS $(get MinimumOSVersion), $(get CFBundleIdentifier)"
+          [[ "$(get DTSDKName)" == iphoneos27* ]] || { echo "::error::Not built with the iOS 27 SDK"; exit 1; }
+          [ "$(get MinimumOSVersion)" = 15.0 ] || { echo "::error::The oldest supported iOS has changed"; exit 1; }
+      - name: Build for the simulator
+        working-directory: mobile/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build.log" || { tail -60 "$RUNNER_TEMP/build.log"; exit 1; }
+          grep -E "warning:" "$RUNNER_TEMP/build.log" | sort -u | head -20 || true
+          tar -czf "$RUNNER_TEMP/app.tgz" -C build/Build/Products/Debug-iphonesimulator App.app
+      - uses: actions/upload-artifact@v4
+        with: { name: simulator-app, path: '${{ runner.temp }}/app.tgz', retention-days: 3 }
+  open:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { machine: xcode-27, ios: 'iOS-27' }
+          - { machine: macos-26, ios: 'iOS-26' }
+          - { machine: macos-15, ios: 'iOS-18' }
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: simulator-app }
+      - name: Open it on an iPhone and take pictures
+        env: { IOS: '${{ matrix.ios }}' }
+        run: |
+          set -euo pipefail
+          tar -xzf app.tgz; mkdir -p shots
+          read -r id name runtime < <(xcrun simctl list devices available -j | jq -r --arg v "$IOS" '[.devices | to_entries[] | select(.key | contains($v)) | .key as $k | .value[] | select(.name | test("^iPhone [0-9]+ Pro$")) | "\(.udid) \(.name | gsub(" ";"_")) \($k | split(".")[-1])"][-1]')
+          [ -n "${id:-}" ] && [ "$id" != null ] || { echo "::error::No iPhone with $IOS on this machine"; exit 1; }
+          echo "$name, $runtime"
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b >/dev/null; xcrun simctl install "$id" App.app
+          xcrun simctl launch "$id" uk.co.placementatlas.app; sleep 30; xcrun simctl io "$id" screenshot "shots/$runtime.png"
+          xcrun simctl ui "$id" appearance dark; sleep 4; xcrun simctl io "$id" screenshot "shots/$runtime-dark.png"
+          # Out of the app and back again.
+          xcrun simctl launch "$id" com.apple.Preferences; sleep 5; xcrun simctl launch "$id" uk.co.placementatlas.app; sleep 5; xcrun simctl io "$id" screenshot "shots/$runtime-back.png"
+          running=$(xcrun simctl spawn "$id" launchctl list)
+          grep -q uk.co.placementatlas.app <<<"$running" || { echo "::error::The app closed by itself"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'pictures-${{ matrix.ios }}', path: shots, retention-days: 14 }

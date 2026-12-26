@@ -1,0 +1,50 @@
+{
+ "release": "med-ukfp-2027-step",
+ "changes": [
+  {
+   "table": "timeline",
+   "id": "med:ukfp:2027:date:step",
+   "field": "start",
+   "original": "2027-03-01",
+   "value": "2027-03-01T09:00",
+   "rule": "the clock time printed on the page, from the only reading"
+  },
+  {
+   "table": "timeline",
+   "id": "med:ukfp:2027:date:step",
+   "field": "end",
+   "original": "2027-05-12",
+   "value": "2027-05-12T09:00",
+   "rule": "the clock time printed on the page, from the only reading"
+  },
+  {
+   "table": "timeline",
+   "id": "med:ukfp:2027:date:step",
+   "field": "title",
+   "original": "STEP form window: support information passed to the foundation school",
+   "value": "STEP form window: support information goes to your foundation school",
+   "rule": "named so that it is clear outside its own page"
+  },
+  {
+   "table": "timeline",
+   "id": "med:ukfp:2027:date:step",
+   "field": "status",
+   "original": "confirmed",
+   "value": "subject-to-change",
+   "rule": "the date has been read only once"
+  },
+  {
+   "table": "timeline",
+   "id": "med:ukfp:2027:date:step",
+   "field": "appliesTo",
+   "original": "UK",
+   "value": [
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "rule": "UK written as its four nations"
+  }
+ ]
+}

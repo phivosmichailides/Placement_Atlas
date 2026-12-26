@@ -8,6 +8,7 @@ import { html } from '../../pathways/app/core/html.js';
 import { flagsFor, PRODUCTION } from '../../pathways/app/core/flags.js';
 import { ukTime, status, next, daysUntil, calendar } from '../../pathways/app/core/dates.js';
 import { calendarFile } from '../../pathways/app/ui/parts.js';
+import { lastYear } from '../../pathways/app/ui/medicine.js';
 import { createStore, clean, keyFor } from '../../pathways/app/core/store.js';
 import { miles, visitOrder } from '../../pathways/app/core/geo.js';
 
@@ -80,6 +81,25 @@ test('flags: on the live site both are open by invite link only', () => {
   assert.equal(flagsFor('evil.github.io', '', memory()).held, false); assert.equal(flagsFor('localhost', '', memory()).held, true);
 });
 
+test('flags: the live address written with a dot at the end is still the live site', () => {
+  for (const host of ['placementatlas.co.uk.', 'www.placementatlas.co.uk.', 'someone.github.io.']) { const f = flagsFor(host, '', memory()); assert.deepEqual([f.live, f.medicine, f.dentistry, f.staging, f.held], [true, false, false, false, false], host); }
+  assert.equal(flagsFor('placementatlas.co.uk.example.org', '', memory()).live, false);
+});
+test('flags: staging is off on the live site until asked for, and changes nothing else', () => {
+  const KEY = 'atlas-pathways-stage', on = (host, search, s) => flagsFor(host, search, s).staging;
+  for (const host of ['placementatlas.co.uk', 'www.placementatlas.co.uk', 'someone.github.io']) {
+    const s = memory(); for (const search of ['', '?stage=', '?stage=1', '?stage=off', '?beta=on', '?x=on']) assert.equal(on(host, search, s), false, `${host}${search}`);
+    assert.equal(on(host, '?stage=on', s), true); assert.equal(on(host, '', s), true, 'remembered'); assert.equal(on(host, '?beta=off', s), true); assert.equal(on(host, '?stage=off', s), false); assert.equal(s.getItem(KEY), null, 'nothing is left behind'); assert.equal(on(host, '', s), false);
+    assert.equal(on(host, '?stage=on', null), true); assert.equal(on(host, '', null), false);
+    const shut = flagsFor(host, '?stage=on', memory()); assert.deepEqual([shut.medicine, shut.dentistry], [false, false], 'staging does not open what is closed');
+  }
+  for (const host of ['localhost', '127.0.0.1', 'preview.example.com']) {
+    const s = memory(); assert.equal(on(host, '', s), true); assert.equal(on(host, '?stage=off', s), false); assert.equal(on(host, '', s), false, 'off is remembered'); assert.equal(on(host, '?stage=on', s), true); assert.equal(on(host, '', s), true); assert.equal(on(host, '?stage=off', null), false); assert.equal(on(host, '', null), true);
+  }
+  const blocked = { getItem() { throw new Error('no'); }, setItem() { throw new Error('no'); }, removeItem() { throw new Error('no'); } }; assert.deepEqual(['?stage=on', '', '?stage=off'].map(q => on('placementatlas.co.uk', q, blocked)), [true, false, false]); assert.deepEqual(['?stage=on', '', '?stage=off'].map(q => on('localhost', q, blocked)), [true, true, false]);
+  for (const host of ['placementatlas.co.uk', 'localhost']) for (const search of ['', '?beta=on', '?beta=off']) { const { staging, ...rest } = flagsFor(host, search, memory({ [KEY]: 'on' })), { staging: other, ...plain } = flagsFor(host, search, memory({ [KEY]: 'off' })); assert.deepEqual(rest, plain, 'every other flag is the same with and without it'); assert.deepEqual(Object.keys(rest), ['live', 'medicine', 'dentistry', 'invites', 'testing', 'held']); }
+});
+
 test('dates are UK clock times, across the change to summer time', () => {
   assert.equal(ukTime('2027-03-10T12:00').toISOString(), '2027-03-10T12:00:00.000Z'); assert.equal(ukTime('2027-03-31T12:00').toISOString(), '2027-03-31T11:00:00.000Z');
   const item = { start: '2027-02-25T12:00', end: '2027-03-10T12:00' };
@@ -129,3 +149,9 @@ test('undoing a move keeps notes written since, and undoing a removal brings the
 });
 
 test('choices brought over keep their notes and hand-placed marks', () => { const from = { order: ['a', 'b', 'c'], manual: { b: true }, notes: { a: 'from', b: 'x' } }, to = { order: ['a'], manual: {}, notes: { a: 'mine' } }; assert.deepEqual(rank.bring(to, from, ['a', 'b']), { order: ['a', 'b'], manual: { b: true }, notes: { a: 'mine', b: 'x' } }); });
+
+test('a missing figure for how many people put a school first says it is missing, and nothing else', () => {
+  for (const gap of [{}, { ratio: undefined }, { ratio: null }, { programmes: 900 }]) { const said = lastYear('2026', gap); assert.match(said, /not published/); assert.ok(!/more places|more people/.test(said), said); }
+  assert.match(lastYear('2026', { ratio: 0.8 }), /more places than first choices/); assert.match(lastYear('2026', { ratio: 1.2 }), /more people put it first/); assert.match(lastYear('2026', { ratio: 1 }), /about as many/);
+});
+test('an unpublished date says so in a calendar file', () => { const now = new Date('2026-12-25T09:00Z'), row = { id: 'x', title: 'Results', start: '2027-04-07' }; assert.match(calendarFile([{ ...row, staging: true }], now), /SUMMARY:STAGING\\, not checked: Results/); assert.ok(!calendarFile([row], now).includes('STAGING')); });

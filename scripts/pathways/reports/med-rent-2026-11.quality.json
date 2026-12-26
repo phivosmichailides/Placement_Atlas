@@ -1,0 +1,138 @@
+{
+ "report": 1,
+ "generated": "2026-12-25",
+ "release": {
+  "id": "med-rent-2026-11",
+  "profession": "medicine",
+  "cycle": "2027",
+  "title": "Average private rent around foundation school towns, November 2026",
+  "dataStatus": "provisional"
+ },
+ "counts": {
+  "areaFacts": 263
+ },
+ "completeness": {
+  "areaFacts": {
+   "id": {
+    "have": 263,
+    "missing": 0,
+    "share": 1.0
+   },
+   "subject": {
+    "have": 263,
+    "missing": 0,
+    "share": 1.0
+   },
+   "key": {
+    "have": 263,
+    "missing": 0,
+    "share": 1.0
+   },
+   "town": {
+    "have": 263,
+    "missing": 0,
+    "share": 1.0
+   },
+   "areaName": {
+    "have": 263,
+    "missing": 0,
+    "share": 1.0
+   },
+   "match": {
+    "have": 263,
+    "missing": 0,
+    "share": 1.0
+   },
+   "matchKind": {
+    "have": 263,
+    "missing": 0,
+    "share": 1.0
+   },
+   "areaType": {
+    "have": 214,
+    "missing": 49,
+    "share": 0.8137
+   },
+   "areaCode": {
+    "have": 213,
+    "missing": 50,
+    "share": 0.8099
+   },
+   "period": {
+    "have": 214,
+    "missing": 49,
+    "share": 0.8137
+   },
+   "rentAll": {
+    "have": 214,
+    "missing": 49,
+    "share": 0.8137
+   },
+   "rentOneBed": {
+    "have": 214,
+    "missing": 49,
+    "share": 0.8137
+   },
+   "rentTwoBed": {
+    "have": 214,
+    "missing": 49,
+    "share": 0.8137
+   },
+   "annualChangePct": {
+    "have": 214,
+    "missing": 49,
+    "share": 0.8137
+   },
+   "src": {
+    "have": 263,
+    "missing": 0,
+    "share": 1.0
+   }
+  }
+ },
+ "duplicates": {
+  "duplicate.id": 0,
+  "duplicate.name-postcode": 0,
+  "duplicate.same-place": 0,
+  "duplicate.original-id": 0
+ },
+ "conflicts": {
+  "conflict.declared": 0,
+  "conflict.ratio": 0,
+  "conflict.date": 0,
+  "conflict.region": 0
+ },
+ "geography": {
+  "geography.outside-country": 0,
+  "geography.outside-nation": 0,
+  "geography.swapped": 0,
+  "geography.no-precision": 0
+ },
+ "sources": {
+  "staleAfterDays": 60,
+  "list": {
+   "ons-private-rents": {
+    "readBy": "the research session",
+    "retrieved": "2026-12-24",
+    "verifiedOn": null,
+    "ageDays": 1,
+    "records": 263
+   }
+  }
+ },
+ "licence": {
+  "recordsByReuse": {
+   "publish": 263
+  },
+  "recordsByLicence": {
+   "ogl-3.0": 263
+  }
+ },
+ "review": {},
+ "severity": {
+  "error": 0,
+  "warning": 0,
+  "note": 0
+ },
+ "findings": []
+}

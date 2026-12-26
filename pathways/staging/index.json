@@ -1,0 +1,44 @@
+{
+ "releases": [
+  {
+   "file": "medicine-step-2027.json",
+   "id": "med-ukfp-2027-step",
+   "profession": "medicine",
+   "cycle": "2027",
+   "title": "UK Foundation Programme 2027: the STEP form",
+   "dataStatus": "provisional"
+  },
+  {
+   "file": "dentistry-welsh-offers-2027.json",
+   "id": "den-2027-welsh-offers",
+   "profession": "dentistry",
+   "cycle": "2027",
+   "title": "Wales: the rural offer (WERO) and academic posts, 2027 dates",
+   "dataStatus": "provisional"
+  },
+  {
+   "file": "dentistry-scheme-facts-2026.json",
+   "id": "den-2026-scheme-facts",
+   "profession": "dentistry",
+   "cycle": "2026",
+   "title": "What the 2026 dental scheme packs said",
+   "dataStatus": "historical"
+  },
+  {
+   "file": "medicine-rent-2026-11.json",
+   "id": "med-rent-2026-11",
+   "profession": "medicine",
+   "cycle": "2027",
+   "title": "Average private rent around foundation school towns, November 2026",
+   "dataStatus": "provisional"
+  },
+  {
+   "file": "dentistry-rent-2026-11.json",
+   "id": "den-rent-2026-11",
+   "profession": "dentistry",
+   "cycle": "2027",
+   "title": "Average private rent by dental region, November 2026",
+   "dataStatus": "provisional"
+  }
+ ]
+}

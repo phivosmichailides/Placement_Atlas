@@ -15,6 +15,8 @@ export const MIN_COVERAGE = 0.5;
 const clamp = value => Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
 
 export const unknown = text => ({ known: 0, fit: 0, text });
+/** `known` is how far the answer is settled. Where that is not the same as how much is published, `published` says the second:
+ * two named days are all published, and still do not say which one it would be. Only the words use it, never the score. */
 export const fact = (fit, text, known = 1) => ({ known: clamp(known), fit: clamp(fit), text });
 
 export function band(value) {
@@ -57,7 +59,7 @@ export function scoreItem(item, criteria, prefs, ctx = {}) {
     sum += weight * result.known * result.fit;
     reasons.push({
       id: criterion.id, label: criterion.label, weight, text: result.text,
-      known: result.known, fit: result.fit,
+      known: result.known, fit: result.fit, ...(result.published !== undefined && { published: result.published }),
       direction: result.known === 0 ? 'unknown' : result.fit >= 0.6 ? 'for' : result.fit <= 0.35 ? 'against' : 'neutral'
     });
   }
@@ -72,13 +74,14 @@ export function scoreItem(item, criteria, prefs, ctx = {}) {
 
 const STATE_ORDER = { scored: 0, 'not-personalised': 1, insufficient: 1, excluded: 2 };
 
+/** Which of two results goes first, or 0. The one place this is decided, so that a page cannot order a list in a way of its own. */
+export const compareResults = (a, b) => STATE_ORDER[a.state] - STATE_ORDER[b.state] ||
+  (a.state === 'scored' && b.state === 'scored' ? b.mid - a.mid || b.coverage - a.coverage : 0);
+
 /** Best match first. Options we cannot score are kept as their own group, not pushed below weak matches as if they were bad. */
 export function scoreAll(items, criteria, prefs, ctx = {}) {
   return items.map(item => ({ item, result: scoreItem(item, criteria, prefs, ctx) }))
-    .sort((a, b) =>
-      STATE_ORDER[a.result.state] - STATE_ORDER[b.result.state] ||
-      (b.result.state === 'scored' && a.result.state === 'scored' ? b.result.mid - a.result.mid || b.result.coverage - a.result.coverage : 0) ||
-      String(a.item.id).localeCompare(String(b.item.id)));
+    .sort((a, b) => compareResults(a.result, b.result) || String(a.item.id).localeCompare(String(b.item.id)));
 }
 
 /** One or two plain sentences saying why an option sits where it does. */

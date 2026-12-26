@@ -35,5 +35,24 @@ python3 scripts/pathways/stamp.py
 | 13 | Running costs | [06-launch.md](06-launch.md#running-costs) |
 | 14 | Release blockers | [06-launch.md](06-launch.md#release-blockers) |
 | 15 | Decisions for the owner | [06-launch.md](06-launch.md#decisions-for-the-owner) |
+| 16 | Platform sprint: the plan, and what was built differently | [07-platform-design.md](07-platform-design.md) |
+| 17 | Imports and data quality | [08-imports-and-quality.md](08-imports-and-quality.md) |
+| 18 | How the match works, with an example to check by hand | [09-match.md](09-match.md) |
+| 19 | Production review, migration plan and rollback plan | [10-production-review.md](10-production-review.md) |
+| 20 | Preparing for the phone app | [11-native-preparation.md](11-native-preparation.md) |
+| 21 | Sprint log, and everything still open | [12-sprint-log.md](12-sprint-log.md) |
+| 22 | Staging preview | See below |
+
+## How to see staging
+
+Staging holds unfinished features and unpublished data. It is not for real decisions.
+
+| Where | How |
+| --- | --- |
+| On your own computer | It is on by default. Start the server as above and open `http://localhost:8000/pathways/` |
+| On the live site, after this work is merged | `https://placementatlas.co.uk/pathways/?beta=on&stage=on`. Both parts are needed the first time, and the browser remembers them |
+| To turn it off, anywhere | "Turn staging off" in the bar at the top, or add `?stage=off` |
+
+Someone with the invite link alone sees the pages they had before. Pictures are in [screenshots.md](screenshots.md#staging-preview).
 
 **To go back:** the code before this work is commit `dccd509`. Deleting `pathways/`, `scripts/pathways/`, `tests/pathways/`, `supabase/expansion/`, `docs/expansion/` and `.github/workflows/pathways.yml` removes all of it, apart from the few lines about `pathways` in `sw.js`, which then do nothing.

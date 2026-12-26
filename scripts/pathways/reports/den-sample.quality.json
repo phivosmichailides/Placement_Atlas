@@ -1,0 +1,219 @@
+{
+ "report": 1,
+ "generated": "2026-12-25",
+ "release": {
+  "id": "den-sample",
+  "profession": "dentistry",
+  "cycle": "sample",
+  "title": "Fictional sample practices",
+  "dataStatus": "fictional"
+ },
+ "counts": {
+  "schemes": 1,
+  "practices": 12,
+  "schemePractices": 12
+ },
+ "completeness": {
+  "schemes": {
+   "id": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "name": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "region": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "regionKey": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "kind": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "kindLabel": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "pathway": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "months": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "history": {
+    "have": 0,
+    "missing": 1,
+    "share": 0.0
+   },
+   "inLatest": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   },
+   "originalId": {
+    "have": 0,
+    "missing": 1,
+    "share": 0.0
+   },
+   "src": {
+    "have": 1,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "practices": {
+   "id": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "name": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "postcode": {
+    "have": 0,
+    "missing": 12,
+    "share": 0.0
+   },
+   "facilities": {
+    "have": 9,
+    "missing": 3,
+    "share": 0.75
+   },
+   "topics": {
+    "have": 10,
+    "missing": 2,
+    "share": 0.8333
+   },
+   "surgeries": {
+    "have": 9,
+    "missing": 3,
+    "share": 0.75
+   },
+   "lat": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "lng": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "precision": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "originalId": {
+    "have": 0,
+    "missing": 12,
+    "share": 0.0
+   },
+   "src": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   }
+  },
+  "schemePractices": {
+   "schemeId": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "practiceId": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "cycle": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "status": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "note": {
+    "have": 1,
+    "missing": 11,
+    "share": 0.0833
+   },
+   "posts": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   },
+   "src": {
+    "have": 12,
+    "missing": 0,
+    "share": 1.0
+   }
+  }
+ },
+ "duplicates": {
+  "duplicate.id": 0,
+  "duplicate.name-postcode": 0,
+  "duplicate.same-place": 0,
+  "duplicate.original-id": 0
+ },
+ "conflicts": {
+  "conflict.declared": 0,
+  "conflict.ratio": 0,
+  "conflict.date": 0,
+  "conflict.region": 0
+ },
+ "geography": {
+  "geography.outside-country": 0,
+  "geography.outside-nation": 0,
+  "geography.swapped": 0,
+  "geography.no-precision": 0
+ },
+ "sources": {
+  "staleAfterDays": 60,
+  "list": {
+   "sample": {
+    "readBy": "nobody",
+    "retrieved": null,
+    "verifiedOn": null,
+    "ageDays": null,
+    "records": 25
+   }
+  }
+ },
+ "licence": {
+  "recordsByReuse": {
+   "own work": 25
+  },
+  "recordsByLicence": {
+   "own-work": 25
+  }
+ },
+ "review": {},
+ "severity": {
+  "error": 0,
+  "warning": 0,
+  "note": 0
+ },
+ "findings": []
+}
